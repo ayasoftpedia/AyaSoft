@@ -27,6 +27,13 @@ const DEFAULTS = {
   orders: [],
 };
 
+// Hemat dihitung otomatis: 2× paket 15 hari dikurangi paket 30 hari (per platform). Tidak bisa diisi manual.
+const withSave = (list) => list.map((p) => {
+  const half = list.find((x) => x.platform === p.platform && Number(x.days) === 15);
+  const save = Number(p.days) === 30 && half ? Math.max(0, 2 * Number(half.price) - Number(p.price)) : 0;
+  return { ...p, save };
+});
+
 module.exports = function mountPayments(app, admin, { auth, DATA_DIR, audit, adminView }) {
   // Kunci Terimanta: environment variable diutamakan. Kalau tidak ada, dibaca dari data/terimanta.json
   // berisi {"apiKey":"paysk_...","webhookSecret":"whsec_..."}.
@@ -48,6 +55,7 @@ module.exports = function mountPayments(app, admin, { auth, DATA_DIR, audit, adm
     if (!db.plans.some((p) => p.platform === pf)) db.plans.push(...planSet(pf, pf === "whatsapp" ? "" : pf === "telegram" ? "tg-" : "dc-").filter((np) => !db.plans.some((x) => x.id === np.id)));
   }
   db.seeded = PLATFORMS.slice();
+  db.plans = withSave(db.plans);
   for (const o of db.orders) if (!PLATFORMS.includes(o.platform)) o.platform = "whatsapp";
   if (db.settings.qrisUrl === undefined) db.settings.qrisUrl = "/qris.jpg";
   if (!db.settings.webhookToken) db.settings.webhookToken = crypto.randomBytes(24).toString("hex");
@@ -163,7 +171,7 @@ module.exports = function mountPayments(app, admin, { auth, DATA_DIR, audit, adm
 
   // ----- User -----
   app.get("/api/pay/plans", (_req, res) => res.json({
-    plans: db.plans,
+    plans: withSave(db.plans),
     discount: getActiveDiscount(),
     wa: db.settings.wa,
     payInfo: db.settings.payInfo,
@@ -652,7 +660,7 @@ module.exports = function mountPayments(app, admin, { auth, DATA_DIR, audit, adm
         price, unit: `${days} hari`, days, popular: !!p.popular, save: Math.max(0, Number(p.save) || 0),
       });
     }
-    db.plans = clean;
+    db.plans = withSave(clean);
     const s = req.body.settings || {};
     const qr = String(s.qrisUrl || "").trim().slice(0, 300);
     db.settings = { qrisUrl: s.qrisUrl === undefined ? db.settings.qrisUrl : (/^(https?:\/\/|\/)/.test(qr) ? qr : ""), wa: String(s.wa || "").replace(/\D/g, "").slice(0, 20), payInfo: String(s.payInfo || "").slice(0, 500), webhookToken: req.body?.regenToken ? crypto.randomBytes(24).toString("hex") : db.settings.webhookToken };

@@ -11,6 +11,12 @@ const ownerbot = require("./ownerbot");
 const sticker = require("./sticker");
 const ownercontact = require("./ownercontact");
 const sewa = require("./sewa");
+const ownerbatch1 = require("./ownerbatch1");
+const batch2 = require("./batch2");
+const media2 = require("./media2");
+const media3 = require("./media3");
+const batch3 = require("./batch3");
+const batch4 = require("./batch4");
 const { GROUP_SEWA_ENFORCED } = require("./config");
 const afk = require("./afk");
 const groupfeatures = require("./groupfeatures");
@@ -59,7 +65,7 @@ const WA_DEFAULT_AVATAR = (() => {
 const IMPLEMENTED = new Set([
   "menu", "ping", "profile", ...randomfun.ACTIONS, ...aichat.ACTIONS,
   ...ownerfeatures.ACTIONS, ...ownerbot.ACTIONS, ...groupadmin.ACTIONS, ...msgcount.ACTIONS, ...promotedetect.ACTIONS,
-  ...videosound.ACTIONS, ...smeme.ACTIONS, ...brat.ACTIONS, ...sewa.ACTIONS, ...ownercontact.ACTIONS, ...sticker.ACTIONS, ...afk.ACTIONS, ...groupfeatures.ACTIONS, ...groupmore.ACTIONS, ...toolsmore.ACTIONS, ...randommore.ACTIONS, ...infomore.ACTIONS, ...searchmore.ACTIONS, ...botmode.ACTIONS, ...ownerconfig.ACTIONS, ...redeem.ACTIONS, ...broadcastmore.ACTIONS, ...economycmd.ACTIONS, ...gamecmd.ACTIONS, ...groupextra.ACTIONS, ...groupprotect.ACTIONS, ...antikudeta.ACTIONS, ...ownerextra.ACTIONS, ...basictools.ACTIONS, ...game.ACTIONS, ...funlocal.ACTIONS, ...mediatools.ACTIONS, ...toolsext.ACTIONS,
+  ...videosound.ACTIONS, ...smeme.ACTIONS, ...brat.ACTIONS, ...sewa.ACTIONS, ...ownerbatch1.ACTIONS, ...batch2.ACTIONS, ...media2.ACTIONS, ...media3.ACTIONS, ...batch3.ACTIONS, ...batch4.ACTIONS, ...ownercontact.ACTIONS, ...sticker.ACTIONS, ...afk.ACTIONS, ...groupfeatures.ACTIONS, ...groupmore.ACTIONS, ...toolsmore.ACTIONS, ...randommore.ACTIONS, ...infomore.ACTIONS, ...searchmore.ACTIONS, ...botmode.ACTIONS, ...ownerconfig.ACTIONS, ...redeem.ACTIONS, ...broadcastmore.ACTIONS, ...economycmd.ACTIONS, ...gamecmd.ACTIONS, ...groupextra.ACTIONS, ...groupprotect.ACTIONS, ...antikudeta.ACTIONS, ...ownerextra.ACTIONS, ...basictools.ACTIONS, ...game.ACTIONS, ...funlocal.ACTIONS, ...mediatools.ACTIONS, ...toolsext.ACTIONS,
 ]);
 const { PerformanceObserver } = require("perf_hooks");
 
@@ -765,6 +771,40 @@ async function handleOne(bot, sock, m) {
     const say = (t) => sock.sendMessage(jid, { text: t }, { quoted: m });
     const botPhone = phoneOf(sock.user?.id);
     return msgcount.run({ uid, name: cmd.name, args, say, sock, jid, isGroup, botPhone });
+  }
+  // Kelompok 1: del*/reset* data owner dan cek sewa grup.
+  if (ownerbatch1.ACTIONS.has(cmd.name)) {
+    const args = body.split(/\s+/).slice(1);
+    const say = (t) => sock.sendMessage(jid, { text: t }, { quoted: m });
+    return ownerbatch1.run({ uid, sock, jid, m, name: cmd.name, args, settings, say });
+  }
+  // Kelompok 2: fakereply, unreact, unblock, listcommand, inviteme, promoteme.
+  if (batch2.ACTIONS.has(cmd.name)) {
+    const args = body.split(/\s+/).slice(1);
+    const say = (t) => sock.sendMessage(jid, { text: t }, { quoted: m });
+    return batch2.run({ uid, sock, jid, m, name: cmd.name, args, sender, senderJid, isGroup, isOwner, say });
+  }
+  // Kelompok 3 media: toviewonce.
+  if (media2.ACTIONS.has(cmd.name)) {
+    const say = (t) => sock.sendMessage(jid, { text: t }, { quoted: m });
+    return media2.run({ sock, jid, m, say });
+  }
+  // Kelompok 3 media lanjutan: tolive, toquickvideo, createthumbnail, copythumbnail.
+  if (media3.ACTIONS.has(cmd.name)) {
+    const say = (t) => sock.sendMessage(jid, { text: t }, { quoted: m });
+    return media3.run({ sock, jid, m, name: cmd.name, say });
+  }
+  // Kelompok 3 langsung: cekpremium, kirim, rawmessage, qrcode.
+  if (batch3.ACTIONS.has(cmd.name)) {
+    const args = body.split(/\s+/).slice(1);
+    const say = (t) => sock.sendMessage(jid, { text: t }, { quoted: m });
+    return batch3.run({ uid, sock, jid, m, name: cmd.name, args, sender, senderJid, settings, say });
+  }
+  // Kelompok 4 tombol dan template.
+  if (batch4.ACTIONS.has(cmd.name)) {
+    const args = body.split(/\s+/).slice(1);
+    const say = (t) => sock.sendMessage(jid, { text: t }, { quoted: m });
+    return batch4.run({ sock, jid, m, name: cmd.name, args, say });
   }
   // Command sewa: addsewa, delsewa, dan ceksewa.
   if (sewa.ACTIONS.has(cmd.name)) {

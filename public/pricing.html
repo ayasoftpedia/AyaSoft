@@ -864,6 +864,11 @@ document.addEventListener("click", function (e) {
   ];
   let PLANS_ALL = [...defPlans("whatsapp", ""), ...defPlans("telegram", "tg-"), ...defPlans("discord", "dc-")];
   const PLANS = [];
+  // Hemat = 2× paket 15 hari dikurangi paket 30 hari (dihitung dari harga yang berlaku).
+  const planSave = (p) => {
+    const half = PLANS.find((x) => x.days === 15);
+    return p.days === 30 && half ? Math.max(0, 2 * Number(half.price) - Number(p.price)) : 0;
+  };
   const syncPlans = () => PLANS.splice(0, PLANS.length, ...PLANS_ALL.filter((p) => (p.platform || "whatsapp") === platform));
   const IC = {
     clock: '<path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/>',
@@ -909,7 +914,7 @@ document.addEventListener("click", function (e) {
     PLANS.forEach((p, i) => {
       const b = document.createElement("button");
       b.className = "pr-tab" + (i === current ? " on" : ""); b.type = "button"; b.dataset.i = i; b.setAttribute("role", "tab");
-      b.innerHTML = `${p.days} hari${p.save ? "<small>Hemat</small>" : ""}`;
+      b.innerHTML = `${p.days} hari${planSave(p) ? "<small>Hemat</small>" : ""}`;
       t.appendChild(b);
     });
     t.style.setProperty("--i", current);
@@ -959,6 +964,8 @@ document.addEventListener("click", function (e) {
     $("prStage").innerHTML = PLANS.map((p, idx) => {
       const finalP = discountedPrice(p.price);
       const hasDisc = finalP < p.price;
+      // Hemat dihitung dari harga asli: 2× paket 15 hari dikurangi paket 30 hari (ikut harga yang diatur admin).
+      const save = planSave(p);
       return `
       <div class="pr-ring${p.popular ? " hot" : ""}${idx === current ? " is-active" : ""}">
         <article class="pr-card">
@@ -967,7 +974,7 @@ document.addEventListener("click", function (e) {
           <div class="pr-price-box">
             ${hasDisc ? `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:13px;color:var(--muted);text-decoration:line-through">Rp ${rupiah(p.price)}</span><span style="padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(34,197,94,.16);color:#22c55e">Hemat ${d.percent}%</span></div>` : ""}
             <div class="pr-price"><small>Rp</small><b class="pr-amount" data-price="${finalP}">0</b><span>/ ${esc(p.unit)}</span></div>
-            <div class="pr-save-slot">${p.save ? `<span class="pr-save">Hemat Rp ${rupiah(p.save)} dibanding 2× paket 15 hari</span>` : ""}</div>
+            <div class="pr-save-slot">${save > 0 ? `<span class="pr-save">Hemat Rp ${rupiah(save)} dibanding 2× paket 15 hari</span>` : ""}</div>
           </div>
           <ul class="pr-feat">${FEATURES(p).map(([ic, a, b], i) => `<li style="animation-delay:${0.04 * i + 0.08}s"><span class="ic"><svg viewBox="0 0 24 24">${IC[ic]}</svg></span><span><b>${esc(a)}</b>${esc(b)}</span></li>`).join("")}</ul>
           <div class="pr-actions">
@@ -1455,7 +1462,15 @@ document.addEventListener("click", function (e) {
 
   $("prStage").addEventListener("click", (e) => {
     const wa = e.target.closest("[data-wa]"), auto = e.target.closest("[data-auto]");
-    if (wa) openCheckoutPrompt(PLANS.find((p) => p.id === wa.dataset.wa), "wa");
+    if (wa) {
+      // Langsung ke WhatsApp admin tanpa membuat pesanan: nama paket, durasi, dan harga sudah terisi.
+      const plan = PLANS.find((p) => p.id === wa.dataset.wa);
+      if (plan && WA_NUMBER) {
+        const price = discountedPrice(plan.price);
+        const msg = `Halo admin AyaSoft, saya mau order ${plan.name} (${plan.days} hari) dengan harga Rp ${rupiah(price)}. Mohon info pembayarannya.`;
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      } else if (plan) openCheckoutPrompt(plan, "wa");
+    }
     if (auto) openCheckoutPrompt(PLANS.find((p) => p.id === auto.dataset.auto), "auto");
   });
   fetch("/api/pay/plans").then((r) => r.json()).then((d) => {

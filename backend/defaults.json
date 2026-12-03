@@ -44,7 +44,7 @@
     "reminder": "{text}",
     "confess": "*Contoh pengisian form*:\n\nNama Pengirim: anonymous\nNomor Penerima: 62895xxxxxx\nPesan: Hai aku suka kamu,<3\n\n*Note:*\nNomor penerima harus berformat internasional, *62* bukan *08*\nKirim form dengan foto untuk mengirimkan menfess dengan foto"
   },
-  "menuText": "╭─❖ {namebot} ❖\n│ Halo {pushname}, {ucapan}!\n│ Status  : {status}\n│ Limit   : {limit}\n│ Balance : {balance}\n│ Hari    : {hari}, {tanggal}\n│ Jam     : {time} WIB\n│ Runtime : {runtime}\n╰──────────────\n\n┌──────⌈ GENERAL ⌋\n|➤ {prefix}balance\n|➤ {prefix}bug\n|➤ {prefix}buy\n|➤ {prefix}buylimit\n|➤ {prefix}catalog\n|➤ {prefix}cekprem\n|➤ {prefix}cekserver\n|➤ {prefix}donasi\n|➤ {prefix}infobot\n|➤ {prefix}runtime\n|➤ {prefix}limit\n|➤ {prefix}menu\n|➤ {prefix}owner\n|➤ {prefix}ping\n|➤ {prefix}premium\n|➤ {prefix}profile\n|➤ {prefix}purchase\n|➤ {prefix}rentbot\n|➤ {prefix}report\n|➤ {prefix}sc\n|➤ {prefix}sewa\n|➤ {prefix}shop\n|➤ {prefix}stats\n|➤ {prefix}upgrade\n└──────────────\n\n┌──────⌈ GROUP ⌋\n|➤ {prefix}absen\n|➤ {prefix}add\n|➤ {prefix}addalarm\n|➤ {prefix}addbadword\n|➤ {prefix}addreminder\n|➤ {prefix}addwhitelist\n|➤ {prefix}antikudeta\n|➤ {prefix}afk\n|➤ {prefix}antibadword\n|➤ {prefix}antibot\n|➤ {prefix}antidelete\n|➤ {prefix}antilink\n|➤ {prefix}antilinkch\n|➤ {prefix}antitoxic\n|➤ {prefix}antiviewonce\n|➤ {prefix}autosticker\n|➤ {prefix}close\n|➤ {prefix}closetime\n|➤ {prefix}delete\n|➤ {prefix}demote\n|➤ {prefix}groupinfo\n|➤ {prefix}grup\n|➤ {prefix}hidetag\n|➤ {prefix}kick\n|➤ {prefix}linkgroup\n|➤ {prefix}mulaiabsen\n|➤ {prefix}mute\n|➤ {prefix}open\n|➤ {prefix}opentime\n|➤ {prefix}poll\n|➤ {prefix}promote\n|➤ {prefix}reminder\n|➤ {prefix}setdesc\n|➤ {prefix}setname\n|➤ {prefix}setwelcome\n|➤ {prefix}tagall\n|➤ {prefix}unmute\n|➤ {prefix}warn\n|➤ {prefix}welcome\n└──────────────\n\n┌──────⌈ OWNER ⌋\n|➤ {prefix}accadmininvitechannel\n|➤ {prefix}addbalance\n|➤ {prefix}addlevel\n|➤ {prefix}addlimit\n|➤ {prefix}addpremium\n|➤ {prefix}addpremiumgroup\n|➤ {prefix}addxp\n|➤ {prefix}anticall\n|➤ {prefix}autoread\n|➤ {prefix}autotyping\n|➤ {prefix}backup\n|➤ {prefix}ban\n|➤ {prefix}broadcast\n|➤ {prefix}clearchat\n|➤ {prefix}delpremium\n|➤ {prefix}join\n|➤ {prefix}leave\n|➤ {prefix}listgroup\n|➤ {prefix}listprem\n|➤ {prefix}pairing\n|➤ {prefix}refreshgrup\n|➤ {prefix}resetlimit\n|➤ {prefix}restart\n|➤ {prefix}setbot\n|➤ {prefix}setppbot\n|➤ {prefix}unban\n└──────────────\n\n┌──────⌈ AI ⌋\n|➤ {prefix}ai\n|➤ {prefix}aiedit\n|➤ {prefix}aiimage\n|➤ {prefix}aivoice\n|➤ {prefix}autoai\n|➤ {prefix}ghibli\n|➤ {prefix}gpt4\n└──────────────\n\n┌──────⌈ GAME ⌋\n|➤ {prefix}daily\n|➤ {prefix}family100\n|➤ {prefix}kuis\n|➤ {prefix}leaderboard\n|➤ {prefix}level\n|➤ {prefix}rank\n|➤ {prefix}tebakgambar\n|➤ {prefix}transfer\n└──────────────\n\n┌──────⌈ TOOLS ⌋\n|➤ {prefix}bass\n|➤ {prefix}blur\n|➤ {prefix}calc\n|➤ {prefix}carbon\n|➤ {prefix}doc2pdf\n|➤ {prefix}enhance\n|➤ {prefix}fakeff\n|➤ {prefix}fakeml\n|➤ {prefix}getpp\n|➤ {prefix}hitung\n|➤ {prefix}nsfwcheck\n|➤ {prefix}removebg\n|➤ {prefix}tourl\n|➤ {prefix}translate\n|➤ {prefix}tts\n└──────────────\n\n┌──────⌈ DOWNLOADER ⌋\n|➤ {prefix}download\n|➤ {prefix}fb\n|➤ {prefix}ig\n|➤ {prefix}pinterest\n|➤ {prefix}play\n|➤ {prefix}playvid\n|➤ {prefix}spotify\n|➤ {prefix}tiktok\n|➤ {prefix}youtube\n└──────────────\n\n┌──────⌈ STICKER ⌋\n|➤ {prefix}brat\n|➤ {prefix}bratgif\n|➤ {prefix}emojimix\n|➤ {prefix}quote\n|➤ {prefix}sticker\n|➤ {prefix}stickertele\n|➤ {prefix}toimg\n└──────────────\n\n┌──────⌈ FUN ⌋\n|➤ {prefix}animequote\n|➤ {prefix}cekkhodam\n|➤ {prefix}joinmenfess\n|➤ {prefix}meme\n|➤ {prefix}menfess\n|➤ {prefix}simi\n└──────────────\n\n┌──────⌈ RANDOM ⌋\n|➤ {prefix}apakah\n|➤ {prefix}kapankah\n|➤ {prefix}katabijak\n|➤ {prefix}pantun\n|➤ {prefix}randomnumber\n|➤ {prefix}rate\n└──────────────\n\n┌──────⌈ INFO ⌋\n|➤ {prefix}info\n|➤ {prefix}gempa\n|➤ {prefix}githubstalk\n|➤ {prefix}google\n|➤ {prefix}igstalk\n|➤ {prefix}infogempa\n|➤ {prefix}stalkff\n└──────────────\n",
+  "menuText": "╭─❖ {namebot} ❖\n│ Halo {pushname}, {ucapan}!\n│ Status  : {status}\n│ Limit   : {limit}\n│ Balance : {balance}\n│ Hari    : {hari}, {tanggal}\n│ Jam     : {time} WIB\n│ Runtime : {runtime}\n╰──────────────\n\n┌──────⌈ GAME ⌋\n|➤ {prefix}asahotak\n|➤ {prefix}bom\n|➤ {prefix}buylimit\n|➤ {prefix}caklontong\n|➤ {prefix}dare\n|➤ {prefix}family100\n|➤ {prefix}hint\n|➤ {prefix}math\n|➤ {prefix}nyerah\n|➤ {prefix}redeem\n|➤ {prefix}siapakahaku\n|➤ {prefix}sloth\n|➤ {prefix}suit\n|➤ {prefix}susunkalimat\n|➤ {prefix}susunkata\n|➤ {prefix}susunlirik\n|➤ {prefix}tebakbendera\n|➤ {prefix}tebakbom\n|➤ {prefix}tebakemoji\n|➤ {prefix}tebakkata\n|➤ {prefix}tekateki\n|➤ {prefix}tfbalance\n|➤ {prefix}tictactoe\n|➤ {prefix}truth\n|➤ {prefix}werewolf2\n└──────────────\n\n┌──────⌈ GENERAL ⌋\n|➤ {prefix}changelog\n|➤ {prefix}everyone\n|➤ {prefix}infobot\n|➤ {prefix}menu\n|➤ {prefix}owner\n|➤ {prefix}ping\n|➤ {prefix}resend\n|➤ {prefix}runtime\n|➤ {prefix}sender\n|➤ {prefix}streak\n|➤ {prefix}version\n└──────────────\n\n┌──────⌈ GROUP ⌋\n|➤ {prefix}absen\n|➤ {prefix}add\n|➤ {prefix}addwhitelist\n|➤ {prefix}afk\n|➤ {prefix}antibot\n|➤ {prefix}antidelete\n|➤ {prefix}antigroupsw\n|➤ {prefix}antikudeta\n|➤ {prefix}antilink\n|➤ {prefix}antilinkchannel\n|➤ {prefix}antilinknokick\n|➤ {prefix}antilinkuniversal\n|➤ {prefix}antiluar\n|➤ {prefix}antimentionsw\n|➤ {prefix}antisticker\n|➤ {prefix}antiviewonce\n|➤ {prefix}antiwame\n|➤ {prefix}antiwamenokick\n|➤ {prefix}belumabsen\n|➤ {prefix}cekabsen\n|➤ {prefix}cekidgroup\n|➤ {prefix}cekwarn\n|➤ {prefix}delete\n|➤ {prefix}deleteabsen\n|➤ {prefix}delwarn\n|➤ {prefix}delwhitelist\n|➤ {prefix}demote\n|➤ {prefix}demotedetector\n|➤ {prefix}descgc\n|➤ {prefix}groupadmin\n|➤ {prefix}groupinfo\n|➤ {prefix}groupsetting\n|➤ {prefix}hidetag\n|➤ {prefix}kick\n|➤ {prefix}kickme\n|➤ {prefix}leavegc\n|➤ {prefix}left\n|➤ {prefix}levelling\n|➤ {prefix}linkgc\n|➤ {prefix}listonline\n|➤ {prefix}listwarn\n|➤ {prefix}listwhitelist\n|➤ {prefix}mulaiabsen\n|➤ {prefix}mute\n|➤ {prefix}pinmsg\n|➤ {prefix}promote\n|➤ {prefix}promotedetector\n|➤ {prefix}refreshgroup\n|➤ {prefix}reqjoin\n|➤ {prefix}resetwarn\n|➤ {prefix}revokelink\n|➤ {prefix}setdescgc\n|➤ {prefix}setnamegc\n|➤ {prefix}setppgc\n|➤ {prefix}setppgcpanjang\n|➤ {prefix}setwarn\n|➤ {prefix}streakgrup\n|➤ {prefix}tagall\n|➤ {prefix}totag\n|➤ {prefix}unpinmsg\n|➤ {prefix}vote\n|➤ {prefix}warn\n|➤ {prefix}welcome\n└──────────────\n\n┌──────⌈ INFO ⌋\n|➤ {prefix}balance\n|➤ {prefix}cekchannel\n|➤ {prefix}cekpremium\n|➤ {prefix}infounsur\n|➤ {prefix}kodebahasa\n|➤ {prefix}limit\n|➤ {prefix}listban\n|➤ {prefix}listblock\n|➤ {prefix}listgroup\n|➤ {prefix}listpremium\n|➤ {prefix}profile\n|➤ {prefix}status\n|➤ {prefix}topglobal\n|➤ {prefix}toplocal\n└──────────────\n\n┌──────⌈ OWNER ⌋\n|➤ {prefix}addbalance\n|➤ {prefix}addlevel\n|➤ {prefix}addlimit\n|➤ {prefix}addpremiumgroup\n|➤ {prefix}addxp\n|➤ {prefix}anticall\n|➤ {prefix}autoread\n|➤ {prefix}ban\n|➤ {prefix}bccancel\n|➤ {prefix}bcconfirm\n|➤ {prefix}bcgchidetag\n|➤ {prefix}bcgroup\n|➤ {prefix}bchidetag\n|➤ {prefix}bcpc\n|➤ {prefix}bcstat\n|➤ {prefix}broadcast\n|➤ {prefix}cekgroupsewa\n|➤ {prefix}cleangroupsewa\n|➤ {prefix}clearchat\n|➤ {prefix}copythumbnail\n|➤ {prefix}createbutton\n|➤ {prefix}createfullbutton\n|➤ {prefix}createlist\n|➤ {prefix}createredeem\n|➤ {prefix}createtemplate\n|➤ {prefix}createthumbnail\n|➤ {prefix}delbalance\n|➤ {prefix}deleteredeem\n|➤ {prefix}dellevel\n|➤ {prefix}dellimit\n|➤ {prefix}delxp\n|➤ {prefix}grouponlypremium\n|➤ {prefix}inforedeem\n|➤ {prefix}inviteme\n|➤ {prefix}join\n|➤ {prefix}listcommand\n|➤ {prefix}listgroupnosewa\n|➤ {prefix}listpremiumgroup\n|➤ {prefix}listredeem\n|➤ {prefix}mutebc\n|➤ {prefix}onlygroup\n|➤ {prefix}onlyindo\n|➤ {prefix}onlyprem\n|➤ {prefix}pconlyprem\n|➤ {prefix}promoteme\n|➤ {prefix}public\n|➤ {prefix}publicbyid\n|➤ {prefix}rawmessage\n|➤ {prefix}react\n|➤ {prefix}resetbalance\n|➤ {prefix}resetlevel\n|➤ {prefix}resetlimit\n|➤ {prefix}resetpremium\n|➤ {prefix}resetxp\n|➤ {prefix}self\n|➤ {prefix}selfbyid\n|➤ {prefix}setbio\n|➤ {prefix}setcommand\n|➤ {prefix}setname\n|➤ {prefix}setopenaikey\n|➤ {prefix}setpp\n|➤ {prefix}setpppanjang\n|➤ {prefix}testbutton\n|➤ {prefix}unban\n|➤ {prefix}unblock\n|➤ {prefix}unreact\n└──────────────\n\n┌──────⌈ RANDOM ⌋\n|➤ {prefix}alay\n|➤ {prefix}apakah\n|➤ {prefix}cekkhodam\n|➤ {prefix}faktaunik\n|➤ {prefix}jadian\n|➤ {prefix}kapankah\n|➤ {prefix}katabijak\n|➤ {prefix}pantun\n|➤ {prefix}puisi\n|➤ {prefix}randomanime\n|➤ {prefix}randomnumber\n|➤ {prefix}randomtag\n|➤ {prefix}rate\n|➤ {prefix}siapakah\n└──────────────\n\n┌──────⌈ SEARCH ⌋\n|➤ {prefix}alquranaudio\n|➤ {prefix}ipchecker\n|➤ {prefix}jadwalshalat\n|➤ {prefix}lirik\n└──────────────\n\n┌──────⌈ STICKER ⌋\n|➤ {prefix}sticker\n|➤ {prefix}stickeraudio\n|➤ {prefix}stickercircle\n|➤ {prefix}stickerwm\n|➤ {prefix}takesticker\n|➤ {prefix}toimg\n└──────────────\n\n┌──────⌈ TOOLS ⌋\n|➤ {prefix}cekplatform\n|➤ {prefix}dbase64\n|➤ {prefix}dec\n|➤ {prefix}dhex\n|➤ {prefix}ebase64\n|➤ {prefix}ehex\n|➤ {prefix}enc\n|➤ {prefix}fakereply\n|➤ {prefix}font\n|➤ {prefix}halah\n|➤ {prefix}heleh\n|➤ {prefix}hilih\n|➤ {prefix}holoh\n|➤ {prefix}huluh\n|➤ {prefix}kirim\n|➤ {prefix}poll\n|➤ {prefix}qrcode\n|➤ {prefix}readmore\n|➤ {prefix}tolive\n|➤ {prefix}toquickvideo\n|➤ {prefix}toviewonce\n|➤ {prefix}translate\n└──────────────\n",
   "commands": [
     {
       "name": "absen",
@@ -90,7 +90,8 @@
       "name": "add",
       "cat": "group",
       "aliases": [
-        "add"
+        "add",
+        "a"
       ],
       "desc": "Menambahkan member ke grup lewat nomor",
       "limit": 0,
@@ -132,7 +133,8 @@
       "name": "addbadword",
       "cat": "group",
       "aliases": [
-        "addbadword"
+        "addbadword",
+        "addb"
       ],
       "desc": "Menambah kata terlarang untuk antibadword",
       "limit": 0,
@@ -276,7 +278,8 @@
       "name": "addsewa",
       "cat": "owner",
       "aliases": [
-        "addsewa"
+        "addsewa",
+        "adds"
       ],
       "desc": "Tambah masa sewa grup (owner)",
       "limit": 0,
@@ -337,7 +340,8 @@
       "name": "afk",
       "cat": "group",
       "aliases": [
-        "afk"
+        "afk",
+        "af"
       ],
       "desc": "Menandai diri sedang AFK",
       "limit": 0,
@@ -472,7 +476,8 @@
       "name": "antibot",
       "cat": "group",
       "aliases": [
-        "antibot"
+        "antibot",
+        "an"
       ],
       "desc": "Tendang bot lain yang masuk grup",
       "limit": 0,
@@ -492,7 +497,8 @@
       "name": "anticall",
       "cat": "owner",
       "aliases": [
-        "anticall"
+        "anticall",
+        "ant"
       ],
       "desc": "Otomatis tolak panggilan masuk",
       "limit": 0,
@@ -532,7 +538,8 @@
       "name": "antigroupsw",
       "cat": "group",
       "aliases": [
-        "antigroupsw"
+        "antigroupsw",
+        "anti"
       ],
       "desc": "Blokir status grup / SW grup",
       "limit": 0,
@@ -866,7 +873,8 @@
       "name": "apakah",
       "cat": "random",
       "aliases": [
-        "apakah"
+        "apakah",
+        "ap"
       ],
       "desc": "Jawaban ya atau tidak",
       "limit": 0,
@@ -888,7 +896,8 @@
       "name": "asahotak",
       "cat": "game",
       "aliases": [
-        "asahotak"
+        "asahotak",
+        "as"
       ],
       "desc": "Main game tebak-tebakan asah otak",
       "limit": 0,
@@ -905,7 +914,8 @@
       "name": "autoai",
       "cat": "ai",
       "aliases": [
-        "autoai"
+        "autoai",
+        "au"
       ],
       "desc": "Bot menjawab otomatis dengan AI di grup",
       "limit": 0,
@@ -924,7 +934,8 @@
       "name": "autoread",
       "cat": "owner",
       "aliases": [
-        "autoread"
+        "autoread",
+        "aut"
       ],
       "desc": "Bot membaca semua pesan otomatis",
       "limit": 0,
@@ -963,7 +974,8 @@
       "name": "autotyping",
       "cat": "owner",
       "aliases": [
-        "autotyping"
+        "autotyping",
+        "auto"
       ],
       "desc": "Status mengetik otomatis",
       "limit": 0,
@@ -1041,7 +1053,8 @@
       "name": "bass",
       "cat": "tools",
       "aliases": [
-        "bass"
+        "bass",
+        "b"
       ],
       "desc": "Tambah efek bass pada audio",
       "limit": 1,
@@ -1058,7 +1071,8 @@
       "name": "batal",
       "cat": "shop",
       "aliases": [
-        "batal"
+        "batal",
+        "ba"
       ],
       "desc": "Batalkan pesanan pending milikmu",
       "limit": 0,
@@ -1079,7 +1093,8 @@
       "name": "belumabsen",
       "cat": "group",
       "aliases": [
-        "belumabsen"
+        "belumabsen",
+        "be"
       ],
       "desc": "Lihat daftar anggota yang belum absen",
       "limit": 0,
@@ -1098,7 +1113,8 @@
       "name": "blur",
       "cat": "tools",
       "aliases": [
-        "blur"
+        "blur",
+        "bl"
       ],
       "desc": "Blur gambar",
       "limit": 1,
@@ -1115,7 +1131,8 @@
       "name": "bom",
       "cat": "game",
       "aliases": [
-        "bom"
+        "bom",
+        "bo"
       ],
       "desc": "Main game tebak kotak bom",
       "limit": 0,
@@ -1132,7 +1149,8 @@
       "name": "brat",
       "cat": "sticker",
       "aliases": [
-        "brat"
+        "brat",
+        "br"
       ],
       "desc": "Stiker brat teks",
       "limit": 1,
@@ -1149,7 +1167,8 @@
       "name": "bratgif",
       "cat": "sticker",
       "aliases": [
-        "bratgif"
+        "bratgif",
+        "bra"
       ],
       "desc": "Stiker brat animasi",
       "limit": 1,
@@ -1240,7 +1259,8 @@
       "name": "caklontong",
       "cat": "game",
       "aliases": [
-        "caklontong"
+        "caklontong",
+        "c"
       ],
       "desc": "Main game kuis Cak Lontong",
       "limit": 0,
@@ -1275,7 +1295,8 @@
       "name": "carbon",
       "cat": "tools",
       "aliases": [
-        "carbon"
+        "carbon",
+        "ca"
       ],
       "desc": "Gambar kode jadi carbon",
       "limit": 1,
@@ -1310,7 +1331,8 @@
       "name": "cekabsen",
       "cat": "group",
       "aliases": [
-        "cekabsen"
+        "cekabsen",
+        "ce"
       ],
       "desc": "Lihat daftar anggota yang sudah absen",
       "limit": 0,
@@ -1329,7 +1351,8 @@
       "name": "cekidgroup",
       "cat": "group",
       "aliases": [
-        "cekidgroup"
+        "cekidgroup",
+        "ceki"
       ],
       "desc": "Lihat ID JID grup saat ini",
       "limit": 0,
@@ -1348,7 +1371,8 @@
       "name": "cekkhodam",
       "cat": "fun",
       "aliases": [
-        "cekkhodam"
+        "cekkhodam",
+        "cekk"
       ],
       "desc": "Cek khodam random",
       "limit": 0,
@@ -1419,7 +1443,8 @@
       "name": "cekwarn",
       "cat": "group",
       "aliases": [
-        "cekwarn"
+        "cekwarn",
+        "cekw"
       ],
       "desc": "Cek jumlah peringatan (warn) anggota",
       "limit": 0,
@@ -1438,7 +1463,8 @@
       "name": "changelog",
       "cat": "general",
       "aliases": [
-        "changelog"
+        "changelog",
+        "ch"
       ],
       "desc": "Lihat riwayat pembaruan bot",
       "limit": 0,
@@ -1455,7 +1481,8 @@
       "name": "clearchat",
       "cat": "owner",
       "aliases": [
-        "clearchat"
+        "clearchat",
+        "cle"
       ],
       "desc": "Bersihkan chat bot",
       "limit": 0,
@@ -1495,7 +1522,8 @@
       "name": "closetime",
       "cat": "group",
       "aliases": [
-        "closetime"
+        "closetime",
+        "clo"
       ],
       "desc": "Tutup grup otomatis dengan timer",
       "limit": 0,
@@ -1555,7 +1583,8 @@
       "name": "dare",
       "cat": "game",
       "aliases": [
-        "dare"
+        "dare",
+        "da"
       ],
       "desc": "Tantangan acak Truth or Dare",
       "limit": 0,
@@ -1593,7 +1622,8 @@
       "name": "deleteabsen",
       "cat": "group",
       "aliases": [
-        "deleteabsen"
+        "deleteabsen",
+        "dele"
       ],
       "desc": "Hapus sesi absen grup",
       "limit": 0,
@@ -1633,7 +1663,8 @@
       "name": "delsewa",
       "cat": "owner",
       "aliases": [
-        "delsewa"
+        "delsewa",
+        "dels"
       ],
       "desc": "Hapus masa sewa grup (owner)",
       "limit": 0,
@@ -1652,7 +1683,8 @@
       "name": "delwarn",
       "cat": "group",
       "aliases": [
-        "delwarn"
+        "delwarn",
+        "delw"
       ],
       "desc": "Kurangi peringatan (warn) anggota",
       "limit": 0,
@@ -1692,7 +1724,8 @@
       "name": "demote",
       "cat": "group",
       "aliases": [
-        "demote"
+        "demote",
+        "dem"
       ],
       "desc": "Turunkan admin jadi member",
       "limit": 0,
@@ -1712,7 +1745,8 @@
       "name": "demotedetect",
       "cat": "group",
       "aliases": [
-        "demotedetect"
+        "demotedetect",
+        "demo"
       ],
       "desc": "Beri tahu grup saat ada admin diturunkan",
       "limit": 0,
@@ -1752,7 +1786,8 @@
       "name": "descgc",
       "cat": "group",
       "aliases": [
-        "descgc"
+        "descgc",
+        "des"
       ],
       "desc": "Tampilkan deskripsi grup saat ini",
       "limit": 0,
@@ -1771,7 +1806,8 @@
       "name": "dice",
       "cat": "game",
       "aliases": [
-        "dice"
+        "dice",
+        "di"
       ],
       "desc": "Lempar dadu",
       "limit": 0,
@@ -1792,7 +1828,8 @@
       "name": "doc2pdf",
       "cat": "tools",
       "aliases": [
-        "doc2pdf"
+        "doc2pdf",
+        "do"
       ],
       "desc": "Ubah dokumen jadi PDF",
       "limit": 2,
@@ -1845,7 +1882,8 @@
       "name": "emojimix",
       "cat": "sticker",
       "aliases": [
-        "emojimix"
+        "emojimix",
+        "em"
       ],
       "desc": "Gabung dua emoji jadi stiker",
       "limit": 1,
@@ -1883,7 +1921,8 @@
       "name": "everyone",
       "cat": "general",
       "aliases": [
-        "everyone"
+        "everyone",
+        "ev"
       ],
       "desc": "Mention semua anggota grup",
       "limit": 0,
@@ -1902,7 +1941,8 @@
       "name": "fakeff",
       "cat": "tools",
       "aliases": [
-        "fakeff"
+        "fakeff",
+        "f"
       ],
       "desc": "Generator fake Free Fire",
       "limit": 1,
@@ -1919,7 +1959,8 @@
       "name": "fakeml",
       "cat": "tools",
       "aliases": [
-        "fakeml"
+        "fakeml",
+        "fa"
       ],
       "desc": "Generator fake Mobile Legends",
       "limit": 1,
@@ -1936,7 +1977,8 @@
       "name": "family100",
       "cat": "game",
       "aliases": [
-        "family100"
+        "family100",
+        "fam"
       ],
       "desc": "Game Family 100",
       "limit": 0,
@@ -1974,7 +2016,8 @@
       "name": "gempa",
       "cat": "info",
       "aliases": [
-        "gempa"
+        "gempa",
+        "g"
       ],
       "desc": "Info gempa terbaru BMKG",
       "limit": 0,
@@ -2009,7 +2052,8 @@
       "name": "ghibli",
       "cat": "ai",
       "aliases": [
-        "ghibli"
+        "ghibli",
+        "gh"
       ],
       "desc": "Ubah foto jadi gaya Ghibli",
       "limit": 3,
@@ -2064,7 +2108,8 @@
       "name": "gpt4",
       "cat": "ai",
       "aliases": [
-        "gpt4"
+        "gpt4",
+        "gp"
       ],
       "desc": "GPT-4 premium",
       "limit": 2,
@@ -2083,7 +2128,8 @@
       "name": "groupadmin",
       "cat": "group",
       "aliases": [
-        "groupadmin"
+        "groupadmin",
+        "gr"
       ],
       "desc": "Tampilkan daftar admin grup",
       "limit": 0,
@@ -2122,7 +2168,8 @@
       "name": "groupsetting",
       "cat": "group",
       "aliases": [
-        "groupsetting"
+        "groupsetting",
+        "grou"
       ],
       "desc": "Buka atau tutup chat grup (open/close)",
       "limit": 0,
@@ -2164,6 +2211,7 @@
       "cat": "group",
       "aliases": [
         "hidetag",
+        "h",
         "ht"
       ],
       "desc": "Tag semua member tersembunyi",
@@ -2184,7 +2232,8 @@
       "name": "hint",
       "cat": "game",
       "aliases": [
-        "hint"
+        "hint",
+        "hin"
       ],
       "desc": "Minta petunjuk untuk game yang sedang berjalan",
       "limit": 0,
@@ -2201,7 +2250,8 @@
       "name": "hitung",
       "cat": "tools",
       "aliases": [
-        "hitung"
+        "hitung",
+        "hit"
       ],
       "desc": "Hitung ekspresi matematika",
       "limit": 0,
@@ -2218,7 +2268,8 @@
       "name": "id",
       "cat": "general",
       "aliases": [
-        "id"
+        "id",
+        "i"
       ],
       "desc": "Lihat ID kamu dan chat ini",
       "limit": 0,
@@ -2258,7 +2309,8 @@
       "name": "igstalk",
       "cat": "info",
       "aliases": [
-        "igstalk"
+        "igstalk",
+        "igs"
       ],
       "desc": "Stalk akun Instagram",
       "limit": 0,
@@ -2275,7 +2327,8 @@
       "name": "info",
       "cat": "general",
       "aliases": [
-        "info"
+        "info",
+        "in"
       ],
       "desc": "Info bot, prefix, dan kategori command",
       "limit": 0,
@@ -2315,7 +2368,8 @@
       "name": "infogempa",
       "cat": "info",
       "aliases": [
-        "infogempa"
+        "infogempa",
+        "inf"
       ],
       "desc": "Info gempa",
       "limit": 0,
@@ -2332,7 +2386,8 @@
       "name": "join",
       "cat": "owner",
       "aliases": [
-        "join"
+        "join",
+        "jo"
       ],
       "desc": "Bot join grup via link",
       "limit": 0,
@@ -2351,7 +2406,8 @@
       "name": "joinmenfess",
       "cat": "fun",
       "aliases": [
-        "joinmenfess"
+        "joinmenfess",
+        "joi"
       ],
       "desc": "Gabung sesi menfess",
       "limit": 0,
@@ -2368,7 +2424,8 @@
       "name": "kapankah",
       "cat": "random",
       "aliases": [
-        "kapankah"
+        "kapankah",
+        "k"
       ],
       "desc": "Jawaban waktu acak",
       "limit": 0,
@@ -2390,7 +2447,8 @@
       "name": "katabijak",
       "cat": "random",
       "aliases": [
-        "katabijak"
+        "katabijak",
+        "ka"
       ],
       "desc": "Kata bijak acak",
       "limit": 0,
@@ -2433,7 +2491,8 @@
       "name": "kickme",
       "cat": "group",
       "aliases": [
-        "kickme"
+        "kickme",
+        "ki"
       ],
       "desc": "Keluarkan diri sendiri dari grup",
       "limit": 0,
@@ -2511,7 +2570,8 @@
       "name": "leavegc",
       "cat": "group",
       "aliases": [
-        "leavegc"
+        "leavegc",
+        "l"
       ],
       "desc": "Perintahkan bot keluar dari grup",
       "limit": 0,
@@ -2531,7 +2591,8 @@
       "name": "left",
       "cat": "group",
       "aliases": [
-        "left"
+        "left",
+        "le"
       ],
       "desc": "Aktifkan/nonaktifkan pesan keluar anggota",
       "limit": 0,
@@ -2570,7 +2631,8 @@
       "name": "levelling",
       "cat": "group",
       "aliases": [
-        "levelling"
+        "levelling",
+        "lev"
       ],
       "desc": "Aktifkan/nonaktifkan sistem level di grup",
       "limit": 0,
@@ -2608,7 +2670,8 @@
       "name": "linkgc",
       "cat": "group",
       "aliases": [
-        "linkgc"
+        "linkgc",
+        "li"
       ],
       "desc": "Ambil tautan undangan grup",
       "limit": 0,
@@ -2765,7 +2828,8 @@
       "name": "math",
       "cat": "game",
       "aliases": [
-        "math"
+        "math",
+        "m"
       ],
       "desc": "Main kuis matematika cepat",
       "limit": 0,
@@ -2782,7 +2846,8 @@
       "name": "meme",
       "cat": "fun",
       "aliases": [
-        "meme"
+        "meme",
+        "mem"
       ],
       "desc": "Meme acak",
       "limit": 1,
@@ -2859,7 +2924,8 @@
       "name": "mute",
       "cat": "group",
       "aliases": [
-        "mute"
+        "mute",
+        "mu"
       ],
       "desc": "Bisukan bot di grup",
       "limit": 0,
@@ -2879,7 +2945,8 @@
       "name": "nsfwcheck",
       "cat": "tools",
       "aliases": [
-        "nsfwcheck"
+        "nsfwcheck",
+        "n"
       ],
       "desc": "Deteksi konten NSFW pada gambar",
       "limit": 2,
@@ -2898,7 +2965,8 @@
       "name": "nyerah",
       "cat": "game",
       "aliases": [
-        "nyerah"
+        "nyerah",
+        "ny"
       ],
       "desc": "Menyerah dan lihat jawaban game yang sedang aktif",
       "limit": 0,
@@ -2936,7 +3004,8 @@
       "name": "opentime",
       "cat": "group",
       "aliases": [
-        "opentime"
+        "opentime",
+        "op"
       ],
       "desc": "Buka grup otomatis dengan timer",
       "limit": 0,
@@ -2956,7 +3025,8 @@
       "name": "order",
       "cat": "shop",
       "aliases": [
-        "order"
+        "order",
+        "or"
       ],
       "desc": "Pesan produk",
       "limit": 0,
@@ -2995,7 +3065,8 @@
       "name": "pairing",
       "cat": "owner",
       "aliases": [
-        "pairing"
+        "pairing",
+        "p"
       ],
       "desc": "Pairing perangkat tambahan",
       "limit": 0,
@@ -3014,7 +3085,8 @@
       "name": "pantun",
       "cat": "random",
       "aliases": [
-        "pantun"
+        "pantun",
+        "pa"
       ],
       "desc": "Pantun acak",
       "limit": 0,
@@ -3058,7 +3130,8 @@
       "name": "pilih",
       "cat": "game",
       "aliases": [
-        "pilih"
+        "pilih",
+        "pi"
       ],
       "desc": "Pilih acak dari beberapa pilihan (pisah dengan | atau ,)",
       "limit": 0,
@@ -3097,7 +3170,8 @@
       "name": "pinmsg",
       "cat": "group",
       "aliases": [
-        "pinmsg"
+        "pinmsg",
+        "pinm"
       ],
       "desc": "Sematkan (pin) pesan di grup",
       "limit": 0,
@@ -3135,7 +3209,8 @@
       "name": "play",
       "cat": "downloader",
       "aliases": [
-        "play"
+        "play",
+        "pl"
       ],
       "desc": "Putar lagu dari YouTube",
       "limit": 2,
@@ -3152,7 +3227,8 @@
       "name": "playvid",
       "cat": "downloader",
       "aliases": [
-        "playvid"
+        "playvid",
+        "pla"
       ],
       "desc": "Putar video YouTube",
       "limit": 3,
@@ -3171,7 +3247,8 @@
       "name": "poll",
       "cat": "group",
       "aliases": [
-        "poll"
+        "poll",
+        "po"
       ],
       "desc": "Buat polling grup",
       "limit": 0,
@@ -3227,7 +3304,8 @@
       "name": "promote",
       "cat": "group",
       "aliases": [
-        "promote"
+        "promote",
+        "pr"
       ],
       "desc": "Jadikan admin",
       "limit": 0,
@@ -3247,7 +3325,8 @@
       "name": "promotedetect",
       "cat": "group",
       "aliases": [
-        "promotedetect"
+        "promotedetect",
+        "pro"
       ],
       "desc": "Beri tahu grup saat ada anggota dijadikan admin",
       "limit": 0,
@@ -3267,7 +3346,8 @@
       "name": "promotedetector",
       "cat": "group",
       "aliases": [
-        "promotedetector"
+        "promotedetector",
+        "prom"
       ],
       "desc": "Deteksi dan umumkan promosi admin grup",
       "limit": 0,
@@ -3323,7 +3403,8 @@
       "name": "randomnumber",
       "cat": "random",
       "aliases": [
-        "randomnumber"
+        "randomnumber",
+        "r"
       ],
       "desc": "Angka acak",
       "limit": 0,
@@ -3345,7 +3426,8 @@
       "name": "rank",
       "cat": "game",
       "aliases": [
-        "rank"
+        "rank",
+        "ran"
       ],
       "desc": "Peringkat global",
       "limit": 0,
@@ -3362,7 +3444,8 @@
       "name": "rate",
       "cat": "random",
       "aliases": [
-        "rate"
+        "rate",
+        "rat"
       ],
       "desc": "Nilai acak 0-100",
       "limit": 0,
@@ -3384,7 +3467,8 @@
       "name": "redeem",
       "cat": "game",
       "aliases": [
-        "redeem"
+        "redeem",
+        "red"
       ],
       "desc": "Tukarkan kode redeem menjadi hadiah",
       "limit": 0,
@@ -3401,7 +3485,8 @@
       "name": "refreshgroup",
       "cat": "group",
       "aliases": [
-        "refreshgroup"
+        "refreshgroup",
+        "ref"
       ],
       "desc": "Segarkan cache metadata grup",
       "limit": 0,
@@ -3421,7 +3506,8 @@
       "name": "reminder",
       "cat": "group",
       "aliases": [
-        "reminder"
+        "reminder",
+        "rem"
       ],
       "desc": "Reminder terjadwal",
       "limit": 0,
@@ -3478,7 +3564,8 @@
       "name": "report",
       "cat": "general",
       "aliases": [
-        "report"
+        "report",
+        "rep"
       ],
       "desc": "Lapor masalah",
       "limit": 0,
@@ -3495,7 +3582,8 @@
       "name": "reqjoin",
       "cat": "group",
       "aliases": [
-        "reqjoin"
+        "reqjoin",
+        "req"
       ],
       "desc": "Lihat/setujui/tolak permintaan bergabung grup",
       "limit": 0,
@@ -3515,7 +3603,8 @@
       "name": "resend",
       "cat": "general",
       "aliases": [
-        "resend"
+        "resend",
+        "res"
       ],
       "desc": "Kirim ulang pesan atau media yang di-reply",
       "limit": 0,
@@ -3575,7 +3664,8 @@
       "name": "restart",
       "cat": "owner",
       "aliases": [
-        "restart"
+        "restart",
+        "rest"
       ],
       "desc": "Restart bot",
       "limit": 0,
@@ -3594,7 +3684,8 @@
       "name": "revokelink",
       "cat": "group",
       "aliases": [
-        "revokelink"
+        "revokelink",
+        "rev"
       ],
       "desc": "Reset tautan undangan grup",
       "limit": 0,
@@ -3650,7 +3741,8 @@
       "name": "sender",
       "cat": "general",
       "aliases": [
-        "sender"
+        "sender",
+        "sen"
       ],
       "desc": "Tampilkan nomor/JID pengirim pesan",
       "limit": 0,
@@ -3667,7 +3759,8 @@
       "name": "setbot",
       "cat": "owner",
       "aliases": [
-        "setbot"
+        "setbot",
+        "setb"
       ],
       "desc": "Atur pengaturan bot",
       "limit": 0,
@@ -3686,7 +3779,8 @@
       "name": "setdesc",
       "cat": "group",
       "aliases": [
-        "setdesc"
+        "setdesc",
+        "setd"
       ],
       "desc": "Ubah deskripsi grup",
       "limit": 0,
@@ -3726,7 +3820,8 @@
       "name": "setname",
       "cat": "group",
       "aliases": [
-        "setname"
+        "setname",
+        "setn"
       ],
       "desc": "Ubah nama grup",
       "limit": 0,
@@ -3825,7 +3920,8 @@
       "name": "setwarn",
       "cat": "group",
       "aliases": [
-        "setwarn"
+        "setwarn",
+        "setw"
       ],
       "desc": "Atur batas maksimal warn sebelum kick",
       "limit": 0,
@@ -3865,7 +3961,8 @@
       "name": "sewa",
       "cat": "general",
       "aliases": [
-        "sewa"
+        "sewa",
+        "sew"
       ],
       "desc": "Sewa bot untuk grup",
       "limit": 0,
@@ -3900,7 +3997,8 @@
       "name": "siapakahaku",
       "cat": "game",
       "aliases": [
-        "siapakahaku"
+        "siapakahaku",
+        "sia"
       ],
       "desc": "Main game tebak tokoh Siapakah Aku",
       "limit": 0,
@@ -3935,7 +4033,8 @@
       "name": "slot",
       "cat": "game",
       "aliases": [
-        "slot"
+        "slot",
+        "sl"
       ],
       "desc": "Mesin slot",
       "limit": 0,
@@ -3956,7 +4055,8 @@
       "name": "sloth",
       "cat": "game",
       "aliases": [
-        "sloth"
+        "sloth",
+        "slo"
       ],
       "desc": "Main game slot keberuntungan",
       "limit": 0,
@@ -3973,7 +4073,8 @@
       "name": "smeme",
       "cat": "tools",
       "aliases": [
-        "smeme"
+        "smeme",
+        "sm"
       ],
       "desc": "Buat stiker meme dengan teks besar dari gambar atau stiker",
       "limit": 1,
@@ -3990,7 +4091,8 @@
       "name": "spotify",
       "cat": "downloader",
       "aliases": [
-        "spotify"
+        "spotify",
+        "sp"
       ],
       "desc": "Unduh lagu Spotify",
       "limit": 3,
@@ -4009,7 +4111,8 @@
       "name": "stalkff",
       "cat": "info",
       "aliases": [
-        "stalkff"
+        "stalkff",
+        "st"
       ],
       "desc": "Stalk akun Free Fire",
       "limit": 1,
@@ -4063,7 +4166,8 @@
       "name": "stickertele",
       "cat": "sticker",
       "aliases": [
-        "stickertele"
+        "stickertele",
+        "sti"
       ],
       "desc": "Unduh stiker dari Telegram",
       "limit": 3,
@@ -4082,7 +4186,8 @@
       "name": "streak",
       "cat": "general",
       "aliases": [
-        "streak"
+        "streak",
+        "str"
       ],
       "desc": "Lihat streak chat harian kamu",
       "limit": 0,
@@ -4099,7 +4204,8 @@
       "name": "streakgrup",
       "cat": "group",
       "aliases": [
-        "streakgrup"
+        "streakgrup",
+        "stre"
       ],
       "desc": "Lihat peringkat streak harian anggota grup",
       "limit": 0,
@@ -4118,7 +4224,8 @@
       "name": "suit",
       "cat": "game",
       "aliases": [
-        "suit"
+        "suit",
+        "su"
       ],
       "desc": "Suit gunting batu kertas",
       "limit": 0,
@@ -4137,7 +4244,8 @@
       "name": "susunkalimat",
       "cat": "game",
       "aliases": [
-        "susunkalimat"
+        "susunkalimat",
+        "sus"
       ],
       "desc": "Main game menyusun kalimat acak",
       "limit": 0,
@@ -4154,7 +4262,8 @@
       "name": "susunkata",
       "cat": "game",
       "aliases": [
-        "susunkata"
+        "susunkata",
+        "susu"
       ],
       "desc": "Main game menyusun huruf menjadi kata",
       "limit": 0,
@@ -4188,7 +4297,8 @@
       "name": "tagall",
       "cat": "group",
       "aliases": [
-        "tagall"
+        "tagall",
+        "t"
       ],
       "desc": "Tag semua member",
       "limit": 0,
@@ -4208,7 +4318,8 @@
       "name": "tebakbendera",
       "cat": "game",
       "aliases": [
-        "tebakbendera"
+        "tebakbendera",
+        "te"
       ],
       "desc": "Main game tebak bendera negara",
       "limit": 0,
@@ -4225,7 +4336,8 @@
       "name": "tebakbom",
       "cat": "game",
       "aliases": [
-        "tebakbom"
+        "tebakbom",
+        "teb"
       ],
       "desc": "Main game hindari bom di kotak",
       "limit": 0,
@@ -4242,7 +4354,8 @@
       "name": "tebakemoji",
       "cat": "game",
       "aliases": [
-        "tebakemoji"
+        "tebakemoji",
+        "teba"
       ],
       "desc": "Main game tebak kata dari emoji",
       "limit": 0,
@@ -4296,7 +4409,8 @@
       "name": "tekateki",
       "cat": "game",
       "aliases": [
-        "tekateki"
+        "tekateki",
+        "tek"
       ],
       "desc": "Main game teka-teki logika",
       "limit": 0,
@@ -4313,7 +4427,8 @@
       "name": "tfbalance",
       "cat": "game",
       "aliases": [
-        "tfbalance"
+        "tfbalance",
+        "tfb"
       ],
       "desc": "Transfer balance ke pengguna lain",
       "limit": 0,
@@ -4330,7 +4445,8 @@
       "name": "tictactoe",
       "cat": "game",
       "aliases": [
-        "tictactoe"
+        "tictactoe",
+        "ti"
       ],
       "desc": "Main Tic-Tac-Toe 2 pemain di grup",
       "limit": 0,
@@ -4366,7 +4482,8 @@
       "name": "toimg",
       "cat": "sticker",
       "aliases": [
-        "toimg"
+        "toimg",
+        "to"
       ],
       "desc": "Stiker jadi gambar",
       "limit": 1,
@@ -4383,7 +4500,8 @@
       "name": "totag",
       "cat": "group",
       "aliases": [
-        "totag"
+        "totag",
+        "tot"
       ],
       "desc": "Teruskan pesan sambil mention semua anggota",
       "limit": 0,
@@ -4403,7 +4521,8 @@
       "name": "totalpesan",
       "cat": "owner",
       "aliases": [
-        "totalpesan"
+        "totalpesan",
+        "tota"
       ],
       "desc": "Aktifkan atau matikan penghitungan total pesan user",
       "limit": 0,
@@ -4476,7 +4595,8 @@
       "name": "truth",
       "cat": "game",
       "aliases": [
-        "truth"
+        "truth",
+        "tru"
       ],
       "desc": "Pertanyaan jujur Truth or Dare",
       "limit": 0,
@@ -4510,7 +4630,8 @@
       "name": "unban",
       "cat": "owner",
       "aliases": [
-        "unban"
+        "unban",
+        "u"
       ],
       "desc": "Buka banned user",
       "limit": 0,
@@ -4529,7 +4650,8 @@
       "name": "unmute",
       "cat": "group",
       "aliases": [
-        "unmute"
+        "unmute",
+        "unm"
       ],
       "desc": "Aktifkan bot di grup",
       "limit": 0,
@@ -4549,7 +4671,8 @@
       "name": "unpinmsg",
       "cat": "group",
       "aliases": [
-        "unpinmsg"
+        "unpinmsg",
+        "unp"
       ],
       "desc": "Lepas sematan pesan di grup",
       "limit": 0,
@@ -4569,7 +4692,8 @@
       "name": "upgrade",
       "cat": "general",
       "aliases": [
-        "upgrade"
+        "upgrade",
+        "up"
       ],
       "desc": "Upgrade ke premium",
       "limit": 0,
@@ -4586,7 +4710,8 @@
       "name": "version",
       "cat": "general",
       "aliases": [
-        "version"
+        "version",
+        "v"
       ],
       "desc": "Lihat versi bot yang sedang berjalan",
       "limit": 0,
@@ -4621,7 +4746,8 @@
       "name": "vote",
       "cat": "group",
       "aliases": [
-        "vote"
+        "vote",
+        "vo"
       ],
       "desc": "Buat atau ikut voting di grup",
       "limit": 0,
@@ -4640,7 +4766,8 @@
       "name": "warn",
       "cat": "group",
       "aliases": [
-        "warn"
+        "warn",
+        "w"
       ],
       "desc": "Beri peringatan ke member",
       "limit": 0,
@@ -4660,7 +4787,8 @@
       "name": "warns",
       "cat": "group",
       "aliases": [
-        "warns"
+        "warns",
+        "wa"
       ],
       "desc": "Lihat jumlah peringatan anggota",
       "limit": 0,
@@ -4684,7 +4812,8 @@
       "name": "welcome",
       "cat": "group",
       "aliases": [
-        "welcome"
+        "welcome",
+        "we"
       ],
       "desc": "Aktifkan pesan welcome",
       "limit": 0,
@@ -4704,7 +4833,8 @@
       "name": "werewolf2",
       "cat": "game",
       "aliases": [
-        "werewolf2"
+        "werewolf2",
+        "wer"
       ],
       "desc": "Main game Werewolf multiplayer di grup",
       "limit": 0,
@@ -4738,6 +4868,2862 @@
       "cons": [
         "premium"
       ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "delbalance",
+      "cat": "owner",
+      "aliases": [
+        "delbalance",
+        "delb"
+      ],
+      "desc": "Kurangi balance user",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "dellevel",
+      "cat": "owner",
+      "aliases": [
+        "dellevel",
+        "dell"
+      ],
+      "desc": "Kurangi level user",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "dellimit",
+      "cat": "owner",
+      "aliases": [
+        "dellimit"
+      ],
+      "desc": "Kurangi sisa limit user hari ini",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "delxp",
+      "cat": "owner",
+      "aliases": [
+        "delxp",
+        "delx"
+      ],
+      "desc": "Kurangi XP user",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "resetbalance",
+      "cat": "owner",
+      "aliases": [
+        "resetbalance",
+        "rese"
+      ],
+      "desc": "Reset balance user ke 0",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "resetlevel",
+      "cat": "owner",
+      "aliases": [
+        "resetlevel"
+      ],
+      "desc": "Reset level dan XP user ke 0",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "resetxp",
+      "cat": "owner",
+      "aliases": [
+        "resetxp"
+      ],
+      "desc": "Reset XP user ke 0",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "resetpremium",
+      "cat": "owner",
+      "aliases": [
+        "resetpremium"
+      ],
+      "desc": "Cabut premium user",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "cekgroupsewa",
+      "cat": "owner",
+      "aliases": [
+        "cekgroupsewa",
+        "cekg"
+      ],
+      "desc": "Daftar sewa semua grup",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "cleangroupsewa",
+      "cat": "owner",
+      "aliases": [
+        "cleangroupsewa",
+        "cl"
+      ],
+      "desc": "Hapus data sewa grup yang sudah habis",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "listgroupnosewa",
+      "cat": "owner",
+      "aliases": [
+        "listgroupnosewa"
+      ],
+      "desc": "Daftar grup tanpa sewa aktif",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "unblock",
+      "cat": "owner",
+      "aliases": [
+        "unblock",
+        "un"
+      ],
+      "desc": "Buka blokir akun",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "inviteme",
+      "cat": "group",
+      "aliases": [
+        "inviteme",
+        "inv"
+      ],
+      "desc": "Kirim link undangan grup ke kamu",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "group"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "promoteme",
+      "cat": "group",
+      "aliases": [
+        "promoteme"
+      ],
+      "desc": "Jadikan kamu admin grup",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "group",
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "fakereply",
+      "cat": "general",
+      "aliases": [
+        "fakereply",
+        "fak"
+      ],
+      "desc": "Balasan dengan kutipan palsu",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "unreact",
+      "cat": "general",
+      "aliases": [
+        "unreact",
+        "unr"
+      ],
+      "desc": "Hapus reaksi dari pesan yang dibalas",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "listcommand",
+      "cat": "general",
+      "aliases": [
+        "listcommand"
+      ],
+      "desc": "Daftar semua command per kategori",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "toviewonce",
+      "cat": "tools",
+      "aliases": [
+        "toviewonce",
+        "tov"
+      ],
+      "desc": "Ubah gambar/video yang dibalas jadi sekali lihat",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "tolive",
+      "cat": "tools",
+      "aliases": [
+        "tolive",
+        "tol"
+      ],
+      "desc": "Ubah gambar yang dibalas jadi video pendek",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "toquickvideo",
+      "cat": "tools",
+      "aliases": [
+        "toquickvideo",
+        "toq"
+      ],
+      "desc": "Ubah video yang dibalas jadi video bulat",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "createthumbnail",
+      "cat": "tools",
+      "aliases": [
+        "createthumbnail"
+      ],
+      "desc": "Ambil thumbnail dari video yang dibalas",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "copythumbnail",
+      "cat": "tools",
+      "aliases": [
+        "copythumbnail",
+        "co"
+      ],
+      "desc": "Salin thumbnail dari gambar/video yang dibalas",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "cekchannel",
+      "cat": "info",
+      "aliases": [
+        "cekchannel",
+        "cek"
+      ],
+      "desc": "Info saluran WhatsApp dari tautannya",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "cekpremium",
+      "cat": "info",
+      "aliases": [
+        "cekpremium",
+        "cekp"
+      ],
+      "desc": "Cek status premium kamu",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "infocovid",
+      "cat": "info",
+      "aliases": [
+        "infocovid"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "infounsur",
+      "cat": "info",
+      "aliases": [
+        "infounsur",
+        "unsur"
+      ],
+      "desc": "Info unsur kimia: nama, simbol, atau nomor",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "kodebahasa",
+      "cat": "info",
+      "aliases": [
+        "kodebahasa",
+        "langcode"
+      ],
+      "desc": "Daftar kode bahasa untuk translate",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "listban",
+      "cat": "info",
+      "aliases": [
+        "listban",
+        "lis"
+      ],
+      "desc": "Daftar nomor yang di-ban di bot ini",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "listblock",
+      "cat": "info",
+      "aliases": [
+        "listblock"
+      ],
+      "desc": "Daftar nomor yang diblokir bot",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "listpremium",
+      "cat": "info",
+      "aliases": [
+        "listpremium",
+        "listprem"
+      ],
+      "desc": "Daftar pengguna premium aktif",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "status",
+      "cat": "info",
+      "aliases": [
+        "status",
+        "sta"
+      ],
+      "desc": "Ringkasan status bot",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "topglobal",
+      "cat": "info",
+      "aliases": [
+        "topglobal",
+        "topg"
+      ],
+      "desc": "Peringkat balance seluruh pengguna",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "toplocal",
+      "cat": "info",
+      "aliases": [
+        "toplocal",
+        "topl"
+      ],
+      "desc": "Peringkat balance anggota grup ini",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "addrespon",
+      "cat": "owner",
+      "aliases": [
+        "addrespon"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "anticallnoblock",
+      "cat": "owner",
+      "aliases": [
+        "anticallnoblock"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "antideletepc",
+      "cat": "owner",
+      "aliases": [
+        "antideletepc"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "autonexara",
+      "cat": "owner",
+      "aliases": [
+        "autonexara"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "autotype",
+      "cat": "owner",
+      "aliases": [
+        "autotype"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "bccancel",
+      "cat": "owner",
+      "aliases": [
+        "bccancel",
+        "bcc"
+      ],
+      "desc": "Batalkan broadcast yang sedang menunggu konfirmasi",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "bcconfirm",
+      "cat": "owner",
+      "aliases": [
+        "bcconfirm",
+        "bcco"
+      ],
+      "desc": "Konfirmasi dan kirim broadcast",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "bcgchidetag",
+      "cat": "owner",
+      "aliases": [
+        "bcgchidetag",
+        "bcg"
+      ],
+      "desc": "Broadcast ke semua grup dengan tag tersembunyi",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "bcgroup",
+      "cat": "owner",
+      "aliases": [
+        "bcgroup",
+        "bcgr"
+      ],
+      "desc": "Broadcast ke semua grup",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "bchidetag",
+      "cat": "owner",
+      "aliases": [
+        "bchidetag",
+        "bch"
+      ],
+      "desc": "Broadcast ke semua kontak dengan tag tersembunyi",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "bcpc",
+      "cat": "owner",
+      "aliases": [
+        "bcpc",
+        "bcp"
+      ],
+      "desc": "Broadcast ke chat pribadi",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "bcstat",
+      "cat": "owner",
+      "aliases": [
+        "bcstat",
+        "bcs"
+      ],
+      "desc": "Statistik broadcast terakhir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "block",
+      "cat": "owner",
+      "aliases": [
+        "block"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "blockpc",
+      "cat": "owner",
+      "aliases": [
+        "blockpc"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "buttonmode",
+      "cat": "owner",
+      "aliases": [
+        "buttonmode"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "buttontojson",
+      "cat": "owner",
+      "aliases": [
+        "buttontojson"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "callloop",
+      "cat": "owner",
+      "aliases": [
+        "callloop"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "callplay",
+      "cat": "owner",
+      "aliases": [
+        "callplay"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "callqueue",
+      "cat": "owner",
+      "aliases": [
+        "callqueue"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "callskip",
+      "cat": "owner",
+      "aliases": [
+        "callskip"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "callstop",
+      "cat": "owner",
+      "aliases": [
+        "callstop"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "cekgroupcron",
+      "cat": "owner",
+      "aliases": [
+        "cekgroupcron"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "chatgroup",
+      "cat": "owner",
+      "aliases": [
+        "chatgroup"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "claimwibusoftredeem",
+      "cat": "owner",
+      "aliases": [
+        "claimwibusoftredeem"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "cleangroupcron",
+      "cat": "owner",
+      "aliases": [
+        "cleangroupcron"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "createbutton",
+      "cat": "tools",
+      "aliases": [
+        "createbutton",
+        "cr"
+      ],
+      "desc": "Buat pesan dengan tombol balas (maks. 3)",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "createfullbutton",
+      "cat": "tools",
+      "aliases": [
+        "createfullbutton",
+        "cre"
+      ],
+      "desc": "Buat pesan tombol dengan footer",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "createlist",
+      "cat": "tools",
+      "aliases": [
+        "createlist",
+        "crea"
+      ],
+      "desc": "Buat pesan daftar pilihan",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "createredeem",
+      "cat": "owner",
+      "aliases": [
+        "createredeem"
+      ],
+      "desc": "Buat kode redeem baru",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "createtemplate",
+      "cat": "tools",
+      "aliases": [
+        "createtemplate"
+      ],
+      "desc": "Buat pesan dengan tombol tautan",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "deleteredeem",
+      "cat": "owner",
+      "aliases": [
+        "deleteredeem"
+      ],
+      "desc": "Hapus kode redeem",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "delpremiumgroup",
+      "cat": "owner",
+      "aliases": [
+        "delpremiumgroup"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "delrespon",
+      "cat": "owner",
+      "aliases": [
+        "delrespon"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "globalgamemode",
+      "cat": "owner",
+      "aliases": [
+        "globalgamemode"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "golink",
+      "cat": "owner",
+      "aliases": [
+        "golink"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "grabcontact",
+      "cat": "owner",
+      "aliases": [
+        "grabcontact"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "greeting",
+      "cat": "owner",
+      "aliases": [
+        "greeting"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "grouponlypremium",
+      "cat": "owner",
+      "aliases": [
+        "grouponlypremium",
+        "gro"
+      ],
+      "desc": "Atur grup hanya untuk premium",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "group"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "inforedeem",
+      "cat": "owner",
+      "aliases": [
+        "inforedeem"
+      ],
+      "desc": "Info kode redeem",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "leaveall",
+      "cat": "owner",
+      "aliases": [
+        "leaveall"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "leavegcbyid",
+      "cat": "owner",
+      "aliases": [
+        "leavegcbyid"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "leavenosewa",
+      "cat": "owner",
+      "aliases": [
+        "leavenosewa"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "levellingpc",
+      "cat": "owner",
+      "aliases": [
+        "levellingpc"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "listpremiumgroup",
+      "cat": "owner",
+      "aliases": [
+        "listpremiumgroup"
+      ],
+      "desc": "Daftar grup premium",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "listredeem",
+      "cat": "owner",
+      "aliases": [
+        "listredeem"
+      ],
+      "desc": "Daftar kode redeem",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "listrespon",
+      "cat": "owner",
+      "aliases": [
+        "listrespon"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "mutebc",
+      "cat": "owner",
+      "aliases": [
+        "mutebc",
+        "mut"
+      ],
+      "desc": "Bisukan penerima broadcast",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "mutebyid",
+      "cat": "owner",
+      "aliases": [
+        "mutebyid"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "mycontacts",
+      "cat": "owner",
+      "aliases": [
+        "mycontacts"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "onlygroup",
+      "cat": "owner",
+      "aliases": [
+        "onlygroup",
+        "o"
+      ],
+      "desc": "Bot hanya merespons di grup",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "onlyindo",
+      "cat": "owner",
+      "aliases": [
+        "onlyindo",
+        "on"
+      ],
+      "desc": "Bot hanya merespons pengguna Indonesia",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "onlyprem",
+      "cat": "owner",
+      "aliases": [
+        "onlyprem",
+        "onl"
+      ],
+      "desc": "Bot hanya merespons pengguna premium",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "pconlyprem",
+      "cat": "owner",
+      "aliases": [
+        "pconlyprem",
+        "pc"
+      ],
+      "desc": "Chat pribadi hanya untuk premium",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "premiumgroup",
+      "cat": "owner",
+      "aliases": [
+        "premiumgroup"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "public",
+      "cat": "owner",
+      "aliases": [
+        "public",
+        "pu"
+      ],
+      "desc": "Bot mode publik",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "publicbyid",
+      "cat": "owner",
+      "aliases": [
+        "publicbyid",
+        "pub"
+      ],
+      "desc": "Atur mode publik untuk chat tertentu",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "queue",
+      "cat": "owner",
+      "aliases": [
+        "queue"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "rawmessage",
+      "cat": "owner",
+      "aliases": [
+        "rawmessage",
+        "raw"
+      ],
+      "desc": "Lihat data mentah pesan yang dibalas",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "react",
+      "cat": "owner",
+      "aliases": [
+        "react",
+        "re"
+      ],
+      "desc": "Beri reaksi pada pesan yang dibalas",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "reactchannel",
+      "cat": "owner",
+      "aliases": [
+        "reactchannel"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "refreshgroupbyid",
+      "cat": "owner",
+      "aliases": [
+        "refreshgroupbyid"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "resetanonymous",
+      "cat": "owner",
+      "aliases": [
+        "resetanonymous"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "resetresponse",
+      "cat": "owner",
+      "aliases": [
+        "resetresponse"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "searchmessage",
+      "cat": "owner",
+      "aliases": [
+        "searchmessage"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "self",
+      "cat": "owner",
+      "aliases": [
+        "self",
+        "se"
+      ],
+      "desc": "Bot mode self (hanya owner)",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "selfbyid",
+      "cat": "owner",
+      "aliases": [
+        "selfbyid",
+        "sel"
+      ],
+      "desc": "Atur mode self untuk chat tertentu",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "setbio",
+      "cat": "owner",
+      "aliases": [
+        "setbio",
+        "set"
+      ],
+      "desc": "Ubah bio bot",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "setcommand",
+      "cat": "owner",
+      "aliases": [
+        "setcommand",
+        "setc"
+      ],
+      "desc": "Atur nama command",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "setdefaultweltype",
+      "cat": "owner",
+      "aliases": [
+        "setdefaultweltype"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "setopenaikey",
+      "cat": "owner",
+      "aliases": [
+        "setopenaikey",
+        "seto"
+      ],
+      "desc": "Atur API key OpenAI",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "setpp",
+      "cat": "owner",
+      "aliases": [
+        "setpp",
+        "setp"
+      ],
+      "desc": "Ubah foto profil bot",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "setpppanjang",
+      "cat": "owner",
+      "aliases": [
+        "setpppanjang"
+      ],
+      "desc": "Ubah foto profil bot ukuran penuh",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "setwrsuit",
+      "cat": "owner",
+      "aliases": [
+        "setwrsuit"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "setwrttt",
+      "cat": "owner",
+      "aliases": [
+        "setwrttt"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "spr",
+      "cat": "owner",
+      "aliases": [
+        "spr"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "sprx",
+      "cat": "owner",
+      "aliases": [
+        "sprx"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "testbutton",
+      "cat": "tools",
+      "aliases": [
+        "testbutton",
+        "tes"
+      ],
+      "desc": "Contoh pesan tombol",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "topeng",
+      "cat": "owner",
+      "aliases": [
+        "topeng"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "topengx",
+      "cat": "owner",
+      "aliases": [
+        "topengx"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "unreactchannel",
+      "cat": "owner",
+      "aliases": [
+        "unreactchannel"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "upres",
+      "cat": "owner",
+      "aliases": [
+        "upres"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "alay",
+      "cat": "random",
+      "aliases": [
+        "alay",
+        "ala"
+      ],
+      "desc": "Ubah teks menjadi gaya alay",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "faktaunik",
+      "cat": "random",
+      "aliases": [
+        "faktaunik",
+        "fakta"
+      ],
+      "desc": "Fakta unik acak",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "jadian",
+      "cat": "random",
+      "aliases": [
+        "jadian",
+        "j"
+      ],
+      "desc": "Pasangkan dua anggota grup secara acak",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "group"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "puisi",
+      "cat": "random",
+      "aliases": [
+        "puisi",
+        "pui"
+      ],
+      "desc": "Puisi pendek acak",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "randomanime",
+      "cat": "random",
+      "aliases": [
+        "randomanime",
+        "anime"
+      ],
+      "desc": "Rekomendasi anime acak",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "randomtag",
+      "cat": "random",
+      "aliases": [
+        "randomtag",
+        "ra"
+      ],
+      "desc": "Tag anggota grup secara acak",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "group"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "siapakah",
+      "cat": "random",
+      "aliases": [
+        "siapakah",
+        "si"
+      ],
+      "desc": "Pilih anggota grup secara acak sebagai jawaban",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "group"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "alkitab",
+      "cat": "tools",
+      "aliases": [
+        "alkitab"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "alquranaudio",
+      "cat": "tools",
+      "aliases": [
+        "alquranaudio",
+        "murottal"
+      ],
+      "desc": "Audio murottal Al-Qur'an per surah atau ayat",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "artinama",
+      "cat": "tools",
+      "aliases": [
+        "artinama"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "brainly",
+      "cat": "tools",
+      "aliases": [
+        "brainly"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "ipchecker",
+      "cat": "tools",
+      "aliases": [
+        "ipchecker",
+        "ipcheck",
+        "cekip"
+      ],
+      "desc": "Cek lokasi dan ISP dari alamat IP atau domain",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "jadwalshalat",
+      "cat": "tools",
+      "aliases": [
+        "jadwalshalat",
+        "jadwalsholat",
+        "shalat"
+      ],
+      "desc": "Jadwal salat harian per kota (dihitung lokal)",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "lirik",
+      "cat": "tools",
+      "aliases": [
+        "lirik",
+        "lir"
+      ],
+      "desc": "Tautan pencarian lirik lagu",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "stickeraudio",
+      "cat": "sticker",
+      "aliases": [
+        "stickeraudio",
+        "saudio"
+      ],
+      "desc": "Audio atau voice note jadi stiker animasi gelombang suara",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "stickercircle",
+      "cat": "sticker",
+      "aliases": [
+        "stickercircle",
+        "scircle"
+      ],
+      "desc": "Buat stiker berbentuk lingkaran",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "stickerwm",
+      "cat": "sticker",
+      "aliases": [
+        "stickerwm",
+        "swm"
+      ],
+      "desc": "Buat stiker dengan nama pack dan author sendiri",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "takesticker",
+      "cat": "sticker",
+      "aliases": [
+        "takesticker",
+        "take",
+        "wm"
+      ],
+      "desc": "Ganti nama pack dan author stiker yang di-reply",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "cekplatform",
+      "cat": "tools",
+      "aliases": [
+        "cekplatform",
+        "platform"
+      ],
+      "desc": "Cek perangkat pengirim pesan (Android/iOS/Web/Desktop)",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "dbase64",
+      "cat": "tools",
+      "aliases": [
+        "dbase64",
+        "b64d"
+      ],
+      "desc": "Decode Base64 ke teks",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "dec",
+      "cat": "tools",
+      "aliases": [
+        "dec",
+        "de"
+      ],
+      "desc": "Ubah biner kembali menjadi teks",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "dhex",
+      "cat": "tools",
+      "aliases": [
+        "dhex",
+        "dh"
+      ],
+      "desc": "Decode heksadesimal ke teks",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "ebase64",
+      "cat": "tools",
+      "aliases": [
+        "ebase64",
+        "b64e"
+      ],
+      "desc": "Encode teks ke Base64",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "ehex",
+      "cat": "tools",
+      "aliases": [
+        "ehex",
+        "e"
+      ],
+      "desc": "Encode teks ke heksadesimal",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "enc",
+      "cat": "tools",
+      "aliases": [
+        "enc",
+        "en"
+      ],
+      "desc": "Ubah teks menjadi biner",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "font",
+      "cat": "tools",
+      "aliases": [
+        "font",
+        "fo"
+      ],
+      "desc": "Ubah teks ke berbagai gaya huruf",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "halah",
+      "cat": "tools",
+      "aliases": [
+        "halah"
+      ],
+      "desc": "Ganti semua vokal teks menjadi a",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "hdsw",
+      "cat": "tools",
+      "aliases": [
+        "hdsw"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "heleh",
+      "cat": "tools",
+      "aliases": [
+        "heleh",
+        "he"
+      ],
+      "desc": "Ganti semua vokal teks menjadi e",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "hilih",
+      "cat": "tools",
+      "aliases": [
+        "hilih",
+        "hi"
+      ],
+      "desc": "Ganti semua vokal teks menjadi i",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "holoh",
+      "cat": "tools",
+      "aliases": [
+        "holoh",
+        "ho"
+      ],
+      "desc": "Ganti semua vokal teks menjadi o",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "huluh",
+      "cat": "tools",
+      "aliases": [
+        "huluh",
+        "hu"
+      ],
+      "desc": "Ganti semua vokal teks menjadi u",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "kirim",
+      "cat": "owner",
+      "aliases": [
+        "kirim",
+        "kir"
+      ],
+      "desc": "Kirim pesan ke nomor tertentu",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "owner"
+      ],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "qrcode",
+      "cat": "tools",
+      "aliases": [
+        "qrcode",
+        "q"
+      ],
+      "desc": "Buat QR code dari teks atau link",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "readmore",
+      "cat": "tools",
+      "aliases": [
+        "readmore",
+        "rm"
+      ],
+      "desc": "Buat teks dengan baca selengkapnya: readmore awal|tersembunyi",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "readviewonce",
+      "cat": "tools",
+      "aliases": [
+        "readviewonce"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "shortlink",
+      "cat": "tools",
+      "aliases": [
+        "shortlink"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "swhd",
+      "cat": "tools",
+      "aliases": [
+        "swhd"
+      ],
+      "desc": "Segera hadir",
+      "limit": 0,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
       "example": "Kirim {prefix}{command}"
     }
   ]
