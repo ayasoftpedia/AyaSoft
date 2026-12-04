@@ -77,7 +77,7 @@
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": true,
@@ -91,7 +91,9 @@
       "cat": "group",
       "aliases": [
         "add",
-        "a"
+        "a",
+        "tambah",
+        "undang"
       ],
       "desc": "Menambahkan member ke grup lewat nomor",
       "limit": 0,
@@ -362,7 +364,10 @@
       "aliases": [
         "ai",
         "gpt",
-        "ask"
+        "ask",
+        "aichat",
+        "chatgpt",
+        "tanya"
       ],
       "desc": "Tanya jawab dengan AI",
       "limit": 1,
@@ -386,7 +391,7 @@
       "limit": 2,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": true,
       "nitro": true,
@@ -406,7 +411,7 @@
       "limit": 1,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": true,
@@ -921,7 +926,7 @@
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": true,
       "nitro": true,
@@ -1174,7 +1179,7 @@
       "limit": 1,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -1212,7 +1217,7 @@
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -1230,7 +1235,7 @@
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -1302,7 +1307,7 @@
       "limit": 1,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -1320,7 +1325,7 @@
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -1725,7 +1730,9 @@
       "cat": "group",
       "aliases": [
         "demote",
-        "dem"
+        "dem",
+        "turunadmin",
+        "unadmin"
       ],
       "desc": "Turunkan admin jadi member",
       "limit": 0,
@@ -1871,7 +1878,7 @@
       "limit": 2,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -1889,7 +1896,7 @@
       "limit": 1,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -1948,7 +1955,7 @@
       "limit": 1,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -1966,7 +1973,7 @@
       "limit": 1,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -2005,7 +2012,7 @@
       "limit": 2,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -2023,7 +2030,7 @@
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -2059,7 +2066,7 @@
       "limit": 3,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": true,
@@ -2079,7 +2086,7 @@
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -2091,13 +2098,15 @@
       "cat": "info",
       "aliases": [
         "google",
-        "gsearch"
+        "gsearch",
+        "search",
+        "cari"
       ],
       "desc": "Cari di Google",
       "limit": 1,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -2149,7 +2158,10 @@
       "cat": "group",
       "aliases": [
         "groupinfo",
-        "infogrup"
+        "infogrup",
+        "infogroup",
+        "gcinfo",
+        "infogc"
       ],
       "desc": "Info grup",
       "limit": 0,
@@ -2212,7 +2224,8 @@
       "aliases": [
         "hidetag",
         "h",
-        "ht"
+        "ht",
+        "tagall2"
       ],
       "desc": "Tag semua member tersembunyi",
       "limit": 0,
@@ -2298,7 +2311,7 @@
       "limit": 2,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -2316,7 +2329,7 @@
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -2369,13 +2382,14 @@
       "cat": "info",
       "aliases": [
         "infogempa",
-        "inf"
+        "inf",
+        "bmkg"
       ],
       "desc": "Info gempa",
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -2413,7 +2427,7 @@
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -2471,7 +2485,9 @@
       "cat": "group",
       "aliases": [
         "kick",
-        "remove"
+        "remove",
+        "keluarkan",
+        "tendang"
       ],
       "desc": "Keluarkan member",
       "limit": 0,
@@ -2692,7 +2708,9 @@
       "cat": "group",
       "aliases": [
         "linkgroup",
-        "linkgc"
+        "linkgc",
+        "linkgrup",
+        "gclink"
       ],
       "desc": "Ambil link grup",
       "limit": 0,
@@ -2853,7 +2871,7 @@
       "limit": 1,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -2871,7 +2889,7 @@
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -2886,7 +2904,11 @@
       "aliases": [
         "menu",
         "help",
-        "list"
+        "list",
+        "bantuan",
+        "cmd",
+        "commands",
+        "listcmd"
       ],
       "desc": "Menampilkan menu bot",
       "limit": 0,
@@ -2925,7 +2947,9 @@
       "cat": "group",
       "aliases": [
         "mute",
-        "mu"
+        "mu",
+        "bisukan",
+        "diam"
       ],
       "desc": "Bisukan bot di grup",
       "limit": 0,
@@ -2952,7 +2976,7 @@
       "limit": 2,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": true,
@@ -3048,7 +3072,9 @@
       "cat": "general",
       "aliases": [
         "owner",
-        "creator"
+        "creator",
+        "pemilik",
+        "dev"
       ],
       "desc": "Kontak owner bot",
       "limit": 0,
@@ -3153,7 +3179,9 @@
       "cat": "general",
       "aliases": [
         "ping",
-        "speed"
+        "speed",
+        "tes",
+        "cek"
       ],
       "desc": "Cek kecepatan bot",
       "limit": 0,
@@ -3198,7 +3226,7 @@
       "limit": 1,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -3210,13 +3238,16 @@
       "cat": "downloader",
       "aliases": [
         "play",
-        "pl"
+        "pl",
+        "lagu",
+        "musik",
+        "song"
       ],
       "desc": "Putar lagu dari YouTube",
       "limit": 2,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -3234,7 +3265,7 @@
       "limit": 3,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -3275,7 +3306,7 @@
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -3287,7 +3318,9 @@
       "cat": "general",
       "aliases": [
         "profile",
-        "me"
+        "me",
+        "profil",
+        "myinfo"
       ],
       "desc": "Profil kamu",
       "limit": 0,
@@ -3305,7 +3338,9 @@
       "cat": "group",
       "aliases": [
         "promote",
-        "pr"
+        "pr",
+        "jadiadmin",
+        "upadmin"
       ],
       "desc": "Jadikan admin",
       "limit": 0,
@@ -3374,7 +3409,7 @@
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -3392,7 +3427,7 @@
       "limit": 1,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -3553,7 +3588,7 @@
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -3565,13 +3600,14 @@
       "cat": "general",
       "aliases": [
         "report",
-        "rep"
+        "rep",
+        "lapor"
       ],
       "desc": "Lapor masalah",
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -3780,7 +3816,10 @@
       "cat": "group",
       "aliases": [
         "setdesc",
-        "setd"
+        "setd",
+        "setdesk",
+        "gantidesk",
+        "deskripsigrup"
       ],
       "desc": "Ubah deskripsi grup",
       "limit": 0,
@@ -3821,7 +3860,10 @@
       "cat": "group",
       "aliases": [
         "setname",
-        "setn"
+        "setn",
+        "setnama",
+        "gantinama",
+        "namagrup"
       ],
       "desc": "Ubah nama grup",
       "limit": 0,
@@ -3880,7 +3922,10 @@
       "name": "setppgc",
       "cat": "group",
       "aliases": [
-        "setppgc"
+        "setppgc",
+        "setppgrup",
+        "gantippgrup",
+        "ppgrup"
       ],
       "desc": "Ubah foto profil grup dari gambar",
       "limit": 0,
@@ -3962,13 +4007,14 @@
       "cat": "general",
       "aliases": [
         "sewa",
-        "sew"
+        "sew",
+        "sewabot"
       ],
       "desc": "Sewa bot untuk grup",
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -3986,7 +4032,7 @@
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -4022,7 +4068,7 @@
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -4098,7 +4144,7 @@
       "limit": 3,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -4118,7 +4164,7 @@
       "limit": 1,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -4173,7 +4219,7 @@
       "limit": 3,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -4298,7 +4344,9 @@
       "cat": "group",
       "aliases": [
         "tagall",
-        "t"
+        "t",
+        "mentionall",
+        "tagsemua"
       ],
       "desc": "Tag semua member",
       "limit": 0,
@@ -4465,13 +4513,14 @@
       "aliases": [
         "tiktok",
         "tt",
-        "ttdl"
+        "ttdl",
+        "tiktokdl"
       ],
       "desc": "Unduh TikTok tanpa watermark",
       "limit": 2,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -4483,7 +4532,10 @@
       "cat": "sticker",
       "aliases": [
         "toimg",
-        "to"
+        "to",
+        "toimage",
+        "jadiimg",
+        "jadigambar"
       ],
       "desc": "Stiker jadi gambar",
       "limit": 1,
@@ -4651,7 +4703,9 @@
       "cat": "group",
       "aliases": [
         "unmute",
-        "unm"
+        "unm",
+        "bukabisukan",
+        "suara"
       ],
       "desc": "Aktifkan bot di grup",
       "limit": 0,
@@ -4693,13 +4747,15 @@
       "cat": "general",
       "aliases": [
         "upgrade",
-        "up"
+        "up",
+        "prem",
+        "vip"
       ],
       "desc": "Upgrade ke premium",
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -4861,7 +4917,7 @@
       "limit": 3,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
