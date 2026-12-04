@@ -98,7 +98,13 @@ async function run({ bot, sock, jid, m, name, args, uid, owner, reply, phoneOfSe
       await sock.groupSettingUpdate(jid, "announcement");
       return say("Grup ditutup. Hanya admin yang bisa mengirim pesan.");
     case "hidetag": {
-      const text = restText(args) || (m.message?.extendedTextMessage?.text ?? "");
+      const quoted = m.message?.extendedTextMessage?.contextInfo?.quotedMessage;
+      const quotedText = quoted?.conversation
+        || quoted?.extendedTextMessage?.text
+        || quoted?.imageMessage?.caption
+        || quoted?.videoMessage?.caption
+        || "";
+      const text = restText(args) || quotedText;
       const mentions = meta.participants.map((p) => p.id);
       return sock.sendMessage(jid, { text: text || " ", mentions }, { quoted: m });
     }

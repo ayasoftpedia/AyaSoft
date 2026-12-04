@@ -4,6 +4,7 @@ const U = require("./userdata");
 const E = require("./economy");
 const auth = require("./auth");
 const groupadmin = require("./groupadmin");
+const autorespon = require("./autorespon");
 const msgcount = require("./msgcount");
 const promotedetect = require("./promotedetect");
 const ownerfeatures = require("./ownerfeatures");
@@ -65,6 +66,7 @@ const WA_DEFAULT_AVATAR = (() => {
 const IMPLEMENTED = new Set([
   "menu", "ping", "profile", ...randomfun.ACTIONS, ...aichat.ACTIONS,
   ...ownerfeatures.ACTIONS, ...ownerbot.ACTIONS, ...groupadmin.ACTIONS, ...msgcount.ACTIONS, ...promotedetect.ACTIONS,
+  "addrespon", "delrespon", "listrespon",
   ...videosound.ACTIONS, ...smeme.ACTIONS, ...brat.ACTIONS, ...sewa.ACTIONS, ...ownerbatch1.ACTIONS, ...batch2.ACTIONS, ...media2.ACTIONS, ...media3.ACTIONS, ...batch3.ACTIONS, ...batch4.ACTIONS, ...ownercontact.ACTIONS, ...sticker.ACTIONS, ...afk.ACTIONS, ...groupfeatures.ACTIONS, ...groupmore.ACTIONS, ...toolsmore.ACTIONS, ...randommore.ACTIONS, ...infomore.ACTIONS, ...searchmore.ACTIONS, ...botmode.ACTIONS, ...ownerconfig.ACTIONS, ...redeem.ACTIONS, ...broadcastmore.ACTIONS, ...economycmd.ACTIONS, ...gamecmd.ACTIONS, ...groupextra.ACTIONS, ...groupprotect.ACTIONS, ...antikudeta.ACTIONS, ...ownerextra.ACTIONS, ...basictools.ACTIONS, ...game.ACTIONS, ...funlocal.ACTIONS, ...mediatools.ACTIONS, ...toolsext.ACTIONS,
 ]);
 const { PerformanceObserver } = require("perf_hooks");
@@ -451,6 +453,8 @@ async function handleOne(bot, sock, m) {
     if (ev && ev.handled) { logic.hit(uid, "event_handled", { sender, group: isGroup }); return; }
   }
 
+  if (!fromMe && await autorespon.matchAndReply({ sock, uid, jid, m, text }).catch(() => false)) return;
+
   // Prefix: multi (banyak karakter), single (satu karakter pertama), atau tanpa prefix.
   let prefix = null;
   if (settings.prefixMode === "none") prefix = "";
@@ -755,6 +759,9 @@ async function handleOne(bot, sock, m) {
     return runner({ bot, uid, sock, jid, m, name: cmd.name, args, settings, say });
   }
   // Command admin grup.
+  if (cmd.name === "addrespon" || cmd.name === "delrespon" || cmd.name === "listrespon") {
+    return autorespon.handleCommand({ sock, uid, jid, m, cmdName: cmd.name, body, prefix: prefix || settings.prefixChars[0] || "" });
+  }
   if (groupadmin.ACTIONS.has(cmd.name)) {
     const args = body.split(/\s+/).slice(1);
     return groupadmin.run({ bot, sock, jid, m, name: cmd.name, args, uid, owner: isOwner, reply });
