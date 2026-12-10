@@ -159,6 +159,11 @@ function createUser({ name, email, password, ref }) {
   };
   users.push(user);
   saveUsers(users);
+  try {
+    require("./wanotif").sendWaNotif(
+      `*[Pendaftaran Baru]*\n• Nama: ${user.name}\n• Email: ${user.email}`
+    );
+  } catch {}
   return { user };
 }
 

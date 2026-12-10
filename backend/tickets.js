@@ -112,6 +112,11 @@ module.exports = function mountTickets(app, admin, { auth, DATA_DIR, audit }) {
     };
     db.tickets.push(t);
     save();
+    try {
+      require("./wanotif").sendWaNotif(
+        `*[Tiket Baru]*\n• ID: ${t.id}\n• User: ${t.name || t.email}\n• Subjek: ${t.subject}\n• Kategori: ${t.category}`
+      );
+    } catch {}
     res.json({ ticket: full(t) });
   });
 

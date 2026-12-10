@@ -465,6 +465,11 @@ module.exports = function mountPayments(app, admin, { auth, DATA_DIR, audit, adm
     o.status = "approved"; o.decidedAt = Date.now(); o.decidedBy = by;
     creditAffiliate(o, u);
     save();
+    try {
+      require("./wanotif").sendWaNotif(
+        `*[Transaksi Disetujui]*\n• ID: ${o.id}\n• Email: ${o.email}\n• Paket: ${o.planName || "-"}\n• Nominal: Rp${o.amount || o.price || 0}\n• Via: ${by}`
+      );
+    } catch {}
     return u;
   }
 
