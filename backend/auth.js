@@ -10,7 +10,20 @@ const SESSIONS_FILE = path.join(DATA_DIR, "sessions.json");
 const COOKIE = "aya_sid";
 const SESSION_TTL = 7 * 24 * 60 * 60 * 1000; // 7 hari
 const DAY = 24 * 60 * 60 * 1000;
-const TRIAL_DAYS = 10;
+const TRIAL_CONFIG_FILE = path.join(DATA_DIR, "trial-config.json");
+function getTrialDays() {
+  try {
+    if (!fs.existsSync(TRIAL_CONFIG_FILE)) return 10;
+    const d = JSON.parse(fs.readFileSync(TRIAL_CONFIG_FILE, "utf8"));
+    const n = Number(d && d.days);
+    return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 10;
+  } catch { return 10; }
+}
+function setTrialDays(days) {
+  const n = Math.max(0, Math.min(3650, Math.floor(Number(days) || 0)));
+  fs.writeFileSync(TRIAL_CONFIG_FILE, JSON.stringify({ days: n }, null, 2));
+  return n;
+}
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
@@ -50,7 +63,7 @@ function loadUsers() {
   // User lama (sebelum fitur trial) mendapat masa trial 10 hari dari sekarang.
   let changed = false;
   for (const u of list) {
-    if (!u.trialEndsAt) { u.trialEndsAt = Date.now() + TRIAL_DAYS * DAY; u.paidUntil = u.paidUntil || 0; changed = true; }
+    if (!u.trialEndsAt) { u.trialEndsAt = Date.now() + getTrialDays() * DAY; u.paidUntil = u.paidUntil || 0; changed = true; }
     if (!u.refCode) { u.refCode = genRefCode(list); changed = true; }
   }
   // Trial Telegram/Discord: user lama mewarisi sisa trial lama (tidak mulai ulang, supaya bot yang sudah
@@ -152,7 +165,7 @@ function createUser({ name, email, password, ref }) {
     refCode: genRefCode(users),
     referredBy: referrer ? referrer.id : "",
     referredCode: referrer ? referrer.refCode : "",
-    trialEndsAt: now + TRIAL_DAYS * DAY, // trial WhatsApp: gratis 10 hari sejak daftar
+    trialEndsAt: now + getTrialDays() * DAY, // trial WhatsApp: gratis sejak daftar
     trialTelegramEndsAt: 0,              // 0 = belum dipakai; mulai saat token Telegram disimpan
     trialDiscordEndsAt: 0,               // 0 = belum dipakai; mulai saat token Discord disimpan
     paidUntil: 0,                         // diisi saat admin mengaktifkan paket
@@ -196,7 +209,7 @@ function findOrCreateGoogleUser({ email, name, googleId, ref }) {
     refCode: genRefCode(users),
     referredBy: referrer ? referrer.id : "",
     referredCode: referrer ? referrer.refCode : "",
-    trialEndsAt: now + TRIAL_DAYS * DAY,
+    trialEndsAt: now + getTrialDays() * DAY,
     trialTelegramEndsAt: 0,
     trialDiscordEndsAt: 0,
     paidUntil: 0,
@@ -226,7 +239,7 @@ function trialEndOf(u, p) {
   if (p === "whatsapp") return u.trialEndsAt || 0;
   const f = u[TRIAL_FIELD[p]];
   // Belum dipakai: tampilkan 10 hari penuh (akan mulai saat token disimpan, lihat startPlatformTrial).
-  return f === 0 || f === undefined ? Date.now() + TRIAL_DAYS * DAY : f;
+  return f === 0 || f === undefined ? Date.now() + getTrialDays() * DAY : f;
 }
 function getAccess(u, platform = "whatsapp") {
   const now = Date.now();
@@ -256,7 +269,7 @@ function startPlatformTrial(uid, platform) {
   const users = loadUsers();
   const u = users.find((x) => x.id === uid);
   if (!u || u[TRIAL_FIELD[p]]) return;
-  u[TRIAL_FIELD[p]] = Date.now() + TRIAL_DAYS * DAY;
+  u[TRIAL_FIELD[p]] = Date.now() + getTrialDays() * DAY;
   saveUsers(users);
 }
 
@@ -498,7 +511,7 @@ module.exports = {
   createSession, deleteSession, setCookie, clearCookie,
   userIdFromRequest, requireAuth, findUserById, getToken,
   loginBlocked, recordLoginFail, clearLoginFails, recentLoginFails,
-  getAccess, getAccessAll, hasNitroHistory, startPlatformTrial, TRIAL_FIELD, PLATFORMS, PAID_FIELD, PLATFORM_NAME, normPlatform, maxOwners, maxLimitDaily, activateDays, listUsers,
+  getAccess, getAccessAll, hasNitroHistory, startPlatformTrial, getTrialDays, setTrialDays, TRIAL_FIELD, PLATFORMS, PAID_FIELD, PLATFORM_NAME, normPlatform, maxOwners, maxLimitDaily, activateDays, listUsers,
   updateUser, deleteUser, requireAdmin, isAdminRequest,
   resetPassword, listSessions, listAllSessions, revokeSessionById, deleteUserSessions, banMessage, deleteSessionById, deleteOtherSessions, changeName, changePassword, sid,
   AVATAR_DIR: path.join(DATA_DIR, "avatars"),

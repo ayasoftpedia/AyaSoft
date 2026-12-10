@@ -525,6 +525,20 @@ module.exports = function mountPayments(app, admin, { auth, DATA_DIR, audit, adm
     res.json({ qrisUrl: "" });
   });
 
+  admin.get("/trial", (_req, res) => {
+    res.json({ days: auth.getTrialDays ? auth.getTrialDays() : 10 });
+  });
+
+  admin.post("/trial", (req, res) => {
+    const days = Number(req.body && req.body.days);
+    if (!Number.isFinite(days) || days < 0 || days > 3650) {
+      return res.status(400).json({ error: "Durasi trial harus 0 sampai 3650 hari." });
+    }
+    const saved = auth.setTrialDays ? auth.setTrialDays(days) : Math.floor(days);
+    audit(req, "ubah-trial", `${saved} hari`);
+    res.json({ ok: true, days: saved });
+  });
+
   admin.get("/plans", (_req, res) => {
     const mask = (s) => (s ? s.slice(0, 12) + "••••••••" + s.slice(-4) : "");
     res.json({
