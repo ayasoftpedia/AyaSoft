@@ -281,7 +281,7 @@ function sendPublicPage(req, res, next) {
     res.type("html").send(html);
   });
 }
-app.get(["/login.html", "/landing.html", "/pricing.html", "/faq.html", "/changelog.html", "/register.html"], sendPublicPage);
+app.get(["/login.html", "/landing.html", "/pricing.html", "/faq.html", "/changelog.html", "/register.html", "/privacy.html", "/terms.html", "/privacy", "/terms"], sendPublicPage);
 
 // Media publik hasil bot.msg.upload(): nama acak, kedaluwarsa 1 jam (dibersihkan customscript.js).
 app.get("/media/:file", (req, res) => {
