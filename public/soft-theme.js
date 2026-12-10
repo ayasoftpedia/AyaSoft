@@ -49,7 +49,7 @@
     var box = document.createElement("div");
     box.id = "floating-cs-box";
     box.style.cssText = [
-      "position:fixed", "right:20px", "bottom:84px", "z-index:9999",
+      "position:fixed", "right:20px", "bottom:84px", "z-index:2147483647",
       "width:350px", "max-width:calc(100vw - 32px)", "height:460px",
       "background:#ffffff", "color:#0f172a", "border-radius:20px",
       "box-shadow:0 20px 50px rgba(15,23,42,0.22),0 0 0 1px rgba(15,23,42,0.06)",
@@ -167,7 +167,8 @@
       "position:fixed",
       "right:20px",
       "bottom:20px",
-      "z-index:9999",
+      "z-index:2147483647",
+      "pointer-events:auto",
       "width:54px",
       "height:54px",
       "border:none",
