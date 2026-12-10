@@ -285,7 +285,7 @@ app.get(["/login.html", "/landing.html", "/pricing.html", "/faq.html", "/changel
 
 app.get("/api/public/stats", (_req, res) => {
   try {
-    const users = auth.loadUsers ? auth.loadUsers() : [];
+    const users = auth.listUsers ? auth.listUsers() : [];
     res.json({
       ok: true,
       users: Array.isArray(users) ? users.length : 0,
