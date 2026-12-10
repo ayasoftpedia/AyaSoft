@@ -41,7 +41,8 @@ module.exports = function createMailer(DATA_DIR) {
         const nm = String(from || "").replace(/<[^>]*>/g, "").replace(/[\w.+-]+@[\w.-]+/g, "").replace(/["']/g, "").trim() || "AyaSoft";
         from = `${nm} <${cfg.user}>`;
       }
-      const fromAddr = (from.match(/<([^>]+)>/) || [null, cfg.user])[1];
+      const rawFromAddr = (from.match(/<([^>]+)>/) || [null, from])[1];
+      const fromAddr = (rawFromAddr && rawFromAddr.includes("@") ? rawFromAddr : cfg.user).trim();
       const msgId = Date.now().toString(36) + Math.random().toString(36).slice(2);
       const body = Buffer.from(text, "utf8").toString("base64").replace(/(.{76})/g, "$1\r\n");
       (async () => {
