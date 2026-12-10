@@ -250,7 +250,7 @@
       <a class="link" href="#faq">FAQ</a>
     </nav>
     <div class="nav-actions">
-      <button class="btn btn-ghost btn-sm" type="button" onclick="LiveChat.open()">Hubungi Kami</button>
+
       <a class="btn btn-ghost btn-sm" href="/login">Masuk</a>
       <a class="btn btn-primary btn-sm" href="/register">Daftar gratis</a>
     </div>
@@ -269,7 +269,7 @@
     <a href="#cara-kerja">Cara kerja</a>
     <a href="#harga">Harga</a>
     <a href="#faq">FAQ</a>
-    <a href="javascript:void(0)" onclick="LiveChat.open()">Hubungi Kami</a>
+
     <a href="/login">Masuk</a>
     <a class="primary" href="/register">Daftar gratis</a>
   </div>
@@ -285,7 +285,7 @@
         <div class="cta">
           <a class="btn btn-primary btn-lg" href="/register">Mulai gratis &rarr;</a>
           <a class="btn btn-ghost btn-lg" href="#harga">Lihat harga</a>
-          <button class="btn btn-ghost btn-lg" type="button" onclick="LiveChat.open()">Hubungi Kami</button>
+
         </div>
         <div class="chips" aria-label="Platform yang didukung">
           <span class="chip">WhatsApp</span><span class="chip">Telegram</span><span class="chip">Discord</span>
@@ -304,27 +304,23 @@
     </div>
   </section>
 
-  <section id="realtime-stats" style="max-width:1040px;margin:28px auto;padding:0 16px;">
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;">
-    <div style="background:rgba(255,255,255,0.92);border:1px solid rgba(148,163,184,0.25);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,0.06);">
-      <div style="font-size:12px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">User Terdaftar</div>
-      <div id="stat-users" style="font-size:26px;font-weight:800;color:#0f172a;margin-top:6px;">...</div>
-      <div style="font-size:11.5px;color:#16a34a;margin-top:4px;">● Real-time</div>
+  <section id="realtime-stats" style="max-width:960px;margin:10px auto 32px;padding:0 16px;">
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:28px 44px;text-align:center;">
+    <div>
+      <div id="stat-users" style="font-size:24px;font-weight:800;line-height:1.15;">...</div>
+      <div style="font-size:12px;opacity:.7;margin-top:4px;">User Terdaftar</div>
     </div>
-    <div style="background:rgba(255,255,255,0.92);border:1px solid rgba(148,163,184,0.25);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,0.06);">
-      <div style="font-size:12px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">Server Uptime</div>
-      <div id="stat-uptime" style="font-size:26px;font-weight:800;color:#0f172a;margin-top:6px;">99.9%</div>
-      <div id="stat-uptime-live" style="font-size:11.5px;color:#2563eb;margin-top:4px;">Aktif</div>
+    <div>
+      <div id="stat-uptime" style="font-size:24px;font-weight:800;line-height:1.15;">99.9%</div>
+      <div id="stat-uptime-live" style="font-size:12px;opacity:.7;margin-top:4px;">Server Uptime</div>
     </div>
-    <div style="background:rgba(255,255,255,0.92);border:1px solid rgba(148,163,184,0.25);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,0.06);">
-      <div style="font-size:12px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">Rating Pengguna</div>
-      <div id="stat-rating" style="font-size:26px;font-weight:800;color:#0f172a;margin-top:6px;">4.9/5</div>
-      <div style="font-size:11.5px;color:#eab308;margin-top:4px;">★★★★★ Terpercaya</div>
+    <div>
+      <div id="stat-rating" style="font-size:24px;font-weight:800;line-height:1.15;">4.9/5 ★</div>
+      <div style="font-size:12px;opacity:.7;margin-top:4px;">Rating Pengguna</div>
     </div>
-    <div style="background:rgba(255,255,255,0.92);border:1px solid rgba(148,163,184,0.25);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,0.06);">
-      <div style="font-size:12px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">Multi-Platform</div>
-      <div style="font-size:26px;font-weight:800;color:#0f172a;margin-top:6px;">3 Bot</div>
-      <div style="font-size:11.5px;color:#64748b;margin-top:4px;">WhatsApp • Telegram • Discord</div>
+    <div>
+      <div style="font-size:24px;font-weight:800;line-height:1.15;">3 Bot</div>
+      <div style="font-size:12px;opacity:.7;margin-top:4px;">WA • TG • Discord</div>
     </div>
   </div>
 </section>
