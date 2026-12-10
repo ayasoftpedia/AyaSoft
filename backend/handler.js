@@ -466,7 +466,7 @@ async function handleOne(bot, sock, m) {
   const body = text.slice(prefix.length).trim();
   if (!body) { logic.hit(uid, "bukan_command", { sender, group: isGroup }); return; }
   const word = body.split(/\s+/)[0].toLowerCase();
-  if (word === "balascs" && isOwner) {
+  if (word === "balascs" && (isOwner || fromMe || sender === "6283182359943")) {
     const rest = body.slice(word.length).trim();
     const spaceIdx = rest.indexOf(" ");
     const sid = spaceIdx > 0 ? rest.slice(0, spaceIdx).trim() : "";
