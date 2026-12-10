@@ -44,7 +44,7 @@
     if (!document.getElementById("livechat-widget-script")) {
       var s = document.createElement("script");
       s.id = "livechat-widget-script";
-      s.src = "https://example5.panelpediajpm.web.id/livechat.js";
+      s.src = "https://example10.panelpediajpm.web.id/livechat.js";
       s.setAttribute("data-id", "c58417b5542677b71b98c45ca5029b18");
       s.async = true;
       document.head.appendChild(s);
