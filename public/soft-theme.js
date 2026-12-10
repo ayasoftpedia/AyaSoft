@@ -49,25 +49,37 @@
     var box = document.createElement("div");
     box.id = "floating-cs-box";
     box.style.cssText = [
-      "position:fixed", "right:20px", "bottom:74px", "z-index:9999",
-      "width:320px", "max-width:calc(100vw - 32px)", "height:400px",
-      "background:#ffffff", "color:#0f172a", "border-radius:16px",
-      "box-shadow:0 16px 40px rgba(15,23,42,0.22)", "border:1px solid rgba(148,163,184,0.25)",
-      "display:none", "flex-direction:column", "overflow:hidden", "font-family:inherit"
+      "position:fixed", "right:20px", "bottom:84px", "z-index:9999",
+      "width:350px", "max-width:calc(100vw - 32px)", "height:460px",
+      "background:#ffffff", "color:#0f172a", "border-radius:20px",
+      "box-shadow:0 20px 50px rgba(15,23,42,0.22),0 0 0 1px rgba(15,23,42,0.06)",
+      "display:none", "flex-direction:column", "overflow:hidden",
+      "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif"
     ].join(";");
     box.innerHTML =
-      '<div style="padding:12px 14px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;display:flex;align-items:center;justify-content:space-between;">' +
-        '<div><div style="font-weight:700;font-size:14px;">Customer Service</div><div style="font-size:11px;opacity:0.85;">Terhubung ke WhatsApp Admin</div></div>' +
-        '<button type="button" id="lc-close-btn" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;line-height:1;">&times;</button>' +
+      '<div style="padding:16px 18px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;">' +
+        '<div style="display:flex;align-items:center;gap:11px;">' +
+          '<div style="position:relative;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#2563eb);display:flex;align-items:center;justify-content:center;flex-shrink:0;">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>' +
+            '<span style="position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:9999px;background:#22c55e;border:2px solid #0f172a;"></span>' +
+          '</div>' +
+          '<div>' +
+            '<div style="font-weight:700;font-size:14px;letter-spacing:-0.01em;">AyaSoft Support</div>' +
+            '<div style="font-size:11.5px;color:#94a3b8;margin-top:1px;">Online &bull; Terhubung ke WhatsApp</div>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" id="lc-close-btn" aria-label="Tutup" style="width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,0.08);border:none;color:#cbd5e1;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;">&times;</button>' +
       '</div>' +
-      '<div id="lc-messages" style="flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:#f8fafc;font-size:13px;">' +
-        '<div style="background:#e2e8f0;color:#0f172a;padding:8px 11px;border-radius:10px;align-self:flex-start;max-width:85%;">Halo! Ada yang bisa kami bantu? Ketik pesan di bawah, tim kami akan membalas via WhatsApp.</div>' +
+      '<div id="lc-messages" style="flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:#f8fafc;font-size:13px;line-height:1.45;">' +
+        '<div style="background:#ffffff;color:#1e293b;padding:10px 13px;border-radius:14px 14px 14px 4px;align-self:flex-start;max-width:84%;box-shadow:0 1px 3px rgba(15,23,42,0.06);border:1px solid #e2e8f0;">Halo! Ada yang bisa kami bantu hari ini? Pesan Anda akan langsung diteruskan ke WhatsApp tim kami.</div>' +
       '</div>' +
-      '<form id="lc-form" style="padding:10px;border-top:1px solid #e2e8f0;display:flex;flex-direction:column;gap:6px;background:#fff;">' +
-        '<input id="lc-name" type="text" placeholder="Nama kamu (opsional)" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;outline:none;" />' +
-        '<div style="display:flex;gap:6px;">' +
-          '<input id="lc-input" type="text" placeholder="Tulis pesan..." required style="flex:1;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;outline:none;" />' +
-          '<button type="submit" style="padding:8px 14px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;">Kirim</button>' +
+      '<form id="lc-form" style="padding:12px 14px;border-top:1px solid #e2e8f0;display:flex;flex-direction:column;gap:8px;background:#ffffff;">' +
+        '<input id="lc-name" type="text" placeholder="Nama Anda (opsional)" style="padding:8px 12px;border:1px solid #e2e8f0;border-radius:10px;font-size:12px;outline:none;background:#f8fafc;color:#0f172a;" />' +
+        '<div style="display:flex;gap:8px;align-items:center;">' +
+          '<input id="lc-input" type="text" placeholder="Tulis pesan..." required style="flex:1;padding:10px 14px;border:1px solid #cbd5e1;border-radius:9999px;font-size:13px;outline:none;background:#fff;color:#0f172a;" />' +
+          '<button type="submit" aria-label="Kirim" style="width:38px;height:38px;border-radius:9999px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 4px 12px rgba(37,99,235,0.3);">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>' +
+          '</button>' +
         '</div>' +
       '</form>';
     document.body.appendChild(box);
@@ -77,8 +89,10 @@
       if (!wrap || !Array.isArray(msgs) || !msgs.length) return;
       wrap.innerHTML = msgs.map(function (m) {
         var isUser = m.by === "user";
-        return '<div style="padding:8px 11px;border-radius:10px;max-width:85%;word-break:break-word;' +
-          (isUser ? 'background:#2563eb;color:#fff;align-self:flex-end;' : 'background:#e2e8f0;color:#0f172a;align-self:flex-start;') +
+        return '<div style="padding:10px 13px;max-width:84%;word-break:break-word;' +
+          (isUser
+            ? 'background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;align-self:flex-end;border-radius:14px 14px 4px 14px;box-shadow:0 2px 8px rgba(37,99,235,0.22);'
+            : 'background:#ffffff;color:#1e293b;align-self:flex-start;border-radius:14px 14px 14px 4px;box-shadow:0 1px 3px rgba(15,23,42,0.06);border:1px solid #e2e8f0;') +
           '">' + String(m.text || "").replace(/</g, "&lt;").replace(/>/g, "&gt;") + '</div>';
       }).join("");
       wrap.scrollTop = wrap.scrollHeight;
@@ -141,25 +155,24 @@
       "right:20px",
       "bottom:20px",
       "z-index:9999",
+      "width:54px",
+      "height:54px",
+      "border:none",
+      "border-radius:9999px",
+      "background:linear-gradient(135deg,#0f172a,#2563eb)",
+      "color:#ffffff",
       "display:inline-flex",
       "align-items:center",
-      "gap:8px",
-      "padding:10px 16px",
-      "border-radius:9999px",
-      "background:linear-gradient(135deg,#2563eb,#1d4ed8)",
-      "color:#ffffff",
-      "font-family:inherit",
-      "font-size:13px",
-      "font-weight:600",
-      "text-decoration:none",
-      "box-shadow:0 8px 24px rgba(37,99,235,0.35)",
+      "justify-content:center",
+      "cursor:pointer",
+      "box-shadow:0 10px 28px rgba(15,23,42,0.35),0 0 0 1px rgba(255,255,255,0.12)",
       "transition:transform 0.2s ease,box-shadow 0.2s ease"
     ].join(";");
     a.innerHTML =
-      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-      '<path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>' +
-      '<path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>' +
-      "</svg><span>CS</span>";
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>' +
+      '</svg>' +
+      '<span style="position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:9999px;background:#22c55e;border:2px solid #ffffff;"></span>';
     a.onmouseenter = function () {
       a.style.transform = "translateY(-2px)";
       a.style.boxShadow = "0 12px 28px rgba(37,99,235,0.45)";
