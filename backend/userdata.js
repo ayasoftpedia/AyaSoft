@@ -196,63 +196,746 @@ function resetCommandOverrides(uid, platform) {
 // Telegram dan Discord punya teks menu sendiri (plain text, tanpa tipe/gambar/tombol).
 // WhatsApp tetap memakai field "menu" yang lama.
 const BOT_MENU_PLATFORMS = ["telegram", "discord"];
-// Menu default Telegram & Discord: hanya command yang berjalan di kedua platform (lihat multibot/core.js).
-// Format baris command harus "|➤ {prefix}nama" agar bisa disembunyikan saat command dimatikan.
-const PLATFORM_MENU_DEFAULT = `╭─❖ {namebot} ❖
+// Menu default Telegram & Discord: seluruh command yang aktif di tiap platform (lihat multibot/core.js).
+const TELEGRAM_MENU_DEFAULT = `╭─❖ {namebot} ❖
+│ Platform : Telegram
+│ Server   : ayasoft.my.id
 │ Halo {pushname}, {ucapan}!
-│ Status  : {status}
-│ Balance : {balance}
-│ Level   : {level}
-│ Runtime : {runtime}
+│ Status   : {status}
+│ Balance  : {balance}
+│ Level    : {level}
+│ Runtime  : {runtime}
 ╰──────────────
 
-┌──────⌈ UMUM ⌋
+┌──────⌈ GENERAL ⌋
+|➤ {prefix}start
+|➤ {prefix}help
 |➤ {prefix}menu
 |➤ {prefix}ping
-|➤ {prefix}id
-|➤ {prefix}profile
-|➤ {prefix}calc
-|➤ {prefix}pilih
-|➤ {prefix}dice
+|➤ {prefix}botinfo
+|➤ {prefix}owner
+|➤ {prefix}about
+|➤ {prefix}version
+|➤ {prefix}uptime
+|➤ {prefix}stats
+|➤ {prefix}report
+|➤ {prefix}feedback
 └──────────────
 
-┌──────⌈ EKONOMI ⌋
-|➤ {prefix}balance
-|➤ {prefix}daily
-|➤ {prefix}transfer
-|➤ {prefix}leaderboard
-└──────────────
-
-┌──────⌈ GAME ⌋
-|➤ {prefix}slot
-|➤ {prefix}coinflip
-└──────────────
-
-┌──────⌈ TOKO ⌋
-|➤ {prefix}katalog
-|➤ {prefix}order
-|➤ {prefix}pesanan
-|➤ {prefix}batal
-└──────────────
-
-┌──────⌈ GRUP (ADMIN) ⌋
-|➤ {prefix}antilink
-|➤ {prefix}antispam
-|➤ {prefix}welcome
-|➤ {prefix}setwelcome
-|➤ {prefix}kick
+┌──────⌈ GROUP ADMIN ⌋
 |➤ {prefix}ban
 |➤ {prefix}unban
+|➤ {prefix}kick
+|➤ {prefix}mute
+|➤ {prefix}unmute
+|➤ {prefix}restrict
+|➤ {prefix}unrestrict
+|➤ {prefix}promote
+|➤ {prefix}demote
 |➤ {prefix}warn
-|➤ {prefix}warns
+|➤ {prefix}unwarn
+|➤ {prefix}warnings
 |➤ {prefix}resetwarn
-|➤ {prefix}del
+|➤ {prefix}purge
+|➤ {prefix}pin
+|➤ {prefix}unpin
+|➤ {prefix}lock
+|➤ {prefix}unlock
+|➤ {prefix}slowmode
+|➤ {prefix}adminlist
+|➤ {prefix}invitelink
+└──────────────
+
+┌──────⌈ SECURITY & ANTI-SPAM ⌋
+|➤ {prefix}antispam
+|➤ {prefix}antilink
+|➤ {prefix}antiflood
+|➤ {prefix}antiforward
+|➤ {prefix}antibot
+|➤ {prefix}antiraid
+|➤ {prefix}antimention
+|➤ {prefix}captcha
+|➤ {prefix}verify
+|➤ {prefix}lockdown
+|➤ {prefix}unlockdown
+|➤ {prefix}allowlink
+|➤ {prefix}blocklink
+|➤ {prefix}whitelist
+|➤ {prefix}blacklist
+|➤ {prefix}security
+└──────────────
+
+┌──────⌈ WELCOME & GROUP ⌋
+|➤ {prefix}welcome
+|➤ {prefix}setwelcome
+|➤ {prefix}goodbye
+|➤ {prefix}setgoodbye
+|➤ {prefix}rules
+|➤ {prefix}setrules
+|➤ {prefix}setdescription
+|➤ {prefix}settitle
+|➤ {prefix}groupinfo
+|➤ {prefix}id
+|➤ {prefix}members
+|➤ {prefix}admins
+|➤ {prefix}tagall
+|➤ {prefix}leave
+└──────────────
+
+┌──────⌈ GAMES ⌋
+|➤ {prefix}asahotak
+|➤ {prefix}caklontong
+|➤ {prefix}family100
+|➤ {prefix}math
+|➤ {prefix}suit
+|➤ {prefix}tictactoe
+|➤ {prefix}werewolf
+|➤ {prefix}tebakbendera
+|➤ {prefix}tebakemoji
+|➤ {prefix}tebakkata
+|➤ {prefix}tekateki
+|➤ {prefix}susunkata
+|➤ {prefix}susunkalimat
+|➤ {prefix}susunlirik
+|➤ {prefix}tebakbom
+|➤ {prefix}truth
+|➤ {prefix}dare
+|➤ {prefix}hint
+|➤ {prefix}nyerah
+|➤ {prefix}quiz
+|➤ {prefix}trivia
+|➤ {prefix}wordle
+|➤ {prefix}akinator
+|➤ {prefix}connect4
+|➤ {prefix}blackjack
+|➤ {prefix}slots
+|➤ {prefix}dice
+|➤ {prefix}coinflip
+|➤ {prefix}duel
+|➤ {prefix}battle
+└──────────────
+
+┌──────⌈ ECONOMY & LEVELING ⌋
+|➤ {prefix}balance
+|➤ {prefix}daily
+|➤ {prefix}weekly
+|➤ {prefix}monthly
+|➤ {prefix}work
+|➤ {prefix}crime
+|➤ {prefix}rob
+|➤ {prefix}gamble
+|➤ {prefix}deposit
+|➤ {prefix}withdraw
+|➤ {prefix}pay
+|➤ {prefix}transfer
+|➤ {prefix}shop
+|➤ {prefix}buy
+|➤ {prefix}sell
+|➤ {prefix}inventory
+|➤ {prefix}use
+|➤ {prefix}quest
+|➤ {prefix}achievements
+|➤ {prefix}streak
+|➤ {prefix}buylimit
+|➤ {prefix}redeem
+|➤ {prefix}level
+|➤ {prefix}rank
+|➤ {prefix}xp
+|➤ {prefix}leaderboard
+|➤ {prefix}topglobal
+|➤ {prefix}topgroup
+|➤ {prefix}levelrewards
+|➤ {prefix}levelconfig
+└──────────────
+
+┌──────⌈ EVENT & FUN ⌋
+|➤ {prefix}giveaway
+|➤ {prefix}giveawayend
+|➤ {prefix}giveawayreroll
+|➤ {prefix}giveawaylist
+|➤ {prefix}event
+|➤ {prefix}eventcreate
+|➤ {prefix}eventcancel
+|➤ {prefix}eventlist
+|➤ {prefix}countdown
+|➤ {prefix}remindme
+|➤ {prefix}schedule
+|➤ {prefix}8ball
+|➤ {prefix}apakah
+|➤ {prefix}cekkhodam
+|➤ {prefix}faktaunik
+|➤ {prefix}jadian
+|➤ {prefix}kapankah
+|➤ {prefix}katabijak
+|➤ {prefix}pantun
+|➤ {prefix}puisi
+|➤ {prefix}rate
+|➤ {prefix}ship
+|➤ {prefix}roast
+|➤ {prefix}joke
+|➤ {prefix}quote
+|➤ {prefix}compliment
+|➤ {prefix}randomnumber
+|➤ {prefix}randomanime
+|➤ {prefix}pick
+└──────────────
+
+┌──────⌈ MEDIA, SEARCH & DOWNLOADER ⌋
+|➤ {prefix}sticker
+|➤ {prefix}toimg
+|➤ {prefix}tosticker
+|➤ {prefix}take
+|➤ {prefix}circle
+|➤ {prefix}blur
+|➤ {prefix}greyscale
+|➤ {prefix}invert
+|➤ {prefix}meme
+|➤ {prefix}avatar
+|➤ {prefix}getfile
+|➤ {prefix}mediainfo
+|➤ {prefix}compress
+|➤ {prefix}google
+|➤ {prefix}youtube
+|➤ {prefix}wikipedia
+|➤ {prefix}translate
+|➤ {prefix}weather
+|➤ {prefix}time
+|➤ {prefix}country
+|➤ {prefix}define
+|➤ {prefix}lyrics
+|➤ {prefix}anime
+|➤ {prefix}manga
+|➤ {prefix}animeinfo
+|➤ {prefix}gameinfo
+|➤ {prefix}github
+|➤ {prefix}ipinfo
+|➤ {prefix}shortlink
+|➤ {prefix}qrcode
+|➤ {prefix}instagram
+|➤ {prefix}tiktok
+|➤ {prefix}facebook
+|➤ {prefix}twitter
+|➤ {prefix}spotify
+|➤ {prefix}pinterest
+|➤ {prefix}mediafire
+|➤ {prefix}terabox
+|➤ {prefix}play
+|➤ {prefix}song
+|➤ {prefix}video
+└──────────────
+
+┌──────⌈ UTILITIES, SOCIAL, AI & SUPPORT ⌋
+|➤ {prefix}calculator
+|➤ {prefix}timer
+|➤ {prefix}stopwatch
+|➤ {prefix}poll
+|➤ {prefix}choose
+|➤ {prefix}random
+|➤ {prefix}convert
+|➤ {prefix}base64encode
+|➤ {prefix}base64decode
+|➤ {prefix}hexencode
+|➤ {prefix}hexdecode
+|➤ {prefix}password
+|➤ {prefix}color
+|➤ {prefix}binary
+|➤ {prefix}json
+|➤ {prefix}profile
+|➤ {prefix}setprofile
+|➤ {prefix}bio
+|➤ {prefix}setbio
+|➤ {prefix}marry
+|➤ {prefix}divorce
+|➤ {prefix}friend
+|➤ {prefix}friends
+|➤ {prefix}rep
+|➤ {prefix}giverep
+|➤ {prefix}confess
+|➤ {prefix}anonymous
+|➤ {prefix}relationship
+|➤ {prefix}support
+|➤ {prefix}ticket
+|➤ {prefix}newticket
+|➤ {prefix}closeticket
+|➤ {prefix}mytickets
+|➤ {prefix}suggest
+|➤ {prefix}suggestions
+|➤ {prefix}ai
+|➤ {prefix}ask
+|➤ {prefix}chat
+|➤ {prefix}summarize
+|➤ {prefix}rewrite
+|➤ {prefix}describe
+|➤ {prefix}code
+|➤ {prefix}debug
+|➤ {prefix}explain
+|➤ {prefix}premium
+|➤ {prefix}premiuminfo
+|➤ {prefix}claim
+|➤ {prefix}activate
+|➤ {prefix}subscription
+|➤ {prefix}premiumfeatures
+|➤ {prefix}addpremium
+|➤ {prefix}removepremium
+|➤ {prefix}premiumlist
+└──────────────
+
+┌──────⌈ CUSTOM, LOGS & OWNER ⌋
+|➤ {prefix}addcommand
+|➤ {prefix}editcommand
+|➤ {prefix}deletecommand
+|➤ {prefix}listcommands
+|➤ {prefix}commandinfo
+|➤ {prefix}keywordtrigger
+|➤ {prefix}triggerlist
+|➤ {prefix}autoresponse
+|➤ {prefix}autoforward
+|➤ {prefix}autoreact
+|➤ {prefix}filter
+|➤ {prefix}filters
+|➤ {prefix}setfilter
+|➤ {prefix}delfilter
+|➤ {prefix}logsetup
+|➤ {prefix}logchannel
+|➤ {prefix}adminlogs
+|➤ {prefix}banlogs
+|➤ {prefix}joinlogs
+|➤ {prefix}leavelogs
+|➤ {prefix}reportlogs
+|➤ {prefix}botstats
+|➤ {prefix}errors
+|➤ {prefix}broadcast
+|➤ {prefix}broadcastgroup
+|➤ {prefix}reload
+|➤ {prefix}restart
+|➤ {prefix}shutdown
+|➤ {prefix}setcommands
+|➤ {prefix}sync
+|➤ {prefix}blacklistuser
+|➤ {prefix}unblacklistuser
+|➤ {prefix}addowner
+|➤ {prefix}removeowner
+|➤ {prefix}addbalance
+|➤ {prefix}removebalance
+|➤ {prefix}setbalance
+|➤ {prefix}resetbalance
+|➤ {prefix}addxp
+|➤ {prefix}removexp
+|➤ {prefix}setxp
+|➤ {prefix}addlevel
+|➤ {prefix}resetlevel
+|➤ {prefix}setname
+|➤ {prefix}setavatar
+|➤ {prefix}setstatus
+|➤ {prefix}maintenance
+|➤ {prefix}logs
+|➤ {prefix}backup
+|➤ {prefix}restore
 └──────────────`;
+
+const DISCORD_MENU_DEFAULT = `╭─❖ {namebot} ❖
+│ Platform : Discord
+│ Server   : ayasoft.my.id
+│ Halo {pushname}, {ucapan}!
+│ Status   : {status}
+│ Balance  : {balance}
+│ Level    : {level}
+│ Runtime  : {runtime}
+╰──────────────
+
+┌──────⌈ GENERAL ⌋
+|➤ {prefix}help
+|➤ {prefix}menu
+|➤ {prefix}ping
+|➤ {prefix}botinfo
+|➤ {prefix}invite
+|➤ {prefix}support
+|➤ {prefix}uptime
+|➤ {prefix}latency
+|➤ {prefix}stats
+|➤ {prefix}changelog
+|➤ {prefix}version
+|➤ {prefix}owner
+|➤ {prefix}report
+|➤ {prefix}feedback
+└──────────────
+
+┌──────⌈ MODERATION & SECURITY ⌋
+|➤ {prefix}ban
+|➤ {prefix}unban
+|➤ {prefix}kick
+|➤ {prefix}softban
+|➤ {prefix}tempban
+|➤ {prefix}timeout
+|➤ {prefix}untimeout
+|➤ {prefix}mute
+|➤ {prefix}unmute
+|➤ {prefix}warn
+|➤ {prefix}unwarn
+|➤ {prefix}warnings
+|➤ {prefix}clear
+|➤ {prefix}purge
+|➤ {prefix}slowmode
+|➤ {prefix}lock
+|➤ {prefix}unlock
+|➤ {prefix}hide
+|➤ {prefix}unhide
+|➤ {prefix}nick
+|➤ {prefix}role
+|➤ {prefix}addrole
+|➤ {prefix}removerole
+|➤ {prefix}modlogs
+|➤ {prefix}case
+|➤ {prefix}antiraid
+|➤ {prefix}antilink
+|➤ {prefix}antiinvite
+|➤ {prefix}antispam
+|➤ {prefix}anticaps
+|➤ {prefix}antimention
+|➤ {prefix}antiwebhook
+|➤ {prefix}antibot
+|➤ {prefix}verify
+|➤ {prefix}lockdown
+|➤ {prefix}joinprotection
+|➤ {prefix}accountage
+|➤ {prefix}raidstatus
+|➤ {prefix}whitelist
+|➤ {prefix}blacklist
+|➤ {prefix}allowlink
+|➤ {prefix}blocklink
+└──────────────
+
+┌──────⌈ WELCOME, SERVER & ROLES ⌋
+|➤ {prefix}welcome
+|➤ {prefix}goodbye
+|➤ {prefix}setwelcome
+|➤ {prefix}setgoodbye
+|➤ {prefix}welcomechannel
+|➤ {prefix}goodbyechannel
+|➤ {prefix}autorole
+|➤ {prefix}serverinfo
+|➤ {prefix}servericon
+|➤ {prefix}serverbanner
+|➤ {prefix}channelinfo
+|➤ {prefix}membercount
+|➤ {prefix}botlist
+|➤ {prefix}boosters
+|➤ {prefix}serverstats
+|➤ {prefix}createrole
+|➤ {prefix}deleterole
+|➤ {prefix}renamerole
+|➤ {prefix}colorrole
+|➤ {prefix}selfrole
+|➤ {prefix}selfroles
+|➤ {prefix}rolepanel
+|➤ {prefix}rolebutton
+|➤ {prefix}rolemenu
+|➤ {prefix}giverole
+|➤ {prefix}reactionrole
+|➤ {prefix}rolelist
+└──────────────
+
+┌──────⌈ TICKET & ANALYTICS ⌋
+|➤ {prefix}ticket
+|➤ {prefix}ticketpanel
+|➤ {prefix}ticketsetup
+|➤ {prefix}ticketclose
+|➤ {prefix}ticketreopen
+|➤ {prefix}ticketclaim
+|➤ {prefix}ticketadd
+|➤ {prefix}ticketremove
+|➤ {prefix}ticketrename
+|➤ {prefix}tickettranscript
+|➤ {prefix}ticketlogs
+|➤ {prefix}ticketblacklist
+|➤ {prefix}ticketrate
+|➤ {prefix}joins
+|➤ {prefix}leaves
+|➤ {prefix}activity
+|➤ {prefix}topchat
+|➤ {prefix}topvoice
+|➤ {prefix}topinvites
+|➤ {prefix}invites
+|➤ {prefix}inviter
+|➤ {prefix}inviterank
+|➤ {prefix}inviteleaderboard
+|➤ {prefix}invitebonus
+|➤ {prefix}invitesync
+|➤ {prefix}invitesettings
+|➤ {prefix}userinfo
+|➤ {prefix}roleinfo
+|➤ {prefix}auditlogs
+└──────────────
+
+┌──────⌈ GAMES & QUIZ ⌋
+|➤ {prefix}asahotak
+|➤ {prefix}caklontong
+|➤ {prefix}family100
+|➤ {prefix}math
+|➤ {prefix}suit
+|➤ {prefix}tictactoe
+|➤ {prefix}werewolf
+|➤ {prefix}tebakbendera
+|➤ {prefix}tebakemoji
+|➤ {prefix}tebakkata
+|➤ {prefix}tekateki
+|➤ {prefix}susunkata
+|➤ {prefix}susunkalimat
+|➤ {prefix}susunlirik
+|➤ {prefix}tebakbom
+|➤ {prefix}truth
+|➤ {prefix}dare
+|➤ {prefix}hint
+|➤ {prefix}nyerah
+|➤ {prefix}quiz
+|➤ {prefix}trivia
+|➤ {prefix}wordle
+|➤ {prefix}akinator
+|➤ {prefix}rps
+|➤ {prefix}connect4
+|➤ {prefix}2048
+|➤ {prefix}blackjack
+|➤ {prefix}slots
+|➤ {prefix}dice
+|➤ {prefix}coinflip
+|➤ {prefix}duel
+|➤ {prefix}battle
+└──────────────
+
+┌──────⌈ ECONOMY & LEVELING ⌋
+|➤ {prefix}balance
+|➤ {prefix}daily
+|➤ {prefix}weekly
+|➤ {prefix}monthly
+|➤ {prefix}work
+|➤ {prefix}crime
+|➤ {prefix}rob
+|➤ {prefix}gamble
+|➤ {prefix}deposit
+|➤ {prefix}withdraw
+|➤ {prefix}pay
+|➤ {prefix}transfer
+|➤ {prefix}shop
+|➤ {prefix}buy
+|➤ {prefix}sell
+|➤ {prefix}inventory
+|➤ {prefix}use
+|➤ {prefix}quest
+|➤ {prefix}quests
+|➤ {prefix}achievements
+|➤ {prefix}streak
+|➤ {prefix}buylimit
+|➤ {prefix}redeem
+|➤ {prefix}level
+|➤ {prefix}rank
+|➤ {prefix}xp
+|➤ {prefix}leaderboard
+|➤ {prefix}topglobal
+|➤ {prefix}topserver
+|➤ {prefix}levelrewards
+|➤ {prefix}setlevelreward
+|➤ {prefix}levelconfig
+|➤ {prefix}xpconfig
+└──────────────
+
+┌──────⌈ SOCIAL, AI, EMBED & MUSIC ⌋
+|➤ {prefix}profile
+|➤ {prefix}setprofile
+|➤ {prefix}bio
+|➤ {prefix}setbio
+|➤ {prefix}marry
+|➤ {prefix}divorce
+|➤ {prefix}friend
+|➤ {prefix}friends
+|➤ {prefix}rep
+|➤ {prefix}giverep
+|➤ {prefix}confess
+|➤ {prefix}anonymous
+|➤ {prefix}relationship
+|➤ {prefix}ai
+|➤ {prefix}ask
+|➤ {prefix}chat
+|➤ {prefix}summarize
+|➤ {prefix}rewrite
+|➤ {prefix}describe
+|➤ {prefix}code
+|➤ {prefix}debug
+|➤ {prefix}explain
+|➤ {prefix}embedcreate
+|➤ {prefix}embededit
+|➤ {prefix}embedpreview
+|➤ {prefix}embedcolor
+|➤ {prefix}announce
+|➤ {prefix}say
+|➤ {prefix}button
+|➤ {prefix}buttonrole
+|➤ {prefix}selectmenu
+|➤ {prefix}autopublish
+|➤ {prefix}join
+|➤ {prefix}leave
+|➤ {prefix}play
+|➤ {prefix}pause
+|➤ {prefix}resume
+|➤ {prefix}skip
+|➤ {prefix}stop
+|➤ {prefix}queue
+|➤ {prefix}nowplaying
+|➤ {prefix}volume
+|➤ {prefix}loop
+|➤ {prefix}shuffle
+|➤ {prefix}clearqueue
+|➤ {prefix}seek
+|➤ {prefix}lyrics
+|➤ {prefix}247
+└──────────────
+
+┌──────⌈ GIVEAWAY, FUN, IMAGE, SEARCH & UTILS ⌋
+|➤ {prefix}giveaway
+|➤ {prefix}giveawaystart
+|➤ {prefix}giveawayend
+|➤ {prefix}giveawayreroll
+|➤ {prefix}giveawaylist
+|➤ {prefix}eventcreate
+|➤ {prefix}eventedit
+|➤ {prefix}eventcancel
+|➤ {prefix}eventlist
+|➤ {prefix}countdown
+|➤ {prefix}remindme
+|➤ {prefix}schedule
+|➤ {prefix}8ball
+|➤ {prefix}apakah
+|➤ {prefix}cekkhodam
+|➤ {prefix}faktaunik
+|➤ {prefix}jadian
+|➤ {prefix}kapankah
+|➤ {prefix}katabijak
+|➤ {prefix}pantun
+|➤ {prefix}puisi
+|➤ {prefix}rate
+|➤ {prefix}ship
+|➤ {prefix}roast
+|➤ {prefix}joke
+|➤ {prefix}meme
+|➤ {prefix}quote
+|➤ {prefix}compliment
+|➤ {prefix}randomnumber
+|➤ {prefix}randomanime
+|➤ {prefix}pick
+|➤ {prefix}avatar
+|➤ {prefix}userbanner
+|➤ {prefix}triggered
+|➤ {prefix}blur
+|➤ {prefix}greyscale
+|➤ {prefix}invert
+|➤ {prefix}resize
+|➤ {prefix}crop
+|➤ {prefix}achievement
+|➤ {prefix}wanted
+|➤ {prefix}google
+|➤ {prefix}youtube
+|➤ {prefix}wikipedia
+|➤ {prefix}translate
+|➤ {prefix}weather
+|➤ {prefix}time
+|➤ {prefix}country
+|➤ {prefix}define
+|➤ {prefix}urban
+|➤ {prefix}anime
+|➤ {prefix}manga
+|➤ {prefix}animeinfo
+|➤ {prefix}gameinfo
+|➤ {prefix}steam
+|➤ {prefix}github
+|➤ {prefix}ipinfo
+|➤ {prefix}shortlink
+|➤ {prefix}qrcode
+|➤ {prefix}calculator
+|➤ {prefix}timer
+|➤ {prefix}stopwatch
+|➤ {prefix}poll
+|➤ {prefix}quickpoll
+|➤ {prefix}suggest
+|➤ {prefix}afk
+|➤ {prefix}choose
+|➤ {prefix}random
+|➤ {prefix}convert
+|➤ {prefix}base64encode
+|➤ {prefix}base64decode
+|➤ {prefix}hexencode
+|➤ {prefix}hexdecode
+|➤ {prefix}password
+|➤ {prefix}embed
+|➤ {prefix}color
+|➤ {prefix}binary
+|➤ {prefix}permissions
+└──────────────
+
+┌──────⌈ PREMIUM, CUSTOM, LOGS & OWNER ⌋
+|➤ {prefix}premium
+|➤ {prefix}premiuminfo
+|➤ {prefix}claim
+|➤ {prefix}activate
+|➤ {prefix}subscription
+|➤ {prefix}premiumfeatures
+|➤ {prefix}addpremium
+|➤ {prefix}removepremium
+|➤ {prefix}premiumlist
+|➤ {prefix}customcommand
+|➤ {prefix}addcommand
+|➤ {prefix}editcommand
+|➤ {prefix}deletecommand
+|➤ {prefix}listcommands
+|➤ {prefix}commandinfo
+|➤ {prefix}autoresponse
+|➤ {prefix}keywordtrigger
+|➤ {prefix}triggerlist
+|➤ {prefix}logsetup
+|➤ {prefix}logchannel
+|➤ {prefix}joinlogs
+|➤ {prefix}leavelogs
+|➤ {prefix}rolelogs
+|➤ {prefix}voicelogs
+|➤ {prefix}automod
+|➤ {prefix}autoannounce
+|➤ {prefix}autoreact
+|➤ {prefix}cleanup
+|➤ {prefix}reload
+|➤ {prefix}restart
+|➤ {prefix}shutdown
+|➤ {prefix}synccommands
+|➤ {prefix}blacklistuser
+|➤ {prefix}unblacklistuser
+|➤ {prefix}addowner
+|➤ {prefix}removeowner
+|➤ {prefix}addbalance
+|➤ {prefix}removebalance
+|➤ {prefix}setbalance
+|➤ {prefix}resetbalance
+|➤ {prefix}addxp
+|➤ {prefix}removexp
+|➤ {prefix}setxp
+|➤ {prefix}addlevel
+|➤ {prefix}removelevel
+|➤ {prefix}resetlevel
+|➤ {prefix}setstatus
+|➤ {prefix}setactivity
+|➤ {prefix}setavatar
+|➤ {prefix}setbanner
+|➤ {prefix}broadcast
+|➤ {prefix}maintenance
+|➤ {prefix}logs
+|➤ {prefix}backup
+|➤ {prefix}restore
+└──────────────`;
+
+function defaultPlatformMenu(platform) {
+  return platform === "telegram" ? TELEGRAM_MENU_DEFAULT : DISCORD_MENU_DEFAULT;
+}
 
 function getMenu(uid, platform) {
   if (BOT_MENU_PLATFORMS.includes(platform)) {
     const pm = (loadBot(uid).platformMenus || {})[platform];
-    return { text: pm && typeof pm.text === "string" ? pm.text.slice(0, 4000) : PLATFORM_MENU_DEFAULT, type: null };
+    return { text: pm && typeof pm.text === "string" ? pm.text.slice(0, 12000) : defaultPlatformMenu(platform), type: null };
   }
   const m = loadBot(uid).menu || {};
   return {
@@ -263,9 +946,14 @@ function getMenu(uid, platform) {
 function setMenu(uid, patch, platform) {
   const bot = loadBot(uid);
   if (BOT_MENU_PLATFORMS.includes(platform)) {
+    if (patch && patch.reset) {
+      if (bot.platformMenus) delete bot.platformMenus[platform];
+      saveBot(uid, bot);
+      return { text: defaultPlatformMenu(platform), type: null };
+    }
     const cur = getMenu(uid, platform);
     bot.platformMenus = { ...(bot.platformMenus || {}), [platform]: {
-      text: typeof patch.text === "string" ? patch.text.slice(0, 4000) : cur.text,
+      text: typeof patch.text === "string" ? patch.text.slice(0, 12000) : cur.text,
     } };
     saveBot(uid, bot);
     return { text: bot.platformMenus[platform].text, type: null };

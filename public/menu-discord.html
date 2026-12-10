@@ -756,14 +756,14 @@ document.addEventListener("click", function (e) {
     <div class="nav-section">Bot Telegram</div>
     <a class="nav-link" href="config-telegram"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>Config</a>
     <a class="nav-link" href="menu-telegram"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Menu Telegram</a>
-    <a class="nav-link soon" href="#" aria-disabled="true" tabindex="-1"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Command Telegram</a>
+    <a class="nav-link" href="command-telegram"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Command Telegram</a>
     <a class="nav-link soon" href="#" aria-disabled="true" tabindex="-1"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Script Telegram</a>
     <a class="nav-link" href="galeri"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Galeri Script</a>
 
     <div class="nav-section">Bot Discord</div>
     <a class="nav-link" href="config-discord"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>Config</a>
     <a class="nav-link active" aria-current="page" href="menu-discord"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Menu Discord</a>
-    <a class="nav-link soon" href="#" aria-disabled="true" tabindex="-1"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Command Discord</a>
+    <a class="nav-link" href="command-discord"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Command Discord</a>
     <a class="nav-link soon" href="#" aria-disabled="true" tabindex="-1"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Script Discord</a>
     <a class="nav-link" href="galeri"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Galeri Script</a>
 
@@ -815,15 +815,12 @@ document.addEventListener("click", function (e) {
     </div>
   </div>
 
-  <!-- Command Telegram & Discord -->
+  <!-- Catatan Command -->
   <div class="card cfg-card" style="animation-delay:.1s">
     <div class="section-head sec-row" style="--c:#22c55e">
       <div class="sec-ico"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div>
-      <div><h3>Command</h3>
-      <p>Nyalakan atau matikan command Telegram &amp; Discord, dan atur cooldown. Command yang dimatikan otomatis hilang dari menu.</p></div>
-    </div>
-    <div class="section-body">
-      <div id="cmdList" class="cmd-list"><div class="cmd-empty">Memuat command…</div></div>
+      <div><h3>Command Discord</h3>
+      <p>Pengaturan aktif/nonaktif, cooldown, limit, level, dan alias command Discord sekarang ada di halaman <a href="command-discord" style="color:var(--link);font-weight:600;text-decoration:none">Command Discord</a>.</p></div>
     </div>
   </div>
 
@@ -882,6 +879,7 @@ const VARS = [
   ["status","Status user (Owner/Premium/Free)","Premium"], ["limit","Sisa limit user","100"],
   ["balance","Saldo balance user","5.000"], ["level","Level user","12"], ["tier","Tier user","Gold"],
   ["xp","XP user","1.250"], ["maxXp","XP maksimal di level user","2.000"], ["runtime","Uptime bot","3 hari 4 jam"],
+  ["server","Server panel","ayasoft.my.id"],
   ["countdown(01/01/2099)","Hitung mundur ke tanggal tertentu","40 hari 3 jam"]
 ];
 const KNOWN = new Set(VARS.map(v => v[0]));
@@ -917,7 +915,7 @@ function insertAt(el, text) {
 const GROUPS = [
   ["Pengguna", "#22c55e", ["pushname","sender","status","limit","balance","level","tier","xp","maxXp"]],
   ["Waktu", "#06b6d4", ["ucapan","tanggal","hari","time","wib","wita","wit","countdown(01/01/2099)"]],
-  ["Bot", "#f59e0b", ["prefix","namebot","runtime"]]
+  ["Bot", "#f59e0b", ["prefix","namebot","runtime","server"]]
 ];
 const VGROUP = {}; GROUPS.forEach(g => g[2].forEach(n => VGROUP[n] = g[1]));
 $("varList").innerHTML = GROUPS.map(([title, color, names]) => `<div class="vgroup" style="--c:${color}"><h4>${title}</h4><div class="vgrid">` +
@@ -1066,9 +1064,8 @@ $("saveMenu").addEventListener("click", async () => {
 $("resetMenu").addEventListener("click", async () => {
   if (!confirm("Reset menu ke template default? Perubahan yang belum disimpan akan hilang.")) return;
   try {
-    const def = PLATFORM_DEFAULTS[PLATFORM] || DEFAULT_MENU;
-    await apiMenu("PUT", { text: def });
-    ta.value = def; savedMenu = def; paint();
+    const d = await apiMenu("PUT", { reset: true });
+    ta.value = d.text || ""; savedMenu = ta.value; paint();
     toast("Menu direset ke default");
   } catch (err) { toast(err.message, "err"); }
 });
@@ -1233,66 +1230,7 @@ renderChips();
 paint();
 syncType();
 
-/* ---------- Command Telegram & Discord ---------- */
-const TG_DC_CMDS = ["menu","ping","id","profile","calc","pilih","dice","balance","daily","transfer","leaderboard","slot","coinflip","antilink","antispam","welcome","setwelcome","kick","ban","unban","warn","warns","resetwarn","del","katalog","order","pesanan","batal"];
-let cmdList = [];
-function findCmd(n) {
-  const k = n.toLowerCase();
-  return cmdList.find(c => c.name.toLowerCase() === k || (c.aliases || []).some(a => String(a).toLowerCase() === k));
-}
-function renderCmds() {
-  const rows = [];
-  const seen = new Set();
-  for (const n of TG_DC_CMDS) {
-    const c = findCmd(n);
-    if (!c || seen.has(c.name)) continue;
-    seen.add(c.name);
-    rows.push(`<div class="cmd-row">
-      <div class="cmd-info"><div class="cmd-name">${esc(c.name)}</div><div class="cmd-desc">${esc(c.desc || "")}</div></div>
-      <label class="cmd-cd" title="Cooldown (detik)">CD<input type="number" min="0" value="${Number(c.cd) || 0}" data-cd="${esc(c.name)}" aria-label="Cooldown ${esc(c.name)}"> s</label>
-      <div class="sw" title="Aktif / nonaktif"><input type="checkbox" data-act="${esc(c.name)}" ${c.active ? "checked" : ""} aria-label="Aktifkan ${esc(c.name)}"><span></span></div>
-    </div>`);
-  }
-  $("cmdList").innerHTML = rows.length ? rows.join("") : `<div class="cmd-empty">Belum ada command untuk platform ini.</div>`;
-}
-async function saveCmd(name, fields) {
-  const r = await fetch("/api/bot/commands/" + encodeURIComponent(name) + "?platform=" + PLATFORM, {
-    method: "PUT", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(fields),
-  });
-  if (r.status === 401) { location.href = "login"; throw new Error("Silakan login."); }
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(d.error || "Gagal menyimpan command.");
-  const i = cmdList.findIndex(c => c.name === name);
-  if (i >= 0 && d.command) cmdList[i] = d.command;
-  return d.command;
-}
-async function loadCmds() {
-  const r = await fetch("/api/bot/commands?platform=" + PLATFORM, { credentials: "same-origin" });
-  if (r.status === 401) { location.href = "login"; return; }
-  const d = await r.json();
-  cmdList = d.commands || [];
-  renderCmds();
-}
-$("cmdList").addEventListener("change", async e => {
-  const t = e.target;
-  try {
-    if (t.dataset.act !== undefined) {
-      await saveCmd(t.dataset.act, { active: t.checked });
-      toast(`${t.dataset.act} ${t.checked ? "diaktifkan" : "dimatikan"}`);
-    } else if (t.dataset.cd !== undefined) {
-      const v = Math.max(0, parseInt(t.value, 10) || 0);
-      t.value = v;
-      await saveCmd(t.dataset.cd, { cd: v });
-      toast(`Cooldown ${t.dataset.cd} = ${v} detik`);
-    }
-  } catch (err) {
-    toast(err.message, "err");
-    renderCmds();
-  }
-});
-
 loadMenu().catch(() => toast("Menu belum bisa dimuat dari server.", "err"));
-loadCmds().catch(() => toast("Command belum bisa dimuat dari server.", "err"));
 </script>
 <script src="profile.js"></script>
 <script src="notif.js" defer></script>

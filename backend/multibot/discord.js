@@ -16,12 +16,17 @@ const FATAL = {
 // Izin yang dianggap admin: ADMINISTRATOR, MANAGE_GUILD, BAN_MEMBERS, KICK_MEMBERS.
 const ADMIN_BITS = 0x8n | 0x20n | 0x4n | 0x2n;
 
+const DISCORD_EPOCH = 1420070400000n;
+const snowflakeTime = (id) => { try { return Number((BigInt(id) >> 22n) + DISCORD_EPOCH); } catch { return 0; } };
+
 class DiscordClient {
-  constructor(token, { memberIntent, onMessage, onJoin, onState, log }) {
+  constructor(token, { memberIntent, onMessage, onJoin, onLeave, onInteraction, onState, log }) {
     this.token = token;
     this.memberIntent = !!memberIntent;
     this.onMessage = onMessage;
     this.onJoin = onJoin;
+    this.onLeave = onLeave;
+    this.onInteraction = onInteraction;
     this.onState = onState || (() => {});
     this.log = log || (() => {});
     this.running = false;
@@ -166,27 +171,53 @@ class DiscordClient {
       await this.handleMessage(d).catch((e) => this.log(`Discord: ${e.message}`, "err"));
     } else if (t === "GUILD_MEMBER_ADD") {
       await this.handleJoin(d).catch((e) => this.log(`Discord welcome: ${e.message}`, "warn"));
+    } else if (t === "GUILD_MEMBER_REMOVE") {
+      await this.handleLeave(d).catch(() => {});
+    } else if (t === "INTERACTION_CREATE") {
+      await this.onInteraction?.({ platform: "discord", client: this, interaction: d }).catch((e) => this.log(`Discord interaction: ${e.message}`, "warn"));
     }
   }
 
   async handleMessage(d) {
-    if (!d.author || d.author.bot || !d.content) return;
+    const isWebhook = !!d.webhook_id;
+    if (!d.author || (d.author.bot && !isWebhook && d.author.id === this.me?.id)) return;
+    if (d.author.id === this.me?.id) return;
+    const content = d.content || "";
+    const attachments = Array.isArray(d.attachments) ? d.attachments : [];
+    if (!content && !attachments.length) return;
     const isGroup = !!d.guild_id;
     const ref = d.referenced_message;
+    const firstAtt = attachments[0] || null;
     const msg = {
       platform: "discord",
       client: this,
       chatId: isGroup ? d.guild_id : d.channel_id,
       channelId: d.channel_id,
+      guildId: d.guild_id || null,
       chatName: "",
       isGroup,
       messageId: d.id,
       senderId: d.author.id,
+      senderUsername: d.author.username || "",
       senderName: d.member?.nick || d.author.global_name || d.author.username,
-      isBot: false,
-      text: d.content,
+      authorAvatar: d.author.avatar || "",
+      authorCreatedAt: snowflakeTime(d.author.id),
+      isBot: !!d.author.bot,
+      isWebhook,
+      text: content,
+      attachments,
+      media: firstAtt ? { type: String(firstAtt.content_type || "").startsWith("image/") ? "photo" : "document", url: firstAtt.url, fileName: firstAtt.filename, mime: firstAtt.content_type, fileSize: firstAtt.size || 0 } : null,
+      embeds: d.embeds || [],
       memberRoles: d.member?.roles || [],
-      replyTo: ref && ref.author ? { userId: ref.author.id, name: ref.author.global_name || ref.author.username, messageId: ref.id, isBot: !!ref.author.bot } : null,
+      replyTo: ref && ref.author ? {
+        userId: ref.author.id,
+        name: ref.author.global_name || ref.author.username,
+        messageId: ref.id,
+        isBot: !!ref.author.bot,
+        text: ref.content || "",
+        attachments: ref.attachments || [],
+        media: ref.attachments?.[0] ? { type: String(ref.attachments[0].content_type || "").startsWith("image/") ? "photo" : "document", url: ref.attachments[0].url, fileName: ref.attachments[0].filename, mime: ref.attachments[0].content_type, fileSize: ref.attachments[0].size || 0 } : null,
+      } : null,
       mentions: (d.mentions || []).filter((u) => u.id !== this.me?.id).map((u) => ({ userId: u.id, name: u.global_name || u.username })),
     };
     msg.reply = (text) => this.send(d.channel_id, text, { replyTo: d.id });
@@ -196,13 +227,23 @@ class DiscordClient {
   }
 
   async handleJoin(d) {
-    if (!d.user || d.user.bot) return;
+    if (!d.user || (this.me && d.user.id === this.me.id)) return;
     const g = await this.guildInfo(d.guild_id);
-    if (!g.systemChannel) return;
     await this.onJoin?.({
       platform: "discord", chatId: d.guild_id, chatName: g.name, userId: d.user.id,
+      isBot: !!d.user.bot, createdAt: snowflakeTime(d.user.id),
       name: d.nick || d.user.global_name || d.user.username, client: this,
-      say: (text) => this.send(g.systemChannel, text),
+      say: (text) => g.systemChannel ? this.send(g.systemChannel, text) : Promise.resolve(),
+    });
+  }
+
+  async handleLeave(d) {
+    if (!d.user || (this.me && d.user.id === this.me.id)) return;
+    const g = await this.guildInfo(d.guild_id).catch(() => ({ name: "server", systemChannel: null }));
+    await this.onLeave?.({
+      platform: "discord", chatId: d.guild_id, chatName: g.name, userId: d.user.id,
+      name: d.user.global_name || d.user.username, client: this,
+      say: (text) => g.systemChannel ? this.send(g.systemChannel, text) : Promise.resolve(),
     });
   }
 
@@ -229,14 +270,84 @@ class DiscordClient {
   async send(channelId, text, opts = {}) {
     return this.rest("POST", `/channels/${channelId}/messages`, {
       content: text,
-      allowed_mentions: { parse: [] },
+      allowed_mentions: opts.allowMentions ? { parse: ["users", "roles", "everyone"] } : { parse: [] },
+      ...(opts.embeds ? { embeds: opts.embeds } : {}),
+      ...(opts.components ? { components: opts.components } : {}),
       ...(opts.replyTo ? { message_reference: { message_id: opts.replyTo, fail_if_not_exists: false } } : {}),
     });
   }
+  async sendEmbed(channelId, embed, opts = {}) {
+    return this.send(channelId, opts.content || "", { ...opts, embeds: [embed] });
+  }
+  async sendFile(channelId, buffer, filename, content = "") {
+    const form = new FormData();
+    form.append("payload_json", JSON.stringify({ content: content || undefined, allowed_mentions: { parse: [] } }));
+    form.append("files[0]", new Blob([buffer]), filename);
+    const res = await fetch(`${API}/channels/${channelId}/messages`, {
+      method: "POST",
+      headers: { Authorization: `Bot ${this.token}`, "User-Agent": UA },
+      body: form,
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
+    return data;
+  }
+  async editMessage(channelId, messageId, payload) { return this.rest("PATCH", `/channels/${channelId}/messages/${messageId}`, payload); }
+  async addReaction(channelId, messageId, emoji) { return this.rest("PUT", `/channels/${channelId}/messages/${messageId}/reactions/${encodeURIComponent(emoji)}/@me`); }
+  async removeReaction(channelId, messageId, emoji) { return this.rest("DELETE", `/channels/${channelId}/messages/${messageId}/reactions/${encodeURIComponent(emoji)}/@me`); }
   async deleteMessage(channelId, messageId) { return this.rest("DELETE", `/channels/${channelId}/messages/${messageId}`); }
+  async bulkDelete(channelId, count) {
+    const n = Math.max(1, Math.min(100, count));
+    const msgs = await this.rest("GET", `/channels/${channelId}/messages?limit=${n}`);
+    if (!Array.isArray(msgs) || !msgs.length) return 0;
+    const cutoff = Date.now() - 14 * 86400 * 1000;
+    const fresh = msgs.filter((m) => snowflakeTime(m.id) > cutoff).map((m) => m.id);
+    if (fresh.length >= 2) {
+      await this.rest("POST", `/channels/${channelId}/messages/bulk-delete`, { messages: fresh });
+    } else if (fresh.length === 1) {
+      await this.deleteMessage(channelId, fresh[0]);
+    }
+    return msgs.length;
+  }
+  async getChannelMessages(channelId, limit = 50) { return this.rest("GET", `/channels/${channelId}/messages?limit=${Math.min(100, limit)}`); }
+  async crosspost(channelId, messageId) { return this.rest("POST", `/channels/${channelId}/messages/${messageId}/crosspost`); }
   async kick(guildId, userId) { return this.rest("DELETE", `/guilds/${guildId}/members/${userId}`); }
   async ban(guildId, userId) { return this.rest("PUT", `/guilds/${guildId}/bans/${userId}`, { delete_message_seconds: 0 }); }
+  async softban(guildId, userId) {
+    await this.rest("PUT", `/guilds/${guildId}/bans/${userId}`, { delete_message_seconds: 604800 });
+    return this.rest("DELETE", `/guilds/${guildId}/bans/${userId}`);
+  }
   async unban(guildId, userId) { return this.rest("DELETE", `/guilds/${guildId}/bans/${userId}`); }
+  async timeout(guildId, userId, seconds) {
+    const until = seconds > 0 ? new Date(Date.now() + seconds * 1000).toISOString() : null;
+    return this.rest("PATCH", `/guilds/${guildId}/members/${userId}`, { communication_disabled_until: until });
+  }
+  async setNick(guildId, userId, nick) { return this.rest("PATCH", `/guilds/${guildId}/members/${userId}`, { nick: nick || null }); }
+  async addRole(guildId, userId, roleId) { return this.rest("PUT", `/guilds/${guildId}/members/${userId}/roles/${roleId}`); }
+  async removeRole(guildId, userId, roleId) { return this.rest("DELETE", `/guilds/${guildId}/members/${userId}/roles/${roleId}`); }
+  async getGuild(guildId) { return this.rest("GET", `/guilds/${guildId}?with_counts=true`); }
+  async getChannels(guildId) { return this.rest("GET", `/guilds/${guildId}/channels`); }
+  async getRoles(guildId) { return this.rest("GET", `/guilds/${guildId}/roles`); }
+  async getBans(guildId) { return this.rest("GET", `/guilds/${guildId}/bans`); }
+  async getInvites(guildId) { return this.rest("GET", `/guilds/${guildId}/invites`); }
+  async getAuditLogs(guildId, limit = 10) { return this.rest("GET", `/guilds/${guildId}/audit-logs?limit=${limit}`); }
+  async getUser(userId) { return this.rest("GET", `/users/${userId}`); }
+  async getMember(guildId, userId) { return this.rest("GET", `/guilds/${guildId}/members/${userId}`); }
+  async createRole(guildId, { name, color }) { return this.rest("POST", `/guilds/${guildId}/roles`, { name, ...(color !== undefined ? { color } : {}) }); }
+  async editRole(guildId, roleId, patch) { return this.rest("PATCH", `/guilds/${guildId}/roles/${roleId}`, patch); }
+  async deleteRole(guildId, roleId) { return this.rest("DELETE", `/guilds/${guildId}/roles/${roleId}`); }
+  async setChannelSlowmode(channelId, seconds) { return this.rest("PATCH", `/channels/${channelId}`, { rate_limit_per_user: Math.max(0, Math.min(21600, seconds)) }); }
+  async setChannelOverwrite(channelId, targetId, allowBits, denyBits, type = 0) {
+    return this.rest("PUT", `/channels/${channelId}/permissions/${targetId}`, { allow: String(allowBits), deny: String(denyBits), type });
+  }
+  async createChannel(guildId, payload) { return this.rest("POST", `/guilds/${guildId}/channels`, payload); }
+  async editChannel(channelId, payload) { return this.rest("PATCH", `/channels/${channelId}`, payload); }
+  async deleteChannel(channelId) { return this.rest("DELETE", `/channels/${channelId}`); }
+  async answerInteraction(id, token, data) { return this.rest("POST", `/interactions/${id}/${token}/callback`, { type: 4, data }); }
+  async leaveGuild(guildId) { return this.rest("DELETE", `/users/@me/guilds/${guildId}`); }
+  setPresence(status = "online", text = "AyaSoft Bot") {
+    this.sendWs({ op: 3, d: { since: null, activities: text ? [{ name: text, type: 0 }] : [], status, afk: false } });
+  }
   async dm(userId, text) {
     let ch = this.dmCache.get(userId);
     if (!ch) { ch = (await this.rest("POST", "/users/@me/channels", { recipient_id: userId })).id; this.dmCache.set(userId, ch); }

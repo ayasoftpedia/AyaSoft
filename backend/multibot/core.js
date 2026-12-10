@@ -4,6 +4,7 @@
 const U = require("../userdata");
 const E = require("../economy");
 const S = require("./store");
+const extraplatform = require("./extraplatform");
 
 const PREFIX_KEY = { telegram: "tg", discord: "dc" };
 const keyOf = (msg) => `${PREFIX_KEY[msg.platform]}:${msg.senderId}`;
@@ -57,13 +58,14 @@ async function sendLong(msg, text) {
 }
 
 // Prefix mengikuti pengaturan Config bot (prefixMode: multi | single | none).
-function parseCommand(text, settings) {
+// Di Telegram/Discord, awalan "/" juga selalu dikenali agar slash-style command tetap berjalan lancar.
+function parseCommand(text, settings, platform) {
   const t = String(text || "").trim();
   if (!t) return null;
   const chars = settings.prefixChars || "!#$./?";
   let body;
   if (settings.prefixMode === "none") body = t;
-  else if (chars.includes(t[0])) body = t.slice(1).trim();
+  else if (chars.includes(t[0]) || ((platform === "telegram" || platform === "discord") && t[0] === "/")) body = t.slice(1).trim();
   else return null;
   if (!body) return null;
   const parts = body.split(/\s+/);
@@ -139,7 +141,7 @@ const def = (names, cat, scope, desc, run) => {
 
 // --- Umum ---
 // Menu Telegram/Discord: pakai template dari editor (plain text), variable diganti, command nonaktif disembunyikan.
-const MENU_CMD_LINE = /^\|➤ \{prefix\}(\S+)\s*$/;
+const MENU_CMD_LINE = /^(?:\|➤|-)\s*\{prefix\}(\S+)\s*$/;
 function renderPlatformMenu(c) {
   const tpl = U.getMenu(c.uid, c.msg.platform).text;
   const state = {};
@@ -152,7 +154,7 @@ function renderPlatformMenu(c) {
   const v = E.view(c.uid, c.key, c.settings);
   const time = new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false, ...TZ }).format(now);
   const vars = {
-    namebot: c.settings.botName || "Aya Bot", pushname: c.msg.senderName, prefix: c.prefix, ucapan,
+    namebot: c.settings.botName || "Aya Bot", pushname: c.msg.senderName, prefix: c.prefix, ucapan, server: "ayasoft.my.id",
     status: c.owner ? "Owner" : v.premium ? "Premium" : "Free",
     limit: c.owner ? "Unlimited" : v.limit, balance: rp(v.balance), level: v.level,
     hari: new Intl.DateTimeFormat("id-ID", { weekday: "long", ...TZ }).format(now),
@@ -243,13 +245,13 @@ def("profile", "Umum", "all", "Profil, level, dan balance", async (c) => {
   const v = E.view(c.uid, c.key, c.settings);
   return c.say(`*Profil ${c.msg.senderName}*\nStatus: ${c.owner ? "Owner" : v.premium ? "Premium" : "Free"}\nLevel: ${v.level} (${v.tier})\nXP: ${num(v.xp)}/${num(v.maxXp)}\nBalance: ${rp(v.balance)}`);
 });
-def("calc", "Umum", "all", "Kalkulator, contoh: calc 2*(3+4)", async (c) => {
-  if (!c.rest) return c.say(`Contoh: ${c.prefix}calc 12*(3+4)`);
+def(["calc", "calculator"], "Umum", "all", "Kalkulator, contoh: calc 2*(3+4)", async (c) => {
+  if (!c.rest) return c.say(`Contoh: ${c.prefix}${c.name} 12*(3+4)`);
   try { return c.say(`${c.rest} = ${+calc(c.rest).toFixed(10)}`); } catch (_) { return c.say("Ekspresi tidak valid. Pakai angka dan + - * / % ^ ( )."); }
 });
-def("pilih", "Umum", "all", "Pilih acak, contoh: pilih nasi|mie|roti", async (c) => {
+def(["pilih", "choose"], "Umum", "all", "Pilih acak, contoh: pilih nasi|mie|roti", async (c) => {
   const opts = c.rest.split(/[|,]/).map((x) => x.trim()).filter(Boolean);
-  if (opts.length < 2) return c.say(`Contoh: ${c.prefix}pilih nasi|mie|roti`);
+  if (opts.length < 2) return c.say(`Contoh: ${c.prefix}${c.name} nasi|mie|roti`);
   return c.say(`Aku pilih: *${opts[rand(0, opts.length - 1)]}*`);
 });
 def("dice", "Umum", "all", "Lempar dadu", async (c) => c.say(`🎲 Hasil dadu: *${rand(1, 6)}*`));
@@ -321,7 +323,7 @@ function parseBet(c, arg) {
   if (bet > bal) { c.say(`Balance tidak cukup. Balance kamu ${rp(bal)}.`); return null; }
   return bet;
 }
-def("slot", "Game", "all", "Mesin slot, contoh: slot 100", async (c) => {
+def(["slot", "slots"], "Game", "all", "Mesin slot, contoh: slot 100", async (c) => {
   if (!gameGate(c)) return;
   const bet = parseBet(c, c.args[0]); if (bet === null) return;
   const sym = ["🍒", "🍋", "🔔", "⭐", "💎", "7️⃣"];
@@ -397,7 +399,7 @@ def("warn", "Grup", "admin", "Beri peringatan (3x = keluar)", async (c) => {
   const why = argsWithoutTarget(c.args, t).filter((x) => !isMentionTok(x)).join(" ").slice(0, 100);
   return addWarn(c, t.id, t.name, why ? `peringatan dari admin: ${why}` : "peringatan dari admin");
 });
-def("warns", "Grup", "admin", "Lihat jumlah peringatan", async (c) => {
+def(["warns", "warnings"], "Grup", "admin", "Lihat jumlah peringatan", async (c) => {
   const t = targetOf(c.msg, c.args) || { id: c.msg.senderId, name: c.msg.senderName };
   return c.say(`${t.name}: ${S.chat(c.uid, c.msg.chatId).warns[t.id] || 0}/${WARN_LIMIT} peringatan.`);
 });
@@ -421,10 +423,14 @@ const shopOf = (uid) => S.load(uid).shop;
 const findProduct = (uid, code) => shopOf(uid).products.find((p) => p.code === String(code || "").toLowerCase());
 const stockText = (p) => (p.stock < 0 ? "tersedia" : p.stock === 0 ? "habis" : `stok ${p.stock}`);
 
-def(["katalog", "shop", "produk"], "Toko", "all", "Daftar produk", async (c) => {
+def(["katalog", "shop", "produk"], "Toko", "all", "Daftar produk & toko item ekonomi", async (c) => {
   const list = shopOf(c.uid).products;
-  if (!list.length) return c.say("Katalog masih kosong.");
-  return c.say("*Katalog Produk*\n" + list.map((p) => `• ${p.code} — ${p.name} — ${rp(p.price)} (${stockText(p)})${p.desc ? `\n  ${p.desc}` : ""}`).join("\n") + `\n\nPesan: ${c.prefix}order <kode> [jumlah]`);
+  let out = "";
+  if (list.length) {
+    out += "*Katalog Produk*\n" + list.map((p) => `• ${p.code} — ${p.name} — ${rp(p.price)} (${stockText(p)})${p.desc ? `\n  ${p.desc}` : ""}`).join("\n") + `\nPesan: ${c.prefix}order <kode> [jumlah]\n\n`;
+  }
+  out += `*Toko Item Ekonomi*\nGunakan \`${c.prefix}buy <kode>\`:\n• \`sword\` ⚔️ Sword (Rp1.500)\n• \`shield\` 🛡️ Shield (Rp1.200)\n• \`lucky\` 🍀 Lucky Charm (Rp2.000)\n• \`limitcard\` ⚡ Limit Card (Rp1.000)\n• \`vipbox\` 🎁 Mystery Box (Rp2.500)`;
+  return c.say(out.trim());
 });
 def("order", "Toko", "all", "Pesan produk, contoh: order kode 2", async (c) => {
   const p = findProduct(c.uid, c.args[0]);
@@ -532,6 +538,9 @@ function fmtDur(ms) {
   return `${d ? d + " hari " : ""}${h ? h + " jam " : ""}${m} menit`;
 }
 
+// Daftarkan seluruh command tambahan Telegram & Discord
+extraplatform.registerAll(def, { targetOf, startedAt, fmtDur, KEY_PREFIX: PREFIX_KEY });
+
 // ---------- Pencarian command & cooldown ----------
 const BY_WORD = new Map();
 for (const c of Object.values(CMDS)) { BY_WORD.set(c.name, c); for (const a of c.aliases) BY_WORD.set(a, c); }
@@ -545,7 +554,10 @@ async function enforce(uid, msg, ctxBase) {
   const chat = S.chat(uid, msg.chatId);
   if (!chat.antilink && !chat.antispam) return false;
   let reason = null;
-  if (chat.antilink && LINK_RE.test(msg.text)) reason = "link tidak diizinkan";
+  if (chat.antilink && LINK_RE.test(msg.text)) {
+    const allowed = Array.isArray(chat.allowedLinks) && chat.allowedLinks.some((d) => String(msg.text || "").toLowerCase().includes(d));
+    if (!allowed) reason = "link tidak diizinkan";
+  }
   if (!reason && chat.antispam) {
     const k = `${msg.chatId}:${msg.senderId}`;
     const now = Date.now();
@@ -567,35 +579,70 @@ async function onMessage(uid, msg) {
   const settings = settingsFor(uid, msg.platform);
   const owner = isOwner(uid, msg);
   const say = (t) => sendLong(msg, t);
-  const base = { uid, settings, owner, say, key: keyOf(msg), prefix: (settings.prefixMode === "none" ? "" : (settings.prefixChars || "!")[0]) };
+  const rawChars = settings.prefixChars || "/!#$.?";
+  const prefix = settings.prefixMode === "none" ? "" : ((msg.platform === "telegram" || msg.platform === "discord") && rawChars.includes("/") ? "/" : rawChars[0]);
+  const base = { uid, settings, owner, say, key: keyOf(msg), prefix };
 
   if (msg.isGroup && await enforce(uid, msg, base).catch(() => false)) return;
+  if (await extraplatform.inspectMessage(uid, msg, base).catch(() => false)) return;
 
-  const p = parseCommand(msg.text, settings);
+  const p = parseCommand(msg.text, settings, msg.platform);
   if (!p) return;
-  const cmd = BY_WORD.get(p.word);
-  if (!cmd) return;
-  if (cmd.scope === "group" && !msg.isGroup) return say("Command ini hanya bisa dipakai di grup.");
-  if (cmd.scope === "owner" && !owner) return say("Command ini khusus owner bot.");
-  if (cmd.scope === "admin") {
-    if (!msg.isGroup) return say("Command ini hanya bisa dipakai di grup.");
-    if (!owner && !(await msg.client.isAdmin(msg))) return say("Command ini khusus admin grup.");
+  const stList = U.getCommands(uid, msg.platform);
+  let cmd = BY_WORD.get(p.word);
+  let st = cmd ? stList.find((x) => x.name === cmd.name) : null;
+  if (!cmd) {
+    st = stList.find((x) => (x.aliases || []).some((a) => String(a).toLowerCase() === p.word));
+    if (st) cmd = BY_WORD.get(st.name);
   }
-  // Pengaturan command milik platform ini (terpisah dari WhatsApp / platform lain).
-  const st = U.getCommands(uid, msg.platform).find((x) => x.name === cmd.name);
+  if (!cmd) {
+    const cc = extraplatform.pData(uid, msg.platform).customCmds?.[p.word];
+    if (cc) {
+      const txt = String(cc.reply || "").replace(/\{user\}|\{name\}|\{sender\}/gi, msg.senderName);
+      return say(txt);
+    }
+    return;
+  }
   if (st && (!st.active || st.maintenance)) return;
+  const cons = st && Array.isArray(st.cons) ? st.cons : null;
+  const needGroup = cons ? cons.includes("group") : (cmd.scope === "group" || cmd.scope === "admin");
+  const needPriv = cons ? cons.includes("private") : false;
+  const needOwner = cons ? cons.includes("owner") : (cmd.scope === "owner");
+  const needAdmin = cons ? cons.includes("admin") : (cmd.scope === "admin");
+  const needPrem = cons ? cons.includes("premium") : false;
+
+  if (needGroup && !msg.isGroup) return say("Command ini hanya bisa dipakai di grup.");
+  if (needPriv && msg.isGroup) return say("Command ini hanya bisa dipakai di chat pribadi.");
+  if (needOwner && !owner) return say("Command ini khusus owner bot.");
+  if (needAdmin && !owner) {
+    if (!msg.isGroup) return say("Command ini hanya bisa dipakai di grup.");
+    if (!(await msg.client.isAdmin(msg))) return say("Command ini khusus admin grup.");
+  }
+  if (needPrem && !owner && !E.isPremium(uid, base.key)) {
+    return say("Command ini khusus pengguna Premium.");
+  }
   const cdMs = st && st.cd > 0 ? st.cd * 1000 : CD_MS;
   const ck = `${base.key}|${cmd.name}`;
   if (cdMs && Date.now() - (cd.get(ck) || 0) < cdMs) return;
   cd.set(ck, Date.now());
   if (cd.size > 20000) cd.clear();
 
+  if (!owner && st && (st.limit > 0 || st.level > 0)) {
+    const chk = E.consume(uid, base.key, { limitCost: st.limit || 0, levelReq: st.level || 0 }, settings);
+    if (!chk.ok) {
+      return say(chk.reason === "level" ? `Level belum cukup. Dibutuhkan level ${chk.need}.` : "Limit harianmu tidak cukup.");
+    }
+    if (chk.leveledUp) await say(`🎉 ${msg.senderName} naik ke level ${chk.level} (${chk.tier})!`);
+  }
+
   const ctx = { ...base, msg, name: cmd.name, args: p.args, rest: p.rest };
   try {
     await cmd.run(ctx);
     U.appendStat(uid, { t: Date.now(), cmd: cmd.name, cat: cmd.cat, user: base.key, group: !!msg.isGroup });
-    const x = E.consume(uid, base.key, { limitCost: 0, levelReq: 0 }, settings);
-    if (x.ok && x.leveledUp) await say(`🎉 ${msg.senderName} naik ke level ${x.level} (${x.tier})!`);
+    if (!st || (!st.limit && !st.level)) {
+      const x = E.consume(uid, base.key, { limitCost: 0, levelReq: 0 }, settings);
+      if (x.ok && x.leveledUp) await say(`🎉 ${msg.senderName} naik ke level ${x.level} (${x.tier})!`);
+    }
   } catch (err) {
     msg.client.log?.(`Command ${cmd.name}: ${err.message}`, "err");
     try { await msg.reply("Terjadi kesalahan saat menjalankan command."); } catch (_) {}
@@ -604,13 +651,17 @@ async function onMessage(uid, msg) {
 
 async function onJoin(uid, j) {
   if (!planActive(uid, j.platform)) return;
-  const chat = S.chat(uid, j.chatId);
-  if (!chat.welcome) return;
-  const settings = settingsFor(uid, j.platform);
-  const prefix = settings.prefixMode === "none" ? "" : (settings.prefixChars || "!")[0];
-  const text = (chat.welcomeText || `Selamat datang {name} di {group}! Ketik ${prefix}menu untuk melihat command.`)
-    .replace(/\{name\}/g, j.name).replace(/\{group\}/g, j.chatName || "grup ini");
-  await j.say(text);
+  await extraplatform.onMemberJoin(uid, j).catch(() => {});
 }
 
-module.exports = { onMessage, onJoin, parseCommand, calc, CMDS, planActive, resetAccess, setCooldown: (ms) => { CD_MS = ms; } };
+async function onLeave(uid, l) {
+  if (!planActive(uid, l.platform)) return;
+  await extraplatform.onMemberLeave(uid, l).catch(() => {});
+}
+
+async function onInteraction(uid, ev) {
+  if (!planActive(uid, ev.platform)) return;
+  await extraplatform.handleInteraction(uid, ev).catch(() => {});
+}
+
+module.exports = { onMessage, onJoin, onLeave, onInteraction, parseCommand, calc, CMDS, planActive, resetAccess, setCooldown: (ms) => { CD_MS = ms; } };

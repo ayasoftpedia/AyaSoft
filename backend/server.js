@@ -228,7 +228,7 @@ app.use((req, res, next) => {
 });
 
 // Semua halaman aplikasi hanya boleh dibuka jika sudah login (login & register tetap publik).
-const PROTECTED_PAGES = /^\/(dashboard|config|config-telegram|config-discord|mess|command|menu|menu-telegram|menu-discord|statistik|setting|script|galeri|galeri-kode|platform|telegram|discord|sites|ticket|affiliate)\.html$/;
+const PROTECTED_PAGES = /^\/(dashboard|config|config-telegram|config-discord|mess|command|command-telegram|command-discord|menu|menu-telegram|menu-discord|statistik|setting|script|galeri|galeri-kode|platform|telegram|discord|sites|ticket|affiliate)\.html$/;
 app.use((req, res, next) => {
   // Halaman admin hanya untuk role admin.
   if (req.path === "/admin.html" || req.path === "/admin-baru.html") {
@@ -246,7 +246,7 @@ app.get("/", (req, res, next) => (auth.userIdFromRequest(req) ? res.sendFile(pat
 // SEO: robots.txt dan sitemap.xml. Alamat publik bisa diatur lewat PUBLIC_URL.
 const PUBLIC_URL = (process.env.PUBLIC_URL || "https://ayasoft.my.id").replace(/\/$/, "");
 app.get("/robots.txt", (_req, res) => {
-  const hidden = ["/api/", "/admin", "/admin-baru", "/dashboard", "/config", "/config-telegram", "/config-discord", "/mess", "/command", "/menu", "/menu-telegram", "/menu-discord", "/statistik", "/setting", "/script", "/galeri", "/galeri-kode", "/platform", "/telegram", "/discord", "/sites", "/ticket", "/affiliate", "/profile", "/splash"];
+  const hidden = ["/api/", "/admin", "/admin-baru", "/dashboard", "/config", "/config-telegram", "/config-discord", "/mess", "/command", "/command-telegram", "/command-discord", "/menu", "/menu-telegram", "/menu-discord", "/statistik", "/setting", "/script", "/galeri", "/galeri-kode", "/platform", "/telegram", "/discord", "/sites", "/ticket", "/affiliate", "/profile", "/splash"];
   res.type("text/plain").send(`User-agent: *\nAllow: /\n${hidden.map((h) => `Disallow: ${h}`).join("\n")}\n\nSitemap: ${PUBLIC_URL}/sitemap.xml\n`);
 });
 // Sitemap hanya berisi URL bersih (tanpa .html) yang benar-benar menjawab 200, bukan redirect.
@@ -901,9 +901,14 @@ const cmdPlat = (q) => (q === "telegram" || q === "discord" ? q : "whatsapp");
 app.get("/api/bot/commands", auth.requireAuth, (req, res) => {
   // Command khusus Telegram/Discord (field "platforms") hanya muncul di halaman platform-nya.
   const plat = cmdPlat(req.query.platform);
+  let cmds = U.getCommands(req.userId, plat).filter((c) => !c.platforms || c.platforms.includes(plat));
+  if (plat === "telegram" || plat === "discord") {
+    const mb = new Set(Object.keys(require("./multibot/core").CMDS));
+    cmds = cmds.filter((c) => mb.has(c.name));
+  }
   res.json({
     platform: plat,
-    commands: U.getCommands(req.userId, plat).filter((c) => !c.platforms || c.platforms.includes(plat)),
+    commands: cmds,
     defaults: U.DEFAULTS.commands,
     aliasLocked: !auth.isAdminRequest(req),
   });
@@ -919,7 +924,12 @@ app.put("/api/bot/commands/:name", auth.requireAuth, (req, res) => {
 app.delete("/api/bot/commands", auth.requireAuth, (req, res) => {
   const plat = cmdPlat(req.query.platform);
   U.resetCommandOverrides(req.userId, plat);
-  res.json({ commands: U.getCommands(req.userId, plat).filter((c) => !c.platforms || c.platforms.includes(plat)), defaults: U.DEFAULTS.commands });
+  let cmds = U.getCommands(req.userId, plat).filter((c) => !c.platforms || c.platforms.includes(plat));
+  if (plat === "telegram" || plat === "discord") {
+    const mb = new Set(Object.keys(require("./multibot/core").CMDS));
+    cmds = cmds.filter((c) => mb.has(c.name));
+  }
+  res.json({ commands: cmds, defaults: U.DEFAULTS.commands });
 });
 
 app.use("/api/bot/scripts", require("./customscript").userRouter());

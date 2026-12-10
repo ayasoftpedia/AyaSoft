@@ -44,6 +44,7 @@ const blank = () => ({
   discord: { token: "", enabled: false, owners: [], memberIntent: false },
   chats: {},
   shop: { payInfo: "", products: [], orders: [], seq: 0 },
+  extra: {},
 });
 
 function load(uid) {
@@ -56,6 +57,7 @@ function load(uid) {
     discord: { ...b.discord, ...(d.discord || {}) },
     chats: d.chats || {},
     shop: { ...b.shop, ...(d.shop || {}) },
+    extra: d.extra || {},
   };
   cache.set(uid, data);
   return data;
@@ -91,4 +93,11 @@ function chat(uid, id) {
   return d.chats[id];
 }
 
-module.exports = { load, save, flush, flushAll, getToken, setToken, hasToken, tokenHint, chat };
+function extra(uid, platform) {
+  const d = load(uid);
+  if (!d.extra) d.extra = {};
+  if (!d.extra[platform]) d.extra[platform] = {};
+  return d.extra[platform];
+}
+
+module.exports = { load, save, flush, flushAll, getToken, setToken, hasToken, tokenHint, chat, extra };

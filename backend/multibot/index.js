@@ -48,12 +48,15 @@ async function start(uid, p) {
     onState, log,
     onMessage: (msg) => core.onMessage(uid, msg),
     onJoin: (j) => core.onJoin(uid, j),
+    onLeave: (l) => core.onLeave?.(uid, l),
+    onInteraction: (ev) => core.onInteraction?.(uid, ev),
   };
   const client = p === "telegram"
     ? new TelegramClient(token, handlers)
     : new DiscordClient(token, { ...handlers, memberIntent: S.load(uid).discord.memberIntent });
   run.client = client;
   client.log = log;
+  client.getRecentLogs = () => (run.logs || []).slice(-30);
   try {
     await client.start();
   } catch (e) {
