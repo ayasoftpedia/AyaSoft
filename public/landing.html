@@ -317,7 +317,7 @@
         <div class="preview-grid">
           <div class="tile"><small>Status bot</small><b class="ok">Online</b></div>
           <div class="tile"><small>Platform</small><b>WA · TG · DC</b></div>
-          <div class="tile"><small>Trial gratis</small><b>10 hari</b></div>
+          <div class="tile"><small>Trial gratis</small><b id="stat-trial">10 hari</b></div>
         </div>
         <div class="bars"><div style="height:45%"></div><div style="height:62%"></div><div style="height:38%"></div><div style="height:80%"></div><div style="height:55%"></div><div style="height:90%"></div><div style="height:66%"></div></div>
       </div>
@@ -344,6 +344,8 @@
       }
       if(up && d.uptimePercent) up.textContent = d.uptimePercent;
       if(rt && d.rating) rt.textContent = d.rating;
+      var trEl = document.getElementById("stat-trial");
+      if(trEl && d.trialDays !== undefined) trEl.textContent = Number(d.trialDays) > 0 ? (d.trialDays + " hari") : "Nonaktif";
     }).catch(function(){});
   }
   loadStats();

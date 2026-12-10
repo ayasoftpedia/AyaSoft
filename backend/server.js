@@ -292,6 +292,7 @@ app.get("/api/public/stats", (_req, res) => {
       uptimeSeconds: Math.floor(process.uptime()),
       rating: "4.9/5",
       uptimePercent: "99.9%",
+      trialDays: auth.getTrialDays ? auth.getTrialDays() : 10,
     });
   } catch {
     res.json({ ok: true, users: 0, uptimeSeconds: Math.floor(process.uptime()), rating: "4.9/5", uptimePercent: "99.9%" });
