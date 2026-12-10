@@ -466,6 +466,19 @@ async function handleOne(bot, sock, m) {
   const body = text.slice(prefix.length).trim();
   if (!body) { logic.hit(uid, "bukan_command", { sender, group: isGroup }); return; }
   const word = body.split(/\s+/)[0].toLowerCase();
+  if (word === "balascs" && isOwner) {
+    const rest = body.slice(word.length).trim();
+    const spaceIdx = rest.indexOf(" ");
+    const sid = spaceIdx > 0 ? rest.slice(0, spaceIdx).trim() : "";
+    const replyMsg = spaceIdx > 0 ? rest.slice(spaceIdx + 1).trim() : "";
+    if (!sid || !replyMsg) {
+      return sock.sendMessage(jid, { text: `Format: ${prefix}balascs <ID> <pesan balasan>` }, { quoted: m });
+    }
+    const ok = require("./livechat").addReplyFromWa(sid, replyMsg);
+    return sock.sendMessage(jid, {
+      text: ok ? `Balasan terkirim ke LiveChat *${sid.toUpperCase()}*.` : `ID LiveChat *${sid.toUpperCase()}* tidak ditemukan.`,
+    }, { quoted: m });
+  }
   // Command khusus Telegram/Discord (field "platforms") tidak dijalankan di WhatsApp.
   const cmd = U.getCommands(uid).filter((c) => !c.platforms || c.platforms.includes("whatsapp")).find((c) =>
     c.name === word || (c.aliases || []).some((a) => String(a).toLowerCase() === word));
