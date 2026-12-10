@@ -46,7 +46,7 @@
       s.id = "livechat-widget-script";
       s.src = "https://panelpediabot.com/livechat.js";
       s.setAttribute("data-id", "c58417b5542677b71b98c45ca5029b18");
-      s.defer = true;
+      s.async = true;
       document.head.appendChild(s);
     }
     if (document.getElementById("floating-cs-btn")) return;
@@ -58,9 +58,18 @@
     a.onclick = function () {
       if (window.LiveChat && typeof window.LiveChat.open === "function") {
         window.LiveChat.open();
-      } else {
-        window.location.href = "/ticket.html";
+        return;
       }
+      var tries = 0;
+      var timer = setInterval(function () {
+        tries++;
+        if (window.LiveChat && typeof window.LiveChat.open === "function") {
+          clearInterval(timer);
+          window.LiveChat.open();
+        } else if (tries >= 20) {
+          clearInterval(timer);
+        }
+      }, 150);
     };
     a.style.cssText = [
       "position:fixed",
