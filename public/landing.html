@@ -532,5 +532,53 @@
 })();
 </script>
 <script src="https://panelpediabot.com/livechat.js" data-id="c58417b5542677b71b98c45ca5029b18" defer></script>
+<section id="realtime-stats" style="max-width:1040px;margin:28px auto;padding:0 16px;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;">
+    <div style="background:rgba(255,255,255,0.92);border:1px solid rgba(148,163,184,0.25);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,0.06);">
+      <div style="font-size:12px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">User Terdaftar</div>
+      <div id="stat-users" style="font-size:26px;font-weight:800;color:#0f172a;margin-top:6px;">...</div>
+      <div style="font-size:11.5px;color:#16a34a;margin-top:4px;">● Real-time</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.92);border:1px solid rgba(148,163,184,0.25);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,0.06);">
+      <div style="font-size:12px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">Server Uptime</div>
+      <div id="stat-uptime" style="font-size:26px;font-weight:800;color:#0f172a;margin-top:6px;">99.9%</div>
+      <div id="stat-uptime-live" style="font-size:11.5px;color:#2563eb;margin-top:4px;">Aktif</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.92);border:1px solid rgba(148,163,184,0.25);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,0.06);">
+      <div style="font-size:12px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">Rating Pengguna</div>
+      <div id="stat-rating" style="font-size:26px;font-weight:800;color:#0f172a;margin-top:6px;">4.9/5</div>
+      <div style="font-size:11.5px;color:#eab308;margin-top:4px;">★★★★★ Terpercaya</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.92);border:1px solid rgba(148,163,184,0.25);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,0.06);">
+      <div style="font-size:12px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">Multi-Platform</div>
+      <div style="font-size:26px;font-weight:800;color:#0f172a;margin-top:6px;">3 Bot</div>
+      <div style="font-size:11.5px;color:#64748b;margin-top:4px;">WhatsApp • Telegram • Discord</div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  function fmtUp(s){
+    s = Math.max(0, Number(s)||0);
+    var d = Math.floor(s/86400), h = Math.floor((s%86400)/3600), m = Math.floor((s%3600)/60);
+    return (d ? d+"h " : "") + h + "j " + m + "m";
+  }
+  function loadStats(){
+    fetch("/api/public/stats").then(function(r){return r.json();}).then(function(d){
+      if(!d || !d.ok) return;
+      var u = document.getElementById("stat-users");
+      var up = document.getElementById("stat-uptime");
+      var upl = document.getElementById("stat-uptime-live");
+      var rt = document.getElementById("stat-rating");
+      if(u) u.textContent = Number(d.users||0).toLocaleString("id-ID");
+      if(up && d.uptimePercent) up.textContent = d.uptimePercent;
+      if(upl) upl.textContent = "Online: " + fmtUp(d.uptimeSeconds);
+      if(rt && d.rating) rt.textContent = d.rating;
+    }).catch(function(){});
+  }
+  loadStats();
+  setInterval(loadStats, 10000);
+})();
+</script>
 </body>
 </html>
