@@ -41,12 +41,27 @@
 (function () {
   if (typeof document === "undefined") return;
   function injectCSButton() {
+    if (!document.getElementById("livechat-widget-script")) {
+      var s = document.createElement("script");
+      s.id = "livechat-widget-script";
+      s.src = "https://panelpediabot.com/livechat.js";
+      s.setAttribute("data-id", "c58417b5542677b71b98c45ca5029b18");
+      s.defer = true;
+      document.head.appendChild(s);
+    }
     if (document.getElementById("floating-cs-btn")) return;
-    var a = document.createElement("a");
+    var a = document.createElement("button");
+    a.type = "button";
     a.id = "floating-cs-btn";
-    a.href = "/ticket.html";
     a.title = "Customer Service";
     a.setAttribute("aria-label", "Customer Service");
+    a.onclick = function () {
+      if (window.LiveChat && typeof window.LiveChat.open === "function") {
+        window.LiveChat.open();
+      } else {
+        window.location.href = "/ticket.html";
+      }
+    };
     a.style.cssText = [
       "position:fixed",
       "right:20px",
