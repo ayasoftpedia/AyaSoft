@@ -312,7 +312,7 @@
     </div>
     <div>
       <div id="stat-uptime" style="font-size:24px;font-weight:800;line-height:1.15;">99.9%</div>
-      <div id="stat-uptime-live" style="font-size:12px;opacity:.7;margin-top:4px;">Server Uptime</div>
+      <div style="font-size:12px;opacity:.7;margin-top:4px;">Uptime</div>
     </div>
     <div>
       <div id="stat-rating" style="font-size:24px;font-weight:800;line-height:1.15;">4.9/5 ★</div>
@@ -336,14 +336,12 @@
       if(!d || !d.ok) return;
       var u = document.getElementById("stat-users");
       var up = document.getElementById("stat-uptime");
-      var upl = document.getElementById("stat-uptime-live");
       var rt = document.getElementById("stat-rating");
       if(u){
         var cnt = Number(d.users||0);
         u.textContent = cnt >= 3000 ? Math.floor(cnt/1000) + "K+" : cnt.toLocaleString("id-ID");
       }
       if(up && d.uptimePercent) up.textContent = d.uptimePercent;
-      if(upl) upl.textContent = "Online: " + fmtUp(d.uptimeSeconds);
       if(rt && d.rating) rt.textContent = d.rating;
     }).catch(function(){});
   }
