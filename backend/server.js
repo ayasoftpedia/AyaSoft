@@ -1052,7 +1052,6 @@ require("./payments")(app, admin, { auth, DATA_DIR, audit, adminView });
 require("./multibot/routes")(app, { auth, requireBotNotBanned }); // bot Telegram + Discord
 require("./passreset")(app, admin, { auth, DATA_DIR, audit });
 require("./tickets")(app, admin, { auth, DATA_DIR, audit }); // tiket support user <-> admin
-require("./livechat").mount(app); // livechat CS web <-> WhatsApp
 
 // Tambah hari paket untuk satu platform (body.platform: whatsapp | telegram | discord, default whatsapp).
 admin.post("/users/:id/extend", (req, res) => withUser(req, res, () => {

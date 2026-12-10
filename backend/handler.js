@@ -454,20 +454,6 @@ async function handleOne(bot, sock, m) {
     if (ev && ev.handled) { logic.hit(uid, "event_handled", { sender, group: isGroup }); return; }
   }
 
-  // Deteksi balasan admin via Reply WhatsApp untuk LiveChat CS Web.
-  const quotedMsg = m.message?.extendedTextMessage?.contextInfo?.quotedMessage;
-  const quotedBody = quotedMsg?.conversation || quotedMsg?.extendedTextMessage?.text || "";
-  if (quotedBody && quotedBody.includes("💬 LIVE CHAT WEB") && text && (isOwner || fromMe || sender === "6283182359943")) {
-    const matchSid = quotedBody.match(/ID:\s*(LC-[A-Z0-9]+)/i);
-    if (matchSid && matchSid[1]) {
-      const ok = require("./livechat").addReplyFromWa(matchSid[1], text);
-      if (ok) {
-        await sock.sendMessage(jid, { text: `✅ Balasan terkirim ke LiveChat *${matchSid[1].toUpperCase()}*.` }, { quoted: m }).catch(() => {});
-        return;
-      }
-    }
-  }
-
   // Prefix: multi (banyak karakter), single (satu karakter pertama), atau tanpa prefix.
   let prefix = null;
   if (settings.prefixMode === "none") prefix = "";
@@ -480,19 +466,6 @@ async function handleOne(bot, sock, m) {
   const body = text.slice(prefix.length).trim();
   if (!body) { logic.hit(uid, "bukan_command", { sender, group: isGroup }); return; }
   const word = body.split(/\s+/)[0].toLowerCase();
-  if (word === "balascs" && (isOwner || fromMe || sender === "6283182359943")) {
-    const rest = body.slice(word.length).trim();
-    const spaceIdx = rest.indexOf(" ");
-    const sid = spaceIdx > 0 ? rest.slice(0, spaceIdx).trim() : "";
-    const replyMsg = spaceIdx > 0 ? rest.slice(spaceIdx + 1).trim() : "";
-    if (!sid || !replyMsg) {
-      return sock.sendMessage(jid, { text: `Format: ${prefix}balascs <ID> <pesan balasan>` }, { quoted: m });
-    }
-    const ok = require("./livechat").addReplyFromWa(sid, replyMsg);
-    return sock.sendMessage(jid, {
-      text: ok ? `Balasan terkirim ke LiveChat *${sid.toUpperCase()}*.` : `ID LiveChat *${sid.toUpperCase()}* tidak ditemukan.`,
-    }, { quoted: m });
-  }
   // Command khusus Telegram/Discord (field "platforms") tidak dijalankan di WhatsApp.
   const cmd = U.getCommands(uid).filter((c) => !c.platforms || c.platforms.includes("whatsapp")).find((c) =>
     c.name === word || (c.aliases || []).some((a) => String(a).toLowerCase() === word));
