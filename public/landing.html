@@ -338,7 +338,10 @@
       var up = document.getElementById("stat-uptime");
       var upl = document.getElementById("stat-uptime-live");
       var rt = document.getElementById("stat-rating");
-      if(u) u.textContent = Number(d.users||0).toLocaleString("id-ID");
+      if(u){
+        var cnt = Number(d.users||0);
+        u.textContent = cnt >= 3000 ? Math.floor(cnt/1000) + "K+" : cnt.toLocaleString("id-ID");
+      }
       if(up && d.uptimePercent) up.textContent = d.uptimePercent;
       if(upl) upl.textContent = "Online: " + fmtUp(d.uptimeSeconds);
       if(rt && d.rating) rt.textContent = d.rating;
