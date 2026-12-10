@@ -454,6 +454,20 @@ async function handleOne(bot, sock, m) {
     if (ev && ev.handled) { logic.hit(uid, "event_handled", { sender, group: isGroup }); return; }
   }
 
+  // Deteksi balasan admin via Reply WhatsApp untuk LiveChat CS Web.
+  const quotedMsg = m.message?.extendedTextMessage?.contextInfo?.quotedMessage;
+  const quotedBody = quotedMsg?.conversation || quotedMsg?.extendedTextMessage?.text || "";
+  if (quotedBody && quotedBody.includes("💬 LIVE CHAT WEB") && text && (isOwner || fromMe || sender === "6283182359943")) {
+    const matchSid = quotedBody.match(/ID:\s*(LC-[A-Z0-9]+)/i);
+    if (matchSid && matchSid[1]) {
+      const ok = require("./livechat").addReplyFromWa(matchSid[1], text);
+      if (ok) {
+        await sock.sendMessage(jid, { text: `✅ Balasan terkirim ke LiveChat *${matchSid[1].toUpperCase()}*.` }, { quoted: m }).catch(() => {});
+        return;
+      }
+    }
+  }
+
   // Prefix: multi (banyak karakter), single (satu karakter pertama), atau tanpa prefix.
   let prefix = null;
   if (settings.prefixMode === "none") prefix = "";

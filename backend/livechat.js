@@ -26,6 +26,7 @@ function addReplyFromWa(sid, text) {
   const data = loadAll();
   if (!data[id]) return false;
   data[id].messages.push({ by: "admin", text: msg, at: Date.now() });
+  data[id].unansweredCount = 0;
   saveAll(data);
   return true;
 }
@@ -40,13 +41,23 @@ function mount(app) {
       const id = String(sid || ("LC-" + Math.random().toString(36).slice(2, 6).toUpperCase())).toUpperCase();
 
       const data = loadAll();
-      if (!data[id]) data[id] = { id, name: cleanName, messages: [] };
+      if (!data[id]) data[id] = { id, name: cleanName, unansweredCount: 0, messages: [] };
+      const count = Number(data[id].unansweredCount || 0);
+      if (count >= 2) {
+        return res.status(429).json({
+          error: "Batas maksimal 2 pesan tercapai. Mohon tunggu balasan admin terlebih dahulu.",
+          sid: id,
+          messages: data[id].messages,
+        });
+      }
+
       data[id].name = cleanName;
+      data[id].unansweredCount = count + 1;
       data[id].messages.push({ by: "user", text: cleanText, at: Date.now() });
       saveAll(data);
 
       sendWaNotif(
-        `*[LiveChat CS]*\n• ID: ${id}\n• Nama: ${cleanName}\n• Pesan: ${cleanText}\n\nBalas dari WA:\n.balascs ${id} <pesan balasan>`
+        `💬 LIVE CHAT WEB\nID: ${id}\nNama: ${cleanName}\nPesan: ${cleanText}\n\n_Reply pesan ini di WhatsApp untuk membalas pengunjung._`
       ).catch(() => {});
 
       res.json({ ok: true, sid: id, messages: data[id].messages });
