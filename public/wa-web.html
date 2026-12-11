@@ -17,8 +17,14 @@
     .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise-sm); color: var(--text-2); }
     .dot { width: 8px; height: 8px; border-radius: 999px; background: #ef4444; }
     .dot.ok { background: #22c55e; }
-    .main { flex: 1; display: flex; min-height: 0; overflow: hidden; padding: 10px; gap: 12px; }
-    .sidebar { width: 350px; flex-shrink: 0; display: flex; flex-direction: column; min-height: 0; padding: 12px; gap: 10px; }
+    .main { flex: 1; display: flex; min-height: 0; overflow: hidden; padding: 10px; gap: 10px; }
+    .rail { width: 58px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding: 10px 6px; gap: 10px; }
+    .rail-btn { width: 42px; height: 42px; border-radius: 14px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; color: var(--text-2); position: relative; }
+    .rail-btn.active { color: var(--text); box-shadow: var(--su-inset); }
+    .status-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .status-card { padding: 11px 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
+    .status-ring { border: 2px solid #22c55e; padding: 2px; }
+    .sidebar { width: 340px; flex-shrink: 0; display: flex; flex-direction: column; min-height: 0; padding: 12px; gap: 10px; }
     .sb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .me-info { min-width: 0; }
     .me-name { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -67,10 +73,11 @@
     .modal-act { display: flex; justify-content: flex-end; gap: 8px; }
 
     @media (max-width: 1023px) {
-      .main { padding: 6px; gap: 0; }
-      .sidebar { width: 100%; }
-      .chat-area { display: none; width: 100%; }
-      .main.in-chat .sidebar { display: none; }
+      .main { padding: 6px; gap: 6px; flex-direction: column; }
+      .rail { width: 100%; height: 50px; flex-direction: row; justify-content: space-around; padding: 4px 8px; }
+      .sidebar { width: 100%; flex: 1; }
+      .chat-area { display: none; width: 100%; flex: 1; }
+      .main.in-chat .rail, .main.in-chat .sidebar { display: none; }
       .main.in-chat .chat-area { display: flex; }
       .back-btn { display: inline-flex; }
     }
@@ -90,6 +97,13 @@
     </header>
 
     <div id="main-wrap" class="main">
+      <nav class="card rail" aria-label="Menu WhatsApp Web">
+        <button class="icon-btn rail-btn active" data-tab="chats" type="button" title="Chat">💬</button>
+        <button class="icon-btn rail-btn" data-tab="status" type="button" title="Status / Story">⭕</button>
+        <button class="icon-btn rail-btn" data-tab="groups" type="button" title="Grup">👥</button>
+        <a class="icon-btn rail-btn" href="/dashboard" title="Dashboard" style="text-decoration:none;margin-top:auto;">⚙️</a>
+      </nav>
+
       <aside class="card sidebar">
         <div class="sb-head">
           <div class="me-info">
@@ -98,13 +112,25 @@
           </div>
           <button id="refresh-btn" class="icon-btn" type="button" title="Muat ulang" style="width:34px;height:34px;cursor:pointer;color:var(--text);">↻</button>
         </div>
-        <input id="search-chat" class="search-box" type="search" placeholder="Cari kontak atau pesan..." />
-        <div class="filters">
-          <button class="chip active" data-f="all" type="button">Semua</button>
-          <button class="chip" data-f="unread" type="button">Belum Dibaca</button>
-          <button class="chip" data-f="groups" type="button">Grup</button>
+
+        <div id="pane-chats" style="display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;">
+          <input id="search-chat" class="search-box" type="search" placeholder="Cari kontak atau pesan..." />
+          <div class="filters">
+            <button class="chip active" data-f="all" type="button">Semua</button>
+            <button class="chip" data-f="unread" type="button">Belum Dibaca</button>
+            <button class="chip" data-f="groups" type="button">Grup</button>
+          </div>
+          <div id="chat-list" class="chat-list"></div>
         </div>
-        <div id="chat-list" class="chat-list"></div>
+
+        <div id="pane-status" style="display:none;flex-direction:column;gap:10px;flex:1;min-height:0;">
+          <div style="font-weight:700;font-size:14px;">Status WhatsApp (24 Jam)</div>
+          <div style="display:flex;gap:6px;">
+            <input id="st-post-inp" class="search-box" type="text" placeholder="Tulis status baru..." style="flex:1;" />
+            <button id="st-post-btn" class="chip send-btn" type="button" style="padding:0 12px;cursor:pointer;font-weight:700;">Post</button>
+          </div>
+          <div id="status-list" class="status-list"></div>
+        </div>
       </aside>
 
       <section class="card chat-area">
@@ -386,6 +412,59 @@
       } catch (err) { alert(err.message); }
     };
 
+    async function loadStatuses() {
+      try {
+        const d = await api("/api/waweb/statuses");
+        const list = d.statuses || [];
+        const box = $("#status-list");
+        if (!list.length) {
+          box.innerHTML = '<div style="text-align:center;padding:24px 10px;color:var(--muted);font-size:13px;">Belum ada pembaruan status dalam 24 jam terakhir.</div>';
+          return;
+        }
+        box.innerHTML = list.map((s) => `
+          <div class="status-card">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="avatar status-ring" style="width:36px;height:36px;font-size:13px;">${esc(initials(s.pushName || s.sender))}</div>
+              <div style="min-width:0;flex:1;">
+                <div class="chat-name">${esc(s.fromMe ? "Status Saya" : (s.pushName || s.sender))}</div>
+                <div class="chat-time">${esc(fmtTime(s.ts))}</div>
+              </div>
+            </div>
+            <div style="font-size:13px;color:var(--text-2);margin-top:4px;word-break:break-word;">${esc(s.text)}</div>
+          </div>`).join("");
+      } catch {}
+    }
+
+    document.querySelectorAll(".rail-btn[data-tab]").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll(".rail-btn[data-tab]").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        const tab = b.dataset.tab;
+        if (tab === "status") {
+          $("#pane-chats").style.display = "none";
+          $("#pane-status").style.display = "flex";
+          loadStatuses();
+        } else {
+          $("#pane-status").style.display = "none";
+          $("#pane-chats").style.display = "flex";
+          filter = tab === "groups" ? "groups" : "all";
+          document.querySelectorAll(".filters .chip").forEach((x) => x.classList.toggle("active", x.dataset.f === filter));
+          loadChats();
+        }
+      };
+    });
+
+    $("#st-post-btn").onclick = async () => {
+      const inp = $("#st-post-inp");
+      const text = inp.value.trim();
+      if (!text) return;
+      try {
+        await api("/api/waweb/status-post", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+        inp.value = "";
+        loadStatuses();
+      } catch (err) { alert(err.message); }
+    };
+
     function connectSSE() {
       const es = new EventSource("/api/waweb/events");
       es.addEventListener("message", (ev) => {
@@ -395,6 +474,7 @@
           if (activeJid && data.jid === activeJid) openChat(activeJid);
         } catch {}
       });
+      es.addEventListener("status_update", () => loadStatuses());
       es.onerror = () => { es.close(); setTimeout(connectSSE, 4000); };
     }
 

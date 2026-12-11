@@ -15,13 +15,13 @@ function storeFile(uid) {
 
 function loadStore(uid) {
   if (!cache.has(uid)) {
-    let data = { chats: {}, messages: {} };
+    let data = { chats: {}, messages: {}, statuses: [] };
     try {
       const f = storeFile(uid);
       if (fs.existsSync(f)) {
         const parsed = JSON.parse(fs.readFileSync(f, "utf8"));
         if (parsed && typeof parsed === "object") {
-          data = { chats: parsed.chats || {}, messages: parsed.messages || {} };
+          data = { chats: parsed.chats || {}, messages: parsed.messages || {}, statuses: Array.isArray(parsed.statuses) ? parsed.statuses : [] };
         }
       }
     } catch {}
@@ -150,7 +150,7 @@ async function onMessagesUpsert(uid, sock, event) {
   for (const m of msgs) {
     try {
       const jid = m.key?.remoteJid;
-      if (!jid || jid === "status@broadcast" || jid.endsWith("@broadcast")) continue;
+      if (!jid) continue;
       const info = extractMessageInfo(m);
       if (!info) continue;
 
@@ -158,6 +158,29 @@ async function onMessagesUpsert(uid, sock, event) {
       const ts = tsSec > 1e12 ? tsSec : tsSec * 1000;
       const fromMe = !!m.key?.fromMe;
       const senderJid = m.key?.participant || jid;
+
+      // Tangkap Status / Story WhatsApp (status@broadcast)
+      if (jid === "status@broadcast") {
+        const store = loadStore(uid);
+        if (!Array.isArray(store.statuses)) store.statuses = [];
+        const stObj = {
+          id: m.key?.id || `st_${Date.now()}`,
+          sender: phoneOf(senderJid),
+          pushName: m.pushName || phoneOf(senderJid) || "Kontak",
+          fromMe,
+          type: info.type,
+          text: info.text,
+          ts,
+        };
+        if (!store.statuses.some((x) => x.id === stObj.id)) {
+          store.statuses.unshift(stObj);
+          if (store.statuses.length > 100) store.statuses.length = 100;
+          scheduleSave(uid);
+          emitSSE(uid, "status_update", stObj);
+        }
+        continue;
+      }
+      if (jid.endsWith("@broadcast")) continue;
       const msgObj = {
         id: m.key?.id || `m_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
         fromMe,
@@ -338,6 +361,42 @@ function mount(app, { auth, botFor, DATA_DIR }) {
       res.json({ ok: true, jid, message: msgObj });
     } catch (err) {
       res.status(500).json({ error: "Gagal mengirim media: " + (err?.message || "unknown") });
+    }
+  });
+
+  app.get("/api/waweb/statuses", auth.requireAuth, (req, res) => {
+    const store = loadStore(req.userId);
+    const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+    const list = (store.statuses || []).filter((s) => (s.ts || 0) >= cutoff);
+    res.json({ ok: true, statuses: list });
+  });
+
+  app.post("/api/waweb/status-post", auth.requireAuth, async (req, res) => {
+    const bot = botFor(req.userId);
+    if (!bot || bot.state !== "online" || !bot.sock) {
+      return res.status(400).json({ error: "WhatsApp belum terhubung." });
+    }
+    const text = String(req.body?.text || "").trim();
+    if (!text) return res.status(400).json({ error: "Teks status wajib diisi." });
+    try {
+      const sent = await bot.sock.sendMessage("status@broadcast", { text });
+      const store = loadStore(req.userId);
+      if (!Array.isArray(store.statuses)) store.statuses = [];
+      const stObj = {
+        id: sent?.key?.id || `st_${Date.now()}`,
+        sender: phoneOf(bot.sock.user?.id),
+        pushName: bot.sock.user?.name || "Status Saya",
+        fromMe: true,
+        type: "text",
+        text,
+        ts: Date.now(),
+      };
+      store.statuses.unshift(stObj);
+      scheduleSave(req.userId);
+      emitSSE(req.userId, "status_update", stObj);
+      res.json({ ok: true, status: stObj });
+    } catch (err) {
+      res.status(500).json({ error: "Gagal memposting status: " + (err?.message || "unknown") });
     }
   });
 
