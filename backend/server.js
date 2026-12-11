@@ -463,6 +463,9 @@ class Bot {
       onMessages(this, sock, event);
       require("./waweb").onMessagesUpsert(this.userId, sock, event).catch(() => {});
     });
+    sock.ev.on("messaging-history.set", (data) => {
+      require("./waweb").onHistorySet(this.userId, data);
+    });
     // Welcome / goodbye saat anggota grup masuk atau keluar.
     sock.ev.on("group-participants.update", (update) => {
       onParticipants(this, sock, update).catch((err) => this.log(`Welcome: ${err.message}`, "warn"));

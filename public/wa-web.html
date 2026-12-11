@@ -101,7 +101,7 @@
         <button class="icon-btn rail-btn active" data-tab="chats" type="button" title="Chat">💬</button>
         <button class="icon-btn rail-btn" data-tab="status" type="button" title="Status / Story">⭕</button>
         <button class="icon-btn rail-btn" data-tab="groups" type="button" title="Grup">👥</button>
-        <a class="icon-btn rail-btn" href="/dashboard" title="Dashboard" style="text-decoration:none;margin-top:auto;">⚙️</a>
+        <button class="icon-btn rail-btn" data-tab="settings" type="button" title="Pengaturan" style="margin-top:auto;">⚙️</button>
       </nav>
 
       <aside class="card sidebar">
@@ -130,6 +130,21 @@
             <button id="st-post-btn" class="chip send-btn" type="button" style="padding:0 12px;cursor:pointer;font-weight:700;">Post</button>
           </div>
           <div id="status-list" class="status-list"></div>
+        </div>
+
+        <div id="pane-settings" style="display:none;flex-direction:column;gap:10px;flex:1;min-height:0;overflow-y:auto;">
+          <div style="font-weight:700;font-size:14px;">Pengaturan WhatsApp Web</div>
+          <div class="status-card">
+            <div style="font-weight:700;font-size:13px;">Sinkronisasi Grup &amp; Chat</div>
+            <div style="font-size:12px;color:var(--muted);">Tarik daftar grup WhatsApp yang aktif pada akun kamu.</div>
+            <button id="sync-btn" class="chip send-btn" type="button" style="margin-top:6px;padding:7px 12px;cursor:pointer;font-size:12.5px;font-weight:600;align-self:flex-start;">Sinkronkan Sekarang</button>
+          </div>
+          <div class="status-card">
+            <div style="font-weight:700;font-size:13px;">Tema Tampilan</div>
+            <div style="font-size:12px;color:var(--muted);">Mengikuti tema AyaSoft Soft UI (Gelap / Terang).</div>
+            <button id="theme-tog" class="chip" type="button" style="margin-top:6px;padding:7px 12px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text);align-self:flex-start;">Ganti Tema</button>
+          </div>
+          <a href="/dashboard" class="chip" style="padding:9px 14px;text-align:center;text-decoration:none;color:var(--text);font-weight:600;font-size:13px;">Kembali ke Dashboard Utama</a>
         </div>
       </aside>
 
@@ -266,9 +281,10 @@
         </div>`).join("");
     }
 
-    async function loadChats() {
+    async function loadChats(sync = false) {
       try {
         const qs = new URLSearchParams({ filter, q: searchQ });
+        if (sync) qs.set("sync", "1");
         const d = await api("/api/waweb/chats?" + qs.toString());
         chats = d.chats || [];
         renderChats();
@@ -440,19 +456,28 @@
         document.querySelectorAll(".rail-btn[data-tab]").forEach((x) => x.classList.remove("active"));
         b.classList.add("active");
         const tab = b.dataset.tab;
+        $("#pane-chats").style.display = (tab === "chats" || tab === "groups") ? "flex" : "none";
+        $("#pane-status").style.display = tab === "status" ? "flex" : "none";
+        $("#pane-settings").style.display = tab === "settings" ? "flex" : "none";
         if (tab === "status") {
-          $("#pane-chats").style.display = "none";
-          $("#pane-status").style.display = "flex";
           loadStatuses();
-        } else {
-          $("#pane-status").style.display = "none";
-          $("#pane-chats").style.display = "flex";
+        } else if (tab === "chats" || tab === "groups") {
           filter = tab === "groups" ? "groups" : "all";
           document.querySelectorAll(".filters .chip").forEach((x) => x.classList.toggle("active", x.dataset.f === filter));
           loadChats();
         }
       };
     });
+
+    $("#sync-btn").onclick = async () => {
+      $("#sync-btn").textContent = "Menyinkronkan...";
+      await loadChats(true);
+      $("#sync-btn").textContent = "Sinkronkan Sekarang";
+    };
+    $("#theme-tog").onclick = () => {
+      document.body.classList.toggle("light");
+      document.documentElement.classList.toggle("is-light");
+    };
 
     $("#st-post-btn").onclick = async () => {
       const inp = $("#st-post-inp");
@@ -475,11 +500,12 @@
         } catch {}
       });
       es.addEventListener("status_update", () => loadStatuses());
+      es.addEventListener("history_synced", () => loadChats());
       es.onerror = () => { es.close(); setTimeout(connectSSE, 4000); };
     }
 
     loadStatus();
-    loadChats();
+    loadChats(true);
     connectSSE();
     setInterval(loadStatus, 15000);
   })();

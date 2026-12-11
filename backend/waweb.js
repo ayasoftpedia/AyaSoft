@@ -145,6 +145,103 @@ function recordMessage(uid, jid, msgObj, chatMeta = {}) {
   return msgObj;
 }
 
+async function syncGroups(uid, sock) {
+  if (!sock || typeof sock.groupFetchAllParticipating !== "function") return 0;
+  try {
+    const groups = await sock.groupFetchAllParticipating();
+    const store = loadStore(uid);
+    let added = 0;
+    for (const [gid, meta] of Object.entries(groups || {})) {
+      if (!gid.endsWith("@g.us")) continue;
+      if (!store.chats[gid]) {
+        store.chats[gid] = {
+          jid: gid,
+          isGroup: true,
+          phone: "",
+          name: meta.subject || gid.split("@")[0],
+          unread: 0,
+          lastText: `${(meta.participants || []).length} anggota`,
+          lastTs: (meta.creation ? meta.creation * 1000 : Date.now() - 86400000),
+          lastFromMe: false,
+        };
+        added++;
+      } else if (meta.subject) {
+        store.chats[gid].name = meta.subject;
+      }
+    }
+    if (added > 0) scheduleSave(uid);
+    return Object.keys(groups || {}).length;
+  } catch {
+    return 0;
+  }
+}
+
+function onHistorySet(uid, { chats = [], messages = [] } = {}) {
+  const store = loadStore(uid);
+  let changed = false;
+  for (const c of chats) {
+    const jid = c?.id;
+    if (!jid || jid === "status@broadcast" || jid.endsWith("@broadcast")) continue;
+    const isGroup = jid.endsWith("@g.us");
+    const ts = Number(c.conversationTimestamp?.low ?? c.conversationTimestamp ?? 0) * 1000;
+    if (!store.chats[jid]) {
+      store.chats[jid] = {
+        jid,
+        isGroup,
+        phone: isGroup ? "" : phoneOf(jid),
+        name: c.name || c.subject || (isGroup ? jid.split("@")[0] : phoneOf(jid)),
+        unread: Number(c.unreadCount || 0),
+        lastText: "",
+        lastTs: ts || Date.now(),
+        lastFromMe: false,
+      };
+      changed = true;
+    } else if (c.name || c.subject) {
+      store.chats[jid].name = c.name || c.subject;
+      changed = true;
+    }
+  }
+  for (const m of messages) {
+    const jid = m?.key?.remoteJid;
+    if (!jid || jid === "status@broadcast" || jid.endsWith("@broadcast")) continue;
+    const info = extractMessageInfo(m);
+    if (!info) continue;
+    const tsSec = Number(m.messageTimestamp?.low ?? m.messageTimestamp ?? Math.floor(Date.now() / 1000));
+    const ts = tsSec > 1e12 ? tsSec : tsSec * 1000;
+    const fromMe = !!m.key?.fromMe;
+    const msgObj = {
+      id: m.key?.id || `h_${ts}_${Math.random().toString(36).slice(2, 6)}`,
+      fromMe,
+      sender: phoneOf(m.key?.participant || jid),
+      pushName: m.pushName || "",
+      type: info.type,
+      text: info.text,
+      fileName: info.fileName || undefined,
+      quoted: info.quoted || undefined,
+      ts,
+      status: fromMe ? "sent" : "received",
+    };
+    if (!store.messages[jid]) store.messages[jid] = [];
+    if (!store.messages[jid].some((x) => x.id === msgObj.id)) {
+      store.messages[jid].push(msgObj);
+      if (store.messages[jid].length > MAX_MSGS_PER_CHAT) {
+        store.messages[jid].splice(0, store.messages[jid].length - MAX_MSGS_PER_CHAT);
+      }
+      changed = true;
+    }
+    if (store.chats[jid] && ts >= (store.chats[jid].lastTs || 0)) {
+      store.chats[jid].lastText = msgObj.text;
+      store.chats[jid].lastTs = ts;
+      store.chats[jid].lastFromMe = fromMe;
+      changed = true;
+    }
+  }
+  if (changed) {
+    scheduleSave(uid);
+    emitSSE(uid, "history_synced", { ok: true });
+  }
+}
+
 async function onMessagesUpsert(uid, sock, event) {
   const msgs = event?.messages || [];
   for (const m of msgs) {
@@ -231,7 +328,11 @@ function mount(app, { auth, botFor, DATA_DIR }) {
     });
   });
 
-  app.get("/api/waweb/chats", auth.requireAuth, (req, res) => {
+  app.get("/api/waweb/chats", auth.requireAuth, async (req, res) => {
+    const bot = botFor(req.userId);
+    if (req.query.sync === "1" && bot?.state === "online" && bot?.sock) {
+      await syncGroups(req.userId, bot.sock);
+    }
     const store = loadStore(req.userId);
     const filter = String(req.query.filter || "all").toLowerCase();
     const q = String(req.query.q || "").trim().toLowerCase();
@@ -426,4 +527,4 @@ function mount(app, { auth, botFor, DATA_DIR }) {
   });
 }
 
-module.exports = { mount, onMessagesUpsert };
+module.exports = { mount, onMessagesUpsert, onHistorySet, syncGroups };
