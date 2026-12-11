@@ -335,8 +335,8 @@
             </div>
             <input id="file-inp" type="file" style="display:none;" />
             <input id="cam-inp" type="file" accept="image/*,video/*" capture="environment" style="display:none;" />
-            <button id="btn-vn" class="icon-act" title="Rekam Voice Note (VN)"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
-            <button id="btn-send" class="send-ic" title="Kirim"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+            <button id="btn-vn" class="send-ic" title="Rekam Voice Note (VN)"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
+            <button id="btn-send" class="send-ic" title="Kirim" style="display:none;"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
           </div>
         </footer>
       </div>
@@ -644,7 +644,7 @@
         } else {
           await api("/api/waweb/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jid: activeJid, text }) });
         }
-        inp.value = ""; drafts[activeJid] = ""; $("#emoji-box").style.display = "none";
+        inp.value = ""; drafts[activeJid] = ""; $("#emoji-box").style.display = "none"; syncSendBtn();
       } catch (err) { toast(err.message); }
       finally { $("#btn-send").disabled = false; }
     }
@@ -818,6 +818,12 @@
     };
     $("#btn-back").onclick = () => { $("#wa-app").classList.remove("in-chat"); $("#wa-info").classList.remove("open"); };
     $("#btn-send").onclick = sendNow;
+    function syncSendBtn() {
+      const hasContent = !!($("#msg-inp").value.trim() || pendingFile);
+      $("#btn-send").style.display = hasContent ? "inline-flex" : "none";
+      $("#btn-vn").style.display = hasContent ? "none" : "inline-flex";
+    }
+    $("#msg-inp").oninput = syncSendBtn;
     $("#msg-inp").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendNow(); } };
     $("#btn-attach").onclick = () => $("#file-inp").click();
     $("#btn-cam").onclick = () => $("#cam-inp").click();
@@ -825,12 +831,12 @@
       const f = e.target.files[0]; if (!f) return;
       if (f.size > 15 * 1024 * 1024) return toast("Ukuran file maksimal 15 MB");
       const rd = new FileReader();
-      rd.onload = () => { pendingFile = { name: f.name, dataUrl: rd.result }; $("#file-label").textContent = f.name; $("#file-strip").style.display = "flex"; };
+      rd.onload = () => { pendingFile = { name: f.name, dataUrl: rd.result }; $("#file-label").textContent = f.name; $("#file-strip").style.display = "flex"; syncSendBtn(); };
       rd.readAsDataURL(f); e.target.value = "";
     }
     $("#file-inp").onchange = handlePickedFile;
     $("#cam-inp").onchange = handlePickedFile;
-    $("#file-rm").onclick = () => { pendingFile = null; $("#file-strip").style.display = "none"; };
+    $("#file-rm").onclick = () => { pendingFile = null; $("#file-strip").style.display = "none"; syncSendBtn(); };
     $("#btn-pin").onclick = async () => { if (!activeJid) return; await api("/api/waweb/chat-action", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jid: activeJid, action: "pin" }) }); loadChats(); toast("Pin diperbarui"); };
     $("#btn-arch-chat").onclick = async () => { if (!activeJid) return; await api("/api/waweb/chat-action", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jid: activeJid, action: "archive" }) }); loadChats(); toast("Status arsip chat diperbarui"); };
     $("#btn-info").onclick = $("#ch-info-open").onclick = () => $("#wa-info").classList.toggle("open");
