@@ -443,13 +443,25 @@
       return d;
     }
 
-    const EMOJIS = ["😀","😂","🥰","😎","🙏","👍","🔥","🎉","❤️","😢","😮","✅","⚡","📌","🤝","🙌"];
+    const EMOJIS = [
+      "😀","😃","😄","😁","😆","😅","🤣","😂","🙂","🙃","😉","😊","😇","🥰","😍","🤩","😘","😗","😚","😙",
+      "😋","😛","😜","🤪","😝","🤑","🤗","🤭","🤫","🤔","🤐","🤨","😐","😑","😶","😏","😒","🙄","😬","🤥",
+      "😌","😔","😪","🤤","😴","😷","🤒","🤕","🤢","🤮","🤧","🥵","🥶","🥴","😵","🤯","🤠","🥳","😎","🤓",
+      "🧐","😕","😟","🙁","😮","😯","😲","😳","🥺","😦","😧","😨","😰","😥","😢","😭","😱","😖","😣","😞",
+      "😓","😩","😫","🥱","😤","😡","😠","🤬","😈","👿","💀","💩","🤡","👻","👽","🤖","❤️","🧡","💛","💚",
+      "💙","💜","🖤","🤍","💔","❣️","💕","💞","💓","💗","💖","💘","💝","👍","👎","👌","✌️","🤞","🤟","🤘",
+      "🤙","👈","👉","👆","👇","☝️","✋","🤚","🖐️","🖖","👋","👏","🙌","👐","🤲","🤝","🙏","✍️","💪","🔥",
+      "✨","🌟","💫","💥","💢","💦","💨","🎉","🎊","🎈","🎁","🏆","🥇","⚽","🏀","🎮","🎵","🎶","📸","📌"
+    ];
+    $("#emoji-grid").style.maxHeight = "160px";
+    $("#emoji-grid").style.overflowY = "auto";
     $("#emoji-grid").innerHTML = EMOJIS.map((e) => `<button type="button">${e}</button>`).join("");
     $("#emoji-grid").onclick = (ev) => {
       if (ev.target.tagName !== "BUTTON") return;
       const el = $("#msg-inp"), s = el.selectionStart || el.value.length;
       el.value = el.value.slice(0, s) + ev.target.textContent + el.value.slice(s);
       el.focus();
+      syncSendBtn();
     };
     async function loadStickers() {
       try {
@@ -900,6 +912,31 @@
       es.addEventListener("history_synced", () => loadChats());
       es.onerror = () => { es.close(); setTimeout(connectSSE, 4000); };
     }
+
+    // Swipe gestures untuk mobile (geser kiri/kanan pindah tab, geser kanan di chat untuk kembali)
+    const TAB_ORDER = ["chats", "status", "groups", "starred", "archive", "settings"];
+    let tx0 = 0, ty0 = 0;
+    $("#wa-app").addEventListener("touchstart", (e) => {
+      if (!e.touches || !e.touches[0]) return;
+      tx0 = e.touches[0].clientX;
+      ty0 = e.touches[0].clientY;
+    }, { passive: true });
+    $("#wa-app").addEventListener("touchend", (e) => {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - tx0;
+      const dy = e.changedTouches[0].clientY - ty0;
+      if (Math.abs(dx) < 65 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      if ($("#wa-app").classList.contains("in-chat")) {
+        if (dx > 70) $("#btn-back").click();
+        return;
+      }
+      const curBtn = document.querySelector(".rail-btn.active[data-tab]");
+      const curIdx = TAB_ORDER.indexOf(curBtn?.dataset.tab || "chats");
+      const nextIdx = dx < 0 ? Math.min(TAB_ORDER.length - 1, curIdx + 1) : Math.max(0, curIdx - 1);
+      if (nextIdx !== curIdx) {
+        document.querySelector(`.rail-btn[data-tab="${TAB_ORDER[nextIdx]}"]`)?.click();
+      }
+    }, { passive: true });
 
     loadSettings();
     loadStatus();

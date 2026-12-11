@@ -464,6 +464,24 @@ async function onMessagesUpsert(uid, sock, event) {
           if (meta?.subject) chatName = meta.subject;
         }
       }
+      if (info.type === "sticker") {
+        try {
+          const { downloadMediaMessage } = require("@whiskeysockets/baileys");
+          if (typeof downloadMediaMessage === "function") {
+            const buf = await downloadMediaMessage(m, "buffer", {}).catch(() => null);
+            if (buf && buf.length > 0 && buf.length <= 1024 * 1024) {
+              const dataUrl = `data:image/webp;base64,${buf.toString("base64")}`;
+              const store = loadStore(uid);
+              if (!Array.isArray(store.stickers)) store.stickers = [];
+              if (!store.stickers.some((s) => s.dataUrl === dataUrl)) {
+                store.stickers.unshift({ id: `stk_${Date.now()}`, dataUrl });
+                if (store.stickers.length > 30) store.stickers.length = 30;
+                scheduleSave(uid);
+              }
+            }
+          }
+        } catch {}
+      }
       recordMessage(uid, jid, msgObj, { name: chatName });
     } catch {}
   }
