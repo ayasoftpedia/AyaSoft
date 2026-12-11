@@ -1,0 +1,370 @@
+// WhatsApp Web Backend — Per-user isolated chat/message store, Baileys hooks, REST API, and SSE realtime.
+const fs = require("fs");
+const path = require("path");
+
+const MAX_CHATS = 200;
+const MAX_MSGS_PER_CHAT = 200;
+
+const cache = new Map(); // uid -> { chats: { [jid]: ChatObj }, messages: { [jid]: MsgObj[] } }
+const sseClients = new Map(); // uid -> Set<res>
+let DATA_ROOT = path.join(__dirname, "data");
+
+function storeFile(uid) {
+  return path.join(DATA_ROOT, "users", String(uid), "waweb.json");
+}
+
+function loadStore(uid) {
+  if (!cache.has(uid)) {
+    let data = { chats: {}, messages: {} };
+    try {
+      const f = storeFile(uid);
+      if (fs.existsSync(f)) {
+        const parsed = JSON.parse(fs.readFileSync(f, "utf8"));
+        if (parsed && typeof parsed === "object") {
+          data = { chats: parsed.chats || {}, messages: parsed.messages || {} };
+        }
+      }
+    } catch {}
+    cache.set(uid, data);
+  }
+  return cache.get(uid);
+}
+
+const saveTimers = new Map();
+function scheduleSave(uid) {
+  if (saveTimers.has(uid)) return;
+  saveTimers.set(uid, setTimeout(() => {
+    saveTimers.delete(uid);
+    try {
+      const f = storeFile(uid);
+      fs.mkdirSync(path.dirname(f), { recursive: true });
+      const tmp = f + ".tmp";
+      fs.writeFileSync(tmp, JSON.stringify(loadStore(uid)));
+      fs.renameSync(tmp, f);
+    } catch {}
+  }, 400));
+}
+
+function emitSSE(uid, event, payload) {
+  const set = sseClients.get(uid);
+  if (!set || !set.size) return;
+  const line = `event: ${event}\ndata: ${JSON.stringify(payload)}\n\n`;
+  for (const res of set) {
+    try { res.write(line); } catch {}
+  }
+}
+
+function phoneOf(jid) {
+  return String(jid || "").split("@")[0].split(":")[0].replace(/\D/g, "");
+}
+
+function extractMessageInfo(m) {
+  const msg = m.message || {};
+  const unwrapped = msg.ephemeralMessage?.message || msg.viewOnceMessage?.message || msg.viewOnceMessageV2?.message || msg;
+  let type = "text";
+  let text = "";
+  let fileName = "";
+
+  if (unwrapped.conversation) {
+    text = unwrapped.conversation;
+  } else if (unwrapped.extendedTextMessage) {
+    text = unwrapped.extendedTextMessage.text || "";
+  } else if (unwrapped.imageMessage) {
+    type = "image";
+    text = unwrapped.imageMessage.caption || "[Gambar]";
+  } else if (unwrapped.videoMessage) {
+    type = "video";
+    text = unwrapped.videoMessage.caption || "[Video]";
+  } else if (unwrapped.audioMessage) {
+    type = "audio";
+    text = "[Audio / Pesan Suara]";
+  } else if (unwrapped.documentMessage) {
+    type = "document";
+    fileName = unwrapped.documentMessage.fileName || "dokumen";
+    text = unwrapped.documentMessage.caption || `[Dokumen: ${fileName}]`;
+  } else if (unwrapped.stickerMessage) {
+    type = "sticker";
+    text = "[Stiker]";
+  } else {
+    return null;
+  }
+
+  const ctx = unwrapped.extendedTextMessage?.contextInfo
+    || unwrapped.imageMessage?.contextInfo
+    || unwrapped.videoMessage?.contextInfo
+    || null;
+  const quoted = ctx?.quotedMessage
+    ? (ctx.quotedMessage.conversation || ctx.quotedMessage.extendedTextMessage?.text || "[Media]")
+    : "";
+
+  return { type, text: String(text || "").slice(0, 4000), fileName, quoted: String(quoted || "").slice(0, 200) };
+}
+
+function recordMessage(uid, jid, msgObj, chatMeta = {}) {
+  if (!jid || jid === "status@broadcast" || jid.endsWith("@broadcast")) return null;
+  const store = loadStore(uid);
+  if (!store.messages[jid]) store.messages[jid] = [];
+  const list = store.messages[jid];
+  if (msgObj.id && list.some((x) => x.id === msgObj.id)) return null;
+
+  list.push(msgObj);
+  if (list.length > MAX_MSGS_PER_CHAT) list.splice(0, list.length - MAX_MSGS_PER_CHAT);
+
+  const isGroup = jid.endsWith("@g.us");
+  const prev = store.chats[jid] || {
+    jid,
+    isGroup,
+    phone: isGroup ? "" : phoneOf(jid),
+    name: chatMeta.name || (isGroup ? jid.split("@")[0] : phoneOf(jid)),
+    unread: 0,
+    lastText: "",
+    lastTs: 0,
+    lastFromMe: false,
+  };
+  if (chatMeta.name && (!prev.name || prev.name === prev.phone || isGroup)) {
+    prev.name = chatMeta.name;
+  }
+  prev.lastText = msgObj.text;
+  prev.lastTs = msgObj.ts;
+  prev.lastFromMe = !!msgObj.fromMe;
+  if (!msgObj.fromMe) prev.unread = (prev.unread || 0) + 1;
+  store.chats[jid] = prev;
+
+  // Trim oldest chats if > MAX_CHATS
+  const keys = Object.keys(store.chats);
+  if (keys.length > MAX_CHATS) {
+    keys.sort((a, b) => (store.chats[a].lastTs || 0) - (store.chats[b].lastTs || 0));
+    for (const oldKey of keys.slice(0, keys.length - MAX_CHATS)) {
+      delete store.chats[oldKey];
+      delete store.messages[oldKey];
+    }
+  }
+
+  scheduleSave(uid);
+  emitSSE(uid, "message", { jid, message: msgObj, chat: prev });
+  return msgObj;
+}
+
+async function onMessagesUpsert(uid, sock, event) {
+  const msgs = event?.messages || [];
+  for (const m of msgs) {
+    try {
+      const jid = m.key?.remoteJid;
+      if (!jid || jid === "status@broadcast" || jid.endsWith("@broadcast")) continue;
+      const info = extractMessageInfo(m);
+      if (!info) continue;
+
+      const tsSec = Number(m.messageTimestamp?.low ?? m.messageTimestamp ?? Math.floor(Date.now() / 1000));
+      const ts = tsSec > 1e12 ? tsSec : tsSec * 1000;
+      const fromMe = !!m.key?.fromMe;
+      const senderJid = m.key?.participant || jid;
+      const msgObj = {
+        id: m.key?.id || `m_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        fromMe,
+        sender: phoneOf(senderJid),
+        pushName: m.pushName || "",
+        type: info.type,
+        text: info.text,
+        fileName: info.fileName || undefined,
+        quoted: info.quoted || undefined,
+        ts,
+        status: fromMe ? "sent" : "received",
+      };
+
+      let chatName = !fromMe && !jid.endsWith("@g.us") ? (m.pushName || "") : "";
+      if (jid.endsWith("@g.us") && sock?.groupMetadata) {
+        const store = loadStore(uid);
+        if (!store.chats[jid]?.name || store.chats[jid].name === jid.split("@")[0]) {
+          const meta = await sock.groupMetadata(jid).catch(() => null);
+          if (meta?.subject) chatName = meta.subject;
+        }
+      }
+      recordMessage(uid, jid, msgObj, { name: chatName });
+    } catch {}
+  }
+}
+
+function normTargetJid(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (s.includes("@")) return s;
+  let num = s.replace(/\D/g, "");
+  if (num.startsWith("0")) num = "62" + num.slice(1);
+  return num.length >= 8 ? `${num}@s.whatsapp.net` : "";
+}
+
+function mount(app, { auth, botFor, DATA_DIR }) {
+  if (DATA_DIR) DATA_ROOT = DATA_DIR;
+
+  app.get("/api/waweb/status", auth.requireAuth, (req, res) => {
+    const bot = botFor(req.userId);
+    const user = bot?.sock?.user || null;
+    res.json({
+      ok: true,
+      connected: bot?.state === "online" && !!bot?.sock,
+      state: bot?.state || "offline",
+      phone: user ? phoneOf(user.id) : (bot?.phone || ""),
+      name: user?.name || "Akun WhatsApp",
+    });
+  });
+
+  app.get("/api/waweb/chats", auth.requireAuth, (req, res) => {
+    const store = loadStore(req.userId);
+    const filter = String(req.query.filter || "all").toLowerCase();
+    const q = String(req.query.q || "").trim().toLowerCase();
+    let list = Object.values(store.chats);
+    if (filter === "unread") list = list.filter((c) => (c.unread || 0) > 0);
+    else if (filter === "groups") list = list.filter((c) => c.isGroup);
+    if (q) {
+      list = list.filter((c) =>
+        String(c.name || "").toLowerCase().includes(q)
+        || String(c.phone || "").includes(q)
+        || String(c.lastText || "").toLowerCase().includes(q)
+      );
+    }
+    list.sort((a, b) => (b.lastTs || 0) - (a.lastTs || 0));
+    res.json({ ok: true, chats: list });
+  });
+
+  app.get("/api/waweb/messages", auth.requireAuth, (req, res) => {
+    const jid = String(req.query.jid || "").trim();
+    if (!jid) return res.status(400).json({ error: "Parameter jid wajib diisi." });
+    const limit = Math.max(10, Math.min(100, Number(req.query.limit) || 50));
+    const before = Number(req.query.before) || 0;
+    const store = loadStore(req.userId);
+    let msgs = store.messages[jid] || [];
+    if (before) msgs = msgs.filter((m) => m.ts < before);
+    const sliced = msgs.slice(-limit);
+    res.json({ ok: true, chat: store.chats[jid] || null, messages: sliced, hasMore: msgs.length > sliced.length });
+  });
+
+  app.post("/api/waweb/read", auth.requireAuth, (req, res) => {
+    const jid = String(req.body?.jid || "").trim();
+    if (!jid) return res.status(400).json({ error: "jid wajib diisi." });
+    const store = loadStore(req.userId);
+    if (store.chats[jid]) {
+      store.chats[jid].unread = 0;
+      scheduleSave(req.userId);
+      emitSSE(req.userId, "chat_update", { jid, chat: store.chats[jid] });
+    }
+    res.json({ ok: true });
+  });
+
+  app.delete("/api/waweb/chats", auth.requireAuth, (req, res) => {
+    const jid = String(req.body?.jid || req.query.jid || "").trim();
+    if (!jid) return res.status(400).json({ error: "jid wajib diisi." });
+    const store = loadStore(req.userId);
+    delete store.chats[jid];
+    delete store.messages[jid];
+    scheduleSave(req.userId);
+    res.json({ ok: true });
+  });
+
+  app.post("/api/waweb/send", auth.requireAuth, async (req, res) => {
+    const bot = botFor(req.userId);
+    if (!bot || bot.state !== "online" || !bot.sock) {
+      return res.status(400).json({ error: "WhatsApp belum terhubung. Hubungkan bot di Dashboard terlebih dahulu." });
+    }
+    const jid = normTargetJid(req.body?.jid || req.body?.target);
+    const text = String(req.body?.text || "").trim();
+    if (!jid || !text) return res.status(400).json({ error: "Tujuan dan isi pesan wajib diisi." });
+    if (text.length > 4000) return res.status(400).json({ error: "Pesan terlalu panjang (maks 4000 karakter)." });
+
+    try {
+      const sent = await bot.sock.sendMessage(jid, { text });
+      const msgObj = {
+        id: sent?.key?.id || `out_${Date.now()}`,
+        fromMe: true,
+        sender: phoneOf(bot.sock.user?.id),
+        pushName: bot.sock.user?.name || "Saya",
+        type: "text",
+        text,
+        ts: Date.now(),
+        status: "sent",
+      };
+      recordMessage(req.userId, jid, msgObj, { name: req.body?.name || "" });
+      res.json({ ok: true, jid, message: msgObj });
+    } catch (err) {
+      res.status(500).json({ error: "Gagal mengirim pesan: " + (err?.message || "unknown") });
+    }
+  });
+
+  app.post("/api/waweb/send-media", auth.requireAuth, async (req, res) => {
+    const bot = botFor(req.userId);
+    if (!bot || bot.state !== "online" || !bot.sock) {
+      return res.status(400).json({ error: "WhatsApp belum terhubung." });
+    }
+    const jid = normTargetJid(req.body?.jid || req.body?.target);
+    const dataUrl = String(req.body?.dataUrl || "");
+    const caption = String(req.body?.caption || "").trim().slice(0, 1000);
+    const fileName = String(req.body?.fileName || "file").slice(0, 120);
+    if (!jid || !dataUrl.startsWith("data:")) {
+      return res.status(400).json({ error: "Tujuan dan file media wajib diisi." });
+    }
+    const match = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
+    if (!match) return res.status(400).json({ error: "Format file tidak valid." });
+    const mime = match[1];
+    const buf = Buffer.from(match[2], "base64");
+    if (buf.length > 15 * 1024 * 1024) return res.status(400).json({ error: "Ukuran file maksimal 15 MB." });
+
+    try {
+      let payload;
+      let type = "document";
+      if (mime.startsWith("image/")) {
+        type = "image";
+        payload = { image: buf, caption };
+      } else if (mime.startsWith("video/")) {
+        type = "video";
+        payload = { video: buf, caption };
+      } else if (mime.startsWith("audio/")) {
+        type = "audio";
+        payload = { audio: buf, mimetype: mime };
+      } else {
+        payload = { document: buf, mimetype: mime, fileName, caption };
+      }
+      const sent = await bot.sock.sendMessage(jid, payload);
+      const msgObj = {
+        id: sent?.key?.id || `med_${Date.now()}`,
+        fromMe: true,
+        sender: phoneOf(bot.sock.user?.id),
+        pushName: bot.sock.user?.name || "Saya",
+        type,
+        text: caption || `[${type.toUpperCase()}: ${fileName}]`,
+        fileName,
+        ts: Date.now(),
+        status: "sent",
+      };
+      recordMessage(req.userId, jid, msgObj);
+      res.json({ ok: true, jid, message: msgObj });
+    } catch (err) {
+      res.status(500).json({ error: "Gagal mengirim media: " + (err?.message || "unknown") });
+    }
+  });
+
+  app.get("/api/waweb/events", auth.requireAuth, (req, res) => {
+    res.setHeader("Content-Type", "text/event-stream");
+    res.setHeader("Cache-Control", "no-cache");
+    res.setHeader("Connection", "keep-alive");
+    res.flushHeaders?.();
+    res.write(`event: connected\ndata: ${JSON.stringify({ ok: true })}\n\n`);
+
+    const uid = req.userId;
+    if (!sseClients.has(uid)) sseClients.set(uid, new Set());
+    sseClients.get(uid).add(res);
+
+    const hb = setInterval(() => {
+      try { res.write(": ping\n\n"); } catch {}
+    }, 25000);
+
+    req.on("close", () => {
+      clearInterval(hb);
+      const set = sseClients.get(uid);
+      if (set) {
+        set.delete(res);
+        if (!set.size) sseClients.delete(uid);
+      }
+    });
+  });
+}
+
+module.exports = { mount, onMessagesUpsert };

@@ -459,7 +459,10 @@ class Bot {
     sock.ev.on("creds.update", () => {
       this.credsSaving = Promise.resolve(saveCreds()).catch(() => {});
     });
-    sock.ev.on("messages.upsert", (event) => onMessages(this, sock, event));
+    sock.ev.on("messages.upsert", (event) => {
+      onMessages(this, sock, event);
+      require("./waweb").onMessagesUpsert(this.userId, sock, event).catch(() => {});
+    });
     // Welcome / goodbye saat anggota grup masuk atau keluar.
     sock.ev.on("group-participants.update", (update) => {
       onParticipants(this, sock, update).catch((err) => this.log(`Welcome: ${err.message}`, "warn"));
@@ -1068,6 +1071,7 @@ require("./payments")(app, admin, { auth, DATA_DIR, audit, adminView });
 require("./multibot/routes")(app, { auth, requireBotNotBanned }); // bot Telegram + Discord
 require("./passreset")(app, admin, { auth, DATA_DIR, audit });
 require("./tickets")(app, admin, { auth, DATA_DIR, audit }); // tiket support user <-> admin
+require("./waweb").mount(app, { auth, botFor, DATA_DIR }); // WhatsApp Web dashboard multi-user
 
 // Tambah hari paket untuk satu platform (body.platform: whatsapp | telegram | discord, default whatsapp).
 admin.post("/users/:id/extend", (req, res) => withUser(req, res, () => {
