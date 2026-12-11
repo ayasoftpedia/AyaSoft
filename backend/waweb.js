@@ -417,12 +417,25 @@ async function onMessagesUpsert(uid, sock, event) {
       if (jid.endsWith("@newsletter")) {
         const store = loadStore(uid);
         if (!store.channels) store.channels = {};
+        let chName = m.pushName || store.channels[jid]?.name || "";
+        if ((!chName || chName === jid.split("@")[0]) && typeof sock?.newsletterMetadata === "function") {
+          const meta = await sock.newsletterMetadata("jid", jid).catch(() => null);
+          if (meta?.name || meta?.thread_metadata?.name?.text) {
+            chName = meta.name || meta.thread_metadata.name.text;
+          }
+        }
         store.channels[jid] = {
           jid,
-          name: m.pushName || store.channels[jid]?.name || jid.split("@")[0],
+          name: chName || jid.split("@")[0],
           lastText: info.text,
           lastTs: ts,
         };
+        if (!store.messages[jid]) store.messages[jid] = [];
+        const chMsg = { id: m.key?.id || `ch_${ts}`, fromMe: false, sender: chName || jid, pushName: chName || "Saluran", type: info.type, text: info.text, ts, status: "received" };
+        if (!store.messages[jid].some((x) => x.id === chMsg.id)) {
+          store.messages[jid].push(chMsg);
+          if (store.messages[jid].length > MAX_MSGS_PER_CHAT) store.messages[jid].splice(0, store.messages[jid].length - MAX_MSGS_PER_CHAT);
+        }
         scheduleSave(uid);
         emitSSE(uid, "status_update", { channel: store.channels[jid] });
         continue;
@@ -674,7 +687,7 @@ function mount(app, { auth, botFor, DATA_DIR }) {
       let type = "document";
       if (mime.startsWith("image/")) { type = "image"; payload = { image: buf, caption }; }
       else if (mime.startsWith("video/")) { type = "video"; payload = { video: buf, caption }; }
-      else if (mime.startsWith("audio/")) { type = "audio"; payload = { audio: buf, mimetype: mime }; }
+      else if (mime.startsWith("audio/")) { type = "audio"; payload = { audio: buf, mimetype: mime, ptt: !!req.body?.ptt }; }
       else { payload = { document: buf, mimetype: mime, fileName, caption }; }
       const sent = await bot.sock.sendMessage(jid, payload);
       const msgObj = {

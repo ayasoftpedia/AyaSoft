@@ -319,6 +319,7 @@
             <button id="btn-attach" class="icon-act" title="Lampirkan file"><svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
             <input id="file-inp" type="file" style="display:none;" />
             <textarea id="msg-inp" rows="1" placeholder="Ketik pesan"></textarea>
+            <button id="btn-vn" class="icon-act" title="Rekam Voice Note (VN)"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
             <button id="btn-send" class="send-ic" title="Kirim"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
           </div>
         </footer>
@@ -616,7 +617,7 @@
         const ch = await api("/api/waweb/channels").catch(() => ({ channels: [] }));
         const cbox = $("#channel-list");
         cbox.innerHTML = (ch.channels || []).length ? ch.channels.map((x) => `
-          <div class="st-row">
+          <div class="st-row" data-open="${esc(x.jid)}">
             <div class="av" data-pp-jid="${esc(x.jid)}">${esc(ini(x.name))}</div>
             <div style="flex:1;min-width:0;">
               <div class="c-name">${esc(x.name)}</div>
@@ -715,7 +716,43 @@
     });
 
     $("#chat-list").onclick = (e) => { const it = e.target.closest(".chat-row-item"); if (it) openChat(it.dataset.jid); };
+    $("#channel-list").onclick = (e) => { const it = e.target.closest("[data-open]"); if (it) openChat(it.dataset.open); };
     $("#starred-list").onclick = (e) => { const it = e.target.closest("[data-open]"); if (it) openChat(it.dataset.open); };
+
+    // Voice Note (VN) Recorder
+    let mediaRec = null, vnChunks = [];
+    $("#btn-vn").onclick = async () => {
+      if (!activeJid) return toast("Pilih chat terlebih dahulu");
+      if (mediaRec && mediaRec.state === "recording") {
+        mediaRec.stop();
+        $("#btn-vn").style.color = "";
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        vnChunks = [];
+        mediaRec = new MediaRecorder(stream);
+        mediaRec.ondataavailable = (ev) => { if (ev.data.size > 0) vnChunks.push(ev.data); };
+        mediaRec.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          const blob = new Blob(vnChunks, { type: mediaRec.mimeType || "audio/webm" });
+          const rd = new FileReader();
+          rd.onload = async () => {
+            try {
+              toast("Mengirim Voice Note...");
+              await api("/api/waweb/send-media", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jid: activeJid, dataUrl: rd.result, fileName: "voicenote.ogg", ptt: true }) });
+              toast("Voice Note terkirim");
+            } catch (err) { toast(err.message); }
+          };
+          rd.readAsDataURL(blob);
+        };
+        mediaRec.start();
+        $("#btn-vn").style.color = "var(--wa-danger)";
+        toast("Merekam VN... klik mikrofon lagi untuk kirim");
+      } catch {
+        toast("Izin mikrofon ditolak atau tidak tersedia");
+      }
+    };
     $("#archive-list").onclick = async (e) => {
       const op = e.target.closest("[data-open]");
       if (op) return openChat(op.dataset.open);
