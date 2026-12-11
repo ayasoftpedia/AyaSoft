@@ -164,22 +164,38 @@ class DiscordClient {
       const def = require("../defaults.json");
       cmds = (def.commands || []).filter((c) => (!c.platforms || c.platforms.includes("discord")) && c.active !== false);
     } catch { return; }
+    const byCat = new Map();
     const seen = new Set();
-    const payload = [];
     for (const c of cmds) {
       const name = String(c.name || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 32);
       if (!name || seen.has(name)) continue;
       seen.add(name);
-      payload.push({
+      const cat = String(c.cat || "general").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 28) || "general";
+      if (!byCat.has(cat)) byCat.set(cat, []);
+      byCat.get(cat).push({
+        type: 1,
         name,
         description: String(c.desc || c.name || "Perintah bot").slice(0, 100) || "Perintah bot",
         options: [{ name: "args", description: "Argumen (opsional)", type: 3, required: false }],
       });
+    }
+    const payload = [];
+    for (const [cat, list] of byCat.entries()) {
+      for (let i = 0; i < list.length; i += 25) {
+        const chunk = list.slice(i, i + 25);
+        const groupName = i === 0 ? cat : `${cat}${Math.floor(i / 25) + 1}`;
+        payload.push({
+          name: groupName.slice(0, 32),
+          description: `Daftar perintah kategori ${cat}`,
+          options: chunk,
+        });
+        if (payload.length >= 100) break;
+      }
       if (payload.length >= 100) break;
     }
     if (!payload.length) return;
     await this.rest("PUT", `/applications/${this.me.id}/commands`, payload);
-    this.log(`Discord: ${payload.length} slash command (/) tersinkron.`);
+    this.log(`Discord: ${seen.size} command tersinkron dalam ${payload.length} grup slash (/).`);
   }
 
   async dispatch(t, d) {
@@ -203,14 +219,22 @@ class DiscordClient {
     } else if (t === "INTERACTION_CREATE") {
       if (d.type === 2 && d.data?.name) {
         await this.rest("POST", `/interactions/${d.id}/${d.token}/callback`, { type: 5 }).catch(() => {});
-        const optArgs = (d.data.options || []).find((o) => o.name === "args")?.value || "";
+        const firstOpt = (d.data.options || [])[0];
+        let cmdName = d.data.name;
+        let optArgs = "";
+        if (firstOpt && firstOpt.type === 1) {
+          cmdName = firstOpt.name;
+          optArgs = (firstOpt.options || []).find((o) => o.name === "args")?.value || "";
+        } else {
+          optArgs = (d.data.options || []).find((o) => o.name === "args")?.value || "";
+        }
         const fakeMsg = {
           id: d.id,
           channel_id: d.channel_id,
           guild_id: d.guild_id,
           author: d.member?.user || d.user,
           member: d.member,
-          content: `.${d.data.name}${optArgs ? " " + optArgs : ""}`,
+          content: `.${cmdName}${optArgs ? " " + optArgs : ""}`,
           attachments: [],
         };
         await this.handleMessage(fakeMsg).catch((e) => this.log(`Discord slash: ${e.message}`, "err"));
