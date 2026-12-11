@@ -10969,7 +10969,7 @@
       "aliases": [
         "help"
       ],
-      "desc": "Tampilkan daftar perintah bot Discord",
+      "desc": "Tampilkan daftar semua perintah bot Discord",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -10985,7 +10985,23 @@
       "aliases": [
         "ping"
       ],
-      "desc": "Cek kecepatan respon & latensi bot",
+      "desc": "Cek latensi dan status bot",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "stats",
+      "cat": "umum",
+      "aliases": [
+        "stats"
+      ],
+      "desc": "Lihat statistik & uptime bot",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -11028,12 +11044,12 @@
       "limit": 0
     },
     {
-      "name": "avatar",
+      "name": "profile",
       "cat": "umum",
       "aliases": [
-        "avatar"
+        "profile"
       ],
-      "desc": "Tampilkan foto profil (avatar) pengguna",
+      "desc": "Lihat kartu profil, level, dan saldo kamu",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -11044,12 +11060,12 @@
       "limit": 0
     },
     {
-      "name": "botinfo",
+      "name": "afk",
       "cat": "umum",
       "aliases": [
-        "botinfo"
+        "afk"
       ],
-      "desc": "Informasi status & statistik bot AyaSoft",
+      "desc": "Atur status AFK kamu di server",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -11060,204 +11076,12 @@
       "limit": 0
     },
     {
-      "name": "uptime",
+      "name": "remind",
       "cat": "umum",
       "aliases": [
-        "uptime"
+        "remind"
       ],
-      "desc": "Lihat berapa lama bot sudah online",
-      "active": true,
-      "maintenance": false,
-      "platforms": [
-        "discord"
-      ],
-      "cons": [],
-      "cooldown": 2,
-      "limit": 0
-    },
-    {
-      "name": "kick",
-      "cat": "moderasi",
-      "aliases": [
-        "kick"
-      ],
-      "desc": "Keluarkan member dari server (Admin)",
-      "active": true,
-      "maintenance": false,
-      "platforms": [
-        "discord"
-      ],
-      "cons": [],
-      "cooldown": 2,
-      "limit": 0
-    },
-    {
-      "name": "ban",
-      "cat": "moderasi",
-      "aliases": [
-        "ban"
-      ],
-      "desc": "Ban member dari server (Admin)",
-      "active": true,
-      "maintenance": false,
-      "platforms": [
-        "discord"
-      ],
-      "cons": [],
-      "cooldown": 2,
-      "limit": 0
-    },
-    {
-      "name": "unban",
-      "cat": "moderasi",
-      "aliases": [
-        "unban"
-      ],
-      "desc": "Cabut ban user berdasarkan ID (Admin)",
-      "active": true,
-      "maintenance": false,
-      "platforms": [
-        "discord"
-      ],
-      "cons": [],
-      "cooldown": 2,
-      "limit": 0
-    },
-    {
-      "name": "timeout",
-      "cat": "moderasi",
-      "aliases": [
-        "timeout"
-      ],
-      "desc": "Bisukan member sementara dalam menit (Admin)",
-      "active": true,
-      "maintenance": false,
-      "platforms": [
-        "discord"
-      ],
-      "cons": [],
-      "cooldown": 2,
-      "limit": 0
-    },
-    {
-      "name": "clear",
-      "cat": "moderasi",
-      "aliases": [
-        "clear"
-      ],
-      "desc": "Hapus sejumlah pesan terakhir di channel (Admin)",
-      "active": true,
-      "maintenance": false,
-      "platforms": [
-        "discord"
-      ],
-      "cons": [],
-      "cooldown": 2,
-      "limit": 0
-    },
-    {
-      "name": "warn",
-      "cat": "moderasi",
-      "aliases": [
-        "warn"
-      ],
-      "desc": "Beri peringatan kepada member (Admin)",
-      "active": true,
-      "maintenance": false,
-      "platforms": [
-        "discord"
-      ],
-      "cons": [],
-      "cooldown": 2,
-      "limit": 0
-    },
-    {
-      "name": "warnings",
-      "cat": "moderasi",
-      "aliases": [
-        "warnings"
-      ],
-      "desc": "Lihat daftar peringatan member",
-      "active": true,
-      "maintenance": false,
-      "platforms": [
-        "discord"
-      ],
-      "cons": [],
-      "cooldown": 2,
-      "limit": 0
-    },
-    {
-      "name": "slowmode",
-      "cat": "moderasi",
-      "aliases": [
-        "slowmode"
-      ],
-      "desc": "Atur jeda kirim pesan (detik) di channel (Admin)",
-      "active": true,
-      "maintenance": false,
-      "platforms": [
-        "discord"
-      ],
-      "cons": [],
-      "cooldown": 2,
-      "limit": 0
-    },
-    {
-      "name": "lock",
-      "cat": "moderasi",
-      "aliases": [
-        "lock"
-      ],
-      "desc": "Kunci channel agar member tidak bisa chat (Admin)",
-      "active": true,
-      "maintenance": false,
-      "platforms": [
-        "discord"
-      ],
-      "cons": [],
-      "cooldown": 2,
-      "limit": 0
-    },
-    {
-      "name": "unlock",
-      "cat": "moderasi",
-      "aliases": [
-        "unlock"
-      ],
-      "desc": "Buka kembali kunci channel (Admin)",
-      "active": true,
-      "maintenance": false,
-      "platforms": [
-        "discord"
-      ],
-      "cons": [],
-      "cooldown": 2,
-      "limit": 0
-    },
-    {
-      "name": "announce",
-      "cat": "moderasi",
-      "aliases": [
-        "announce"
-      ],
-      "desc": "Kirim pengumuman resmi berbentuk Embed (Admin)",
-      "active": true,
-      "maintenance": false,
-      "platforms": [
-        "discord"
-      ],
-      "cons": [],
-      "cooldown": 2,
-      "limit": 0
-    },
-    {
-      "name": "poll",
-      "cat": "moderasi",
-      "aliases": [
-        "poll"
-      ],
-      "desc": "Buat voting / polling cepat di channel",
+      "desc": "Pasang pengingat otomatis (menit)",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -11284,12 +11108,12 @@
       "limit": 0
     },
     {
-      "name": "translate",
+      "name": "aivoice",
       "cat": "ai",
       "aliases": [
-        "translate"
+        "aivoice"
       ],
-      "desc": "Terjemahkan teks ke bahasa lain",
+      "desc": "Ubah teks menjadi suara AI (TTS)",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -11300,12 +11124,12 @@
       "limit": 0
     },
     {
-      "name": "summarize",
-      "cat": "ai",
+      "name": "hd",
+      "cat": "media",
       "aliases": [
-        "summarize"
+        "hd"
       ],
-      "desc": "Ringkas teks panjang menjadi poin penting",
+      "desc": "Tingkatkan kualitas/resolusi gambar (HD)",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -11316,12 +11140,12 @@
       "limit": 0
     },
     {
-      "name": "calc",
-      "cat": "utilitas",
+      "name": "sethd",
+      "cat": "media",
       "aliases": [
-        "calc"
+        "sethd"
       ],
-      "desc": "Kalkulator matematika cepat",
+      "desc": "Atur preset kualitas HD server (Admin)",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -11332,12 +11156,12 @@
       "limit": 0
     },
     {
-      "name": "qr",
-      "cat": "utilitas",
+      "name": "removebg",
+      "cat": "media",
       "aliases": [
-        "qr"
+        "removebg"
       ],
-      "desc": "Buat QR Code dari teks atau tautan",
+      "desc": "Hapus latar belakang gambar secara otomatis",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -11348,12 +11172,12 @@
       "limit": 0
     },
     {
-      "name": "remind",
-      "cat": "utilitas",
+      "name": "pinterest",
+      "cat": "media",
       "aliases": [
-        "remind"
+        "pinterest"
       ],
-      "desc": "Pasang pengingat otomatis (menit)",
+      "desc": "Cari gambar inspirasi dari Pinterest",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -11364,12 +11188,188 @@
       "limit": 0
     },
     {
-      "name": "afk",
-      "cat": "utilitas",
+      "name": "stalk",
+      "cat": "media",
       "aliases": [
-        "afk"
+        "stalk"
       ],
-      "desc": "Atur status AFK kamu di server",
+      "desc": "Lihat informasi publik profil media sosial",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "setup",
+      "cat": "setup",
+      "aliases": [
+        "setup"
+      ],
+      "desc": "Panduan pengaturan cepat fitur server (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "autorole",
+      "cat": "setup",
+      "aliases": [
+        "autorole"
+      ],
+      "desc": "Atur role otomatis untuk member baru (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "antitoxic",
+      "cat": "moderasi",
+      "aliases": [
+        "antitoxic"
+      ],
+      "desc": "Aktifkan/nonaktifkan filter kata kasar (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "patroli",
+      "cat": "moderasi",
+      "aliases": [
+        "patroli"
+      ],
+      "desc": "Aktifkan mode patroli keamanan server (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "log",
+      "cat": "moderasi",
+      "aliases": [
+        "log"
+      ],
+      "desc": "Atur channel log aktivitas server (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "delete",
+      "cat": "moderasi",
+      "aliases": [
+        "delete"
+      ],
+      "desc": "Hapus sejumlah pesan terakhir di channel (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "buatembed",
+      "cat": "moderasi",
+      "aliases": [
+        "buatembed"
+      ],
+      "desc": "Buat pesan Embed kustom (judul | isi)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "setwelcome",
+      "cat": "setup",
+      "aliases": [
+        "setwelcome"
+      ],
+      "desc": "Atur pesan & channel sambutan member baru (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "setverif",
+      "cat": "setup",
+      "aliases": [
+        "setverif"
+      ],
+      "desc": "Atur sistem verifikasi member baru (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "verif",
+      "cat": "setup",
+      "aliases": [
+        "verif"
+      ],
+      "desc": "Verifikasi diri kamu di server ini",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "setlevel",
+      "cat": "setup",
+      "aliases": [
+        "setlevel"
+      ],
+      "desc": "Atur sistem level & XP server (Admin)",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -11385,87 +11385,7 @@
       "aliases": [
         "ticket"
       ],
-      "desc": "Buat tiket bantuan baru",
-      "active": true,
-      "maintenance": false,
-      "platforms": [
-        "discord"
-      ],
-      "cons": [],
-      "cooldown": 2,
-      "limit": 0
-    },
-    {
-      "name": "close",
-      "cat": "tiket",
-      "aliases": [
-        "close"
-      ],
-      "desc": "Tutup tiket bantuan saat ini",
-      "active": true,
-      "maintenance": false,
-      "platforms": [
-        "discord"
-      ],
-      "cons": [],
-      "cooldown": 2,
-      "limit": 0
-    },
-    {
-      "name": "claim",
-      "cat": "tiket",
-      "aliases": [
-        "claim"
-      ],
-      "desc": "Klaim tiket bantuan sebagai staff",
-      "active": true,
-      "maintenance": false,
-      "platforms": [
-        "discord"
-      ],
-      "cons": [],
-      "cooldown": 2,
-      "limit": 0
-    },
-    {
-      "name": "welcome",
-      "cat": "level",
-      "aliases": [
-        "welcome"
-      ],
-      "desc": "Cek atau uji tampilan sambutan member baru",
-      "active": true,
-      "maintenance": false,
-      "platforms": [
-        "discord"
-      ],
-      "cons": [],
-      "cooldown": 2,
-      "limit": 0
-    },
-    {
-      "name": "rank",
-      "cat": "level",
-      "aliases": [
-        "rank"
-      ],
-      "desc": "Lihat level dan XP kamu di server",
-      "active": true,
-      "maintenance": false,
-      "platforms": [
-        "discord"
-      ],
-      "cons": [],
-      "cooldown": 2,
-      "limit": 0
-    },
-    {
-      "name": "leaderboard",
-      "cat": "level",
-      "aliases": [
-        "leaderboard"
-      ],
-      "desc": "Lihat papan peringkat member teraktif",
+      "desc": "Buat tiket bantuan support server",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -11481,7 +11401,7 @@
       "aliases": [
         "daily"
       ],
-      "desc": "Klaim hadiah koin harian",
+      "desc": "Klaim hadiah koin & XP harian",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -11492,12 +11412,12 @@
       "limit": 0
     },
     {
-      "name": "balance",
+      "name": "pay",
       "cat": "economy",
       "aliases": [
-        "balance"
+        "pay"
       ],
-      "desc": "Cek saldo koin kamu",
+      "desc": "Transfer koin ke member lain",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -11508,12 +11428,12 @@
       "limit": 0
     },
     {
-      "name": "coinflip",
-      "cat": "fun",
+      "name": "leaderboard",
+      "cat": "economy",
       "aliases": [
-        "coinflip"
+        "leaderboard"
       ],
-      "desc": "Lempar koin (Head / Tail)",
+      "desc": "Lihat peringkat member teraktif & terkaya",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -11524,12 +11444,12 @@
       "limit": 0
     },
     {
-      "name": "roll",
+      "name": "game",
       "cat": "fun",
       "aliases": [
-        "roll"
+        "game"
       ],
-      "desc": "Lempar dadu acak (1-100)",
+      "desc": "Mainkan mini-game acak (tebak angka / suit / dadu)",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -11540,12 +11460,12 @@
       "limit": 0
     },
     {
-      "name": "8ball",
-      "cat": "fun",
+      "name": "play",
+      "cat": "musik",
       "aliases": [
-        "8ball"
+        "play"
       ],
-      "desc": "Tanya bola ajaib (ya/tidak)",
+      "desc": "Putar lagu atau tambahkan ke antrean musik",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -11556,12 +11476,12 @@
       "limit": 0
     },
     {
-      "name": "truth",
-      "cat": "fun",
+      "name": "pause",
+      "cat": "musik",
       "aliases": [
-        "truth"
+        "pause"
       ],
-      "desc": "Pertanyaan Truth acak",
+      "desc": "Jeda pemutaran musik saat ini",
       "active": true,
       "maintenance": false,
       "platforms": [
@@ -11572,12 +11492,108 @@
       "limit": 0
     },
     {
-      "name": "dare",
-      "cat": "fun",
+      "name": "resume",
+      "cat": "musik",
       "aliases": [
-        "dare"
+        "resume"
       ],
-      "desc": "Tantangan Dare acak",
+      "desc": "Lanjutkan pemutaran musik",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "skip",
+      "cat": "musik",
+      "aliases": [
+        "skip"
+      ],
+      "desc": "Lewati ke lagu berikutnya di antrean",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "stop",
+      "cat": "musik",
+      "aliases": [
+        "stop"
+      ],
+      "desc": "Hentikan musik dan bersihkan antrean",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "queue",
+      "cat": "musik",
+      "aliases": [
+        "queue"
+      ],
+      "desc": "Lihat daftar antrean lagu saat ini",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "repeat",
+      "cat": "musik",
+      "aliases": [
+        "repeat"
+      ],
+      "desc": "Aktifkan/nonaktifkan mode ulangi lagu",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "shuffle",
+      "cat": "musik",
+      "aliases": [
+        "shuffle"
+      ],
+      "desc": "Acak urutan antrean lagu",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "volume",
+      "cat": "musik",
+      "aliases": [
+        "volume"
+      ],
+      "desc": "Atur volume pemutar musik (1-100)",
       "active": true,
       "maintenance": false,
       "platforms": [
