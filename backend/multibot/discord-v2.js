@@ -32,6 +32,7 @@ const COMMANDS = [
   { name: "patroli", cat: "moderasi", desc: "Aktifkan mode patroli keamanan server (Admin)" },
   { name: "log", cat: "moderasi", desc: "Atur channel log aktivitas server (Admin)" },
   { name: "delete", cat: "moderasi", desc: "Hapus sejumlah pesan terakhir di channel (Admin)" },
+  { name: "pin", cat: "moderasi", desc: "Sematkan (pin) pesan terakhir atau ID pesan di channel (Admin)" },
   { name: "buatembed", cat: "moderasi", desc: "Buat pesan Embed kustom (judul | isi)" },
   { name: "setwelcome", cat: "setup", desc: "Atur pesan & channel sambutan member baru (Admin)" },
   { name: "setverif", cat: "setup", desc: "Atur sistem verifikasi member baru (Admin)" },
@@ -257,6 +258,18 @@ async function run({ client, channelId, guildId, author, cmdName, argsText, isAd
       return send(embed("Pesan Dihapus", `Berhasil menghapus **${ids.length} pesan**.`, COLORS.success));
     }
 
+    case "pin": {
+      if (!isAdmin) return send(embed("Akses Ditolak", "Khusus Admin.", COLORS.danger));
+      let msgId = parseUserId(parts[0]);
+      if (!msgId) {
+        const msgs = await client.rest("GET", `/channels/${channelId}/messages?limit=2`).catch(() => []);
+        msgId = Array.isArray(msgs) && msgs[0] ? msgs[0].id : "";
+      }
+      if (!msgId) return send(embed("Pin Pesan", "Tidak ada pesan yang bisa di-pin. Gunakan `/pin <message_id>`.", COLORS.warn));
+      await client.rest("PUT", `/channels/${channelId}/pins/${msgId}`);
+      return send(embed("Pesan Disematkan", `Pesan \`${msgId}\` berhasil di-pin di channel ini.`, COLORS.success));
+    }
+
     case "buatembed": {
       if (!args) return send(embed("Buat Embed", "Gunakan: `/buatembed Judul | Isi pesan`", COLORS.warn));
       const [title, ...rest] = args.split("|");
@@ -335,9 +348,33 @@ async function run({ client, channelId, guildId, author, cmdName, argsText, isAd
 
     case "play": {
       if (!args) return send(embed("Pemutar Musik", "Gunakan: `/play <judul lagu / link>`", COLORS.warn));
-      q.items.push(args);
+      let title = args;
+      let authorName = "-";
+      let duration = "-";
+      let url = `https://www.youtube.com/results?search_query=${encodeURIComponent(args)}`;
+      let thumb = "";
+      try {
+        const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(args)}&media=music&limit=1`).then((x) => x.json());
+        const t = r?.results?.[0];
+        if (t) {
+          title = `${t.trackName} — ${t.artistName}`;
+          authorName = t.artistName || "-";
+          const sec = Math.floor((t.trackTimeMillis || 0) / 1000);
+          duration = sec ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}` : "-";
+          url = t.previewUrl || t.trackViewUrl || url;
+          thumb = t.artworkUrl100 || "";
+        }
+      } catch {}
+      q.items.push(title);
       q.paused = false;
-      return send(embed("Ditambahkan ke Antrean", `🎵 **${args}**\nPosisi antrean: #${q.items.length}`, COLORS.success));
+      const emb = embed("Sedang Diputar", `**${title}**`, COLORS.success, [
+        { name: "Artis", value: authorName, inline: true },
+        { name: "Durasi", value: duration, inline: true },
+        { name: "Antrean", value: `#${q.items.length}`, inline: true },
+        { name: "Audio / Link", value: `[Putar Audio](${url})`, inline: false },
+      ]);
+      if (thumb) emb.thumbnail = { url: thumb };
+      return send(emb);
     }
 
     case "pause":
