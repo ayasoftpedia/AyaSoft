@@ -87,10 +87,12 @@ function buildQuestion(kind) {
   const q = QUIZ[kind];
   const item = pick(BANKS[kind], `q|${kind}`);
   if (kind === "susunkata") {
-    const letters = item.w.replace(/\s+/g, "").split("");
-    const scr = shuffled(letters, item.w.replace(/\s+/g, "")).join(" ").toUpperCase();
-    const answers = [...new Set([...item.a, item.w.replace(/\s+/g, "")])];
-    return { text: `${q.head}\n\n*${scr}*`, answers, shown: item.w };
+    const word = typeof item === "string" ? item : (item.w || item.q || "");
+    const rawAns = typeof item === "string" ? [item] : (Array.isArray(item.a) ? item.a : [item.a || word]);
+    const letters = word.replace(/\s+/g, "").split("");
+    const scr = shuffled(letters, word.replace(/\s+/g, "")).join(" ").toUpperCase();
+    const answers = [...new Set([...rawAns, word, word.replace(/\s+/g, "")].filter(Boolean))];
+    return { text: `${q.head}\n\n*${scr}*`, answers, shown: word };
   }
   if (kind === "susunkalimat" || kind === "susunlirik") {
     const words = shuffled(item.s.split(/\s+/), item.s).join("  /  ");

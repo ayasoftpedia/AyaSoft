@@ -123,8 +123,21 @@ async function run({ client, channelId, guildId, author, cmdName, argsText, isAd
     }
 
     case "ping": {
+      const os = require("os");
       const t0 = Date.now();
-      return send(embed("Pong!", `Latensi: **${Math.max(1, Date.now() - t0)} ms**\nStatus: **Online**`, COLORS.success));
+      const mem = process.memoryUsage();
+      const rssMb = (mem.rss / 1024 / 1024).toFixed(1);
+      const totalGb = (os.totalmem() / 1024 / 1024 / 1024).toFixed(2);
+      const freeGb = (os.freemem() / 1024 / 1024 / 1024).toFixed(2);
+      const cpus = os.cpus() || [];
+      return send(embed("Pong! — Status Server & Bot", "Sistem berjalan normal dan responsif.", COLORS.success, [
+        { name: "⚡ Kecepatan", value: `${Math.max(1, Date.now() - t0)} ms`, inline: true },
+        { name: "⏱️ Runtime", value: fmtUptime(process.uptime()), inline: true },
+        { name: "🟢 Status", value: "Online", inline: true },
+        { name: "💾 RAM Bot", value: `${rssMb} MB`, inline: true },
+        { name: "🖥️ RAM Server", value: `${freeGb} / ${totalGb} GB bebas`, inline: true },
+        { name: "⚙️ CPU / Node", value: `${cpus.length} Core • ${process.version}`, inline: true },
+      ]));
     }
 
     case "stats":
