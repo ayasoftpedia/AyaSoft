@@ -335,10 +335,17 @@ class DiscordClient {
   }
 
   async send(channelId, text, opts = {}) {
+    const useEmbed = !opts.embeds && !opts.raw && typeof text === "string" && text.trim().length > 0;
+    const embeds = opts.embeds || (useEmbed ? [{
+      description: text.slice(0, 4096),
+      color: 0x2563eb,
+      footer: { text: "AyaSoft Bot • ayasoft.my.id" },
+      timestamp: new Date().toISOString(),
+    }] : undefined);
     return this.rest("POST", `/channels/${channelId}/messages`, {
-      content: text,
+      content: useEmbed ? "" : text,
       allowed_mentions: opts.allowMentions ? { parse: ["users", "roles", "everyone"] } : { parse: [] },
-      ...(opts.embeds ? { embeds: opts.embeds } : {}),
+      ...(embeds ? { embeds } : {}),
       ...(opts.components ? { components: opts.components } : {}),
       ...(opts.replyTo ? { message_reference: { message_id: opts.replyTo, fail_if_not_exists: false } } : {}),
     });
