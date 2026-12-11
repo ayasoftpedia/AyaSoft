@@ -1,11 +1,12 @@
-// WhatsApp Web Backend — Per-user isolated chat/message store, Baileys hooks, REST API, and SSE realtime.
+// WhatsApp Web Backend v2 — Per-user isolated store, Baileys hooks, Message Archive, Revoke handling, Star/Pin/Mute/Archive, Settings, and SSE realtime.
 const fs = require("fs");
 const path = require("path");
 
-const MAX_CHATS = 200;
-const MAX_MSGS_PER_CHAT = 200;
+const MAX_CHATS = 250;
+const MAX_MSGS_PER_CHAT = 250;
+const MAX_ARCHIVE = 500;
 
-const cache = new Map(); // uid -> { chats: { [jid]: ChatObj }, messages: { [jid]: MsgObj[] } }
+const cache = new Map(); // uid -> store
 const sseClients = new Map(); // uid -> Set<res>
 let DATA_ROOT = path.join(__dirname, "data");
 
@@ -13,15 +14,31 @@ function storeFile(uid) {
   return path.join(DATA_ROOT, "users", String(uid), "waweb.json");
 }
 
+function defaultStore() {
+  return {
+    chats: {},
+    messages: {},
+    statuses: [],
+    archive: [],
+    settings: { theme: "dark", wallpaper: "default", notifications: true, sound: true },
+  };
+}
+
 function loadStore(uid) {
   if (!cache.has(uid)) {
-    let data = { chats: {}, messages: {}, statuses: [] };
+    let data = defaultStore();
     try {
       const f = storeFile(uid);
       if (fs.existsSync(f)) {
         const parsed = JSON.parse(fs.readFileSync(f, "utf8"));
         if (parsed && typeof parsed === "object") {
-          data = { chats: parsed.chats || {}, messages: parsed.messages || {}, statuses: Array.isArray(parsed.statuses) ? parsed.statuses : [] };
+          data = {
+            chats: parsed.chats || {},
+            messages: parsed.messages || {},
+            statuses: Array.isArray(parsed.statuses) ? parsed.statuses : [],
+            archive: Array.isArray(parsed.archive) ? parsed.archive : [],
+            settings: { ...defaultStore().settings, ...(parsed.settings || {}) },
+          };
         }
       }
     } catch {}
@@ -60,7 +77,25 @@ function phoneOf(jid) {
 
 function extractMessageInfo(m) {
   const msg = m.message || {};
-  const unwrapped = msg.ephemeralMessage?.message || msg.viewOnceMessage?.message || msg.viewOnceMessageV2?.message || msg;
+  // Deteksi View Once — tidak mengakses/menyimpan konten media sekali lihat
+  if (msg.viewOnceMessage || msg.viewOnceMessageV2 || msg.viewOnceMessageV2Extension) {
+    return {
+      type: "viewonce",
+      text: "[Pesan Sekali Lihat — konten tidak diarsipkan demi privasi]",
+      fileName: "",
+      quoted: "",
+      viewOnce: true,
+    };
+  }
+  // Deteksi Revoke / Pesan Dihapus oleh pengirim
+  if (msg.protocolMessage && (msg.protocolMessage.type === 0 || msg.protocolMessage.type === "REVOKE")) {
+    return {
+      type: "revoke",
+      targetId: msg.protocolMessage.key?.id || "",
+    };
+  }
+
+  const unwrapped = msg.ephemeralMessage?.message || msg;
   let type = "text";
   let text = "";
   let fileName = "";
@@ -77,7 +112,7 @@ function extractMessageInfo(m) {
     text = unwrapped.videoMessage.caption || "[Video]";
   } else if (unwrapped.audioMessage) {
     type = "audio";
-    text = "[Audio / Pesan Suara]";
+    text = unwrapped.audioMessage.ptt ? "[Pesan Suara]" : "[Audio]";
   } else if (unwrapped.documentMessage) {
     type = "document";
     fileName = unwrapped.documentMessage.fileName || "dokumen";
@@ -97,7 +132,7 @@ function extractMessageInfo(m) {
     ? (ctx.quotedMessage.conversation || ctx.quotedMessage.extendedTextMessage?.text || "[Media]")
     : "";
 
-  return { type, text: String(text || "").slice(0, 4000), fileName, quoted: String(quoted || "").slice(0, 200) };
+  return { type, text: String(text || "").slice(0, 4000), fileName, quoted: String(quoted || "").slice(0, 200), viewOnce: false };
 }
 
 function recordMessage(uid, jid, msgObj, chatMeta = {}) {
@@ -117,6 +152,9 @@ function recordMessage(uid, jid, msgObj, chatMeta = {}) {
     phone: isGroup ? "" : phoneOf(jid),
     name: chatMeta.name || (isGroup ? jid.split("@")[0] : phoneOf(jid)),
     unread: 0,
+    pinned: false,
+    muted: false,
+    archived: false,
     lastText: "",
     lastTs: 0,
     lastFromMe: false,
@@ -130,7 +168,25 @@ function recordMessage(uid, jid, msgObj, chatMeta = {}) {
   if (!msgObj.fromMe) prev.unread = (prev.unread || 0) + 1;
   store.chats[jid] = prev;
 
-  // Trim oldest chats if > MAX_CHATS
+  // Arsipkan pesan masuk (kecuali viewOnce yang hanya simpan metadata)
+  if (!msgObj.fromMe) {
+    store.archive.unshift({
+      id: msgObj.id,
+      jid,
+      chatName: prev.name || prev.phone || jid,
+      sender: msgObj.sender,
+      pushName: msgObj.pushName || msgObj.sender,
+      type: msgObj.type,
+      text: msgObj.text,
+      fileName: msgObj.fileName,
+      viewOnce: !!msgObj.viewOnce,
+      ts: msgObj.ts,
+      deleted: false,
+      deletedAt: 0,
+    });
+    if (store.archive.length > MAX_ARCHIVE) store.archive.length = MAX_ARCHIVE;
+  }
+
   const keys = Object.keys(store.chats);
   if (keys.length > MAX_CHATS) {
     keys.sort((a, b) => (store.chats[a].lastTs || 0) - (store.chats[b].lastTs || 0));
@@ -143,6 +199,30 @@ function recordMessage(uid, jid, msgObj, chatMeta = {}) {
   scheduleSave(uid);
   emitSSE(uid, "message", { jid, message: msgObj, chat: prev });
   return msgObj;
+}
+
+function handleRevoke(uid, jid, targetId) {
+  if (!jid || !targetId) return;
+  const store = loadStore(uid);
+  const now = Date.now();
+  let changed = false;
+  const list = store.messages[jid] || [];
+  const msg = list.find((x) => x.id === targetId);
+  if (msg) {
+    msg.deleted = true;
+    msg.deletedAt = now;
+    changed = true;
+  }
+  const arch = store.archive.find((x) => x.id === targetId);
+  if (arch) {
+    arch.deleted = true;
+    arch.deletedAt = now;
+    changed = true;
+  }
+  if (changed) {
+    scheduleSave(uid);
+    emitSSE(uid, "message_deleted", { jid, targetId, deletedAt: now });
+  }
 }
 
 async function syncGroups(uid, sock) {
@@ -160,6 +240,9 @@ async function syncGroups(uid, sock) {
           phone: "",
           name: meta.subject || gid.split("@")[0],
           unread: 0,
+          pinned: false,
+          muted: false,
+          archived: false,
           lastText: `${(meta.participants || []).length} anggota`,
           lastTs: (meta.creation ? meta.creation * 1000 : Date.now() - 86400000),
           lastFromMe: false,
@@ -191,6 +274,9 @@ function onHistorySet(uid, { chats = [], messages = [] } = {}) {
         phone: isGroup ? "" : phoneOf(jid),
         name: c.name || c.subject || (isGroup ? jid.split("@")[0] : phoneOf(jid)),
         unread: Number(c.unreadCount || 0),
+        pinned: !!c.pinned,
+        muted: !!c.muteEndTime,
+        archived: !!c.archived,
         lastText: "",
         lastTs: ts || Date.now(),
         lastFromMe: false,
@@ -205,7 +291,7 @@ function onHistorySet(uid, { chats = [], messages = [] } = {}) {
     const jid = m?.key?.remoteJid;
     if (!jid || jid === "status@broadcast" || jid.endsWith("@broadcast")) continue;
     const info = extractMessageInfo(m);
-    if (!info) continue;
+    if (!info || info.type === "revoke") continue;
     const tsSec = Number(m.messageTimestamp?.low ?? m.messageTimestamp ?? Math.floor(Date.now() / 1000));
     const ts = tsSec > 1e12 ? tsSec : tsSec * 1000;
     const fromMe = !!m.key?.fromMe;
@@ -218,6 +304,7 @@ function onHistorySet(uid, { chats = [], messages = [] } = {}) {
       text: info.text,
       fileName: info.fileName || undefined,
       quoted: info.quoted || undefined,
+      viewOnce: !!info.viewOnce,
       ts,
       status: fromMe ? "sent" : "received",
     };
@@ -251,15 +338,18 @@ async function onMessagesUpsert(uid, sock, event) {
       const info = extractMessageInfo(m);
       if (!info) continue;
 
+      if (info.type === "revoke") {
+        handleRevoke(uid, jid, info.targetId);
+        continue;
+      }
+
       const tsSec = Number(m.messageTimestamp?.low ?? m.messageTimestamp ?? Math.floor(Date.now() / 1000));
       const ts = tsSec > 1e12 ? tsSec : tsSec * 1000;
       const fromMe = !!m.key?.fromMe;
       const senderJid = m.key?.participant || jid;
 
-      // Tangkap Status / Story WhatsApp (status@broadcast)
       if (jid === "status@broadcast") {
         const store = loadStore(uid);
-        if (!Array.isArray(store.statuses)) store.statuses = [];
         const stObj = {
           id: m.key?.id || `st_${Date.now()}`,
           sender: phoneOf(senderJid),
@@ -278,6 +368,7 @@ async function onMessagesUpsert(uid, sock, event) {
         continue;
       }
       if (jid.endsWith("@broadcast")) continue;
+
       const msgObj = {
         id: m.key?.id || `m_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
         fromMe,
@@ -287,6 +378,7 @@ async function onMessagesUpsert(uid, sock, event) {
         text: info.text,
         fileName: info.fileName || undefined,
         quoted: info.quoted || undefined,
+        viewOnce: !!info.viewOnce,
         ts,
         status: fromMe ? "sent" : "received",
       };
@@ -319,12 +411,18 @@ function mount(app, { auth, botFor, DATA_DIR }) {
   app.get("/api/waweb/status", auth.requireAuth, (req, res) => {
     const bot = botFor(req.userId);
     const user = bot?.sock?.user || null;
+    const store = loadStore(req.userId);
     res.json({
       ok: true,
       connected: bot?.state === "online" && !!bot?.sock,
       state: bot?.state || "offline",
       phone: user ? phoneOf(user.id) : (bot?.phone || ""),
       name: user?.name || "Akun WhatsApp",
+      counts: {
+        chats: Object.keys(store.chats).length,
+        archive: store.archive.length,
+        statuses: store.statuses.length,
+      },
     });
   });
 
@@ -337,8 +435,12 @@ function mount(app, { auth, botFor, DATA_DIR }) {
     const filter = String(req.query.filter || "all").toLowerCase();
     const q = String(req.query.q || "").trim().toLowerCase();
     let list = Object.values(store.chats);
-    if (filter === "unread") list = list.filter((c) => (c.unread || 0) > 0);
-    else if (filter === "groups") list = list.filter((c) => c.isGroup);
+    if (filter === "archived") list = list.filter((c) => !!c.archived);
+    else {
+      list = list.filter((c) => !c.archived);
+      if (filter === "unread") list = list.filter((c) => (c.unread || 0) > 0);
+      else if (filter === "groups") list = list.filter((c) => c.isGroup);
+    }
     if (q) {
       list = list.filter((c) =>
         String(c.name || "").toLowerCase().includes(q)
@@ -346,8 +448,21 @@ function mount(app, { auth, botFor, DATA_DIR }) {
         || String(c.lastText || "").toLowerCase().includes(q)
       );
     }
-    list.sort((a, b) => (b.lastTs || 0) - (a.lastTs || 0));
+    list.sort((a, b) => (Number(!!b.pinned) - Number(!!a.pinned)) || ((b.lastTs || 0) - (a.lastTs || 0)));
     res.json({ ok: true, chats: list });
+  });
+
+  app.post("/api/waweb/chat-action", auth.requireAuth, (req, res) => {
+    const { jid, action } = req.body || {};
+    const store = loadStore(req.userId);
+    const c = store.chats[String(jid || "")];
+    if (!c) return res.status(404).json({ error: "Percakapan tidak ditemukan." });
+    if (action === "pin") c.pinned = !c.pinned;
+    else if (action === "mute") c.muted = !c.muted;
+    else if (action === "archive") c.archived = !c.archived;
+    else if (action === "unread") c.unread = c.unread > 0 ? 0 : 1;
+    scheduleSave(req.userId);
+    res.json({ ok: true, chat: c });
   });
 
   app.get("/api/waweb/messages", auth.requireAuth, (req, res) => {
@@ -360,6 +475,69 @@ function mount(app, { auth, botFor, DATA_DIR }) {
     if (before) msgs = msgs.filter((m) => m.ts < before);
     const sliced = msgs.slice(-limit);
     res.json({ ok: true, chat: store.chats[jid] || null, messages: sliced, hasMore: msgs.length > sliced.length });
+  });
+
+  app.post("/api/waweb/star", auth.requireAuth, (req, res) => {
+    const { jid, msgId } = req.body || {};
+    const store = loadStore(req.userId);
+    const msg = (store.messages[String(jid || "")] || []).find((m) => m.id === msgId);
+    if (!msg) return res.status(404).json({ error: "Pesan tidak ditemukan." });
+    msg.starred = !msg.starred;
+    scheduleSave(req.userId);
+    res.json({ ok: true, starred: msg.starred });
+  });
+
+  app.get("/api/waweb/starred", auth.requireAuth, (req, res) => {
+    const store = loadStore(req.userId);
+    const out = [];
+    for (const [jid, list] of Object.entries(store.messages)) {
+      const chatName = store.chats[jid]?.name || jid.split("@")[0];
+      for (const m of list) {
+        if (m.starred) out.push({ ...m, jid, chatName });
+      }
+    }
+    out.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    res.json({ ok: true, messages: out });
+  });
+
+  app.get("/api/waweb/archive", auth.requireAuth, (req, res) => {
+    const store = loadStore(req.userId);
+    const q = String(req.query.q || "").trim().toLowerCase();
+    const deletedOnly = req.query.deleted === "1";
+    const type = String(req.query.type || "").toLowerCase();
+    let list = store.archive || [];
+    if (deletedOnly) list = list.filter((x) => !!x.deleted);
+    if (type) list = list.filter((x) => x.type === type);
+    if (q) {
+      list = list.filter((x) =>
+        String(x.text || "").toLowerCase().includes(q)
+        || String(x.chatName || "").toLowerCase().includes(q)
+        || String(x.pushName || "").toLowerCase().includes(q)
+      );
+    }
+    res.json({ ok: true, items: list.slice(0, 150) });
+  });
+
+  app.delete("/api/waweb/archive/:id", auth.requireAuth, (req, res) => {
+    const store = loadStore(req.userId);
+    store.archive = (store.archive || []).filter((x) => x.id !== req.params.id);
+    scheduleSave(req.userId);
+    res.json({ ok: true });
+  });
+
+  app.get("/api/waweb/settings", auth.requireAuth, (req, res) => {
+    res.json({ ok: true, settings: loadStore(req.userId).settings });
+  });
+
+  app.put("/api/waweb/settings", auth.requireAuth, (req, res) => {
+    const store = loadStore(req.userId);
+    const b = req.body || {};
+    if (b.theme === "dark" || b.theme === "light") store.settings.theme = b.theme;
+    if (typeof b.wallpaper === "string") store.settings.wallpaper = b.wallpaper.slice(0, 40);
+    if (typeof b.notifications === "boolean") store.settings.notifications = b.notifications;
+    if (typeof b.sound === "boolean") store.settings.sound = b.sound;
+    scheduleSave(req.userId);
+    res.json({ ok: true, settings: store.settings });
   });
 
   app.post("/api/waweb/read", auth.requireAuth, (req, res) => {
@@ -434,18 +612,10 @@ function mount(app, { auth, botFor, DATA_DIR }) {
     try {
       let payload;
       let type = "document";
-      if (mime.startsWith("image/")) {
-        type = "image";
-        payload = { image: buf, caption };
-      } else if (mime.startsWith("video/")) {
-        type = "video";
-        payload = { video: buf, caption };
-      } else if (mime.startsWith("audio/")) {
-        type = "audio";
-        payload = { audio: buf, mimetype: mime };
-      } else {
-        payload = { document: buf, mimetype: mime, fileName, caption };
-      }
+      if (mime.startsWith("image/")) { type = "image"; payload = { image: buf, caption }; }
+      else if (mime.startsWith("video/")) { type = "video"; payload = { video: buf, caption }; }
+      else if (mime.startsWith("audio/")) { type = "audio"; payload = { audio: buf, mimetype: mime }; }
+      else { payload = { document: buf, mimetype: mime, fileName, caption }; }
       const sent = await bot.sock.sendMessage(jid, payload);
       const msgObj = {
         id: sent?.key?.id || `med_${Date.now()}`,
@@ -468,8 +638,7 @@ function mount(app, { auth, botFor, DATA_DIR }) {
   app.get("/api/waweb/statuses", auth.requireAuth, (req, res) => {
     const store = loadStore(req.userId);
     const cutoff = Date.now() - 24 * 60 * 60 * 1000;
-    const list = (store.statuses || []).filter((s) => (s.ts || 0) >= cutoff);
-    res.json({ ok: true, statuses: list });
+    res.json({ ok: true, statuses: (store.statuses || []).filter((s) => (s.ts || 0) >= cutoff) });
   });
 
   app.post("/api/waweb/status-post", auth.requireAuth, async (req, res) => {
@@ -482,7 +651,6 @@ function mount(app, { auth, botFor, DATA_DIR }) {
     try {
       const sent = await bot.sock.sendMessage("status@broadcast", { text });
       const store = loadStore(req.userId);
-      if (!Array.isArray(store.statuses)) store.statuses = [];
       const stObj = {
         id: sent?.key?.id || `st_${Date.now()}`,
         sender: phoneOf(bot.sock.user?.id),
@@ -512,17 +680,11 @@ function mount(app, { auth, botFor, DATA_DIR }) {
     if (!sseClients.has(uid)) sseClients.set(uid, new Set());
     sseClients.get(uid).add(res);
 
-    const hb = setInterval(() => {
-      try { res.write(": ping\n\n"); } catch {}
-    }, 25000);
-
+    const hb = setInterval(() => { try { res.write(": ping\n\n"); } catch {} }, 25000);
     req.on("close", () => {
       clearInterval(hb);
       const set = sseClients.get(uid);
-      if (set) {
-        set.delete(res);
-        if (!set.size) sseClients.delete(uid);
-      }
+      if (set) { set.delete(res); if (!set.size) sseClients.delete(uid); }
     });
   });
 }

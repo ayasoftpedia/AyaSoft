@@ -1,282 +1,413 @@
 <!DOCTYPE html>
-<html lang="id" class="auto-theme">
+<html lang="id" data-wa-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>WhatsApp Web — AyaSoft</title>
   <link rel="icon" href="/assets/ayasoft-icon-192.png" />
-  <link rel="stylesheet" href="/soft-ui.css" />
   <style>
-    * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
-    .app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; gap: 12px; flex-shrink: 0; }
-    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 15px; }
-    .brand img { width: 28px; height: 28px; border-radius: 8px; box-shadow: var(--su-raise-sm); }
-    .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise-sm); color: var(--text-2); }
-    .dot { width: 8px; height: 8px; border-radius: 999px; background: #ef4444; }
-    .dot.ok { background: #22c55e; }
-    .main { flex: 1; display: flex; min-height: 0; overflow: hidden; padding: 10px; gap: 10px; }
-    .rail { width: 58px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding: 10px 6px; gap: 10px; }
-    .rail-btn { width: 42px; height: 42px; border-radius: 14px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-2); position: relative; }
-    .rail-btn svg, .c-btn svg, .icon-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    .rail-btn.active { color: var(--text); box-shadow: var(--su-inset); }
-    .status-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
-    .status-card { padding: 11px 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
-    .status-ring { border: 2px solid #22c55e; padding: 2px; }
-    .sidebar { width: 340px; flex-shrink: 0; display: flex; flex-direction: column; min-height: 0; padding: 12px; gap: 10px; }
-    .sb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .me-info { min-width: 0; }
-    .me-name { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .me-phone { font-size: 12px; color: var(--muted); }
-    .search-box { width: 100%; padding: 9px 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--field); color: var(--text); font-size: 13px; outline: none; box-shadow: var(--su-inset); }
-    .filters { display: flex; gap: 6px; }
-    .filters .chip { padding: 5px 12px; font-size: 12px; font-weight: 600; color: var(--text-2); cursor: pointer; }
-    .filters .chip.active { color: var(--text); }
-    .chat-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 2px; }
-    .chat-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; cursor: pointer; background: transparent; border: 1px solid transparent; transition: background .15s, box-shadow .15s; }
-    .chat-item:hover { background: var(--surface-2); }
-    .chat-item.active { background: var(--surface-2); border-color: var(--border); box-shadow: var(--su-inset); }
-    .avatar { width: 42px; height: 42px; border-radius: 999px; background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .chat-meta { flex: 1; min-width: 0; }
-    .chat-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .chat-name { font-weight: 700; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .chat-time { font-size: 11px; color: var(--muted); flex-shrink: 0; }
-    .chat-prev { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-    .unread { background: #2563eb; color: #fff; font-size: 11px; font-weight: 700; min-width: 20px; height: 20px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; }
+    :root, [data-wa-theme="dark"] {
+      --wa-bg: #111b21;
+      --wa-panel: #202c33;
+      --wa-rail: #202c33;
+      --wa-hover: #2a3942;
+      --wa-active: #2a3942;
+      --wa-border: #222e35;
+      --wa-text: #e9edef;
+      --wa-muted: #8696a0;
+      --wa-accent: #00a884;
+      --wa-accent-hover: #06cf9c;
+      --wa-in: #202c33;
+      --wa-out: #005c4b;
+      --wa-chat-bg: #0b141a;
+      --wa-input: #2a3942;
+      --wa-danger: #f15c6d;
+      --wa-badge: #00a884;
+      --wa-badge-txt: #111b21;
+    }
+    [data-wa-theme="light"] {
+      --wa-bg: #ffffff;
+      --wa-panel: #f0f2f5;
+      --wa-rail: #f0f2f5;
+      --wa-hover: #f5f6f6;
+      --wa-active: #f0f2f5;
+      --wa-border: #e9edef;
+      --wa-text: #111b21;
+      --wa-muted: #667781;
+      --wa-accent: #008069;
+      --wa-accent-hover: #017561;
+      --wa-in: #ffffff;
+      --wa-out: #d9fdd3;
+      --wa-chat-bg: #efeae2;
+      --wa-input: #ffffff;
+      --wa-danger: #ea0038;
+      --wa-badge: #25d366;
+      --wa-badge-txt: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; background: var(--wa-bg); color: var(--wa-text); }
+    svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 
-    .chat-area { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
-    .chat-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--muted); gap: 8px; }
-    .chat-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
-    .chat-head-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .back-btn { display: none; width: 34px; height: 34px; align-items: center; justify-content: center; cursor: pointer; color: var(--text); }
-    .msgs { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
-    .date-sep { align-self: center; font-size: 11px; font-weight: 600; color: var(--muted); background: var(--surface-2); padding: 4px 12px; border-radius: 999px; margin: 6px 0; border: 1px solid var(--border); }
-    .bubble { max-width: 78%; padding: 9px 13px; border-radius: 16px; font-size: 13.5px; line-height: 1.45; word-break: break-word; position: relative; }
-    .bubble.in { align-self: flex-start; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
-    .bubble.out { align-self: flex-end; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border-bottom-right-radius: 4px; box-shadow: 0 4px 14px rgba(37,99,235,0.28); }
-    .b-sender { font-size: 11px; font-weight: 700; color: #60a5fa; margin-bottom: 3px; }
-    .b-quote { font-size: 12px; padding: 5px 8px; border-left: 3px solid rgba(255,255,255,0.5); background: rgba(0,0,0,0.12); border-radius: 6px; margin-bottom: 5px; opacity: 0.9; }
-    .b-meta { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 10.5px; opacity: 0.72; margin-top: 4px; }
-    .composer-wrap { padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
-    .file-prev { display: none; align-items: center; justify-content: space-between; padding: 7px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12.5px; }
-    .composer { display: flex; align-items: flex-end; gap: 8px; }
-    .composer textarea { flex: 1; resize: none; max-height: 110px; min-height: 40px; padding: 10px 13px; border-radius: 14px; border: 1px solid var(--border); background: var(--field); color: var(--text); font-family: inherit; font-size: 13.5px; outline: none; box-shadow: var(--su-inset); }
-    .c-btn { width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text); flex-shrink: 0; font-size: 16px; }
-    .send-btn { background: linear-gradient(135deg, #2563eb, #1d4ed8) !important; color: #fff !important; border: none !important; }
-    .emoji-pop { display: none; flex-wrap: wrap; gap: 6px; padding: 8px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
-    .emoji-pop button { background: none; border: none; font-size: 20px; cursor: pointer; padding: 2px 4px; }
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px; }
-    .modal { width: 100%; max-width: 380px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-    .modal h3 { margin: 0; font-size: 16px; }
-    .modal input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--field); color: var(--text); font-size: 13.5px; outline: none; }
-    .modal-act { display: flex; justify-content: flex-end; gap: 8px; }
+    .wa-app { display: flex; height: 100dvh; width: 100vw; overflow: hidden; }
+
+    /* Left Icon Rail (authentic WhatsApp Web) */
+    .wa-rail { width: 64px; flex-shrink: 0; background: var(--wa-rail); border-right: 1px solid var(--wa-border); display: flex; flex-direction: column; align-items: center; padding: 12px 0; gap: 6px; }
+    .rail-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--wa-muted); position: relative; transition: background .15s, color .15s; }
+    .rail-btn:hover { background: var(--wa-hover); color: var(--wa-text); }
+    .rail-btn.active { background: var(--wa-hover); color: var(--wa-text); }
+    .rail-btn.active::before { content: ""; position: absolute; left: -12px; width: 3px; height: 20px; border-radius: 0 3px 3px 0; background: var(--wa-accent); }
+    .rail-sep { flex: 1; }
+    .rail-dot { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--wa-danger); }
+    .rail-dot.ok { background: var(--wa-accent); }
+
+    /* Left Sidebar Panel */
+    .wa-sidebar { width: 380px; flex-shrink: 0; background: var(--wa-bg); border-right: 1px solid var(--wa-border); display: flex; flex-direction: column; min-height: 0; }
+    .sb-top { height: 60px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+    .sb-title { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+    .sb-actions { display: flex; align-items: center; gap: 4px; }
+    .icon-act { width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--wa-muted); }
+    .icon-act:hover { background: var(--wa-hover); color: var(--wa-text); }
+
+    .sb-search { padding: 0 12px 8px; }
+    .search-wrap { display: flex; align-items: center; gap: 10px; background: var(--wa-panel); border-radius: 8px; padding: 7px 12px; }
+    .search-wrap input { flex: 1; background: none; border: none; outline: none; color: var(--wa-text); font-size: 14px; }
+    .search-wrap input::placeholder { color: var(--wa-muted); }
+
+    .sb-filters { display: flex; gap: 6px; padding: 0 12px 10px; overflow-x: auto; }
+    .f-chip { padding: 5px 12px; border-radius: 999px; font-size: 13px; background: var(--wa-panel); color: var(--wa-muted); white-space: nowrap; }
+    .f-chip.active { background: rgba(0,168,132,0.18); color: var(--wa-accent); font-weight: 600; }
+
+    .sb-list { flex: 1; overflow-y: auto; }
+    .chat-row-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; cursor: pointer; border-bottom: 1px solid var(--wa-border); position: relative; }
+    .chat-row-item:hover { background: var(--wa-hover); }
+    .chat-row-item.active { background: var(--wa-active); }
+    .av { width: 46px; height: 46px; border-radius: 50%; background: #3b4a54; color: #e9edef; font-weight: 600; font-size: 17px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .c-body { flex: 1; min-width: 0; }
+    .c-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .c-name { font-size: 15.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .c-time { font-size: 12px; color: var(--wa-muted); flex-shrink: 0; }
+    .c-bot { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 3px; }
+    .c-prev { font-size: 13.5px; color: var(--wa-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .c-badges { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .unread-b { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--wa-badge); color: var(--wa-badge-txt); font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+
+    /* Main Chat Pane */
+    .wa-main { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--wa-chat-bg); position: relative; }
+    .wa-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; color: var(--wa-muted); gap: 12px; background: var(--wa-panel); border-bottom: 6px solid var(--wa-accent); }
+    .wa-empty h2 { font-size: 28px; font-weight: 300; color: var(--wa-text); }
+    .wa-empty p { font-size: 14px; max-width: 440px; line-height: 1.5; }
+
+    .chat-header { height: 60px; padding: 0 16px; background: var(--wa-panel); border-bottom: 1px solid var(--wa-border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+    .ch-left { display: flex; align-items: center; gap: 12px; min-width: 0; cursor: pointer; }
+    .ch-back { display: none; }
+    .ch-name { font-size: 15.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ch-sub { font-size: 12.5px; color: var(--wa-muted); }
+
+    .msg-area { flex: 1; overflow-y: auto; padding: 16px 6%; display: flex; flex-direction: column; gap: 4px; background-image: radial-gradient(rgba(134,150,160,0.08) 1px, transparent 1px); background-size: 22px 22px; }
+    .date-pill { align-self: center; background: var(--wa-panel); color: var(--wa-muted); font-size: 12px; padding: 5px 12px; border-radius: 8px; margin: 10px 0; box-shadow: 0 1px 1px rgba(0,0,0,0.12); }
+    .msg-b { max-width: 68%; padding: 6px 10px 8px; border-radius: 8px; font-size: 14.2px; line-height: 1.42; word-break: break-word; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.14); }
+    .msg-b.in { align-self: flex-start; background: var(--wa-in); border-top-left-radius: 0; }
+    .msg-b.out { align-self: flex-end; background: var(--wa-out); border-top-right-radius: 0; }
+    .msg-b.deleted { font-style: italic; opacity: 0.72; }
+    .m-sender { font-size: 12px; font-weight: 600; color: var(--wa-accent); margin-bottom: 2px; }
+    .m-quote { font-size: 12.5px; padding: 5px 8px; border-left: 3px solid var(--wa-accent); background: rgba(0,0,0,0.14); border-radius: 6px; margin-bottom: 5px; color: var(--wa-muted); }
+    .m-meta { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 11px; color: var(--wa-muted); margin-top: 3px; }
+    .m-actions { display: none; position: absolute; top: 4px; right: 6px; background: var(--wa-panel); border-radius: 6px; padding: 2px; gap: 2px; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+    .msg-b:hover .m-actions { display: flex; }
+    .m-act-btn { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; color: var(--wa-muted); }
+    .m-act-btn:hover { background: var(--wa-hover); color: var(--wa-text); }
+    .m-act-btn svg { width: 14px; height: 14px; }
+
+    .composer-bar { background: var(--wa-panel); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+    .comp-row { display: flex; align-items: flex-end; gap: 8px; }
+    .comp-row textarea { flex: 1; resize: none; max-height: 120px; min-height: 42px; padding: 10px 14px; border-radius: 8px; border: none; outline: none; background: var(--wa-input); color: var(--wa-text); font-family: inherit; font-size: 14.5px; line-height: 1.4; }
+    .send-ic { width: 42px; height: 42px; border-radius: 50%; background: var(--wa-accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .send-ic:hover { background: var(--wa-accent-hover); }
+    .preview-strip { display: none; align-items: center; justify-content: space-between; padding: 7px 12px; border-radius: 8px; background: var(--wa-input); font-size: 13px; }
+    .emoji-box { display: none; flex-wrap: wrap; gap: 6px; padding: 8px; border-radius: 8px; background: var(--wa-input); }
+    .emoji-box button { font-size: 20px; padding: 2px 4px; }
+
+    /* Right Info Panel */
+    .wa-info { width: 320px; flex-shrink: 0; background: var(--wa-bg); border-left: 1px solid var(--wa-border); display: none; flex-direction: column; overflow-y: auto; }
+    .wa-info.open { display: flex; }
+    .info-sec { padding: 18px 16px; border-bottom: 1px solid var(--wa-border); display: flex; flex-direction: column; gap: 10px; }
+
+    /* Sub-panes (Status, Starred, Archive, Settings) */
+    .sub-pane { display: none; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px; gap: 10px; }
+    .sub-pane.active { display: flex; }
+    .item-card { padding: 12px; border-radius: 10px; background: var(--wa-panel); border: 1px solid var(--wa-border); display: flex; flex-direction: column; gap: 6px; }
+    .btn-primary { padding: 8px 14px; border-radius: 8px; background: var(--wa-accent); color: #fff; font-weight: 600; font-size: 13px; }
+    .btn-ghost { padding: 8px 14px; border-radius: 8px; background: var(--wa-hover); color: var(--wa-text); font-weight: 600; font-size: 13px; }
+    .btn-danger { padding: 8px 14px; border-radius: 8px; background: rgba(241,92,109,0.15); color: var(--wa-danger); font-weight: 600; font-size: 13px; }
+
+    /* Modal & Toast */
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 80; padding: 16px; }
+    .modal-box { width: 100%; max-width: 390px; background: var(--wa-panel); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-box input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--wa-border); background: var(--wa-bg); color: var(--wa-text); font-size: 14px; outline: none; }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--wa-panel); color: var(--wa-text); border: 1px solid var(--wa-border); padding: 10px 18px; border-radius: 8px; font-size: 13.5px; box-shadow: 0 8px 24px rgba(0,0,0,0.35); z-index: 99; display: none; }
 
     @media (max-width: 1023px) {
-      .main { padding: 6px; gap: 6px; flex-direction: column; }
-      .rail { width: 100%; height: 50px; flex-direction: row; justify-content: space-around; padding: 4px 8px; }
-      .sidebar { width: 100%; flex: 1; }
-      .chat-area { display: none; width: 100%; flex: 1; }
-      .main.in-chat .rail, .main.in-chat .sidebar { display: none; }
-      .main.in-chat .chat-area { display: flex; }
-      .back-btn { display: inline-flex; }
+      .wa-app { flex-direction: column; }
+      .wa-rail { width: 100%; height: 54px; flex-direction: row; justify-content: space-around; padding: 0 8px; border-right: none; border-bottom: 1px solid var(--wa-border); }
+      .rail-sep { display: none; }
+      .rail-btn.active::before { left: 10px; top: auto; bottom: -7px; width: 20px; height: 3px; border-radius: 3px; }
+      .wa-sidebar { width: 100%; flex: 1; border-right: none; }
+      .wa-main { display: none; width: 100%; flex: 1; }
+      .wa-app.in-chat .wa-rail, .wa-app.in-chat .wa-sidebar { display: none; }
+      .wa-app.in-chat .wa-main { display: flex; }
+      .ch-back { display: inline-flex; }
+      .wa-info { position: fixed; inset: 0; width: 100%; z-index: 70; }
+      .msg-area { padding: 12px 12px; }
+      .msg-b { max-width: 85%; }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
-      <div class="topbar-left">
-        <a class="brand" href="/dashboard"><img src="/assets/ayasoft-icon-192.png" alt="AyaSoft" /><span>WhatsApp Web</span></a>
-        <span class="status-pill"><span id="st-dot" class="dot"></span><span id="st-txt">Memeriksa...</span></span>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <button id="new-chat-btn" class="chip" type="button" style="padding:7px 12px;font-size:12.5px;font-weight:600;color:var(--text);cursor:pointer;">+ Chat Baru</button>
-        <a href="/dashboard" class="chip" style="padding:7px 12px;font-size:12.5px;font-weight:600;color:var(--text-2);text-decoration:none;">Dashboard</a>
-      </div>
-    </header>
+  <div id="wa-app" class="wa-app">
+    <nav class="wa-rail" aria-label="Navigasi WhatsApp Web">
+      <button class="rail-btn active" data-tab="chats" title="Chats"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span id="conn-dot" class="rail-dot"></span></button>
+      <button class="rail-btn" data-tab="status" title="Status"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="6 3"/><circle cx="12" cy="12" r="4"/></svg></button>
+      <button class="rail-btn" data-tab="groups" title="Grup"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
+      <button class="rail-btn" data-tab="starred" title="Pesan Berbintang"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+      <button class="rail-btn" data-tab="archive" title="Message Archive (AyaSoft)"><svg viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg></button>
+      <div class="rail-sep"></div>
+      <button class="rail-btn" data-tab="settings" title="Pengaturan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+      <a class="rail-btn" href="/dashboard" title="Kembali ke Dashboard AyaSoft"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></a>
+    </nav>
 
-    <div id="main-wrap" class="main">
-      <nav class="card rail" aria-label="Menu WhatsApp Web">
-        <button class="icon-btn rail-btn active" data-tab="chats" type="button" title="Chat"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
-        <button class="icon-btn rail-btn" data-tab="status" type="button" title="Status"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="6 3"/><circle cx="12" cy="12" r="4"/></svg></button>
-        <button class="icon-btn rail-btn" data-tab="groups" type="button" title="Grup"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
-        <button class="icon-btn rail-btn" data-tab="settings" type="button" title="Pengaturan" style="margin-top:auto;"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-      </nav>
-
-      <aside class="card sidebar">
-        <div class="sb-head">
-          <div class="me-info">
-            <div id="me-name" class="me-name">Akun WhatsApp</div>
-            <div id="me-phone" class="me-phone">Belum terhubung</div>
-          </div>
-          <button id="refresh-btn" class="icon-btn" type="button" title="Muat ulang" style="width:34px;height:34px;cursor:pointer;color:var(--text);"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
+    <aside class="wa-sidebar">
+      <div class="sb-top">
+        <div id="sb-title" class="sb-title">Chats</div>
+        <div class="sb-actions">
+          <button id="btn-new-chat" class="icon-act" title="Chat baru"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button id="btn-sync" class="icon-act" title="Sinkronkan grup &amp; chat"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
         </div>
+      </div>
 
-        <div id="pane-chats" style="display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;">
-          <input id="search-chat" class="search-box" type="search" placeholder="Cari kontak atau pesan..." />
-          <div class="filters">
-            <button class="chip active" data-f="all" type="button">Semua</button>
-            <button class="chip" data-f="unread" type="button">Belum Dibaca</button>
-            <button class="chip" data-f="groups" type="button">Grup</button>
+      <!-- Pane: Chats -->
+      <div id="pane-chats" class="sub-pane active" style="padding:0;">
+        <div class="sb-search">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" style="width:16px;height:16px;color:var(--wa-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="q-chat" type="search" placeholder="Cari atau mulai chat baru" />
           </div>
-          <div id="chat-list" class="chat-list"></div>
         </div>
+        <div class="sb-filters">
+          <button class="f-chip active" data-f="all">Semua</button>
+          <button class="f-chip" data-f="unread">Belum dibaca</button>
+          <button class="f-chip" data-f="groups">Grup</button>
+          <button class="f-chip" data-f="archived">Diarsipkan</button>
+        </div>
+        <div id="chat-list" class="sb-list"></div>
+      </div>
 
-        <div id="pane-status" style="display:none;flex-direction:column;gap:10px;flex:1;min-height:0;">
-          <div style="font-weight:700;font-size:14px;">Status WhatsApp (24 Jam)</div>
+      <!-- Pane: Status -->
+      <div id="pane-status" class="sub-pane">
+        <div class="item-card">
+          <div style="font-weight:600;font-size:14px;">Buat Status Teks</div>
           <div style="display:flex;gap:6px;">
-            <input id="st-post-inp" class="search-box" type="text" placeholder="Tulis status baru..." style="flex:1;" />
-            <button id="st-post-btn" class="chip send-btn" type="button" style="padding:0 12px;cursor:pointer;font-weight:700;">Post</button>
-          </div>
-          <div id="status-list" class="status-list"></div>
-        </div>
-
-        <div id="pane-settings" style="display:none;flex-direction:column;gap:10px;flex:1;min-height:0;overflow-y:auto;">
-          <div style="font-weight:700;font-size:14px;">Pengaturan WhatsApp Web</div>
-          <div class="status-card">
-            <div style="font-weight:700;font-size:13px;">Sinkronisasi Grup &amp; Chat</div>
-            <div style="font-size:12px;color:var(--muted);">Tarik daftar grup WhatsApp yang aktif pada akun kamu.</div>
-            <button id="sync-btn" class="chip send-btn" type="button" style="margin-top:6px;padding:7px 12px;cursor:pointer;font-size:12.5px;font-weight:600;align-self:flex-start;">Sinkronkan Sekarang</button>
-          </div>
-          <div class="status-card">
-            <div style="font-weight:700;font-size:13px;">Tema Tampilan</div>
-            <div style="font-size:12px;color:var(--muted);">Mengikuti tema AyaSoft Soft UI (Gelap / Terang).</div>
-            <button id="theme-tog" class="chip" type="button" style="margin-top:6px;padding:7px 12px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text);align-self:flex-start;">Ganti Tema</button>
-          </div>
-          <a href="/dashboard" class="chip" style="padding:9px 14px;text-align:center;text-decoration:none;color:var(--text);font-weight:600;font-size:13px;">Kembali ke Dashboard Utama</a>
-        </div>
-      </aside>
-
-      <section class="card chat-area">
-        <div id="chat-empty" class="chat-empty">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.65;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <div style="font-weight:700;font-size:16px;color:var(--text);">AyaSoft WhatsApp Web</div>
-          <div style="font-size:13px;max-width:340px;">Pilih percakapan di sebelah kiri atau klik <b>+ Chat Baru</b> untuk mulai mengirim pesan langsung lewat bot WhatsApp kamu.</div>
-        </div>
-
-        <div id="chat-active" style="display:none;flex-direction:column;height:100%;min-height:0;">
-          <div class="chat-head">
-            <div class="chat-head-left">
-              <button id="back-btn" class="icon-btn back-btn" type="button" aria-label="Kembali"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
-              <div id="act-av" class="avatar">?</div>
-              <div style="min-width:0;">
-                <div id="act-name" class="chat-name">-</div>
-                <div id="act-sub" class="me-phone">-</div>
-              </div>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button id="del-chat-btn" class="icon-btn" type="button" title="Hapus dari daftar" style="width:34px;height:34px;cursor:pointer;color:#ef4444;"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
-            </div>
-          </div>
-
-          <div id="msgs" class="msgs"></div>
-
-          <div class="composer-wrap">
-            <div id="emoji-pop" class="emoji-pop"></div>
-            <div id="file-prev" class="file-prev">
-              <span id="file-name">file</span>
-              <button id="file-clear" type="button" style="background:none;border:none;color:#ef4444;cursor:pointer;font-weight:700;">✕</button>
-            </div>
-            <div class="composer">
-              <button id="emoji-btn" class="icon-btn c-btn" type="button" title="Emoji"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>
-              <button id="attach-btn" class="icon-btn c-btn" type="button" title="Lampirkan file"><svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
-              <input id="file-inp" type="file" style="display:none;" />
-              <textarea id="msg-inp" rows="1" placeholder="Ketik pesan... (Enter kirim, Shift+Enter baris baru)"></textarea>
-              <button id="send-btn" class="icon-btn c-btn send-btn" type="button" title="Kirim"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
-            </div>
+            <input id="st-inp" type="text" placeholder="Ketik status WhatsApp..." style="flex:1;padding:8px 10px;border-radius:8px;border:1px solid var(--wa-border);background:var(--wa-bg);color:var(--wa-text);font-size:13.5px;outline:none;" />
+            <button id="st-post" class="btn-primary">Kirim</button>
           </div>
         </div>
-      </section>
-    </div>
+        <div id="status-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <!-- Pane: Starred -->
+      <div id="pane-starred" class="sub-pane">
+        <div id="starred-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <!-- Pane: Message Archive (AyaSoft) -->
+      <div id="pane-archive" class="sub-pane">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px;color:var(--wa-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="q-arch" type="search" placeholder="Cari arsip pesan..." />
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="f-chip active" data-af="all">Semua</button>
+          <button class="f-chip" data-af="deleted">Dihapus Pengirim</button>
+        </div>
+        <div id="archive-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <!-- Pane: Settings -->
+      <div id="pane-settings" class="sub-pane">
+        <div class="item-card">
+          <div id="set-name" style="font-weight:700;font-size:15px;">Akun WhatsApp</div>
+          <div id="set-phone" style="font-size:13px;color:var(--wa-muted);">-</div>
+          <div id="set-status" style="font-size:12.5px;color:var(--wa-accent);">Memeriksa koneksi...</div>
+        </div>
+        <div class="item-card">
+          <div style="font-weight:600;font-size:14px;">Tema Tampilan</div>
+          <div style="display:flex;gap:8px;">
+            <button id="th-dark" class="btn-ghost" style="flex:1;">Gelap</button>
+            <button id="th-light" class="btn-ghost" style="flex:1;">Terang</button>
+          </div>
+        </div>
+        <div class="item-card">
+          <div style="font-weight:600;font-size:14px;">Sinkronisasi &amp; Data</div>
+          <div id="set-counts" style="font-size:12.5px;color:var(--wa-muted);">-</div>
+          <button id="set-sync-btn" class="btn-primary">Sinkronkan Grup WhatsApp</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="wa-main">
+      <div id="wa-empty" class="wa-empty">
+        <svg viewBox="0 0 24 24" style="width:64px;height:64px;opacity:.45;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <h2>WhatsApp Web</h2>
+        <p>Kirim dan terima pesan langsung melalui sesi Baileys akun AyaSoft kamu. Pilih percakapan di sebelah kiri atau buat chat baru.</p>
+      </div>
+
+      <div id="wa-chat" style="display:none;flex-direction:column;height:100%;min-height:0;">
+        <header class="chat-header">
+          <div id="ch-info-open" class="ch-left">
+            <button id="btn-back" class="icon-act ch-back" aria-label="Kembali"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+            <div id="ch-av" class="av" style="width:40px;height:40px;font-size:15px;">?</div>
+            <div style="min-width:0;">
+              <div id="ch-name" class="ch-name">-</div>
+              <div id="ch-sub" class="ch-sub">-</div>
+            </div>
+          </div>
+          <div class="sb-actions">
+            <button id="btn-pin" class="icon-act" title="Sematkan / Lepas pin"><svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></button>
+            <button id="btn-arch-chat" class="icon-act" title="Arsipkan chat"><svg viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/></svg></button>
+            <button id="btn-info" class="icon-act" title="Info kontak / grup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>
+          </div>
+        </header>
+
+        <div id="msg-area" class="msg-area"></div>
+
+        <footer class="composer-bar">
+          <div id="emoji-box" class="emoji-box"></div>
+          <div id="file-strip" class="preview-strip">
+            <span id="file-label"></span>
+            <button id="file-rm" style="color:var(--wa-danger);font-weight:700;">✕</button>
+          </div>
+          <div class="comp-row">
+            <button id="btn-emoji" class="icon-act" title="Emoji"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>
+            <button id="btn-attach" class="icon-act" title="Lampirkan file"><svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+            <input id="file-inp" type="file" style="display:none;" />
+            <textarea id="msg-inp" rows="1" placeholder="Ketik pesan"></textarea>
+            <button id="btn-send" class="send-ic" title="Kirim"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <aside id="wa-info" class="wa-info">
+      <div class="sb-top" style="border-bottom:1px solid var(--wa-border);">
+        <div style="font-weight:600;">Info Kontak / Grup</div>
+        <button id="btn-info-close" class="icon-act"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="info-sec" style="align-items:center;text-align:center;">
+        <div id="inf-av" class="av" style="width:76px;height:76px;font-size:28px;">?</div>
+        <div id="inf-name" style="font-size:17px;font-weight:600;">-</div>
+        <div id="inf-jid" style="font-size:13px;color:var(--wa-muted);">-</div>
+      </div>
+      <div class="info-sec">
+        <button id="inf-mute" class="btn-ghost">Bisukan / Bunyikan</button>
+        <button id="inf-del" class="btn-danger">Hapus Percakapan dari Tampilan</button>
+      </div>
+    </aside>
   </div>
 
-  <div id="new-modal" class="modal-bg">
-    <div class="card modal">
-      <h3>Mulai Chat Baru</h3>
-      <input id="nc-phone" type="text" placeholder="Nomor WhatsApp (contoh: 628123456789)" />
-      <input id="nc-msg" type="text" placeholder="Pesan pertama..." />
-      <div class="modal-act">
-        <button id="nc-cancel" class="chip" type="button" style="padding:8px 14px;cursor:pointer;color:var(--text-2);">Batal</button>
-        <button id="nc-send" class="chip send-btn" type="button" style="padding:8px 16px;cursor:pointer;">Kirim</button>
+  <div id="modal-new" class="modal-bg">
+    <div class="modal-box">
+      <h3 style="font-size:16px;">Chat Baru</h3>
+      <input id="nc-phone" type="text" placeholder="Nomor WhatsApp (mis. 628123456789)" />
+      <input id="nc-text" type="text" placeholder="Pesan pertama..." />
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="nc-cancel" class="btn-ghost">Batal</button>
+        <button id="nc-go" class="btn-primary">Kirim</button>
       </div>
     </div>
   </div>
+  <div id="toast" class="toast"></div>
 
-  <script src="/soft-theme.js"></script>
   <script>
   (function () {
     const $ = (s) => document.querySelector(s);
-    let chats = [];
-    let activeJid = "";
-    let filter = "all";
-    let searchQ = "";
-    let pendingFile = null; // { name, dataUrl }
+    let chats = [], activeJid = "", filter = "all", qChat = "", archDeleted = false, qArch = "";
+    let pendingFile = null, drafts = {};
 
-    const EMOJIS = ["😀","😂","🥰","😎","🙏","👍","🔥","🎉","❤️","😢","😮","✅","⚡","💬","📌","🤝"];
-    $("#emoji-pop").innerHTML = EMOJIS.map((e) => `<button type="button">${e}</button>`).join("");
-    $("#emoji-pop").onclick = (ev) => {
-      if (ev.target.tagName !== "BUTTON") return;
-      $("#msg-inp").value += ev.target.textContent;
-      $("#msg-inp").focus();
+    const toast = (msg) => {
+      const t = $("#toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => { t.style.display = "none"; }, 2800);
     };
-    $("#emoji-btn").onclick = () => {
-      const el = $("#emoji-pop");
-      el.style.display = el.style.display === "flex" ? "none" : "flex";
-    };
-
-    function esc(s) {
-      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
-    function fmtTime(ts) {
-      if (!ts) return "";
-      const d = new Date(ts);
-      return d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-    }
-    function fmtDate(ts) {
-      const d = new Date(ts);
-      return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
-    }
-    function initials(name) {
-      return (String(name || "?").trim()[0] || "?").toUpperCase();
-    }
+    const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const fmtTime = (ts) => ts ? new Date(ts).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "";
+    const fmtDate = (ts) => new Date(ts).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+    const ini = (s) => (String(s || "?").trim()[0] || "?").toUpperCase();
 
     async function api(url, opts) {
       const r = await fetch(url, opts);
       if (r.status === 401) { location.href = "/login"; throw new Error("Unauthorized"); }
       const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.error || "Terjadi kesalahan");
+      if (!r.ok) throw new Error(d.error || "Permintaan gagal");
       return d;
     }
+
+    const EMOJIS = ["😀","😂","🥰","😎","🙏","👍","🔥","🎉","❤️","😢","😮","✅","⚡","📌","🤝","🙌"];
+    $("#emoji-box").innerHTML = EMOJIS.map((e) => `<button type="button">${e}</button>`).join("");
+    $("#emoji-box").onclick = (ev) => {
+      if (ev.target.tagName !== "BUTTON") return;
+      const el = $("#msg-inp"), s = el.selectionStart || el.value.length;
+      el.value = el.value.slice(0, s) + ev.target.textContent + el.value.slice(s);
+      el.focus();
+    };
+    $("#btn-emoji").onclick = () => { $("#emoji-box").style.display = $("#emoji-box").style.display === "flex" ? "none" : "flex"; };
+
+    async function loadSettings() {
+      try {
+        const d = await api("/api/waweb/settings");
+        if (d.settings?.theme) document.documentElement.setAttribute("data-wa-theme", d.settings.theme);
+      } catch {}
+    }
+    async function setTheme(theme) {
+      document.documentElement.setAttribute("data-wa-theme", theme);
+      await api("/api/waweb/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ theme }) }).catch(() => {});
+      toast("Tema " + (theme === "dark" ? "Gelap" : "Terang") + " disimpan");
+    }
+    $("#th-dark").onclick = () => setTheme("dark");
+    $("#th-light").onclick = () => setTheme("light");
 
     async function loadStatus() {
       try {
         const d = await api("/api/waweb/status");
-        $("#me-name").textContent = d.name || "Akun WhatsApp";
-        $("#me-phone").textContent = d.phone ? "+" + d.phone : "Belum terhubung";
-        $("#st-dot").className = "dot" + (d.connected ? " ok" : "");
-        $("#st-txt").textContent = d.connected ? "Terhubung" : "Terputus";
+        $("#conn-dot").className = "rail-dot" + (d.connected ? " ok" : "");
+        $("#set-name").textContent = d.name || "Akun WhatsApp";
+        $("#set-phone").textContent = d.phone ? "+" + d.phone : "Belum terhubung";
+        $("#set-status").textContent = d.connected ? "Terhubung (Online)" : "Terputus (Offline)";
+        if (d.counts) $("#set-counts").textContent = `${d.counts.chats} chat • ${d.counts.archive} arsip • ${d.counts.statuses} status`;
       } catch {}
     }
 
     function renderChats() {
       const box = $("#chat-list");
       if (!chats.length) {
-        box.innerHTML = '<div style="text-align:center;padding:28px 12px;color:var(--muted);font-size:13px;">Belum ada percakapan. Kirim pesan baru atau tunggu pesan masuk.</div>';
+        box.innerHTML = '<div style="text-align:center;padding:32px 16px;color:var(--wa-muted);font-size:13.5px;">Belum ada percakapan.</div>';
         return;
       }
       box.innerHTML = chats.map((c) => `
-        <div class="chat-item${c.jid === activeJid ? " active" : ""}" data-jid="${esc(c.jid)}">
-          <div class="avatar">${esc(initials(c.name || c.phone))}</div>
-          <div class="chat-meta">
-            <div class="chat-row">
-              <div class="chat-name">${esc(c.name || c.phone || c.jid)}</div>
-              <div class="chat-time">${esc(fmtTime(c.lastTs))}</div>
+        <div class="chat-row-item${c.jid === activeJid ? " active" : ""}" data-jid="${esc(c.jid)}">
+          <div class="av">${esc(ini(c.name || c.phone))}</div>
+          <div class="c-body">
+            <div class="c-top">
+              <div class="c-name">${esc(c.name || c.phone || c.jid)}</div>
+              <div class="c-time">${esc(fmtTime(c.lastTs))}</div>
             </div>
-            <div class="chat-row">
-              <div class="chat-prev">${c.lastFromMe ? "✓ " : ""}${esc(c.lastText || "")}</div>
-              ${c.unread > 0 ? `<span class="unread">${c.unread}</span>` : ""}
+            <div class="c-bot">
+              <div class="c-prev">${c.lastFromMe ? "✓ " : ""}${esc(c.lastText || "")}</div>
+              <div class="c-badges">
+                ${c.pinned ? '<span style="font-size:11px;color:var(--wa-muted);">PIN</span>' : ""}
+                ${c.unread > 0 ? `<span class="unread-b">${c.unread}</span>` : ""}
+              </div>
             </div>
           </div>
         </div>`).join("");
@@ -284,7 +415,7 @@
 
     async function loadChats(sync = false) {
       try {
-        const qs = new URLSearchParams({ filter, q: searchQ });
+        const qs = new URLSearchParams({ filter, q: qChat });
         if (sync) qs.set("sync", "1");
         const d = await api("/api/waweb/chats?" + qs.toString());
         chats = d.chats || [];
@@ -292,163 +423,124 @@
       } catch {}
     }
 
-    function renderMessages(msgs) {
-      const wrap = $("#msgs");
+    function renderMsgs(msgs) {
+      const area = $("#msg-area");
       let lastDay = "";
-      wrap.innerHTML = (msgs || []).map((m) => {
+      area.innerHTML = (msgs || []).map((m) => {
         const day = fmtDate(m.ts);
         let sep = "";
-        if (day !== lastDay) { lastDay = day; sep = `<div class="date-sep">${esc(day)}</div>`; }
-        return `${sep}<div class="bubble ${m.fromMe ? "out" : "in"}">
-          ${!m.fromMe && activeJid.endsWith("@g.us") ? `<div class="b-sender">${esc(m.pushName || m.sender)}</div>` : ""}
-          ${m.quoted ? `<div class="b-quote">${esc(m.quoted)}</div>` : ""}
-          <div>${esc(m.text).replace(/\n/g, "<br>")}</div>
-          <div class="b-meta"><span>${esc(fmtTime(m.ts))}</span>${m.fromMe ? "<span>✓✓</span>" : ""}</div>
+        if (day !== lastDay) { lastDay = day; sep = `<div class="date-pill">${esc(day)}</div>`; }
+        return `${sep}<div class="msg-b ${m.fromMe ? "out" : "in"}${m.deleted ? " deleted" : ""}" data-id="${esc(m.id)}">
+          <div class="m-actions">
+            <button class="m-act-btn" data-act="star" title="Bintangi"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            <button class="m-act-btn" data-act="copy" title="Salin"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          </div>
+          ${!m.fromMe && activeJid.endsWith("@g.us") ? `<div class="m-sender">${esc(m.pushName || m.sender)}</div>` : ""}
+          ${m.quoted ? `<div class="m-quote">${esc(m.quoted)}</div>` : ""}
+          <div>${m.deleted ? "Pesan ini dihapus oleh pengirim (tersimpan di Arsip)" : esc(m.text).replace(/\n/g, "<br>")}</div>
+          <div class="m-meta">${m.starred ? "<span>★</span>" : ""}<span>${esc(fmtTime(m.ts))}</span>${m.fromMe ? "<span>✓✓</span>" : ""}</div>
         </div>`;
       }).join("");
-      wrap.scrollTop = wrap.scrollHeight;
+      area.scrollTop = area.scrollHeight;
     }
 
     async function openChat(jid) {
+      if (activeJid) drafts[activeJid] = $("#msg-inp").value;
       activeJid = jid;
-      $("#main-wrap").classList.add("in-chat");
-      $("#chat-empty").style.display = "none";
-      $("#chat-active").style.display = "flex";
+      $("#msg-inp").value = drafts[jid] || "";
+      $("#wa-app").classList.add("in-chat");
+      $("#wa-empty").style.display = "none";
+      $("#wa-chat").style.display = "flex";
       const c = chats.find((x) => x.jid === jid) || { jid, name: jid.split("@")[0], phone: jid.split("@")[0] };
-      $("#act-av").textContent = initials(c.name || c.phone);
-      $("#act-name").textContent = c.name || c.phone || jid;
-      $("#act-sub").textContent = c.isGroup ? "Grup WhatsApp" : (c.phone ? "+" + c.phone : jid);
+      $("#ch-av").textContent = $("#inf-av").textContent = ini(c.name || c.phone);
+      $("#ch-name").textContent = $("#inf-name").textContent = c.name || c.phone || jid;
+      $("#ch-sub").textContent = $("#inf-jid").textContent = c.isGroup ? "Grup WhatsApp" : (c.phone ? "+" + c.phone : jid);
       renderChats();
       try {
         const d = await api("/api/waweb/messages?jid=" + encodeURIComponent(jid));
-        renderMessages(d.messages || []);
+        renderMsgs(d.messages || []);
         if (c.unread > 0) {
           await api("/api/waweb/read", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jid }) });
-          c.unread = 0;
-          renderChats();
+          c.unread = 0; renderChats();
         }
       } catch {}
     }
 
-    async function sendCurrent() {
+    $("#msg-area").onclick = async (e) => {
+      const b = e.target.closest(".m-act-btn");
+      if (!b) return;
+      const msgEl = b.closest(".msg-b");
+      if (b.dataset.act === "star") {
+        await api("/api/waweb/star", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jid: activeJid, msgId: msgEl.dataset.id }) });
+        openChat(activeJid);
+        toast("Status bintang diperbarui");
+      } else if (b.dataset.act === "copy") {
+        navigator.clipboard?.writeText(msgEl.innerText);
+        toast("Pesan disalin");
+      }
+    };
+
+    async function sendNow() {
       if (!activeJid) return;
-      const inp = $("#msg-inp");
-      const text = inp.value.trim();
-      const btn = $("#send-btn");
+      const inp = $("#msg-inp"), text = inp.value.trim();
       if (!text && !pendingFile) return;
-      btn.disabled = true;
+      $("#btn-send").disabled = true;
       try {
         if (pendingFile) {
-          await api("/api/waweb/send-media", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ jid: activeJid, dataUrl: pendingFile.dataUrl, fileName: pendingFile.name, caption: text }),
-          });
-          pendingFile = null;
-          $("#file-prev").style.display = "none";
+          await api("/api/waweb/send-media", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jid: activeJid, dataUrl: pendingFile.dataUrl, fileName: pendingFile.name, caption: text }) });
+          pendingFile = null; $("#file-strip").style.display = "none";
         } else {
-          await api("/api/waweb/send", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ jid: activeJid, text }),
-          });
+          await api("/api/waweb/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jid: activeJid, text }) });
         }
-        inp.value = "";
-        $("#emoji-pop").style.display = "none";
-      } catch (err) {
-        alert(err.message);
-      } finally {
-        btn.disabled = false;
-      }
+        inp.value = ""; drafts[activeJid] = ""; $("#emoji-box").style.display = "none";
+      } catch (err) { toast(err.message); }
+      finally { $("#btn-send").disabled = false; }
     }
-
-    $("#chat-list").onclick = (e) => {
-      const item = e.target.closest(".chat-item");
-      if (item) openChat(item.dataset.jid);
-    };
-    $("#back-btn").onclick = () => {
-      $("#main-wrap").classList.remove("in-chat");
-      activeJid = "";
-      renderChats();
-    };
-    $("#send-btn").onclick = sendCurrent;
-    $("#msg-inp").onkeydown = (e) => {
-      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendCurrent(); }
-    };
-    $("#attach-btn").onclick = () => $("#file-inp").click();
-    $("#file-inp").onchange = (e) => {
-      const f = e.target.files[0];
-      if (!f) return;
-      if (f.size > 15 * 1024 * 1024) { alert("Ukuran file maksimal 15 MB."); return; }
-      const rd = new FileReader();
-      rd.onload = () => {
-        pendingFile = { name: f.name, dataUrl: rd.result };
-        $("#file-name").textContent = "📎 " + f.name;
-        $("#file-prev").style.display = "flex";
-      };
-      rd.readAsDataURL(f);
-      e.target.value = "";
-    };
-    $("#file-clear").onclick = () => { pendingFile = null; $("#file-prev").style.display = "none"; };
-    $("#del-chat-btn").onclick = async () => {
-      if (!activeJid || !confirm("Hapus percakapan ini dari tampilan WhatsApp Web?")) return;
-      await api("/api/waweb/chats?jid=" + encodeURIComponent(activeJid), { method: "DELETE" });
-      activeJid = "";
-      $("#main-wrap").classList.remove("in-chat");
-      $("#chat-active").style.display = "none";
-      $("#chat-empty").style.display = "flex";
-      loadChats();
-    };
-    $("#refresh-btn").onclick = () => { loadStatus(); loadChats(); };
-    $("#search-chat").oninput = (e) => { searchQ = e.target.value; loadChats(); };
-    document.querySelectorAll(".filters .chip").forEach((b) => {
-      b.onclick = () => {
-        document.querySelectorAll(".filters .chip").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
-        filter = b.dataset.f;
-        loadChats();
-      };
-    });
-
-    $("#new-chat-btn").onclick = () => { $("#new-modal").style.display = "flex"; $("#nc-phone").focus(); };
-    $("#nc-cancel").onclick = () => { $("#new-modal").style.display = "none"; };
-    $("#nc-send").onclick = async () => {
-      const target = $("#nc-phone").value.trim();
-      const text = $("#nc-msg").value.trim();
-      if (!target || !text) return alert("Isi nomor WhatsApp dan pesan pertama.");
-      try {
-        const d = await api("/api/waweb/send", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ target, text }),
-        });
-        $("#new-modal").style.display = "none";
-        $("#nc-phone").value = ""; $("#nc-msg").value = "";
-        await loadChats();
-        if (d.jid) openChat(d.jid);
-      } catch (err) { alert(err.message); }
-    };
 
     async function loadStatuses() {
       try {
         const d = await api("/api/waweb/statuses");
-        const list = d.statuses || [];
         const box = $("#status-list");
-        if (!list.length) {
-          box.innerHTML = '<div style="text-align:center;padding:24px 10px;color:var(--muted);font-size:13px;">Belum ada pembaruan status dalam 24 jam terakhir.</div>';
-          return;
-        }
-        box.innerHTML = list.map((s) => `
-          <div class="status-card">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <div class="avatar status-ring" style="width:36px;height:36px;font-size:13px;">${esc(initials(s.pushName || s.sender))}</div>
-              <div style="min-width:0;flex:1;">
-                <div class="chat-name">${esc(s.fromMe ? "Status Saya" : (s.pushName || s.sender))}</div>
-                <div class="chat-time">${esc(fmtTime(s.ts))}</div>
+        box.innerHTML = (d.statuses || []).length ? d.statuses.map((s) => `
+          <div class="item-card">
+            <div style="display:flex;justify-content:space-between;font-size:13px;"><b>${esc(s.fromMe ? "Status Saya" : s.pushName)}</b><span style="color:var(--wa-muted);">${esc(fmtTime(s.ts))}</span></div>
+            <div style="font-size:13.5px;color:var(--wa-muted);">${esc(s.text)}</div>
+          </div>`).join("") : '<div style="text-align:center;padding:24px;color:var(--wa-muted);font-size:13px;">Belum ada pembaruan status (24 jam).</div>';
+      } catch {}
+    }
+
+    async function loadStarred() {
+      try {
+        const d = await api("/api/waweb/starred");
+        const box = $("#starred-list");
+        box.innerHTML = (d.messages || []).length ? d.messages.map((m) => `
+          <div class="item-card" style="cursor:pointer;" data-open="${esc(m.jid)}">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;"><b>${esc(m.chatName)}</b><span style="color:var(--wa-muted);">${esc(fmtTime(m.ts))}</span></div>
+            <div style="font-size:13.5px;">${esc(m.text)}</div>
+          </div>`).join("") : '<div style="text-align:center;padding:24px;color:var(--wa-muted);font-size:13px;">Belum ada pesan berbintang.</div>';
+      } catch {}
+    }
+
+    async function loadArchive() {
+      try {
+        const qs = new URLSearchParams({ q: qArch, deleted: archDeleted ? "1" : "0" });
+        const d = await api("/api/waweb/archive?" + qs.toString());
+        const box = $("#archive-list");
+        box.innerHTML = (d.items || []).length ? d.items.map((a) => `
+          <div class="item-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;">
+              <b>${esc(a.chatName)} • ${esc(a.pushName)}</b>
+              <span style="color:var(--wa-muted);">${esc(fmtTime(a.ts))}</span>
+            </div>
+            <div style="font-size:13.5px;">${esc(a.text)}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+              <span style="font-size:11.5px;color:${a.deleted ? "var(--wa-danger)" : "var(--wa-accent)"};">${a.deleted ? "Dihapus pengirim" : (a.viewOnce ? "View Once (metadata)" : "Tersimpan")}</span>
+              <div style="display:flex;gap:6px;">
+                <button class="btn-ghost" style="padding:4px 8px;font-size:11.5px;" data-open="${esc(a.jid)}">Buka</button>
+                <button class="btn-danger" style="padding:4px 8px;font-size:11.5px;" data-del-arch="${esc(a.id)}">Hapus</button>
               </div>
             </div>
-            <div style="font-size:13px;color:var(--text-2);margin-top:4px;word-break:break-word;">${esc(s.text)}</div>
-          </div>`).join("");
+          </div>`).join("") : '<div style="text-align:center;padding:24px;color:var(--wa-muted);font-size:13px;">Arsip kosong.</div>';
       } catch {}
     }
 
@@ -457,54 +549,94 @@
         document.querySelectorAll(".rail-btn[data-tab]").forEach((x) => x.classList.remove("active"));
         b.classList.add("active");
         const tab = b.dataset.tab;
-        $("#pane-chats").style.display = (tab === "chats" || tab === "groups") ? "flex" : "none";
-        $("#pane-status").style.display = tab === "status" ? "flex" : "none";
-        $("#pane-settings").style.display = tab === "settings" ? "flex" : "none";
-        if (tab === "status") {
-          loadStatuses();
-        } else if (tab === "chats" || tab === "groups") {
+        const titles = { chats: "Chats", status: "Status", groups: "Grup", starred: "Pesan Berbintang", archive: "Message Archive", settings: "Pengaturan" };
+        $("#sb-title").textContent = titles[tab] || "Chats";
+        document.querySelectorAll(".sub-pane").forEach((p) => p.classList.remove("active"));
+        if (tab === "chats" || tab === "groups") {
+          $("#pane-chats").classList.add("active");
           filter = tab === "groups" ? "groups" : "all";
-          document.querySelectorAll(".filters .chip").forEach((x) => x.classList.toggle("active", x.dataset.f === filter));
+          document.querySelectorAll("#pane-chats .f-chip").forEach((x) => x.classList.toggle("active", x.dataset.f === filter));
           loadChats();
+        } else {
+          $("#pane-" + tab).classList.add("active");
+          if (tab === "status") loadStatuses();
+          if (tab === "starred") loadStarred();
+          if (tab === "archive") loadArchive();
+          if (tab === "settings") loadStatus();
         }
       };
     });
 
-    $("#sync-btn").onclick = async () => {
-      $("#sync-btn").textContent = "Menyinkronkan...";
-      await loadChats(true);
-      $("#sync-btn").textContent = "Sinkronkan Sekarang";
+    $("#chat-list").onclick = (e) => { const it = e.target.closest(".chat-row-item"); if (it) openChat(it.dataset.jid); };
+    $("#starred-list").onclick = (e) => { const it = e.target.closest("[data-open]"); if (it) openChat(it.dataset.open); };
+    $("#archive-list").onclick = async (e) => {
+      const op = e.target.closest("[data-open]");
+      if (op) return openChat(op.dataset.open);
+      const dl = e.target.closest("[data-del-arch]");
+      if (dl) { await api("/api/waweb/archive/" + encodeURIComponent(dl.dataset.delArch), { method: "DELETE" }); loadArchive(); toast("Arsip dihapus"); }
     };
-    $("#theme-tog").onclick = () => {
-      document.body.classList.toggle("light");
-      document.documentElement.classList.toggle("is-light");
+    $("#btn-back").onclick = () => { $("#wa-app").classList.remove("in-chat"); $("#wa-info").classList.remove("open"); };
+    $("#btn-send").onclick = sendNow;
+    $("#msg-inp").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendNow(); } };
+    $("#btn-attach").onclick = () => $("#file-inp").click();
+    $("#file-inp").onchange = (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      if (f.size > 15 * 1024 * 1024) return toast("Ukuran file maksimal 15 MB");
+      const rd = new FileReader();
+      rd.onload = () => { pendingFile = { name: f.name, dataUrl: rd.result }; $("#file-label").textContent = f.name; $("#file-strip").style.display = "flex"; };
+      rd.readAsDataURL(f); e.target.value = "";
     };
-
-    $("#st-post-btn").onclick = async () => {
-      const inp = $("#st-post-inp");
-      const text = inp.value.trim();
-      if (!text) return;
+    $("#file-rm").onclick = () => { pendingFile = null; $("#file-strip").style.display = "none"; };
+    $("#btn-pin").onclick = async () => { if (!activeJid) return; await api("/api/waweb/chat-action", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jid: activeJid, action: "pin" }) }); loadChats(); toast("Pin diperbarui"); };
+    $("#btn-arch-chat").onclick = async () => { if (!activeJid) return; await api("/api/waweb/chat-action", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jid: activeJid, action: "archive" }) }); loadChats(); toast("Status arsip chat diperbarui"); };
+    $("#btn-info").onclick = $("#ch-info-open").onclick = () => $("#wa-info").classList.toggle("open");
+    $("#btn-info-close").onclick = () => $("#wa-info").classList.remove("open");
+    $("#inf-mute").onclick = async () => { if (!activeJid) return; await api("/api/waweb/chat-action", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jid: activeJid, action: "mute" }) }); toast("Status mute diperbarui"); };
+    $("#inf-del").onclick = async () => {
+      if (!activeJid || !confirm("Hapus percakapan ini dari tampilan?")) return;
+      await api("/api/waweb/chats?jid=" + encodeURIComponent(activeJid), { method: "DELETE" });
+      activeJid = ""; $("#wa-app").classList.remove("in-chat"); $("#wa-info").classList.remove("open");
+      $("#wa-chat").style.display = "none"; $("#wa-empty").style.display = "flex"; loadChats(); toast("Percakapan dihapus");
+    };
+    $("#btn-sync").onclick = $("#set-sync-btn").onclick = async () => { toast("Menyinkronkan grup..."); await loadChats(true); loadStatus(); toast("Sinkronisasi selesai"); };
+    $("#q-chat").oninput = (e) => { qChat = e.target.value; loadChats(); };
+    $("#q-arch").oninput = (e) => { qArch = e.target.value; loadArchive(); };
+    document.querySelectorAll("#pane-chats .f-chip").forEach((b) => {
+      b.onclick = () => { document.querySelectorAll("#pane-chats .f-chip").forEach((x) => x.classList.remove("active")); b.classList.add("active"); filter = b.dataset.f; loadChats(); };
+    });
+    document.querySelectorAll("#pane-archive .f-chip").forEach((b) => {
+      b.onclick = () => { document.querySelectorAll("#pane-archive .f-chip").forEach((x) => x.classList.remove("active")); b.classList.add("active"); archDeleted = b.dataset.af === "deleted"; loadArchive(); };
+    });
+    $("#st-post").onclick = async () => {
+      const t = $("#st-inp").value.trim(); if (!t) return;
+      try { await api("/api/waweb/status-post", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: t }) }); $("#st-inp").value = ""; loadStatuses(); toast("Status diposting"); } catch (e) { toast(e.message); }
+    };
+    $("#btn-new-chat").onclick = () => { $("#modal-new").style.display = "flex"; $("#nc-phone").focus(); };
+    $("#nc-cancel").onclick = () => { $("#modal-new").style.display = "none"; };
+    $("#nc-go").onclick = async () => {
+      const target = $("#nc-phone").value.trim(), text = $("#nc-text").value.trim();
+      if (!target || !text) return toast("Isi nomor dan pesan");
       try {
-        await api("/api/waweb/status-post", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
-        inp.value = "";
-        loadStatuses();
-      } catch (err) { alert(err.message); }
+        const d = await api("/api/waweb/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target, text }) });
+        $("#modal-new").style.display = "none"; $("#nc-phone").value = ""; $("#nc-text").value = "";
+        await loadChats(); if (d.jid) openChat(d.jid);
+      } catch (e) { toast(e.message); }
     };
 
     function connectSSE() {
       const es = new EventSource("/api/waweb/events");
       es.addEventListener("message", (ev) => {
-        try {
-          const data = JSON.parse(ev.data);
-          loadChats();
-          if (activeJid && data.jid === activeJid) openChat(activeJid);
-        } catch {}
+        try { const d = JSON.parse(ev.data); loadChats(); if (activeJid && d.jid === activeJid) openChat(activeJid); } catch {}
+      });
+      es.addEventListener("message_deleted", (ev) => {
+        try { const d = JSON.parse(ev.data); if (activeJid && d.jid === activeJid) openChat(activeJid); } catch {}
       });
       es.addEventListener("status_update", () => loadStatuses());
       es.addEventListener("history_synced", () => loadChats());
       es.onerror = () => { es.close(); setTimeout(connectSSE, 4000); };
     }
 
+    loadSettings();
     loadStatus();
     loadChats(true);
     connectSSE();
