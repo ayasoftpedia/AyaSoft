@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="auto-theme">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,32 +7,31 @@
   <link rel="icon" href="/assets/ayasoft-icon-192.png" />
   <link rel="stylesheet" href="/soft-ui.css" />
   <style>
-    :root { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --line:rgba(148,163,184,0.22); --ac:#2563eb; --ac2:#1d4ed8; }
-    [data-theme="dark"], .dark { --bg:#0b1120; --card:#111827; --text:#f1f5f9; --muted:#94a3b8; --line:rgba(148,163,184,0.16); --ac:#3b82f6; --ac2:#60a5fa; }
     * { box-sizing: border-box; }
     body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
-    .topbar { position:sticky; top:0; z-index:40; backdrop-filter:blur(12px); background:color-mix(in srgb, var(--card) 86%, transparent); border-bottom:1px solid var(--line); }
-    .topbar-in { max-width:960px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .topbar { position:sticky; top:0; z-index:40; }
+    .topbar-in { max-width:960px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
     .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:800; font-size:17px; }
-    .brand img { width:30px; height:30px; border-radius:8px; }
-    .nav-links { display:flex; align-items:center; gap:14px; font-size:13.5px; }
-    .nav-links a { color:var(--muted); text-decoration:none; font-weight:600; }
-    .nav-links a:hover, .nav-links a.active { color:var(--ac); }
-    .container { max-width:960px; margin:32px auto 64px; padding:0 20px; }
-    .hero-card { background:linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color:#ffffff; border-radius:20px; padding:32px 28px; margin-bottom:24px; box-shadow:0 16px 36px rgba(15,23,42,0.16); }
-    .hero-card .badge { display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(255,255,255,0.14); font-size:12px; font-weight:600; margin-bottom:12px; }
-    .hero-card h1 { margin:0 0 8px; font-size:28px; letter-spacing:-0.02em; }
-    .hero-card p { margin:0; color:#cbd5e1; font-size:14.5px; max-width:680px; }
-    .doc { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:32px 28px; box-shadow:0 10px 30px rgba(15,23,42,0.05); }
-    .doc h2 { font-size:18px; margin:28px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--line); color:var(--text); }
+    .brand img { width:30px; height:30px; border-radius:10px; box-shadow:var(--su-raise-sm); }
+    .nav-links { display:flex; align-items:center; gap:10px; font-size:13px; flex-wrap:wrap; }
+    .nav-links a { color:var(--text-2); text-decoration:none; font-weight:600; padding:7px 14px; }
+    .nav-links a.active { color:var(--text); }
+    .container { max-width:960px; margin:28px auto 64px; padding:0 20px; }
+    .hero-card { padding:28px; margin-bottom:22px; }
+    .hero-card .chip { display:inline-block; padding:5px 12px; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:12px; }
+    .hero-card h1 { margin:0 0 8px; font-size:26px; letter-spacing:-0.02em; color:var(--text); }
+    .hero-card p { margin:0; color:var(--muted); font-size:14.5px; max-width:680px; }
+    .doc { padding:28px; }
+    .doc h2 { font-size:17.5px; margin:26px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--border); color:var(--text); }
     .doc h2:first-child { margin-top:0; }
-    .doc p, .doc li { color:var(--muted); font-size:14.5px; }
+    .doc p, .doc li { color:var(--text-2); font-size:14.5px; }
     .doc ul { padding-left:20px; margin:8px 0 14px; }
     .doc li { margin-bottom:6px; }
     .doc strong { color:var(--text); }
-    .foot { text-align:center; margin-top:28px; font-size:13px; color:var(--muted); }
-    .foot a { color:var(--ac); text-decoration:none; font-weight:600; }
-    @media (max-width:640px) { .hero-card, .doc { padding:22px 18px; } .hero-card h1 { font-size:22px; } }
+    .doc a { color:#6366f1; text-decoration:none; font-weight:600; }
+    .foot { text-align:center; margin-top:26px; font-size:13px; color:var(--muted); }
+    .foot a { color:#6366f1; text-decoration:none; font-weight:600; }
+    @media (max-width:640px) { .hero-card, .doc { padding:20px 18px; } .hero-card h1 { font-size:21px; } }
   </style>
 </head>
 <body>
@@ -40,21 +39,21 @@
     <div class="topbar-in">
       <a class="brand" href="/"><img src="/assets/ayasoft-icon-192.png" alt="AyaSoft" /><span>AyaSoft</span></a>
       <nav class="nav-links">
-        <a href="/terms">Syarat &amp; Ketentuan</a>
-        <a href="/privacy" class="active">Kebijakan Privasi</a>
-        <a href="/login">Masuk</a>
+        <a href="/terms" class="chip">Syarat &amp; Ketentuan</a>
+        <a href="/privacy" class="chip active">Kebijakan Privasi</a>
+        <a href="/login" class="chip">Masuk</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero-card">
-      <span class="badge">Dokumen Resmi • Diperbarui Desember 2026</span>
+    <section class="card hero-card">
+      <span class="chip">Dokumen Resmi • Diperbarui Desember 2026</span>
       <h1>Kebijakan Privasi (Privacy Policy)</h1>
       <p>AyaSoft berkomitmen melindungi privasi dan keamanan data pribadi Anda saat menggunakan dashboard web maupun layanan bot WhatsApp, Telegram, dan Discord.</p>
     </section>
 
-    <article class="doc">
+    <article class="card doc">
       <h2>1. Informasi yang Kami Kumpulkan</h2>
       <ul>
         <li><strong>Informasi Akun:</strong> Nama tampilan, alamat email, kata sandi (disimpan dalam bentuk hash terenkripsi), serta informasi profil dasar saat Anda mendaftar atau masuk (termasuk login Google).</li>
