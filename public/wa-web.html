@@ -245,11 +245,13 @@
 
       <!-- Pane: Starred -->
       <div id="pane-starred" class="sub-pane">
+        <button class="btn-ghost" data-back-profile style="align-self:flex-start;padding:6px 12px;font-size:12.5px;">← Kembali ke Profil</button>
         <div id="starred-list" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
 
       <!-- Pane: Message Archive (AyaSoft) -->
       <div id="pane-archive" class="sub-pane">
+        <button class="btn-ghost" data-back-profile style="align-self:flex-start;padding:6px 12px;font-size:12.5px;">← Kembali ke Profil</button>
         <div class="search-wrap">
           <svg viewBox="0 0 24 24" style="width:16px;height:16px;color:var(--wa-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input id="q-arch" type="search" placeholder="Cari arsip pesan..." />
@@ -285,9 +287,15 @@
           </div>
         </div>
         <div class="item-card">
+          <div style="font-weight:600;font-size:14px;">Fitur Tambahan</div>
+          <button id="open-starred-btn" class="btn-ghost" style="text-align:left;">★ Pesan Berbintang</button>
+          <button id="open-archive-btn" class="btn-ghost" style="text-align:left;">Message Archive (Pesan Dihapus)</button>
+        </div>
+        <div class="item-card">
           <div style="font-weight:600;font-size:14px;">Sinkronisasi &amp; Data</div>
           <div id="set-counts" style="font-size:12.5px;color:var(--wa-muted);">-</div>
           <button id="set-sync-btn" class="btn-primary">Sinkronkan Grup WhatsApp</button>
+          <a href="/dashboard" class="btn-ghost" style="text-align:center;text-decoration:none;display:block;">Kembali ke Dashboard AyaSoft</a>
         </div>
       </div>
     </aside>
@@ -360,6 +368,13 @@
         <div id="inf-av" class="av" style="width:76px;height:76px;font-size:28px;">?</div>
         <div id="inf-name" style="font-size:17px;font-weight:600;">-</div>
         <div id="inf-jid" style="font-size:13px;color:var(--wa-muted);">-</div>
+      </div>
+      <div id="inf-group-sec" class="info-sec" style="display:none;">
+        <div style="font-size:12px;font-weight:600;color:var(--wa-muted);text-transform:uppercase;">Kelola Grup</div>
+        <button id="inf-grp-invite" class="btn-ghost">Salin Link Undangan Grup</button>
+        <button id="inf-grp-rename" class="btn-ghost">Ubah Nama Grup</button>
+        <button id="inf-grp-add" class="btn-ghost">Tambah Anggota</button>
+        <button id="inf-grp-leave" class="btn-danger">Keluar dari Grup</button>
       </div>
       <div class="info-sec">
         <button id="inf-mute" class="btn-ghost">Bisukan / Bunyikan</button>
@@ -864,8 +879,61 @@
     $("#file-rm").onclick = () => { pendingFile = null; $("#file-strip").style.display = "none"; syncSendBtn(); };
     $("#btn-pin").onclick = async () => { if (!activeJid) return; await api("/api/waweb/chat-action", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jid: activeJid, action: "pin" }) }); loadChats(); toast("Pin diperbarui"); };
     $("#btn-arch-chat").onclick = async () => { if (!activeJid) return; await api("/api/waweb/chat-action", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jid: activeJid, action: "archive" }) }); loadChats(); toast("Status arsip chat diperbarui"); };
-    $("#btn-info").onclick = $("#ch-info-open").onclick = () => $("#wa-info").classList.toggle("open");
+    $("#btn-info").onclick = $("#ch-info-open").onclick = () => {
+      $("#inf-group-sec").style.display = activeJid.endsWith("@g.us") ? "flex" : "none";
+      $("#wa-info").classList.toggle("open");
+    };
     $("#btn-info-close").onclick = () => $("#wa-info").classList.remove("open");
+    $("#open-starred-btn").onclick = () => {
+      document.querySelectorAll(".sub-pane").forEach((p) => p.classList.remove("active"));
+      $("#sb-title").textContent = "Pesan Berbintang";
+      $("#pane-starred").classList.add("active");
+      loadStarred();
+    };
+    $("#open-archive-btn").onclick = () => {
+      document.querySelectorAll(".sub-pane").forEach((p) => p.classList.remove("active"));
+      $("#sb-title").textContent = "Message Archive";
+      $("#pane-archive").classList.add("active");
+      loadArchive();
+    };
+    document.querySelectorAll("[data-back-profile]").forEach((b) => {
+      b.onclick = () => document.querySelector('.rail-btn[data-tab="profile"]')?.click();
+    });
+    $("#inf-grp-invite").onclick = async () => {
+      if (!activeJid.endsWith("@g.us")) return;
+      try {
+        const d = await api("/api/waweb/group/" + encodeURIComponent(activeJid) + "/invite");
+        await navigator.clipboard?.writeText(d.url).catch(() => {});
+        toast("Link undangan disalin: " + d.url);
+      } catch (e) { toast(e.message); }
+    };
+    $("#inf-grp-rename").onclick = async () => {
+      if (!activeJid.endsWith("@g.us")) return;
+      const subject = prompt("Nama grup baru:", $("#inf-name").textContent || "");
+      if (!subject || !subject.trim()) return;
+      try {
+        await api("/api/waweb/group/" + encodeURIComponent(activeJid) + "/subject", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ subject: subject.trim() }) });
+        $("#ch-name").textContent = $("#inf-name").textContent = subject.trim();
+        loadChats(); toast("Nama grup diperbarui");
+      } catch (e) { toast(e.message); }
+    };
+    $("#inf-grp-add").onclick = async () => {
+      if (!activeJid.endsWith("@g.us")) return;
+      const phone = prompt("Nomor WhatsApp anggota baru (contoh: 628123456789):");
+      if (!phone || !phone.trim()) return;
+      try {
+        await api("/api/waweb/group/" + encodeURIComponent(activeJid) + "/participants", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ phone: phone.trim(), action: "add" }) });
+        toast("Anggota berhasil ditambahkan");
+      } catch (e) { toast(e.message); }
+    };
+    $("#inf-grp-leave").onclick = async () => {
+      if (!activeJid.endsWith("@g.us") || !confirm("Yakin ingin keluar dari grup ini?")) return;
+      try {
+        await api("/api/waweb/group/" + encodeURIComponent(activeJid) + "/leave", { method: "POST" });
+        $("#wa-info").classList.remove("open");
+        loadChats(); toast("Berhasil keluar dari grup");
+      } catch (e) { toast(e.message); }
+    };
     $("#inf-mute").onclick = async () => { if (!activeJid) return; await api("/api/waweb/chat-action", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jid: activeJid, action: "mute" }) }); toast("Status mute diperbarui"); };
     $("#inf-del").onclick = async () => {
       if (!activeJid || !confirm("Hapus percakapan ini dari tampilan?")) return;

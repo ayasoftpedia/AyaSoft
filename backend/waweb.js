@@ -857,6 +857,64 @@ function mount(app, { auth, botFor, DATA_DIR }) {
     }
   });
 
+  // Group management endpoints
+  app.get("/api/waweb/group/:jid/invite", auth.requireAuth, async (req, res) => {
+    const jid = String(req.params.jid || "").trim();
+    if (!jid.endsWith("@g.us")) return res.status(400).json({ error: "Bukan JID grup" });
+    const bot = botFor(req.userId);
+    if (!bot || bot.state !== "online" || !bot.sock) return res.status(409).json({ error: "WhatsApp belum terhubung" });
+    try {
+      const code = await bot.sock.groupInviteCode(jid);
+      res.json({ ok: true, url: "https://chat.whatsapp.com/" + code });
+    } catch (err) {
+      res.status(403).json({ error: "Gagal ambil link undangan (pastikan kamu admin grup)" });
+    }
+  });
+
+  app.post("/api/waweb/group/:jid/subject", auth.requireAuth, async (req, res) => {
+    const jid = String(req.params.jid || "").trim();
+    const subject = String(req.body?.subject || "").trim();
+    if (!jid.endsWith("@g.us") || !subject) return res.status(400).json({ error: "Nama grup wajib diisi" });
+    const bot = botFor(req.userId);
+    if (!bot || bot.state !== "online" || !bot.sock) return res.status(409).json({ error: "WhatsApp belum terhubung" });
+    try {
+      await bot.sock.groupUpdateSubject(jid, subject);
+      const store = loadStore(req.userId);
+      if (store.chats[jid]) { store.chats[jid].name = subject; scheduleSave(req.userId); }
+      res.json({ ok: true, subject });
+    } catch {
+      res.status(403).json({ error: "Gagal ubah nama grup (butuh izin admin)" });
+    }
+  });
+
+  app.post("/api/waweb/group/:jid/participants", auth.requireAuth, async (req, res) => {
+    const jid = String(req.params.jid || "").trim();
+    const action = req.body?.action === "remove" ? "remove" : "add";
+    const digits = String(req.body?.phone || "").replace(/[^\d]/g, "");
+    if (!jid.endsWith("@g.us") || digits.length < 8) return res.status(400).json({ error: "Nomor telepon tidak valid" });
+    const bot = botFor(req.userId);
+    if (!bot || bot.state !== "online" || !bot.sock) return res.status(409).json({ error: "WhatsApp belum terhubung" });
+    try {
+      await bot.sock.groupParticipantsUpdate(jid, [digits + "@s.whatsapp.net"], action);
+      res.json({ ok: true });
+    } catch {
+      res.status(403).json({ error: `Gagal ${action === "add" ? "menambah" : "mengeluarkan"} anggota (butuh izin admin)` });
+    }
+  });
+
+  app.post("/api/waweb/group/:jid/leave", auth.requireAuth, async (req, res) => {
+    const jid = String(req.params.jid || "").trim();
+    if (!jid.endsWith("@g.us")) return res.status(400).json({ error: "Bukan JID grup" });
+    const bot = botFor(req.userId);
+    if (!bot || bot.state !== "online" || !bot.sock) return res.status(409).json({ error: "WhatsApp belum terhubung" });
+    try {
+      await bot.sock.groupLeave(jid);
+      res.json({ ok: true });
+    } catch {
+      res.status(500).json({ error: "Gagal keluar dari grup" });
+    }
+  });
+
   app.get("/api/waweb/events", auth.requireAuth, (req, res) => {
     res.setHeader("Content-Type", "text/event-stream");
     res.setHeader("Cache-Control", "no-cache");
