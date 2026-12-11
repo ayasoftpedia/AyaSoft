@@ -142,10 +142,18 @@
     .st-ring { width: 48px; height: 48px; border-radius: 50%; padding: 2px; border: 2.5px solid var(--wa-accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .st-ring .av { width: 40px; height: 40px; font-size: 15px; }
     .story-modal { position: fixed; inset: 0; background: #0b141a; z-index: 100; display: none; flex-direction: column; color: #fff; }
-    .story-prog { height: 3px; background: rgba(255,255,255,0.25); margin: 12px 16px 8px; border-radius: 99px; overflow: hidden; }
-    .story-prog-fill { height: 100%; width: 100%; background: var(--wa-accent); }
-    .story-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; }
-    .story-body { flex: 1; display: flex; align-items: center; justify-content: center; padding: 28px; text-align: center; font-size: 22px; font-weight: 500; line-height: 1.5; background: linear-gradient(160deg, #111b21, #005c4b); }
+    .story-bars { display: flex; gap: 4px; padding: 12px 16px 6px; }
+    .story-bar { flex: 1; height: 3px; background: rgba(255,255,255,0.28); border-radius: 99px; overflow: hidden; }
+    .story-bar-fill { height: 100%; width: 0%; background: #ffffff; transition: width .15s linear; }
+    .story-bar.done .story-bar-fill { width: 100%; }
+    .story-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 16px; }
+    .story-body { flex: 1; display: flex; align-items: center; justify-content: center; padding: 28px 48px; text-align: center; font-size: 22px; font-weight: 500; line-height: 1.5; position: relative; user-select: none; }
+    .story-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; background: rgba(0,0,0,0.35); color: #fff; display: flex; align-items: center; justify-content: center; }
+    .story-nav.prev { left: 12px; }
+    .story-nav.next { right: 12px; }
+    .story-reply { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(0,0,0,0.45); display: flex; gap: 8px; align-items: center; }
+    .story-reply input { flex: 1; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: #fff; font-size: 14px; outline: none; }
+    .story-reply input::placeholder { color: rgba(255,255,255,0.65); }
 
     @media (max-width: 1023px) {
       .wa-app { flex-direction: column; }
@@ -352,7 +360,7 @@
   </nav>
 
   <div id="story-modal" class="story-modal">
-    <div class="story-prog"><div class="story-prog-fill"></div></div>
+    <div id="sv-bars" class="story-bars"></div>
     <div class="story-head">
       <div style="display:flex;align-items:center;gap:10px;">
         <div id="sv-av" class="av" style="width:38px;height:38px;font-size:15px;">?</div>
@@ -363,7 +371,15 @@
       </div>
       <button id="sv-close" class="icon-act" style="color:#fff;"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
-    <div id="sv-body" class="story-body"></div>
+    <div id="sv-body" class="story-body">
+      <button id="sv-prev" class="story-nav prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div id="sv-text"></div>
+      <button id="sv-next" class="story-nav next" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+    <div id="sv-reply-bar" class="story-reply">
+      <input id="sv-reply-inp" type="text" placeholder="Balas status ini..." />
+      <button id="sv-reply-send" class="send-ic" title="Kirim balasan"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+    </div>
   </div>
 
   <div id="modal-new" class="modal-bg">
@@ -550,34 +566,56 @@
       finally { $("#btn-send").disabled = false; }
     }
 
-    let lastStatuses = [];
+    let statusGroups = [], svGroup = null, svIdx = 0;
+    const STORY_COLORS = ["#075e54", "#1e3a8a", "#581c87", "#7c2d12", "#14532d", "#1e293b"];
     async function loadStatuses() {
       try {
         const d = await api("/api/waweb/statuses");
-        lastStatuses = d.statuses || [];
+        const map = new Map();
+        for (const s of (d.statuses || [])) {
+          const key = s.fromMe ? "__me__" : (s.sender || s.pushName || "unknown");
+          if (!map.has(key)) map.set(key, { key, name: s.fromMe ? "Status Saya" : (s.pushName || s.sender), sender: s.sender, fromMe: !!s.fromMe, items: [] });
+          map.get(key).items.push(s);
+        }
+        statusGroups = [...map.values()];
         const box = $("#status-list");
-        box.innerHTML = lastStatuses.length ? lastStatuses.map((s, idx) => `
-          <div class="st-row" data-st-idx="${idx}">
-            <div class="st-ring"><div class="av">${esc(ini(s.fromMe ? "S" : s.pushName))}</div></div>
+        box.innerHTML = statusGroups.length ? statusGroups.map((g, gi) => `
+          <div class="st-row" data-sg="${gi}">
+            <div class="st-ring"><div class="av">${esc(ini(g.name))}</div></div>
             <div style="flex:1;min-width:0;">
-              <div class="c-name">${esc(s.fromMe ? "Status Saya" : s.pushName)}</div>
-              <div class="c-prev">${esc(fmtTime(s.ts))} • ${esc(s.text)}</div>
+              <div class="c-name">${esc(g.name)} <span style="font-size:11.5px;color:var(--wa-muted);font-weight:400;">(${g.items.length})</span></div>
+              <div class="c-prev">${esc(fmtTime(g.items[0].ts))} • ${esc(g.items[0].text)}</div>
             </div>
           </div>`).join("") : '<div style="text-align:center;padding:24px;color:var(--wa-muted);font-size:13px;">Belum ada pembaruan status (24 jam).</div>';
       } catch {}
     }
-    $("#status-list").onclick = (e) => {
-      const r = e.target.closest("[data-st-idx]");
-      if (!r) return;
-      const s = lastStatuses[Number(r.dataset.stIdx)];
-      if (!s) return;
-      $("#sv-av").textContent = ini(s.fromMe ? "S" : s.pushName);
-      $("#sv-name").textContent = s.fromMe ? "Status Saya" : s.pushName;
-      $("#sv-time").textContent = fmtTime(s.ts);
-      $("#sv-body").textContent = s.text;
+    function renderStory() {
+      if (!svGroup || !svGroup.items[svIdx]) { $("#story-modal").style.display = "none"; return; }
+      const s = svGroup.items[svIdx];
+      $("#sv-bars").innerHTML = svGroup.items.map((_, i) => `<div class="story-bar${i <= svIdx ? " done" : ""}"><div class="story-bar-fill"></div></div>`).join("");
+      $("#sv-av").textContent = ini(svGroup.name);
+      $("#sv-name").textContent = svGroup.name;
+      $("#sv-time").textContent = `${fmtTime(s.ts)} (${svIdx + 1}/${svGroup.items.length})`;
+      $("#sv-text").textContent = s.text;
+      $("#sv-body").style.background = STORY_COLORS[(svIdx + svGroup.name.length) % STORY_COLORS.length];
+      $("#sv-reply-bar").style.display = svGroup.fromMe ? "none" : "flex";
       $("#story-modal").style.display = "flex";
+    }
+    $("#status-list").onclick = (e) => {
+      const r = e.target.closest("[data-sg]"); if (!r) return;
+      svGroup = statusGroups[Number(r.dataset.sg)]; svIdx = 0; renderStory();
     };
+    $("#sv-prev").onclick = () => { if (svIdx > 0) { svIdx--; renderStory(); } };
+    $("#sv-next").onclick = () => { if (svGroup && svIdx < svGroup.items.length - 1) { svIdx++; renderStory(); } else { $("#story-modal").style.display = "none"; } };
     $("#sv-close").onclick = () => { $("#story-modal").style.display = "none"; };
+    $("#sv-reply-send").onclick = async () => {
+      const text = $("#sv-reply-inp").value.trim();
+      if (!text || !svGroup || !svGroup.sender) return;
+      try {
+        await api("/api/waweb/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target: svGroup.sender, text: `[Balas Status] ${text}` }) });
+        $("#sv-reply-inp").value = ""; toast("Balasan status terkirim");
+      } catch (err) { toast(err.message); }
+    };
     $("#btn-burger").onclick = () => { $("#wa-drawer").classList.add("open"); $("#wa-drawer-bg").style.display = "block"; };
     $("#btn-drawer-close").onclick = $("#wa-drawer-bg").onclick = () => { $("#wa-drawer").classList.remove("open"); $("#wa-drawer-bg").style.display = "none"; };
 
