@@ -66,6 +66,7 @@ const WA_DEFAULT_AVATAR = (() => {
 const IMPLEMENTED = new Set([
   "menu", "ping", "profile", ...randomfun.ACTIONS, ...aichat.ACTIONS,
   ...ownerfeatures.ACTIONS, ...ownerbot.ACTIONS, ...groupadmin.ACTIONS, ...msgcount.ACTIONS, ...promotedetect.ACTIONS,
+  "play",
   ...videosound.ACTIONS, ...smeme.ACTIONS, ...brat.ACTIONS, ...sewa.ACTIONS, ...ownerbatch1.ACTIONS, ...batch2.ACTIONS, ...media2.ACTIONS, ...media3.ACTIONS, ...batch3.ACTIONS, ...batch4.ACTIONS, ...ownercontact.ACTIONS, ...sticker.ACTIONS, ...afk.ACTIONS, ...groupfeatures.ACTIONS, ...groupmore.ACTIONS, ...toolsmore.ACTIONS, ...randommore.ACTIONS, ...infomore.ACTIONS, ...searchmore.ACTIONS, ...botmode.ACTIONS, ...ownerconfig.ACTIONS, ...redeem.ACTIONS, ...broadcastmore.ACTIONS, ...economycmd.ACTIONS, ...gamecmd.ACTIONS, ...groupextra.ACTIONS, ...groupprotect.ACTIONS, ...antikudeta.ACTIONS, ...ownerextra.ACTIONS, ...basictools.ACTIONS, ...game.ACTIONS, ...funlocal.ACTIONS, ...mediatools.ACTIONS, ...toolsext.ACTIONS, ...extrapack.ACTIONS, ...extrapack2.ACTIONS,
 ]);
 const { PerformanceObserver } = require("perf_hooks");
@@ -758,6 +759,26 @@ async function handleOne(bot, sock, m) {
     return runner({ bot, uid, sock, jid, m, name: cmd.name, args, settings, say });
   }
   // Command admin grup.
+  if (cmd.name === "play") {
+    const q = body.slice(word.length).trim();
+    if (!q) return sock.sendMessage(jid, { text: `Format: ${prefix}play <judul lagu>` }, { quoted: m });
+    try {
+      const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&limit=1`).then((x) => x.json());
+      const t = r?.results?.[0];
+      if (!t) return sock.sendMessage(jid, { text: `Lagu *${q}* tidak ditemukan.` }, { quoted: m });
+      const sec = Math.floor((t.trackTimeMillis || 0) / 1000);
+      const dur = sec ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}` : "-";
+      await sock.sendMessage(jid, {
+        text: `🎵 *${t.trackName}*\n• Artis: ${t.artistName || "-"}\n• Album: ${t.collectionName || "-"}\n• Durasi: ${dur}\n• Link: ${t.trackViewUrl || "-"}`,
+      }, { quoted: m });
+      if (t.previewUrl) {
+        await sock.sendMessage(jid, { audio: { url: t.previewUrl }, mimetype: "audio/mp4" }, { quoted: m });
+      }
+      return;
+    } catch {
+      return sock.sendMessage(jid, { text: "Gagal memproses pencarian lagu. Coba lagi nanti." }, { quoted: m });
+    }
+  }
   if (groupadmin.ACTIONS.has(cmd.name)) {
     const args = body.split(/\s+/).slice(1);
     return groupadmin.run({ bot, sock, jid, m, name: cmd.name, args, uid, owner: isOwner, reply });

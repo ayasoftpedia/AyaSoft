@@ -7012,7 +7012,8 @@
       "cat": "group",
       "aliases": [
         "pinmsg",
-        "pinm"
+        "pinm",
+        "pin"
       ],
       "desc": "Sematkan (pin) pesan di grup",
       "limit": 0,
@@ -7056,7 +7057,7 @@
         "video"
       ],
       "desc": "Putar lagu dari YouTube",
-      "limit": 2,
+      "limit": 1,
       "level": 0,
       "cd": 5,
       "active": true,
