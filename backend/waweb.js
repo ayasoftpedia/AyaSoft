@@ -19,6 +19,7 @@ function defaultStore() {
     chats: {},
     messages: {},
     statuses: [],
+    channels: {},
     archive: [],
     settings: { theme: "dark", wallpaper: "default", notifications: true, sound: true },
   };
@@ -36,6 +37,7 @@ function loadStore(uid) {
             chats: parsed.chats || {},
             messages: parsed.messages || {},
             statuses: Array.isArray(parsed.statuses) ? parsed.statuses : [],
+            channels: parsed.channels || {},
             archive: Array.isArray(parsed.archive) ? parsed.archive : [],
             settings: { ...defaultStore().settings, ...(parsed.settings || {}) },
           };
@@ -289,12 +291,23 @@ function onHistorySet(uid, { chats = [], messages = [] } = {}) {
   }
   for (const m of messages) {
     const jid = m?.key?.remoteJid;
-    if (!jid || jid === "status@broadcast" || jid.endsWith("@broadcast")) continue;
+    if (!jid) continue;
     const info = extractMessageInfo(m);
     if (!info || info.type === "revoke") continue;
     const tsSec = Number(m.messageTimestamp?.low ?? m.messageTimestamp ?? Math.floor(Date.now() / 1000));
     const ts = tsSec > 1e12 ? tsSec : tsSec * 1000;
     const fromMe = !!m.key?.fromMe;
+    if (jid === "status@broadcast") {
+      const senderJid = m.key?.participant || jid;
+      const stObj = { id: m.key?.id || `st_${ts}`, sender: phoneOf(senderJid), pushName: m.pushName || phoneOf(senderJid) || "Kontak", fromMe, type: info.type, text: info.text, ts };
+      if (!store.statuses.some((x) => x.id === stObj.id)) {
+        store.statuses.unshift(stObj);
+        if (store.statuses.length > 100) store.statuses.length = 100;
+        changed = true;
+      }
+      continue;
+    }
+    if (jid.endsWith("@broadcast")) continue;
     const msgObj = {
       id: m.key?.id || `h_${ts}_${Math.random().toString(36).slice(2, 6)}`,
       fromMe,
@@ -399,6 +412,19 @@ async function onMessagesUpsert(uid, sock, event) {
           scheduleSave(uid);
           emitSSE(uid, "status_update", stObj);
         }
+        continue;
+      }
+      if (jid.endsWith("@newsletter")) {
+        const store = loadStore(uid);
+        if (!store.channels) store.channels = {};
+        store.channels[jid] = {
+          jid,
+          name: m.pushName || store.channels[jid]?.name || jid.split("@")[0],
+          lastText: info.text,
+          lastTs: ts,
+        };
+        scheduleSave(uid);
+        emitSSE(uid, "status_update", { channel: store.channels[jid] });
         continue;
       }
       if (jid.endsWith("@broadcast")) continue;
@@ -667,6 +693,32 @@ function mount(app, { auth, botFor, DATA_DIR }) {
     } catch (err) {
       res.status(500).json({ error: "Gagal mengirim media: " + (err?.message || "unknown") });
     }
+  });
+
+  const avatarCache = new Map();
+  app.get("/api/waweb/avatar", auth.requireAuth, async (req, res) => {
+    const jid = String(req.query.jid || "").trim();
+    if (!jid) return res.json({ ok: true, url: "" });
+    const cacheKey = `${req.userId}:${jid}`;
+    const hit = avatarCache.get(cacheKey);
+    if (hit && Date.now() - hit.at < 30 * 60 * 1000) return res.json({ ok: true, url: hit.url });
+    const bot = botFor(req.userId);
+    if (!bot || bot.state !== "online" || !bot.sock || typeof bot.sock.profilePictureUrl !== "function") {
+      return res.json({ ok: true, url: "" });
+    }
+    try {
+      const url = await bot.sock.profilePictureUrl(jid, "image").catch(() => "");
+      avatarCache.set(cacheKey, { url: url || "", at: Date.now() });
+      res.json({ ok: true, url: url || "" });
+    } catch {
+      res.json({ ok: true, url: "" });
+    }
+  });
+
+  app.get("/api/waweb/channels", auth.requireAuth, (req, res) => {
+    const store = loadStore(req.userId);
+    const list = Object.values(store.channels || {}).sort((a, b) => (b.lastTs || 0) - (a.lastTs || 0));
+    res.json({ ok: true, channels: list });
   });
 
   app.get("/api/waweb/statuses", auth.requireAuth, (req, res) => {

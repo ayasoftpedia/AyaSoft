@@ -67,7 +67,8 @@
     .chat-row-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; cursor: pointer; border-bottom: 1px solid var(--wa-border); position: relative; }
     .chat-row-item:hover { background: var(--wa-hover); }
     .chat-row-item.active { background: var(--wa-active); }
-    .av { width: 46px; height: 46px; border-radius: 50%; background: #3b4a54; color: #e9edef; font-weight: 600; font-size: 17px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .av { width: 46px; height: 46px; border-radius: 50%; background: #3b4a54; color: #e9edef; font-weight: 600; font-size: 17px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+    .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .c-body { flex: 1; min-width: 0; }
     .c-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
     .c-name { font-size: 15.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -237,6 +238,8 @@
         </div>
         <div style="font-size:12px;font-weight:600;color:var(--wa-muted);padding:4px 2px;">PEMBARUAN TERKINI (24 JAM)</div>
         <div id="status-list" style="display:flex;flex-direction:column;gap:4px;"></div>
+        <div style="font-size:12px;font-weight:600;color:var(--wa-muted);padding:10px 2px 4px;">SALURAN (CHANNELS)</div>
+        <div id="channel-list" style="display:flex;flex-direction:column;gap:4px;"></div>
       </div>
 
       <!-- Pane: Starred -->
@@ -457,6 +460,27 @@
       } catch {}
     }
 
+    const ppCache = {};
+    function hydrateAvatars(root) {
+      root.querySelectorAll("[data-pp-jid]").forEach((el) => {
+        const jid = el.dataset.ppJid;
+        if (!jid) return;
+        if (ppCache[jid] !== undefined) {
+          if (ppCache[jid]) el.innerHTML = `<img src="${esc(ppCache[jid])}" alt="" />`;
+          return;
+        }
+        ppCache[jid] = "";
+        fetch("/api/waweb/avatar?jid=" + encodeURIComponent(jid))
+          .then((r) => r.json())
+          .then((d) => {
+            if (d && d.url) {
+              ppCache[jid] = d.url;
+              el.innerHTML = `<img src="${esc(d.url)}" alt="" />`;
+            }
+          }).catch(() => {});
+      });
+    }
+
     function renderChats() {
       const box = $("#chat-list");
       if (!chats.length) {
@@ -465,7 +489,7 @@
       }
       box.innerHTML = chats.map((c) => `
         <div class="chat-row-item${c.jid === activeJid ? " active" : ""}" data-jid="${esc(c.jid)}">
-          <div class="av">${esc(ini(c.name || c.phone))}</div>
+          <div class="av" data-pp-jid="${esc(c.jid)}">${esc(ini(c.name || c.phone))}</div>
           <div class="c-body">
             <div class="c-top">
               <div class="c-name">${esc(c.name || c.phone || c.jid)}</div>
@@ -480,6 +504,7 @@
             </div>
           </div>
         </div>`).join("");
+      hydrateAvatars(box);
     }
 
     async function loadChats(sync = false) {
@@ -581,12 +606,24 @@
         const box = $("#status-list");
         box.innerHTML = statusGroups.length ? statusGroups.map((g, gi) => `
           <div class="st-row" data-sg="${gi}">
-            <div class="st-ring"><div class="av">${esc(ini(g.name))}</div></div>
+            <div class="st-ring"><div class="av" data-pp-jid="${esc(g.sender ? g.sender + "@s.whatsapp.net" : "")}">${esc(ini(g.name))}</div></div>
             <div style="flex:1;min-width:0;">
               <div class="c-name">${esc(g.name)} <span style="font-size:11.5px;color:var(--wa-muted);font-weight:400;">(${g.items.length})</span></div>
               <div class="c-prev">${esc(fmtTime(g.items[0].ts))} • ${esc(g.items[0].text)}</div>
             </div>
-          </div>`).join("") : '<div style="text-align:center;padding:24px;color:var(--wa-muted);font-size:13px;">Belum ada pembaruan status (24 jam).</div>';
+          </div>`).join("") : '<div style="text-align:center;padding:20px;color:var(--wa-muted);font-size:13px;">Belum ada pembaruan status (24 jam).</div>';
+        hydrateAvatars(box);
+        const ch = await api("/api/waweb/channels").catch(() => ({ channels: [] }));
+        const cbox = $("#channel-list");
+        cbox.innerHTML = (ch.channels || []).length ? ch.channels.map((x) => `
+          <div class="st-row">
+            <div class="av" data-pp-jid="${esc(x.jid)}">${esc(ini(x.name))}</div>
+            <div style="flex:1;min-width:0;">
+              <div class="c-name">${esc(x.name)}</div>
+              <div class="c-prev">${esc(fmtTime(x.lastTs))} • ${esc(x.lastText)}</div>
+            </div>
+          </div>`).join("") : '<div style="text-align:center;padding:16px;color:var(--wa-muted);font-size:13px;">Belum ada pembaruan saluran (Channel).</div>';
+        hydrateAvatars(cbox);
       } catch {}
     }
     function renderStory() {
