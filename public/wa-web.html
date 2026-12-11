@@ -1,48 +1,33 @@
 <!DOCTYPE html>
-<html lang="id" data-wa-theme="dark">
+<html lang="id" class="auto-theme">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>WhatsApp Web — AyaSoft</title>
   <link rel="icon" href="/assets/ayasoft-icon-192.png" />
+  <link rel="stylesheet" href="/soft-ui.css" />
   <style>
-    :root, [data-wa-theme="dark"] {
-      --wa-bg: #111b21;
-      --wa-panel: #202c33;
-      --wa-rail: #202c33;
-      --wa-hover: #2a3942;
-      --wa-active: #2a3942;
-      --wa-border: #222e35;
-      --wa-text: #e9edef;
-      --wa-muted: #8696a0;
-      --wa-accent: #00a884;
-      --wa-accent-hover: #06cf9c;
-      --wa-in: #202c33;
-      --wa-out: #005c4b;
-      --wa-chat-bg: #0b141a;
-      --wa-input: #2a3942;
-      --wa-danger: #f15c6d;
-      --wa-badge: #00a884;
-      --wa-badge-txt: #111b21;
-    }
-    [data-wa-theme="light"] {
-      --wa-bg: #ffffff;
-      --wa-panel: #f0f2f5;
-      --wa-rail: #f0f2f5;
-      --wa-hover: #f5f6f6;
-      --wa-active: #f0f2f5;
-      --wa-border: #e9edef;
-      --wa-text: #111b21;
-      --wa-muted: #667781;
-      --wa-accent: #008069;
-      --wa-accent-hover: #017561;
-      --wa-in: #ffffff;
-      --wa-out: #d9fdd3;
-      --wa-chat-bg: #efeae2;
-      --wa-input: #ffffff;
-      --wa-danger: #ea0038;
+    :root {
+      --wa-bg: var(--bg);
+      --wa-panel: var(--surface);
+      --wa-rail: var(--surface);
+      --wa-hover: var(--surface-2);
+      --wa-active: var(--surface-2);
+      --wa-border: var(--border);
+      --wa-text: var(--text);
+      --wa-muted: var(--muted);
+      --wa-accent: #25d366;
+      --wa-accent-hover: #1ebe5d;
+      --wa-in: var(--surface);
+      --wa-out: #1e40af;
+      --wa-chat-bg: var(--bg);
+      --wa-input: var(--field);
+      --wa-danger: #ef4444;
       --wa-badge: #25d366;
       --wa-badge-txt: #ffffff;
+    }
+    body.light, html.auto-theme.is-light {
+      --wa-out: #dbeafe;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; overflow: hidden; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; background: var(--wa-bg); color: var(--wa-text); }
@@ -222,14 +207,28 @@
 
       <!-- Pane: Status -->
       <div id="pane-status" class="sub-pane">
-        <div class="item-card">
-          <div style="font-weight:600;font-size:14px;">Buat Status Teks</div>
+        <div class="item-card" style="gap:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="position:relative;">
+                <div class="av" style="width:44px;height:44px;">S</div>
+                <span style="position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:var(--wa-accent);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--wa-panel);">+</span>
+              </div>
+              <div>
+                <div style="font-weight:600;font-size:14px;">Status Saya</div>
+                <div style="font-size:12px;color:var(--wa-muted);">Ketuk kamera atau tulis teks</div>
+              </div>
+            </div>
+            <button id="st-cam-btn" class="icon-btn" type="button" title="Kamera / Upload Foto &amp; Video Status" style="width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;color:var(--wa-text);"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+            <input id="st-file" type="file" accept="image/*,video/*" capture="environment" style="display:none;" />
+          </div>
           <div style="display:flex;gap:6px;">
-            <input id="st-inp" type="text" placeholder="Ketik status WhatsApp..." style="flex:1;padding:8px 10px;border-radius:8px;border:1px solid var(--wa-border);background:var(--wa-bg);color:var(--wa-text);font-size:13.5px;outline:none;" />
+            <input id="st-inp" type="text" placeholder="Ketik status atau caption..." style="flex:1;padding:8px 10px;border-radius:10px;border:1px solid var(--wa-border);background:var(--wa-input);color:var(--wa-text);font-size:13.5px;outline:none;" />
             <button id="st-post" class="btn-primary">Kirim</button>
           </div>
         </div>
-        <div id="status-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div style="font-size:12px;font-weight:600;color:var(--wa-muted);padding:4px 2px;">PEMBARUAN TERKINI (24 JAM)</div>
+        <div id="status-list" style="display:flex;flex-direction:column;gap:4px;"></div>
       </div>
 
       <!-- Pane: Starred -->
@@ -380,6 +379,7 @@
   </div>
   <div id="toast" class="toast"></div>
 
+  <script src="/soft-theme.js"></script>
   <script>
   (function () {
     const $ = (s) => document.querySelector(s);
@@ -679,6 +679,20 @@
     document.querySelectorAll("#pane-archive .f-chip").forEach((b) => {
       b.onclick = () => { document.querySelectorAll("#pane-archive .f-chip").forEach((x) => x.classList.remove("active")); b.classList.add("active"); archDeleted = b.dataset.af === "deleted"; loadArchive(); };
     });
+    $("#st-cam-btn").onclick = () => $("#st-file").click();
+    $("#st-file").onchange = (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      if (f.size > 15 * 1024 * 1024) return toast("Ukuran media maksimal 15 MB");
+      const rd = new FileReader();
+      rd.onload = async () => {
+        try {
+          toast("Mengunggah status media...");
+          await api("/api/waweb/status-post", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dataUrl: rd.result, text: $("#st-inp").value.trim() }) });
+          $("#st-inp").value = ""; loadStatuses(); toast("Status media diposting");
+        } catch (err) { toast(err.message); }
+      };
+      rd.readAsDataURL(f); e.target.value = "";
+    };
     $("#st-post").onclick = async () => {
       const t = $("#st-inp").value.trim(); if (!t) return;
       try { await api("/api/waweb/status-post", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: t }) }); $("#st-inp").value = ""; loadStatuses(); toast("Status diposting"); } catch (e) { toast(e.message); }

@@ -647,17 +647,31 @@ function mount(app, { auth, botFor, DATA_DIR }) {
       return res.status(400).json({ error: "WhatsApp belum terhubung." });
     }
     const text = String(req.body?.text || "").trim();
-    if (!text) return res.status(400).json({ error: "Teks status wajib diisi." });
+    const dataUrl = String(req.body?.dataUrl || "");
+    if (!text && !dataUrl.startsWith("data:")) {
+      return res.status(400).json({ error: "Teks atau foto/video status wajib diisi." });
+    }
     try {
-      const sent = await bot.sock.sendMessage("status@broadcast", { text });
+      let payload = { text };
+      let type = "text";
+      if (dataUrl.startsWith("data:")) {
+        const match = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
+        if (!match) return res.status(400).json({ error: "Format media tidak valid." });
+        const mime = match[1];
+        const buf = Buffer.from(match[2], "base64");
+        if (buf.length > 15 * 1024 * 1024) return res.status(400).json({ error: "Ukuran media maksimal 15 MB." });
+        if (mime.startsWith("video/")) { type = "video"; payload = { video: buf, caption: text }; }
+        else { type = "image"; payload = { image: buf, caption: text }; }
+      }
+      const sent = await bot.sock.sendMessage("status@broadcast", payload);
       const store = loadStore(req.userId);
       const stObj = {
         id: sent?.key?.id || `st_${Date.now()}`,
         sender: phoneOf(bot.sock.user?.id),
         pushName: bot.sock.user?.name || "Status Saya",
         fromMe: true,
-        type: "text",
-        text,
+        type,
+        text: text || `[${type.toUpperCase()}]`,
         ts: Date.now(),
       };
       store.statuses.unshift(stObj);
