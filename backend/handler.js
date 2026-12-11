@@ -50,6 +50,7 @@ const commandhelp = require("./commandhelp");
 const logic = require("./logicmonitor");
 const customscript = require("./customscript");
 const randomfun = require("./randomfun");
+const extracmds = require("./extracmds");
 const fs = require("fs");
 const path = require("path");
 // Foto bawaan untuk kartu profil bila foto WhatsApp tidak bisa diambil.
@@ -64,7 +65,7 @@ const WA_DEFAULT_AVATAR = (() => {
 
 // Command yang sudah punya logika. Command lain di menu belum dibuat dan akan dibalas "belum tersedia".
 const IMPLEMENTED = new Set([
-  "menu", "ping", "profile", ...randomfun.ACTIONS, ...aichat.ACTIONS,
+  "menu", "ping", "profile", ...randomfun.ACTIONS, ...aichat.ACTIONS, ...extracmds.ACTIONS,
   ...ownerfeatures.ACTIONS, ...ownerbot.ACTIONS, ...groupadmin.ACTIONS, ...msgcount.ACTIONS, ...promotedetect.ACTIONS,
   "play", "pinterest",
   ...videosound.ACTIONS, ...smeme.ACTIONS, ...brat.ACTIONS, ...sewa.ACTIONS, ...ownerbatch1.ACTIONS, ...batch2.ACTIONS, ...media2.ACTIONS, ...media3.ACTIONS, ...batch3.ACTIONS, ...batch4.ACTIONS, ...ownercontact.ACTIONS, ...sticker.ACTIONS, ...afk.ACTIONS, ...groupfeatures.ACTIONS, ...groupmore.ACTIONS, ...toolsmore.ACTIONS, ...randommore.ACTIONS, ...infomore.ACTIONS, ...searchmore.ACTIONS, ...botmode.ACTIONS, ...ownerconfig.ACTIONS, ...redeem.ACTIONS, ...broadcastmore.ACTIONS, ...economycmd.ACTIONS, ...gamecmd.ACTIONS, ...groupextra.ACTIONS, ...groupprotect.ACTIONS, ...antikudeta.ACTIONS, ...ownerextra.ACTIONS, ...basictools.ACTIONS, ...game.ACTIONS, ...funlocal.ACTIONS, ...mediatools.ACTIONS, ...toolsext.ACTIONS, ...extrapack.ACTIONS, ...extrapack2.ACTIONS,
@@ -937,6 +938,11 @@ async function handleOne(bot, sock, m) {
     const parts = body.split(/\s+/).slice(1);
     const say = (t) => sock.sendMessage(jid, { text: t }, { quoted: m });
     return randomfun.run({ name: cmd.name, rest: parts.join(" "), args: parts, settings, prefix, say });
+  }
+  if (extracmds.ACTIONS.has(cmd.name)) {
+    const args = body.split(/\s+/).slice(1);
+    const say = (t) => sock.sendMessage(jid, { text: t }, { quoted: m });
+    return extracmds.run({ sock, jid, m, uid, bot, name: cmd.name, args, text: args.join(" "), sender, isGroup, isOwner, prefix: ctx.prefix, settings, say });
   }
   if (cmd.name === "menu") {
     await sendMenu(sock, jid, m, activeOnlyMenu(uid, U.getMenu(uid)), ctx, bot);
