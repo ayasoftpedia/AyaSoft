@@ -66,7 +66,7 @@ const WA_DEFAULT_AVATAR = (() => {
 const IMPLEMENTED = new Set([
   "menu", "ping", "profile", ...randomfun.ACTIONS, ...aichat.ACTIONS,
   ...ownerfeatures.ACTIONS, ...ownerbot.ACTIONS, ...groupadmin.ACTIONS, ...msgcount.ACTIONS, ...promotedetect.ACTIONS,
-  "play",
+  "play", "pinterest",
   ...videosound.ACTIONS, ...smeme.ACTIONS, ...brat.ACTIONS, ...sewa.ACTIONS, ...ownerbatch1.ACTIONS, ...batch2.ACTIONS, ...media2.ACTIONS, ...media3.ACTIONS, ...batch3.ACTIONS, ...batch4.ACTIONS, ...ownercontact.ACTIONS, ...sticker.ACTIONS, ...afk.ACTIONS, ...groupfeatures.ACTIONS, ...groupmore.ACTIONS, ...toolsmore.ACTIONS, ...randommore.ACTIONS, ...infomore.ACTIONS, ...searchmore.ACTIONS, ...botmode.ACTIONS, ...ownerconfig.ACTIONS, ...redeem.ACTIONS, ...broadcastmore.ACTIONS, ...economycmd.ACTIONS, ...gamecmd.ACTIONS, ...groupextra.ACTIONS, ...groupprotect.ACTIONS, ...antikudeta.ACTIONS, ...ownerextra.ACTIONS, ...basictools.ACTIONS, ...game.ACTIONS, ...funlocal.ACTIONS, ...mediatools.ACTIONS, ...toolsext.ACTIONS, ...extrapack.ACTIONS, ...extrapack2.ACTIONS,
 ]);
 const { PerformanceObserver } = require("perf_hooks");
@@ -759,6 +759,23 @@ async function handleOne(bot, sock, m) {
     return runner({ bot, uid, sock, jid, m, name: cmd.name, args, settings, say });
   }
   // Command admin grup.
+  if (cmd.name === "pinterest") {
+    const q = body.slice(word.length).trim();
+    if (!q) return sock.sendMessage(jid, { text: `Format: ${prefix}pin <kata kunci>` }, { quoted: m });
+    try {
+      const html = await fetch(`https://www.pinterest.com/search/pins/?q=${encodeURIComponent(q)}`, {
+        headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36" },
+      }).then((r) => r.text());
+      const imgs = [...new Set((html.match(/https:\/\/i\.pinimg\.com\/(?:736x|originals|564x)\/[a-zA-Z0-9/_-]+\.(?:jpg|jpeg|png|webp)/g) || []))];
+      if (imgs.length) {
+        const pick = imgs[Math.floor(Math.random() * Math.min(imgs.length, 10))];
+        return sock.sendMessage(jid, { image: { url: pick }, caption: `📌 *Pinterest:* ${q}` }, { quoted: m });
+      }
+      return sock.sendMessage(jid, { text: `📌 Hasil pencarian Pinterest untuk *${q}*:\nhttps://www.pinterest.com/search/pins/?q=${encodeURIComponent(q)}` }, { quoted: m });
+    } catch {
+      return sock.sendMessage(jid, { text: `📌 Hasil pencarian Pinterest untuk *${q}*:\nhttps://www.pinterest.com/search/pins/?q=${encodeURIComponent(q)}` }, { quoted: m });
+    }
+  }
   if (cmd.name === "play") {
     const q = body.slice(word.length).trim();
     if (!q) return sock.sendMessage(jid, { text: `Format: ${prefix}play <judul lagu>` }, { quoted: m });
