@@ -157,6 +157,31 @@ class DiscordClient {
     return INTENT.GUILD_MESSAGES | INTENT.DIRECT_MESSAGES | INTENT.MESSAGE_CONTENT | (this.memberIntent ? INTENT.GUILD_MEMBERS : 0);
   }
 
+  async syncSlashCommands() {
+    if (!this.me?.id) return;
+    let cmds = [];
+    try {
+      const def = require("../defaults.json");
+      cmds = (def.commands || []).filter((c) => (!c.platforms || c.platforms.includes("discord")) && c.active !== false);
+    } catch { return; }
+    const seen = new Set();
+    const payload = [];
+    for (const c of cmds) {
+      const name = String(c.name || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 32);
+      if (!name || seen.has(name)) continue;
+      seen.add(name);
+      payload.push({
+        name,
+        description: String(c.desc || c.name || "Perintah bot").slice(0, 100) || "Perintah bot",
+        options: [{ name: "args", description: "Argumen (opsional)", type: 3, required: false }],
+      });
+      if (payload.length >= 100) break;
+    }
+    if (!payload.length) return;
+    await this.rest("PUT", `/applications/${this.me.id}/commands`, payload);
+    this.log(`Discord: ${payload.length} slash command (/) tersinkron.`);
+  }
+
   async dispatch(t, d) {
     if (t === "READY") {
       this.sessionId = d.session_id;
@@ -164,9 +189,11 @@ class DiscordClient {
       this.me = d.user || this.me;
       this.retry = 0;
       this.onState("online", { username: this.me?.username });
+      this.syncSlashCommands().catch((e) => this.log(`Discord slash sync: ${e.message}`, "warn"));
     } else if (t === "RESUMED") {
       this.retry = 0;
       this.onState("online", { username: this.me?.username });
+      this.syncSlashCommands().catch((e) => this.log(`Discord slash sync: ${e.message}`, "warn"));
     } else if (t === "MESSAGE_CREATE") {
       await this.handleMessage(d).catch((e) => this.log(`Discord: ${e.message}`, "err"));
     } else if (t === "GUILD_MEMBER_ADD") {
