@@ -329,6 +329,40 @@ function onHistorySet(uid, { chats = [], messages = [] } = {}) {
   }
 }
 
+function onContactsUpsert(uid, contacts = []) {
+  const store = loadStore(uid);
+  let changed = false;
+  for (const c of contacts) {
+    const jid = c?.id;
+    if (!jid || jid === "status@broadcast" || jid.endsWith("@broadcast")) continue;
+    const isGroup = jid.endsWith("@g.us");
+    const name = c.name || c.notify || c.verifiedName || "";
+    if (!store.chats[jid]) {
+      store.chats[jid] = {
+        jid,
+        isGroup,
+        phone: isGroup ? "" : phoneOf(jid),
+        name: name || (isGroup ? jid.split("@")[0] : phoneOf(jid)),
+        unread: 0,
+        pinned: false,
+        muted: false,
+        archived: false,
+        lastText: "",
+        lastTs: Date.now() - 86400000,
+        lastFromMe: false,
+      };
+      changed = true;
+    } else if (name && (!store.chats[jid].name || store.chats[jid].name === store.chats[jid].phone)) {
+      store.chats[jid].name = name;
+      changed = true;
+    }
+  }
+  if (changed) {
+    scheduleSave(uid);
+    emitSSE(uid, "history_synced", { ok: true });
+  }
+}
+
 async function onMessagesUpsert(uid, sock, event) {
   const msgs = event?.messages || [];
   for (const m of msgs) {
@@ -703,4 +737,4 @@ function mount(app, { auth, botFor, DATA_DIR }) {
   });
 }
 
-module.exports = { mount, onMessagesUpsert, onHistorySet, syncGroups };
+module.exports = { mount, onMessagesUpsert, onHistorySet, onContactsUpsert, syncGroups };

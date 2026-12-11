@@ -442,6 +442,7 @@ class Bot {
       auth: authState,
       logger,
       printQRInTerminal: false,
+      syncFullHistory: true,
       browser: browserIdentity(),
     });
     this.sock = sock;
@@ -465,6 +466,12 @@ class Bot {
     });
     sock.ev.on("messaging-history.set", (data) => {
       require("./waweb").onHistorySet(this.userId, data);
+    });
+    sock.ev.on("chats.upsert", (chats) => {
+      require("./waweb").onHistorySet(this.userId, { chats, messages: [] });
+    });
+    sock.ev.on("contacts.upsert", (contacts) => {
+      require("./waweb").onContactsUpsert(this.userId, contacts);
     });
     // Welcome / goodbye saat anggota grup masuk atau keluar.
     sock.ev.on("group-participants.update", (update) => {
