@@ -47,46 +47,6 @@
   "menuText": "╭─❖ {namebot} ❖\n│ Halo {pushname}, {ucapan}!\n│ Status  : {status}\n│ Limit   : {limit}\n│ Balance : {balance}\n│ Hari    : {hari}, {tanggal}\n│ Jam     : {time} WIB\n│ Runtime : {runtime}\n╰──────────────\n\n┌──────⌈ GAME ⌋\n|➤ {prefix}asahotak\n|➤ {prefix}bom\n|➤ {prefix}buylimit\n|➤ {prefix}caklontong\n|➤ {prefix}dare\n|➤ {prefix}family100\n|➤ {prefix}hint\n|➤ {prefix}math\n|➤ {prefix}nyerah\n|➤ {prefix}redeem\n|➤ {prefix}siapakahaku\n|➤ {prefix}sloth\n|➤ {prefix}suit\n|➤ {prefix}susunkalimat\n|➤ {prefix}susunkata\n|➤ {prefix}susunlirik\n|➤ {prefix}tebakbendera\n|➤ {prefix}tebakbom\n|➤ {prefix}tebakemoji\n|➤ {prefix}tebakkata\n|➤ {prefix}tekateki\n|➤ {prefix}tfbalance\n|➤ {prefix}tictactoe\n|➤ {prefix}truth\n|➤ {prefix}werewolf2\n└──────────────\n\n┌──────⌈ GENERAL ⌋\n|➤ {prefix}changelog\n|➤ {prefix}everyone\n|➤ {prefix}infobot\n|➤ {prefix}menu\n|➤ {prefix}owner\n|➤ {prefix}ping\n|➤ {prefix}resend\n|➤ {prefix}runtime\n|➤ {prefix}sender\n|➤ {prefix}streak\n|➤ {prefix}version\n└──────────────\n\n┌──────⌈ GROUP ⌋\n|➤ {prefix}absen\n|➤ {prefix}add\n|➤ {prefix}addwhitelist\n|➤ {prefix}afk\n|➤ {prefix}antibot\n|➤ {prefix}antidelete\n|➤ {prefix}antigroupsw\n|➤ {prefix}antikudeta\n|➤ {prefix}antilink\n|➤ {prefix}antilinkchannel\n|➤ {prefix}antilinknokick\n|➤ {prefix}antilinkuniversal\n|➤ {prefix}antiluar\n|➤ {prefix}antimentionsw\n|➤ {prefix}antisticker\n|➤ {prefix}antiviewonce\n|➤ {prefix}antiwame\n|➤ {prefix}antiwamenokick\n|➤ {prefix}belumabsen\n|➤ {prefix}cekabsen\n|➤ {prefix}cekidgroup\n|➤ {prefix}cekwarn\n|➤ {prefix}delete\n|➤ {prefix}deleteabsen\n|➤ {prefix}delwarn\n|➤ {prefix}delwhitelist\n|➤ {prefix}demote\n|➤ {prefix}demotedetector\n|➤ {prefix}descgc\n|➤ {prefix}groupadmin\n|➤ {prefix}groupinfo\n|➤ {prefix}groupsetting\n|➤ {prefix}hidetag\n|➤ {prefix}kick\n|➤ {prefix}kickme\n|➤ {prefix}leavegc\n|➤ {prefix}left\n|➤ {prefix}levelling\n|➤ {prefix}linkgc\n|➤ {prefix}listonline\n|➤ {prefix}listwarn\n|➤ {prefix}listwhitelist\n|➤ {prefix}mulaiabsen\n|➤ {prefix}mute\n|➤ {prefix}pinmsg\n|➤ {prefix}promote\n|➤ {prefix}promotedetector\n|➤ {prefix}refreshgroup\n|➤ {prefix}reqjoin\n|➤ {prefix}resetwarn\n|➤ {prefix}revokelink\n|➤ {prefix}setdescgc\n|➤ {prefix}setnamegc\n|➤ {prefix}setppgc\n|➤ {prefix}setppgcpanjang\n|➤ {prefix}setwarn\n|➤ {prefix}streakgrup\n|➤ {prefix}tagall\n|➤ {prefix}totag\n|➤ {prefix}unpinmsg\n|➤ {prefix}vote\n|➤ {prefix}warn\n|➤ {prefix}welcome\n└──────────────\n\n┌──────⌈ INFO ⌋\n|➤ {prefix}balance\n|➤ {prefix}cekchannel\n|➤ {prefix}cekpremium\n|➤ {prefix}infounsur\n|➤ {prefix}kodebahasa\n|➤ {prefix}limit\n|➤ {prefix}listban\n|➤ {prefix}listblock\n|➤ {prefix}listgroup\n|➤ {prefix}listpremium\n|➤ {prefix}profile\n|➤ {prefix}status\n|➤ {prefix}topglobal\n|➤ {prefix}toplocal\n└──────────────\n\n┌──────⌈ OWNER ⌋\n|➤ {prefix}addbalance\n|➤ {prefix}addlevel\n|➤ {prefix}addlimit\n|➤ {prefix}addpremiumgroup\n|➤ {prefix}addxp\n|➤ {prefix}anticall\n|➤ {prefix}autoread\n|➤ {prefix}ban\n|➤ {prefix}bccancel\n|➤ {prefix}bcconfirm\n|➤ {prefix}bcgchidetag\n|➤ {prefix}bcgroup\n|➤ {prefix}bchidetag\n|➤ {prefix}bcpc\n|➤ {prefix}bcstat\n|➤ {prefix}broadcast\n|➤ {prefix}cekgroupsewa\n|➤ {prefix}cleangroupsewa\n|➤ {prefix}clearchat\n|➤ {prefix}copythumbnail\n|➤ {prefix}createbutton\n|➤ {prefix}createfullbutton\n|➤ {prefix}createlist\n|➤ {prefix}createredeem\n|➤ {prefix}createtemplate\n|➤ {prefix}createthumbnail\n|➤ {prefix}delbalance\n|➤ {prefix}deleteredeem\n|➤ {prefix}dellevel\n|➤ {prefix}dellimit\n|➤ {prefix}delxp\n|➤ {prefix}grouponlypremium\n|➤ {prefix}inforedeem\n|➤ {prefix}inviteme\n|➤ {prefix}join\n|➤ {prefix}listcommand\n|➤ {prefix}listgroupnosewa\n|➤ {prefix}listpremiumgroup\n|➤ {prefix}listredeem\n|➤ {prefix}mutebc\n|➤ {prefix}onlygroup\n|➤ {prefix}onlyindo\n|➤ {prefix}onlyprem\n|➤ {prefix}pconlyprem\n|➤ {prefix}promoteme\n|➤ {prefix}public\n|➤ {prefix}publicbyid\n|➤ {prefix}rawmessage\n|➤ {prefix}react\n|➤ {prefix}resetbalance\n|➤ {prefix}resetlevel\n|➤ {prefix}resetlimit\n|➤ {prefix}resetpremium\n|➤ {prefix}resetxp\n|➤ {prefix}self\n|➤ {prefix}selfbyid\n|➤ {prefix}setbio\n|➤ {prefix}setcommand\n|➤ {prefix}setname\n|➤ {prefix}setopenaikey\n|➤ {prefix}setpp\n|➤ {prefix}setpppanjang\n|➤ {prefix}testbutton\n|➤ {prefix}unban\n|➤ {prefix}unblock\n|➤ {prefix}unreact\n└──────────────\n\n┌──────⌈ RANDOM ⌋\n|➤ {prefix}alay\n|➤ {prefix}apakah\n|➤ {prefix}cekkhodam\n|➤ {prefix}faktaunik\n|➤ {prefix}jadian\n|➤ {prefix}kapankah\n|➤ {prefix}katabijak\n|➤ {prefix}pantun\n|➤ {prefix}puisi\n|➤ {prefix}randomanime\n|➤ {prefix}randomnumber\n|➤ {prefix}randomtag\n|➤ {prefix}rate\n|➤ {prefix}siapakah\n└──────────────\n\n┌──────⌈ SEARCH ⌋\n|➤ {prefix}alquranaudio\n|➤ {prefix}ipchecker\n|➤ {prefix}jadwalshalat\n|➤ {prefix}lirik\n└──────────────\n\n┌──────⌈ STICKER ⌋\n|➤ {prefix}sticker\n|➤ {prefix}stickeraudio\n|➤ {prefix}stickercircle\n|➤ {prefix}stickerwm\n|➤ {prefix}takesticker\n|➤ {prefix}toimg\n└──────────────\n\n┌──────⌈ TOOLS ⌋\n|➤ {prefix}cekplatform\n|➤ {prefix}dbase64\n|➤ {prefix}dec\n|➤ {prefix}dhex\n|➤ {prefix}ebase64\n|➤ {prefix}ehex\n|➤ {prefix}enc\n|➤ {prefix}fakereply\n|➤ {prefix}font\n|➤ {prefix}halah\n|➤ {prefix}heleh\n|➤ {prefix}hilih\n|➤ {prefix}holoh\n|➤ {prefix}huluh\n|➤ {prefix}kirim\n|➤ {prefix}poll\n|➤ {prefix}qrcode\n|➤ {prefix}readmore\n|➤ {prefix}tolive\n|➤ {prefix}toquickvideo\n|➤ {prefix}toviewonce\n|➤ {prefix}translate\n└──────────────\n",
   "commands": [
     {
-      "name": "2048",
-      "cat": "game",
-      "aliases": [
-        "2048"
-      ],
-      "desc": "Main 2048: 2048 [w|a|s|d]",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}2048",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "247",
-      "cat": "musik",
-      "aliases": [
-        "247"
-      ],
-      "desc": "Mode stay 24/7 di voice/musik",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}247",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "8ball",
       "cat": "fun",
       "aliases": [
@@ -103,8 +63,7 @@
       "cons": [],
       "example": "Kirim {prefix}8ball",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -148,49 +107,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "accountage",
-      "cat": "keamanan",
-      "aliases": [
-        "accountage"
-      ],
-      "desc": "Minimal umur akun (hari): accountage <hari>",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}accountage",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "achievement",
-      "cat": "media",
-      "aliases": [
-        "achievement"
-      ],
-      "desc": "Proses gambar efek achievement",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}achievement",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "achievements",
       "cat": "ekonomi",
       "aliases": [
@@ -207,31 +123,7 @@
       "cons": [],
       "example": "Kirim {prefix}achievements",
       "platforms": [
-        "telegram",
-        "discord"
-      ]
-    },
-    {
-      "name": "activity",
-      "cat": "analytics",
-      "aliases": [
-        "activity",
-        "topchat"
-      ],
-      "desc": "Top anggota paling aktif chat",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}activity",
-      "platforms": [
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -343,7 +235,6 @@
       ],
       "example": "Kirim {prefix}addcommand",
       "platforms": [
-        "discord",
         "telegram"
       ]
     },
@@ -406,8 +297,7 @@
       ],
       "example": "Kirim {prefix}addowner",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -721,8 +611,7 @@
       "cons": [],
       "example": "Kirim {prefix}akinator",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -781,8 +670,7 @@
       ],
       "example": "Kirim {prefix}allowlink",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -821,30 +709,6 @@
       "nitro": false,
       "cons": [],
       "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "announce",
-      "cat": "embed",
-      "aliases": [
-        "announce",
-        "say"
-      ],
-      "desc": "Kirim pengumuman melalui bot",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}announce",
-      "platforms": [
-        "discord"
-      ]
     },
     {
       "name": "antibadword",
@@ -927,29 +791,6 @@
         "owner"
       ],
       "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "anticaps",
-      "cat": "keamanan",
-      "aliases": [
-        "anticaps"
-      ],
-      "desc": "Anti-Caps (on/off)",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}anticaps",
-      "platforms": [
-        "discord"
-      ]
     },
     {
       "name": "antidelete",
@@ -1057,29 +898,6 @@
         "admin"
       ],
       "example": "Kirim {prefix}antigroupsw"
-    },
-    {
-      "name": "antiinvite",
-      "cat": "keamanan",
-      "aliases": [
-        "antiinvite"
-      ],
-      "desc": "Anti-Invite (on/off)",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}antiinvite",
-      "platforms": [
-        "discord"
-      ]
     },
     {
       "name": "antikudeta",
@@ -1244,8 +1062,7 @@
       ],
       "example": "Kirim {prefix}antimention",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -1290,8 +1107,7 @@
       ],
       "example": "Kirim {prefix}antiraid",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -1314,8 +1130,7 @@
       ],
       "example": "Kirim {prefix}{command}",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -1444,29 +1259,6 @@
       "example": "Kirim {prefix}antiwamenokick"
     },
     {
-      "name": "antiwebhook",
-      "cat": "keamanan",
-      "aliases": [
-        "antiwebhook"
-      ],
-      "desc": "Anti-Webhook (on/off)",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}antiwebhook",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "apakah",
       "cat": "random",
       "aliases": [
@@ -1485,8 +1277,7 @@
       "example": "apakah besok hujan",
       "platforms": [
         "whatsapp",
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -1525,29 +1316,6 @@
       "nitro": false,
       "cons": [],
       "example": "Kirim {prefix}asahotak"
-    },
-    {
-      "name": "auditlogs",
-      "cat": "analytics",
-      "aliases": [
-        "auditlogs"
-      ],
-      "desc": "Log audit server Discord",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}auditlogs",
-      "platforms": [
-        "discord"
-      ]
     },
     {
       "name": "autoai",
@@ -1591,7 +1359,6 @@
       ],
       "example": "Kirim {prefix}automod",
       "platforms": [
-        "discord",
         "telegram"
       ]
     },
@@ -1615,29 +1382,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "autopublish",
-      "cat": "embed",
-      "aliases": [
-        "autopublish"
-      ],
-      "desc": "Otomatis publish pengumuman Discord (on/off)",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}autopublish",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "autoreact",
       "cat": "logging",
       "aliases": [
@@ -1657,8 +1401,7 @@
       ],
       "example": "Kirim {prefix}autoreact",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -1703,31 +1446,7 @@
       ],
       "example": "Kirim {prefix}autoresponse",
       "platforms": [
-        "telegram",
-        "discord"
-      ]
-    },
-    {
-      "name": "autorole",
-      "cat": "server",
-      "aliases": [
-        "autorole"
-      ],
-      "desc": "Set role otomatis member baru (Discord): autorole @role",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}autorole",
-      "platforms": [
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -1807,8 +1526,7 @@
       "cons": [],
       "example": "Kirim {prefix}avatar",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -1910,8 +1628,7 @@
       "cons": [],
       "example": "Kirim {prefix}base64decode",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -1931,8 +1648,7 @@
       "cons": [],
       "example": "Kirim {prefix}base64encode",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -1971,8 +1687,7 @@
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -2155,8 +1870,7 @@
       "cons": [],
       "example": "Kirim {prefix}binary",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -2178,8 +1892,7 @@
       "cons": [],
       "example": "Kirim {prefix}bio",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -2199,8 +1912,7 @@
       "cons": [],
       "example": "Kirim {prefix}blackjack",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -2223,8 +1935,7 @@
       ],
       "example": "Kirim {prefix}blacklist",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -2246,8 +1957,7 @@
       ],
       "example": "Kirim {prefix}blacklistuser",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -2289,8 +1999,7 @@
       ],
       "example": "Kirim {prefix}blocklink",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -2347,50 +2056,6 @@
       "nitro": false,
       "cons": [],
       "example": "Kirim {prefix}bom"
-    },
-    {
-      "name": "boosters",
-      "cat": "server",
-      "aliases": [
-        "boosters"
-      ],
-      "desc": "Info boost server Discord",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}boosters",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "botlist",
-      "cat": "server",
-      "aliases": [
-        "botlist"
-      ],
-      "desc": "Info daftar bot di server",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}botlist",
-      "platforms": [
-        "discord"
-      ]
     },
     {
       "name": "brainly",
@@ -2483,30 +2148,6 @@
       "nitro": false,
       "cons": [],
       "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "button",
-      "cat": "embed",
-      "aliases": [
-        "button",
-        "selectmenu"
-      ],
-      "desc": "Buat pesan dengan tombol link: button Teks | Label | https://url",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}button",
-      "platforms": [
-        "discord"
-      ]
     },
     {
       "name": "buttonmode",
@@ -2755,29 +2396,6 @@
       "nitro": false,
       "cons": [],
       "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "case",
-      "cat": "moderasi",
-      "aliases": [
-        "case"
-      ],
-      "desc": "Lihat detail nomor case modlog: case <id>",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}case",
-      "platforms": [
-        "discord"
-      ]
     },
     {
       "name": "catalog",
@@ -3044,28 +2662,6 @@
       "example": "Kirim {prefix}changelog"
     },
     {
-      "name": "channelinfo",
-      "cat": "server",
-      "aliases": [
-        "channelinfo"
-      ],
-      "desc": "Info channel saat ini",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}channelinfo",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "chatgroup",
       "cat": "owner",
       "aliases": [
@@ -3102,8 +2698,7 @@
       "cons": [],
       "example": "Kirim {prefix}claim",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -3187,29 +2782,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "cleanup",
-      "cat": "logging",
-      "aliases": [
-        "cleanup"
-      ],
-      "desc": "Bersihkan pesan bot terbaru",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}cleanup",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "clear",
       "cat": "moderasi",
       "aliases": [
@@ -3230,7 +2802,6 @@
       ],
       "example": "Kirim {prefix}clear",
       "platforms": [
-        "discord",
         "telegram"
       ]
     },
@@ -3253,26 +2824,6 @@
         "owner"
       ],
       "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "clearqueue",
-      "cat": "musik",
-      "aliases": [
-        "clearqueue"
-      ],
-      "desc": "Bersihkan antrean musik",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}clearqueue",
-      "platforms": [
-        "discord"
-      ]
     },
     {
       "name": "close",
@@ -3333,8 +2884,7 @@
       "cons": [],
       "example": "Kirim {prefix}code",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -3355,8 +2905,7 @@
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -3376,31 +2925,7 @@
       "cons": [],
       "example": "Kirim {prefix}color",
       "platforms": [
-        "telegram",
-        "discord"
-      ]
-    },
-    {
-      "name": "colorrole",
-      "cat": "role",
-      "aliases": [
-        "colorrole"
-      ],
-      "desc": "Ubah warna role: colorrole @role #5b5ef4",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}colorrole",
-      "platforms": [
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -3420,8 +2945,7 @@
       "cons": [],
       "example": "Kirim {prefix}commandinfo",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -3441,8 +2965,7 @@
       "cons": [],
       "example": "Kirim {prefix}compliment",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -3484,8 +3007,7 @@
       ],
       "example": "Kirim {prefix}connect4",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -3505,8 +3027,7 @@
       "cons": [],
       "example": "Kirim {prefix}convert",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -3546,8 +3067,7 @@
       "cons": [],
       "example": "Kirim {prefix}countdown",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -3567,8 +3087,7 @@
       "cons": [],
       "example": "Kirim {prefix}country",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -3646,29 +3165,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "createrole",
-      "cat": "role",
-      "aliases": [
-        "createrole"
-      ],
-      "desc": "Buat role baru: createrole Nama [#ff0000]",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}createrole",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "createtemplate",
       "cat": "tools",
       "aliases": [
@@ -3719,28 +3215,7 @@
       "cons": [],
       "example": "Kirim {prefix}crime",
       "platforms": [
-        "telegram",
-        "discord"
-      ]
-    },
-    {
-      "name": "crop",
-      "cat": "media",
-      "aliases": [
-        "crop"
-      ],
-      "desc": "Proses gambar efek crop",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}crop",
-      "platforms": [
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -3815,8 +3290,7 @@
       "cons": [],
       "example": "Kirim {prefix}debug",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -3854,8 +3328,7 @@
       "cons": [],
       "example": "Kirim {prefix}define",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -3941,8 +3414,7 @@
       ],
       "example": "Kirim {prefix}deletecommand",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -3964,29 +3436,6 @@
         "owner"
       ],
       "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "deleterole",
-      "cat": "role",
-      "aliases": [
-        "deleterole"
-      ],
-      "desc": "Hapus role: deleterole @role",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}deleterole",
-      "platforms": [
-        "discord"
-      ]
     },
     {
       "name": "delfilter",
@@ -4270,8 +3719,7 @@
       "cons": [],
       "example": "Kirim {prefix}deposit",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -4311,8 +3759,7 @@
       "cons": [],
       "example": "Kirim {prefix}describe",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -4352,8 +3799,7 @@
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -4373,8 +3819,7 @@
       "cons": [],
       "example": "Kirim {prefix}divorce",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -4451,8 +3896,7 @@
       ],
       "example": "Kirim {prefix}duel",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -4492,52 +3936,6 @@
       "nitro": false,
       "cons": [],
       "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "embed",
-      "cat": "embed",
-      "aliases": [
-        "embed",
-        "embedcreate",
-        "embedpreview"
-      ],
-      "desc": "Buat embed: embed Judul | Deskripsi | #hex",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}embed",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "embededit",
-      "cat": "embed",
-      "aliases": [
-        "embededit",
-        "embedcolor"
-      ],
-      "desc": "Atur warna default embed: embedcolor #5b5ef4",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}embededit",
-      "platforms": [
-        "discord"
-      ]
     },
     {
       "name": "emojimix",
@@ -4640,8 +4038,7 @@
       ],
       "example": "Kirim {prefix}event",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -4664,8 +4061,7 @@
       ],
       "example": "Kirim {prefix}eventcancel",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -4685,8 +4081,7 @@
       "cons": [],
       "example": "Kirim {prefix}eventlist",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -4726,8 +4121,7 @@
       "cons": [],
       "example": "Kirim {prefix}explain",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -4861,8 +4255,7 @@
       "cons": [],
       "example": "Kirim {prefix}feedback",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -4921,8 +4314,7 @@
       "cons": [],
       "example": "Kirim {prefix}friend",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -4942,8 +4334,7 @@
       "cons": [],
       "example": "Kirim {prefix}gamble",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -4964,8 +4355,7 @@
       "cons": [],
       "example": "Kirim {prefix}gameinfo",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -5062,8 +4452,7 @@
       "cons": [],
       "example": "Kirim {prefix}github",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -5105,8 +4494,7 @@
       ],
       "example": "Kirim {prefix}giveaway",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -5130,8 +4518,7 @@
       ],
       "example": "Kirim {prefix}giveawayend",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -5151,8 +4538,7 @@
       "cons": [],
       "example": "Kirim {prefix}giveawaylist",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -5213,31 +4599,7 @@
       ],
       "example": "Kirim {prefix}goodbye",
       "platforms": [
-        "telegram",
-        "discord"
-      ]
-    },
-    {
-      "name": "goodbyechannel",
-      "cat": "server",
-      "aliases": [
-        "goodbyechannel"
-      ],
-      "desc": "Set channel goodbye ke channel ini (Discord)",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}goodbyechannel",
-      "platforms": [
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -5333,8 +4695,7 @@
       "cons": [],
       "example": "Kirim {prefix}greyscale",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -5509,8 +4870,7 @@
       "cons": [],
       "example": "Kirim {prefix}hexdecode",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -5530,31 +4890,7 @@
       "cons": [],
       "example": "Kirim {prefix}hexencode",
       "platforms": [
-        "telegram",
-        "discord"
-      ]
-    },
-    {
-      "name": "hide",
-      "cat": "moderasi",
-      "aliases": [
-        "hide"
-      ],
-      "desc": "Sembunyikan channel dari @everyone (Discord)",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}hide",
-      "platforms": [
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -5687,8 +5023,7 @@
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -5747,8 +5082,7 @@
       "example": "Kirim {prefix}{command}",
       "platforms": [
         "whatsapp",
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -5864,8 +5198,7 @@
       "cons": [],
       "example": "Kirim {prefix}inventory",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -5885,51 +5218,7 @@
       "cons": [],
       "example": "Kirim {prefix}invert",
       "platforms": [
-        "telegram",
-        "discord"
-      ]
-    },
-    {
-      "name": "invite",
-      "cat": "umum",
-      "aliases": [
-        "invite"
-      ],
-      "desc": "Link invite bot",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}invite",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "invitebonus",
-      "cat": "invite",
-      "aliases": [
-        "invitebonus"
-      ],
-      "desc": "Tambah bonus invite: invitebonus @user 5",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}invitebonus",
-      "platforms": [
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -5976,54 +5265,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "inviterank",
-      "cat": "invite",
-      "aliases": [
-        "inviterank",
-        "invitesync",
-        "invitesettings"
-      ],
-      "desc": "Sinkron & info pengaturan invite tracker",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}inviterank",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "invites",
-      "cat": "invite",
-      "aliases": [
-        "invites",
-        "inviter"
-      ],
-      "desc": "Cek jumlah invite user",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}invites",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "ipchecker",
       "cat": "tools",
       "aliases": [
@@ -6060,8 +5301,7 @@
       "cons": [],
       "example": "Kirim {prefix}ipinfo",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -6144,8 +5384,7 @@
       ],
       "example": "Kirim {prefix}joinlogs",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -6167,51 +5406,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "joinprotection",
-      "cat": "keamanan",
-      "aliases": [
-        "joinprotection"
-      ],
-      "desc": "Join Protection (on/off)",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}joinprotection",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "joins",
-      "cat": "analytics",
-      "aliases": [
-        "joins"
-      ],
-      "desc": "Total member masuk",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}joins",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "joke",
       "cat": "fun",
       "aliases": [
@@ -6228,8 +5422,7 @@
       "cons": [],
       "example": "Kirim {prefix}joke",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -6271,8 +5464,7 @@
       "example": "kapankah aku kaya",
       "platforms": [
         "whatsapp",
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -6295,8 +5487,7 @@
       "example": "Kirim {prefix}{command}",
       "platforms": [
         "whatsapp",
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -6398,26 +5589,6 @@
         "group"
       ],
       "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "latency",
-      "cat": "umum",
-      "aliases": [
-        "latency"
-      ],
-      "desc": "Cek latensi respon bot",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}latency",
-      "platforms": [
-        "discord"
-      ]
     },
     {
       "name": "leaderboard",
@@ -6538,8 +5709,7 @@
       ],
       "example": "Kirim {prefix}leavelogs",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -6561,28 +5731,6 @@
         "owner"
       ],
       "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "leaves",
-      "cat": "analytics",
-      "aliases": [
-        "leaves"
-      ],
-      "desc": "Total member keluar",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}leaves",
-      "platforms": [
-        "discord"
-      ]
     },
     {
       "name": "left",
@@ -6646,8 +5794,7 @@
       ],
       "example": "Kirim {prefix}levelconfig",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -6707,8 +5854,7 @@
       "cons": [],
       "example": "Kirim {prefix}levelrewards",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -6864,8 +6010,7 @@
       "cons": [],
       "example": "Kirim {prefix}listcommands",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -7101,8 +6246,7 @@
       ],
       "example": "Kirim {prefix}lock",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -7125,8 +6269,7 @@
       ],
       "example": "Kirim {prefix}lockdown",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -7148,8 +6291,7 @@
       ],
       "example": "Kirim {prefix}logs",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -7173,28 +6315,7 @@
       ],
       "example": "Kirim {prefix}logsetup",
       "platforms": [
-        "telegram",
-        "discord"
-      ]
-    },
-    {
-      "name": "loop",
-      "cat": "musik",
-      "aliases": [
-        "loop"
-      ],
-      "desc": "Aktif/matikan ulang lagu",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}loop",
-      "platforms": [
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -7216,8 +6337,7 @@
       ],
       "example": "Kirim {prefix}maintenance",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -7237,8 +6357,7 @@
       "cons": [],
       "example": "Kirim {prefix}manga",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -7260,8 +6379,7 @@
       ],
       "example": "Kirim {prefix}marry",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -7322,7 +6440,6 @@
       ],
       "example": "Kirim {prefix}membercount",
       "platforms": [
-        "discord",
         "telegram"
       ]
     },
@@ -7385,29 +6502,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "modlogs",
-      "cat": "moderasi",
-      "aliases": [
-        "modlogs"
-      ],
-      "desc": "Lihat riwayat aksi moderasi terbaru",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}modlogs",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "monthly",
       "cat": "ekonomi",
       "aliases": [
@@ -7424,8 +6518,7 @@
       "cons": [],
       "example": "Kirim {prefix}monthly",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -7547,49 +6640,6 @@
       "example": "Kirim {prefix}mytickets",
       "platforms": [
         "telegram"
-      ]
-    },
-    {
-      "name": "nick",
-      "cat": "moderasi",
-      "aliases": [
-        "nick"
-      ],
-      "desc": "Ubah nickname member: nick @user NamaBaru",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}nick",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "nowplaying",
-      "cat": "musik",
-      "aliases": [
-        "nowplaying"
-      ],
-      "desc": "Lagu yang sedang diputar",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}nowplaying",
-      "platforms": [
-        "discord"
       ]
     },
     {
@@ -7752,8 +6802,7 @@
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -7813,8 +6862,7 @@
       "example": "Kirim {prefix}{command}",
       "platforms": [
         "whatsapp",
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -7834,28 +6882,7 @@
       "cons": [],
       "example": "Kirim {prefix}password",
       "platforms": [
-        "telegram",
-        "discord"
-      ]
-    },
-    {
-      "name": "pause",
-      "cat": "musik",
-      "aliases": [
-        "pause"
-      ],
-      "desc": "Jeda pemutaran musik",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}pause",
-      "platforms": [
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -7875,8 +6902,7 @@
       "cons": [],
       "example": "Kirim {prefix}pay",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -7901,28 +6927,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "permissions",
-      "cat": "utilities",
-      "aliases": [
-        "permissions"
-      ],
-      "desc": "Cek status izin adminmu di grup/server",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}permissions",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "pesanan",
       "cat": "shop",
       "aliases": [
@@ -7940,8 +6944,7 @@
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -7961,8 +6964,7 @@
       "cons": [],
       "example": "Kirim {prefix}pick",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -7984,8 +6986,7 @@
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -8165,8 +7166,7 @@
       "cons": [],
       "example": "Kirim {prefix}premiumlist",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -8384,8 +7384,7 @@
       "cons": [],
       "example": "Kirim {prefix}quest",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -8446,7 +7445,6 @@
       ],
       "example": "Kirim {prefix}raidstatus",
       "platforms": [
-        "discord",
         "telegram"
       ]
     },
@@ -8467,8 +7465,7 @@
       "cons": [],
       "example": "Kirim {prefix}random",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -8511,8 +7508,7 @@
       "example": "randomnumber 1 10",
       "platforms": [
         "whatsapp",
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -8573,8 +7569,7 @@
       "example": "rate ganteng",
       "platforms": [
         "whatsapp",
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -8751,8 +7746,7 @@
       "cons": [],
       "example": "Kirim {prefix}relationship",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -8774,8 +7768,7 @@
       ],
       "example": "Kirim {prefix}reload",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -8837,8 +7830,7 @@
       ],
       "example": "Kirim {prefix}removeowner",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -8860,54 +7852,7 @@
       ],
       "example": "Kirim {prefix}removepremium",
       "platforms": [
-        "telegram",
-        "discord"
-      ]
-    },
-    {
-      "name": "removerole",
-      "cat": "role",
-      "aliases": [
-        "removerole"
-      ],
-      "desc": "Cabut role dari member: removerole @user @role",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}removerole",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "renamerole",
-      "cat": "role",
-      "aliases": [
-        "renamerole"
-      ],
-      "desc": "Ganti nama role: renamerole @role NamaBaru",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}renamerole",
-      "platforms": [
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -9147,8 +8092,7 @@
       ],
       "example": "Kirim {prefix}{command}",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -9169,26 +8113,6 @@
         "owner"
       ],
       "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "resize",
-      "cat": "media",
-      "aliases": [
-        "resize"
-      ],
-      "desc": "Proses gambar efek resize",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}resize",
-      "platforms": [
-        "discord"
-      ]
     },
     {
       "name": "restart",
@@ -9229,28 +8153,7 @@
       ],
       "example": "Kirim {prefix}restore",
       "platforms": [
-        "telegram",
-        "discord"
-      ]
-    },
-    {
-      "name": "resume",
-      "cat": "musik",
-      "aliases": [
-        "resume"
-      ],
-      "desc": "Lanjutkan pemutaran musik",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}resume",
-      "platforms": [
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -9291,8 +8194,7 @@
       "cons": [],
       "example": "Kirim {prefix}rewrite",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -9312,8 +8214,7 @@
       "cons": [],
       "example": "Kirim {prefix}roast",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -9335,100 +8236,7 @@
       ],
       "example": "Kirim {prefix}rob",
       "platforms": [
-        "telegram",
-        "discord"
-      ]
-    },
-    {
-      "name": "role",
-      "cat": "role",
-      "aliases": [
-        "role",
-        "addrole",
-        "giverole"
-      ],
-      "desc": "Berikan role ke member: giverole @user @role",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}role",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "roleinfo",
-      "cat": "analytics",
-      "aliases": [
-        "roleinfo"
-      ],
-      "desc": "Info role Discord: roleinfo @role",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}roleinfo",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "rolelist",
-      "cat": "role",
-      "aliases": [
-        "rolelist"
-      ],
-      "desc": "Daftar semua role di server Discord",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}rolelist",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "rolelogs",
-      "cat": "logging",
-      "aliases": [
-        "rolelogs"
-      ],
-      "desc": "Toggle rolelogs (on/off)",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}rolelogs",
-      "platforms": [
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -9510,26 +8318,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "seek",
-      "cat": "musik",
-      "aliases": [
-        "seek"
-      ],
-      "desc": "Lompat ke detik tertentu: seek <detik>",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}seek",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "self",
       "cat": "owner",
       "aliases": [
@@ -9570,35 +8358,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "selfrole",
-      "cat": "role",
-      "aliases": [
-        "selfrole",
-        "selfroles",
-        "reactionrole",
-        "rolepanel",
-        "rolebutton",
-        "rolemenu",
-        "buttonrole"
-      ],
-      "desc": "Buat panel tombol ambil role sendiri: rolebutton @role Label",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}selfrole",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "sell",
       "cat": "ekonomi",
       "aliases": [
@@ -9615,8 +8374,7 @@
       "cons": [],
       "example": "Kirim {prefix}sell",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -9636,50 +8394,6 @@
       "nitro": false,
       "cons": [],
       "example": "Kirim {prefix}sender"
-    },
-    {
-      "name": "serverbanner",
-      "cat": "server",
-      "aliases": [
-        "serverbanner"
-      ],
-      "desc": "Banner server Discord",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}serverbanner",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "servericon",
-      "cat": "server",
-      "aliases": [
-        "servericon"
-      ],
-      "desc": "Ikon server Discord",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}servericon",
-      "platforms": [
-        "discord"
-      ]
     },
     {
       "name": "serverinfo",
@@ -9702,7 +8416,6 @@
       ],
       "example": "Kirim {prefix}serverinfo",
       "platforms": [
-        "discord",
         "telegram"
       ]
     },
@@ -9895,31 +8608,7 @@
       ],
       "example": "Kirim {prefix}setgoodbye",
       "platforms": [
-        "telegram",
-        "discord"
-      ]
-    },
-    {
-      "name": "setlevelreward",
-      "cat": "leveling",
-      "aliases": [
-        "setlevelreward"
-      ],
-      "desc": "Atur role hadiah per level: setlevelreward <level> @role",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}setlevelreward",
-      "platforms": [
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -10128,8 +8817,7 @@
       ],
       "example": "Kirim {prefix}setstatus",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -10269,8 +8957,7 @@
       "cons": [],
       "example": "Kirim {prefix}ship",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -10311,26 +8998,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "shuffle",
-      "cat": "musik",
-      "aliases": [
-        "shuffle"
-      ],
-      "desc": "Acak urutan antrean",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}shuffle",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "shutdown",
       "cat": "owner",
       "aliases": [
@@ -10349,8 +9016,7 @@
       ],
       "example": "Kirim {prefix}shutdown",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -10411,26 +9077,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "skip",
-      "cat": "musik",
-      "aliases": [
-        "skip"
-      ],
-      "desc": "Lewati lagu saat ini",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}skip",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "slot",
       "cat": "game",
       "aliases": [
@@ -10449,8 +9095,7 @@
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -10491,8 +9136,7 @@
       ],
       "example": "Kirim {prefix}slowmode",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -10512,29 +9156,6 @@
       "nitro": false,
       "cons": [],
       "example": "Reply gambar lalu kirim {prefix}{command} halo|dunia"
-    },
-    {
-      "name": "softban",
-      "cat": "moderasi",
-      "aliases": [
-        "softban"
-      ],
-      "desc": "Ban lalu unban untuk hapus chat member (Discord)",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}softban",
-      "platforms": [
-        "discord"
-      ]
     },
     {
       "name": "spotify",
@@ -10767,26 +9388,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "stop",
-      "cat": "musik",
-      "aliases": [
-        "stop"
-      ],
-      "desc": "Hentikan musik & bersihkan antrean",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}stop",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "stopwatch",
       "cat": "utilities",
       "aliases": [
@@ -10803,8 +9404,7 @@
       "cons": [],
       "example": "Kirim {prefix}stopwatch",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -10863,8 +9463,7 @@
       "cons": [],
       "example": "Kirim {prefix}suggest",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -10905,8 +9504,7 @@
       "cons": [],
       "example": "Kirim {prefix}summarize",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -10926,8 +9524,7 @@
       "cons": [],
       "example": "Kirim {prefix}support",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -11022,7 +9619,6 @@
       ],
       "example": "Kirim {prefix}synccommands",
       "platforms": [
-        "discord",
         "telegram"
       ]
     },
@@ -11176,29 +9772,6 @@
       "example": "Kirim {prefix}tekateki"
     },
     {
-      "name": "tempban",
-      "cat": "moderasi",
-      "aliases": [
-        "tempban"
-      ],
-      "desc": "Ban sementara: tempban @user 1h",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}tempban",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "terabox",
       "cat": "downloader",
       "aliases": [
@@ -11272,77 +9845,7 @@
       "cons": [],
       "example": "Kirim {prefix}ticket",
       "platforms": [
-        "telegram",
-        "discord"
-      ]
-    },
-    {
-      "name": "ticketadd",
-      "cat": "tiket",
-      "aliases": [
-        "ticketadd"
-      ],
-      "desc": "Tambah anggota ke tiket (Discord): ticketadd @user",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}ticketadd",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "ticketblacklist",
-      "cat": "tiket",
-      "aliases": [
-        "ticketblacklist"
-      ],
-      "desc": "Blokir user membuat tiket",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}ticketblacklist",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "ticketclaim",
-      "cat": "tiket",
-      "aliases": [
-        "ticketclaim"
-      ],
-      "desc": "Klaim penanganan tiket saat ini",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}ticketclaim",
-      "platforms": [
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -11363,167 +9866,7 @@
       "cons": [],
       "example": "Kirim {prefix}ticketclose",
       "platforms": [
-        "discord",
         "telegram"
-      ]
-    },
-    {
-      "name": "ticketlogs",
-      "cat": "tiket",
-      "aliases": [
-        "ticketlogs"
-      ],
-      "desc": "Daftar tiket terbaru",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}ticketlogs",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "ticketpanel",
-      "cat": "tiket",
-      "aliases": [
-        "ticketpanel",
-        "ticketsetup"
-      ],
-      "desc": "Kirim panel tombol buka tiket (Discord)",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}ticketpanel",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "ticketrate",
-      "cat": "tiket",
-      "aliases": [
-        "ticketrate"
-      ],
-      "desc": "Beri rating layanan CS (1-5): ticketrate 5",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}ticketrate",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "ticketremove",
-      "cat": "tiket",
-      "aliases": [
-        "ticketremove"
-      ],
-      "desc": "Keluarkan anggota dari tiket (Discord): ticketremove @user",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}ticketremove",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "ticketrename",
-      "cat": "tiket",
-      "aliases": [
-        "ticketrename"
-      ],
-      "desc": "Ubah nama channel tiket: ticketrename nama-baru",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}ticketrename",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "ticketreopen",
-      "cat": "tiket",
-      "aliases": [
-        "ticketreopen"
-      ],
-      "desc": "Buka kembali tiket: ticketreopen <id>",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}ticketreopen",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "tickettranscript",
-      "cat": "tiket",
-      "aliases": [
-        "tickettranscript"
-      ],
-      "desc": "Ambil transkrip percakapan tiket (Discord)",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}tickettranscript",
-      "platforms": [
-        "discord"
       ]
     },
     {
@@ -11580,8 +9923,7 @@
       "cons": [],
       "example": "Kirim {prefix}time",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -11606,7 +9948,6 @@
       ],
       "example": "Kirim {prefix}timeout",
       "platforms": [
-        "discord",
         "telegram"
       ]
     },
@@ -11627,8 +9968,7 @@
       "cons": [],
       "example": "Kirim {prefix}timer",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -11729,29 +10069,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "topinvites",
-      "cat": "invite",
-      "aliases": [
-        "topinvites",
-        "inviteleaderboard"
-      ],
-      "desc": "Leaderboard invite terbanyak",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}topinvites",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "toplocal",
       "cat": "info",
       "aliases": [
@@ -11769,28 +10086,6 @@
       "nitro": false,
       "cons": [],
       "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "topvoice",
-      "cat": "analytics",
-      "aliases": [
-        "topvoice"
-      ],
-      "desc": "Ranking aktivitas voice",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}topvoice",
-      "platforms": [
-        "discord"
-      ]
     },
     {
       "name": "toquickvideo",
@@ -11928,26 +10223,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "triggered",
-      "cat": "media",
-      "aliases": [
-        "triggered"
-      ],
-      "desc": "Proses gambar efek triggered",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}triggered",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "triggerlist",
       "cat": "custom",
       "aliases": [
@@ -11964,8 +10239,7 @@
       "cons": [],
       "example": "Kirim {prefix}triggerlist",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -12062,8 +10336,7 @@
       ],
       "example": "Kirim {prefix}unblacklistuser",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -12087,29 +10360,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "unhide",
-      "cat": "moderasi",
-      "aliases": [
-        "unhide"
-      ],
-      "desc": "Tampilkan kembali channel ke @everyone (Discord)",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}unhide",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "unlock",
       "cat": "moderasi",
       "aliases": [
@@ -12129,8 +10379,7 @@
       ],
       "example": "Kirim {prefix}unlock",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -12281,7 +10530,6 @@
       ],
       "example": "Kirim {prefix}untimeout",
       "platforms": [
-        "discord",
         "telegram"
       ]
     },
@@ -12305,8 +10553,7 @@
       ],
       "example": "Kirim {prefix}unwarn",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -12348,26 +10595,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "urban",
-      "cat": "search",
-      "aliases": [
-        "urban"
-      ],
-      "desc": "Arti istilah slang (Urban Dictionary)",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}urban",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "use",
       "cat": "ekonomi",
       "aliases": [
@@ -12384,28 +10611,7 @@
       "cons": [],
       "example": "Kirim {prefix}use",
       "platforms": [
-        "telegram",
-        "discord"
-      ]
-    },
-    {
-      "name": "userinfo",
-      "cat": "analytics",
-      "aliases": [
-        "userinfo"
-      ],
-      "desc": "Info profil platform user",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}userinfo",
-      "platforms": [
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -12425,8 +10631,7 @@
       "cons": [],
       "example": "Kirim {prefix}verify",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -12466,49 +10671,6 @@
       "example": "Reply video lalu kirim {prefix}{command}"
     },
     {
-      "name": "voicelogs",
-      "cat": "logging",
-      "aliases": [
-        "voicelogs"
-      ],
-      "desc": "Toggle voicelogs (on/off)",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}voicelogs",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
-      "name": "volume",
-      "cat": "musik",
-      "aliases": [
-        "volume"
-      ],
-      "desc": "Atur volume (1-100)",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}volume",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "vote",
       "cat": "group",
       "aliases": [
@@ -12527,26 +10689,6 @@
         "group"
       ],
       "example": "Kirim {prefix}vote"
-    },
-    {
-      "name": "wanted",
-      "cat": "media",
-      "aliases": [
-        "wanted"
-      ],
-      "desc": "Proses gambar efek wanted",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}wanted",
-      "platforms": [
-        "discord"
-      ]
     },
     {
       "name": "warn",
@@ -12591,8 +10733,7 @@
       ],
       "example": "Kirim {prefix}{command}",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -12612,8 +10753,7 @@
       "cons": [],
       "example": "Kirim {prefix}weather",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -12633,8 +10773,7 @@
       "cons": [],
       "example": "Kirim {prefix}weekly",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -12659,29 +10798,6 @@
       "example": "Kirim {prefix}{command}"
     },
     {
-      "name": "welcomechannel",
-      "cat": "server",
-      "aliases": [
-        "welcomechannel"
-      ],
-      "desc": "Set channel welcome ke channel ini (Discord)",
-      "limit": 0,
-      "level": 0,
-      "cd": 3,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}welcomechannel",
-      "platforms": [
-        "discord"
-      ]
-    },
-    {
       "name": "werewolf",
       "cat": "game",
       "aliases": [
@@ -12700,8 +10816,7 @@
       ],
       "example": "Kirim {prefix}werewolf",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -12744,8 +10859,7 @@
       ],
       "example": "Kirim {prefix}whitelist",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -12765,8 +10879,7 @@
       "cons": [],
       "example": "Kirim {prefix}wikipedia",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -12786,8 +10899,7 @@
       "cons": [],
       "example": "Kirim {prefix}withdraw",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -12807,8 +10919,7 @@
       "cons": [],
       "example": "Kirim {prefix}wordle",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -12828,8 +10939,7 @@
       "cons": [],
       "example": "Kirim {prefix}work",
       "platforms": [
-        "telegram",
-        "discord"
+        "telegram"
       ]
     },
     {
@@ -12852,6 +10962,630 @@
         "premium"
       ],
       "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "help",
+      "cat": "umum",
+      "aliases": [
+        "help"
+      ],
+      "desc": "Tampilkan daftar perintah bot Discord",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "ping",
+      "cat": "umum",
+      "aliases": [
+        "ping"
+      ],
+      "desc": "Cek kecepatan respon & latensi bot",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "serverinfo",
+      "cat": "umum",
+      "aliases": [
+        "serverinfo"
+      ],
+      "desc": "Lihat informasi lengkap server ini",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "userinfo",
+      "cat": "umum",
+      "aliases": [
+        "userinfo"
+      ],
+      "desc": "Lihat informasi profil pengguna",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "avatar",
+      "cat": "umum",
+      "aliases": [
+        "avatar"
+      ],
+      "desc": "Tampilkan foto profil (avatar) pengguna",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "botinfo",
+      "cat": "umum",
+      "aliases": [
+        "botinfo"
+      ],
+      "desc": "Informasi status & statistik bot AyaSoft",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "uptime",
+      "cat": "umum",
+      "aliases": [
+        "uptime"
+      ],
+      "desc": "Lihat berapa lama bot sudah online",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "kick",
+      "cat": "moderasi",
+      "aliases": [
+        "kick"
+      ],
+      "desc": "Keluarkan member dari server (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "ban",
+      "cat": "moderasi",
+      "aliases": [
+        "ban"
+      ],
+      "desc": "Ban member dari server (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "unban",
+      "cat": "moderasi",
+      "aliases": [
+        "unban"
+      ],
+      "desc": "Cabut ban user berdasarkan ID (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "timeout",
+      "cat": "moderasi",
+      "aliases": [
+        "timeout"
+      ],
+      "desc": "Bisukan member sementara dalam menit (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "clear",
+      "cat": "moderasi",
+      "aliases": [
+        "clear"
+      ],
+      "desc": "Hapus sejumlah pesan terakhir di channel (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "warn",
+      "cat": "moderasi",
+      "aliases": [
+        "warn"
+      ],
+      "desc": "Beri peringatan kepada member (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "warnings",
+      "cat": "moderasi",
+      "aliases": [
+        "warnings"
+      ],
+      "desc": "Lihat daftar peringatan member",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "slowmode",
+      "cat": "moderasi",
+      "aliases": [
+        "slowmode"
+      ],
+      "desc": "Atur jeda kirim pesan (detik) di channel (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "lock",
+      "cat": "moderasi",
+      "aliases": [
+        "lock"
+      ],
+      "desc": "Kunci channel agar member tidak bisa chat (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "unlock",
+      "cat": "moderasi",
+      "aliases": [
+        "unlock"
+      ],
+      "desc": "Buka kembali kunci channel (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "announce",
+      "cat": "moderasi",
+      "aliases": [
+        "announce"
+      ],
+      "desc": "Kirim pengumuman resmi berbentuk Embed (Admin)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "poll",
+      "cat": "moderasi",
+      "aliases": [
+        "poll"
+      ],
+      "desc": "Buat voting / polling cepat di channel",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "ai",
+      "cat": "ai",
+      "aliases": [
+        "ai"
+      ],
+      "desc": "Tanya jawab cerdas dengan AI Assistant",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "translate",
+      "cat": "ai",
+      "aliases": [
+        "translate"
+      ],
+      "desc": "Terjemahkan teks ke bahasa lain",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "summarize",
+      "cat": "ai",
+      "aliases": [
+        "summarize"
+      ],
+      "desc": "Ringkas teks panjang menjadi poin penting",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "calc",
+      "cat": "utilitas",
+      "aliases": [
+        "calc"
+      ],
+      "desc": "Kalkulator matematika cepat",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "qr",
+      "cat": "utilitas",
+      "aliases": [
+        "qr"
+      ],
+      "desc": "Buat QR Code dari teks atau tautan",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "remind",
+      "cat": "utilitas",
+      "aliases": [
+        "remind"
+      ],
+      "desc": "Pasang pengingat otomatis (menit)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "afk",
+      "cat": "utilitas",
+      "aliases": [
+        "afk"
+      ],
+      "desc": "Atur status AFK kamu di server",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "ticket",
+      "cat": "tiket",
+      "aliases": [
+        "ticket"
+      ],
+      "desc": "Buat tiket bantuan baru",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "close",
+      "cat": "tiket",
+      "aliases": [
+        "close"
+      ],
+      "desc": "Tutup tiket bantuan saat ini",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "claim",
+      "cat": "tiket",
+      "aliases": [
+        "claim"
+      ],
+      "desc": "Klaim tiket bantuan sebagai staff",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "welcome",
+      "cat": "level",
+      "aliases": [
+        "welcome"
+      ],
+      "desc": "Cek atau uji tampilan sambutan member baru",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "rank",
+      "cat": "level",
+      "aliases": [
+        "rank"
+      ],
+      "desc": "Lihat level dan XP kamu di server",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "leaderboard",
+      "cat": "level",
+      "aliases": [
+        "leaderboard"
+      ],
+      "desc": "Lihat papan peringkat member teraktif",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "daily",
+      "cat": "economy",
+      "aliases": [
+        "daily"
+      ],
+      "desc": "Klaim hadiah koin harian",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "balance",
+      "cat": "economy",
+      "aliases": [
+        "balance"
+      ],
+      "desc": "Cek saldo koin kamu",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "coinflip",
+      "cat": "fun",
+      "aliases": [
+        "coinflip"
+      ],
+      "desc": "Lempar koin (Head / Tail)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "roll",
+      "cat": "fun",
+      "aliases": [
+        "roll"
+      ],
+      "desc": "Lempar dadu acak (1-100)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "8ball",
+      "cat": "fun",
+      "aliases": [
+        "8ball"
+      ],
+      "desc": "Tanya bola ajaib (ya/tidak)",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "truth",
+      "cat": "fun",
+      "aliases": [
+        "truth"
+      ],
+      "desc": "Pertanyaan Truth acak",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
+    },
+    {
+      "name": "dare",
+      "cat": "fun",
+      "aliases": [
+        "dare"
+      ],
+      "desc": "Tantangan Dare acak",
+      "active": true,
+      "maintenance": false,
+      "platforms": [
+        "discord"
+      ],
+      "cons": [],
+      "cooldown": 2,
+      "limit": 0
     }
   ]
 }

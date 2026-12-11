@@ -159,43 +159,14 @@ class DiscordClient {
 
   async syncSlashCommands() {
     if (!this.me?.id) return;
-    let cmds = [];
-    try {
-      const def = require("../defaults.json");
-      cmds = (def.commands || []).filter((c) => (!c.platforms || c.platforms.includes("discord")) && c.active !== false);
-    } catch { return; }
-    const byCat = new Map();
-    const seen = new Set();
-    for (const c of cmds) {
-      const name = String(c.name || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 32);
-      if (!name || seen.has(name)) continue;
-      seen.add(name);
-      const cat = String(c.cat || "general").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 28) || "general";
-      if (!byCat.has(cat)) byCat.set(cat, []);
-      byCat.get(cat).push({
-        type: 1,
-        name,
-        description: String(c.desc || c.name || "Perintah bot").slice(0, 100) || "Perintah bot",
-        options: [{ name: "args", description: "Argumen (opsional)", type: 3, required: false }],
-      });
-    }
-    const payload = [];
-    for (const [cat, list] of byCat.entries()) {
-      for (let i = 0; i < list.length; i += 25) {
-        const chunk = list.slice(i, i + 25);
-        const groupName = i === 0 ? cat : `${cat}${Math.floor(i / 25) + 1}`;
-        payload.push({
-          name: groupName.slice(0, 32),
-          description: `Daftar perintah kategori ${cat}`,
-          options: chunk,
-        });
-        if (payload.length >= 100) break;
-      }
-      if (payload.length >= 100) break;
-    }
-    if (!payload.length) return;
+    const v2 = require("./discord-v2");
+    const payload = v2.COMMANDS.map((c) => ({
+      name: c.name,
+      description: String(c.desc || c.name).slice(0, 100),
+      options: [{ name: "args", description: "Argumen (opsional)", type: 3, required: false }],
+    }));
     await this.rest("PUT", `/applications/${this.me.id}/commands`, payload);
-    this.log(`Discord: ${seen.size} command tersinkron dalam ${payload.length} grup slash (/).`);
+    this.log(`Discord v2: ${payload.length} slash command (/) tersinkron.`);
   }
 
   async dispatch(t, d) {
@@ -219,25 +190,12 @@ class DiscordClient {
     } else if (t === "INTERACTION_CREATE") {
       if (d.type === 2 && d.data?.name) {
         await this.rest("POST", `/interactions/${d.id}/${d.token}/callback`, { type: 5 }).catch(() => {});
-        const firstOpt = (d.data.options || [])[0];
-        let cmdName = d.data.name;
-        let optArgs = "";
-        if (firstOpt && firstOpt.type === 1) {
-          cmdName = firstOpt.name;
-          optArgs = (firstOpt.options || []).find((o) => o.name === "args")?.value || "";
-        } else {
-          optArgs = (d.data.options || []).find((o) => o.name === "args")?.value || "";
-        }
-        const fakeMsg = {
-          id: d.id,
-          channel_id: d.channel_id,
-          guild_id: d.guild_id,
-          author: d.member?.user || d.user,
-          member: d.member,
-          content: `.${cmdName}${optArgs ? " " + optArgs : ""}`,
-          attachments: [],
-        };
-        await this.handleMessage(fakeMsg).catch((e) => this.log(`Discord slash: ${e.message}`, "err"));
+        const cmdName = String(d.data.name || "").toLowerCase();
+        const optArgs = (d.data.options || []).find((o) => o.name === "args")?.value || "";
+        const author = d.member?.user || d.user;
+        const isAdmin = await this.isAdmin({ guildId: d.guild_id, senderId: author?.id, memberRoles: d.member?.roles || [] }).catch(() => false);
+        const v2 = require("./discord-v2");
+        await v2.run({ client: this, channelId: d.channel_id, guildId: d.guild_id, author, cmdName, argsText: optArgs, isAdmin }).catch((e) => this.log(`Discord v2: ${e.message}`, "err"));
         await this.rest("DELETE", `/webhooks/${this.me.id}/${d.token}/messages/@original`).catch(() => {});
       } else {
         await this.onInteraction?.({ platform: "discord", client: this, interaction: d }).catch((e) => this.log(`Discord interaction: ${e.message}`, "warn"));
