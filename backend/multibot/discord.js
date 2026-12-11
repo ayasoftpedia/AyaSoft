@@ -201,7 +201,23 @@ class DiscordClient {
     } else if (t === "GUILD_MEMBER_REMOVE") {
       await this.handleLeave(d).catch(() => {});
     } else if (t === "INTERACTION_CREATE") {
-      await this.onInteraction?.({ platform: "discord", client: this, interaction: d }).catch((e) => this.log(`Discord interaction: ${e.message}`, "warn"));
+      if (d.type === 2 && d.data?.name) {
+        await this.rest("POST", `/interactions/${d.id}/${d.token}/callback`, { type: 5 }).catch(() => {});
+        const optArgs = (d.data.options || []).find((o) => o.name === "args")?.value || "";
+        const fakeMsg = {
+          id: d.id,
+          channel_id: d.channel_id,
+          guild_id: d.guild_id,
+          author: d.member?.user || d.user,
+          member: d.member,
+          content: `.${d.data.name}${optArgs ? " " + optArgs : ""}`,
+          attachments: [],
+        };
+        await this.handleMessage(fakeMsg).catch((e) => this.log(`Discord slash: ${e.message}`, "err"));
+        await this.rest("DELETE", `/webhooks/${this.me.id}/${d.token}/messages/@original`).catch(() => {});
+      } else {
+        await this.onInteraction?.({ platform: "discord", client: this, interaction: d }).catch((e) => this.log(`Discord interaction: ${e.message}`, "warn"));
+      }
     }
   }
 
