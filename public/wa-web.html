@@ -310,16 +310,27 @@
         <div id="msg-area" class="msg-area"></div>
 
         <footer class="composer-bar">
-          <div id="emoji-box" class="emoji-box"></div>
+          <div id="emoji-box" class="emoji-box" style="flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--wa-border);padding-bottom:6px;">
+              <div style="display:flex;gap:6px;">
+                <button id="tray-emoji-tab" class="f-chip active" type="button">Emoji</button>
+                <button id="tray-stk-tab" class="f-chip" type="button">Stiker</button>
+              </div>
+              <button id="btn-add-stk" class="f-chip" type="button" style="display:none;">+ Tambah Stiker (.webp)</button>
+              <input id="stk-inp" type="file" accept="image/webp,image/png" style="display:none;" />
+            </div>
+            <div id="emoji-grid" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+            <div id="stk-grid" style="display:none;flex-wrap:wrap;gap:8px;max-height:150px;overflow-y:auto;"></div>
+          </div>
           <div id="file-strip" class="preview-strip">
             <span id="file-label"></span>
             <button id="file-rm" style="color:var(--wa-danger);font-weight:700;">✕</button>
           </div>
           <div class="comp-row">
             <div class="comp-box">
-              <button id="btn-emoji" class="icon-act" title="Emoji"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>
-              <textarea id="msg-inp" rows="1" placeholder="Ketik pesan"></textarea>
+              <button id="btn-emoji" class="icon-act" title="Emoji &amp; Stiker"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>
               <button id="btn-attach" class="icon-act" title="Lampirkan file"><svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+              <textarea id="msg-inp" rows="1" placeholder="Ketik pesan"></textarea>
             </div>
             <input id="file-inp" type="file" style="display:none;" />
             <button id="btn-vn" class="icon-act" title="Rekam Voice Note (VN)"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
@@ -430,12 +441,53 @@
     }
 
     const EMOJIS = ["😀","😂","🥰","😎","🙏","👍","🔥","🎉","❤️","😢","😮","✅","⚡","📌","🤝","🙌"];
-    $("#emoji-box").innerHTML = EMOJIS.map((e) => `<button type="button">${e}</button>`).join("");
-    $("#emoji-box").onclick = (ev) => {
+    $("#emoji-grid").innerHTML = EMOJIS.map((e) => `<button type="button">${e}</button>`).join("");
+    $("#emoji-grid").onclick = (ev) => {
       if (ev.target.tagName !== "BUTTON") return;
       const el = $("#msg-inp"), s = el.selectionStart || el.value.length;
       el.value = el.value.slice(0, s) + ev.target.textContent + el.value.slice(s);
       el.focus();
+    };
+    async function loadStickers() {
+      try {
+        const d = await api("/api/waweb/stickers");
+        const box = $("#stk-grid");
+        box.innerHTML = (d.stickers || []).length ? d.stickers.map((s, i) => `<img src="${esc(s.dataUrl)}" data-stk-i="${i}" style="width:58px;height:58px;object-fit:contain;cursor:pointer;border-radius:8px;background:rgba(255,255,255,0.05);padding:3px;" />`).join("") : '<div style="font-size:12.5px;color:var(--wa-muted);padding:8px;">Belum ada stiker. Klik <b>+ Tambah Stiker</b> untuk mengunggah stiker .webp/.png.</div>';
+        box._list = d.stickers || [];
+      } catch {}
+    }
+    $("#stk-grid").onclick = async (ev) => {
+      const img = ev.target.closest("[data-stk-i]");
+      if (!img || !activeJid) return;
+      const item = ($("#stk-grid")._list || [])[Number(img.dataset.stkI)];
+      if (!item) return;
+      try {
+        toast("Mengirim stiker...");
+        await api("/api/waweb/send-sticker", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jid: activeJid, dataUrl: item.dataUrl }) });
+        $("#emoji-box").style.display = "none"; toast("Stiker terkirim");
+      } catch (e) { toast(e.message); }
+    };
+    $("#tray-emoji-tab").onclick = () => {
+      $("#tray-emoji-tab").classList.add("active"); $("#tray-stk-tab").classList.remove("active");
+      $("#emoji-grid").style.display = "flex"; $("#stk-grid").style.display = "none"; $("#btn-add-stk").style.display = "none";
+    };
+    $("#tray-stk-tab").onclick = () => {
+      $("#tray-stk-tab").classList.add("active"); $("#tray-emoji-tab").classList.remove("active");
+      $("#emoji-grid").style.display = "none"; $("#stk-grid").style.display = "flex"; $("#btn-add-stk").style.display = "inline-block";
+      loadStickers();
+    };
+    $("#btn-add-stk").onclick = () => $("#stk-inp").click();
+    $("#stk-inp").onchange = (e) => {
+      const f = e.target.files[0]; if (!f || !activeJid) return;
+      const rd = new FileReader();
+      rd.onload = async () => {
+        try {
+          toast("Mengirim & menyimpan stiker...");
+          await api("/api/waweb/send-sticker", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jid: activeJid, dataUrl: rd.result }) });
+          loadStickers(); toast("Stiker terkirim");
+        } catch (err) { toast(err.message); }
+      };
+      rd.readAsDataURL(f); e.target.value = "";
     };
     $("#btn-emoji").onclick = () => { $("#emoji-box").style.display = $("#emoji-box").style.display === "flex" ? "none" : "flex"; };
 

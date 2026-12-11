@@ -734,6 +734,39 @@ function mount(app, { auth, botFor, DATA_DIR }) {
     res.json({ ok: true, channels: list });
   });
 
+  app.get("/api/waweb/stickers", auth.requireAuth, (req, res) => {
+    const store = loadStore(req.userId);
+    res.json({ ok: true, stickers: store.stickers || [] });
+  });
+
+  app.post("/api/waweb/send-sticker", auth.requireAuth, async (req, res) => {
+    const bot = botFor(req.userId);
+    if (!bot || bot.state !== "online" || !bot.sock) {
+      return res.status(400).json({ error: "WhatsApp belum terhubung." });
+    }
+    const jid = normTargetJid(req.body?.jid || req.body?.target);
+    const dataUrl = String(req.body?.dataUrl || "");
+    if (!jid || !dataUrl.startsWith("data:")) return res.status(400).json({ error: "Tujuan dan stiker wajib diisi." });
+    const match = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
+    if (!match) return res.status(400).json({ error: "Format stiker tidak valid." });
+    const buf = Buffer.from(match[2], "base64");
+    if (buf.length > 2 * 1024 * 1024) return res.status(400).json({ error: "Ukuran stiker maksimal 2 MB." });
+    try {
+      const sent = await bot.sock.sendMessage(jid, { sticker: buf });
+      const store = loadStore(req.userId);
+      if (!Array.isArray(store.stickers)) store.stickers = [];
+      if (!store.stickers.some((s) => s.dataUrl === dataUrl)) {
+        store.stickers.unshift({ id: `stk_${Date.now()}`, dataUrl });
+        if (store.stickers.length > 30) store.stickers.length = 30;
+      }
+      const msgObj = { id: sent?.key?.id || `stk_${Date.now()}`, fromMe: true, sender: phoneOf(bot.sock.user?.id), pushName: bot.sock.user?.name || "Saya", type: "sticker", text: "[Stiker]", ts: Date.now(), status: "sent" };
+      recordMessage(req.userId, jid, msgObj);
+      res.json({ ok: true, message: msgObj });
+    } catch (err) {
+      res.status(500).json({ error: "Gagal mengirim stiker: " + (err?.message || "unknown") });
+    }
+  });
+
   app.get("/api/waweb/statuses", auth.requireAuth, (req, res) => {
     const store = loadStore(req.userId);
     const cutoff = Date.now() - 24 * 60 * 60 * 1000;
