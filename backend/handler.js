@@ -763,7 +763,7 @@ async function handleOne(bot, sock, m) {
     const q = body.slice(word.length).trim();
     if (!q) return sock.sendMessage(jid, { text: `Format: ${prefix}play <judul lagu>` }, { quoted: m });
     try {
-      const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&limit=1`).then((x) => x.json());
+      const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&country=ID&media=music&limit=1`).then((x) => x.json());
       const t = r?.results?.[0];
       if (!t) return sock.sendMessage(jid, { text: `Lagu *${q}* tidak ditemukan.` }, { quoted: m });
       const sec = Math.floor((t.trackTimeMillis || 0) / 1000);

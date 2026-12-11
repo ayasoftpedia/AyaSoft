@@ -7012,8 +7012,7 @@
       "cat": "group",
       "aliases": [
         "pinmsg",
-        "pinm",
-        "pin"
+        "pinm"
       ],
       "desc": "Sematkan (pin) pesan di grup",
       "limit": 0,
@@ -11176,7 +11175,8 @@
       "name": "pinterest",
       "cat": "media",
       "aliases": [
-        "pinterest"
+        "pinterest",
+        "pin"
       ],
       "desc": "Cari gambar inspirasi dari Pinterest",
       "active": true,

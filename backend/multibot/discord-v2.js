@@ -354,7 +354,7 @@ async function run({ client, channelId, guildId, author, cmdName, argsText, isAd
       let url = `https://www.youtube.com/results?search_query=${encodeURIComponent(args)}`;
       let thumb = "";
       try {
-        const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(args)}&media=music&limit=1`).then((x) => x.json());
+        const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(args)}&country=ID&media=music&limit=1`).then((x) => x.json());
         const t = r?.results?.[0];
         if (t) {
           title = `${t.trackName} — ${t.artistName}`;
