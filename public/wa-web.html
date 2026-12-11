@@ -147,13 +147,28 @@
     .modal-box input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--wa-border); background: var(--wa-bg); color: var(--wa-text); font-size: 14px; outline: none; }
     .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--wa-panel); color: var(--wa-text); border: 1px solid var(--wa-border); padding: 10px 18px; border-radius: 8px; font-size: 13.5px; box-shadow: 0 8px 24px rgba(0,0,0,0.35); z-index: 99; display: none; }
 
+    .wa-drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 90; display: none; }
+    .wa-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 260px; background: var(--wa-panel); border-right: 1px solid var(--wa-border); z-index: 95; transform: translateX(-100%); transition: transform .22s ease; display: flex; flex-direction: column; padding: 16px 12px; gap: 6px; overflow-y: auto; }
+    .wa-drawer.open { transform: translateX(0); }
+    .wa-drawer a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; color: var(--wa-text); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .wa-drawer a:hover, .wa-drawer a.cur { background: var(--wa-hover); color: var(--wa-accent); }
+    .st-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; cursor: pointer; }
+    .st-row:hover { background: var(--wa-hover); }
+    .st-ring { width: 48px; height: 48px; border-radius: 50%; padding: 2px; border: 2.5px solid var(--wa-accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .st-ring .av { width: 40px; height: 40px; font-size: 15px; }
+    .story-modal { position: fixed; inset: 0; background: #0b141a; z-index: 100; display: none; flex-direction: column; color: #fff; }
+    .story-prog { height: 3px; background: rgba(255,255,255,0.25); margin: 12px 16px 8px; border-radius: 99px; overflow: hidden; }
+    .story-prog-fill { height: 100%; width: 100%; background: var(--wa-accent); }
+    .story-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; }
+    .story-body { flex: 1; display: flex; align-items: center; justify-content: center; padding: 28px; text-align: center; font-size: 22px; font-weight: 500; line-height: 1.5; background: linear-gradient(160deg, #111b21, #005c4b); }
+
     @media (max-width: 1023px) {
       .wa-app { flex-direction: column; }
-      .wa-rail { width: 100%; height: 54px; flex-direction: row; justify-content: space-around; padding: 0 8px; border-right: none; border-bottom: 1px solid var(--wa-border); }
+      .wa-rail { order: 3; width: 100%; height: calc(58px + env(safe-area-inset-bottom)); flex-direction: row; justify-content: space-around; align-items: center; padding: 4px 8px env(safe-area-inset-bottom); border-right: none; border-top: 1px solid var(--wa-border); }
       .rail-sep { display: none; }
-      .rail-btn.active::before { left: 10px; top: auto; bottom: -7px; width: 20px; height: 3px; border-radius: 3px; }
-      .wa-sidebar { width: 100%; flex: 1; border-right: none; }
-      .wa-main { display: none; width: 100%; flex: 1; }
+      .rail-btn.active::before { left: 10px; top: -6px; bottom: auto; width: 20px; height: 3px; border-radius: 3px; }
+      .wa-sidebar { order: 1; width: 100%; flex: 1; border-right: none; }
+      .wa-main { order: 2; display: none; width: 100%; flex: 1; }
       .wa-app.in-chat .wa-rail, .wa-app.in-chat .wa-sidebar { display: none; }
       .wa-app.in-chat .wa-main { display: flex; }
       .ch-back { display: inline-flex; }
@@ -178,7 +193,10 @@
 
     <aside class="wa-sidebar">
       <div class="sb-top">
-        <div id="sb-title" class="sb-title">Chats</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="btn-burger" class="icon-act" title="Menu Dashboard AyaSoft"><svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+          <div id="sb-title" class="sb-title">Chats</div>
+        </div>
         <div class="sb-actions">
           <button id="btn-new-chat" class="icon-act" title="Chat baru"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
           <button id="btn-sync" class="icon-act" title="Sinkronkan grup &amp; chat"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
@@ -312,6 +330,41 @@
         <button id="inf-del" class="btn-danger">Hapus Percakapan dari Tampilan</button>
       </div>
     </aside>
+  </div>
+
+  <div id="wa-drawer-bg" class="wa-drawer-bg"></div>
+  <nav id="wa-drawer" class="wa-drawer" aria-label="Menu Dashboard AyaSoft">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 8px 12px;border-bottom:1px solid var(--wa-border);margin-bottom:6px;">
+      <span style="font-weight:700;font-size:16px;">AyaSoft Menu</span>
+      <button id="btn-drawer-close" class="icon-act"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/wa-web" class="cur">WhatsApp Web</a>
+    <a href="/command">Command</a>
+    <a href="/config">Config</a>
+    <a href="/menu">Menu Bot</a>
+    <a href="/mess">Pesan (Mess)</a>
+    <a href="/statistik">Statistik</a>
+    <a href="/discord">Bot Discord</a>
+    <a href="/telegram">Bot Telegram</a>
+    <a href="/ticket">Tiket Support</a>
+    <a href="/pricing">Harga &amp; Paket</a>
+    <a href="/setting">Pengaturan Akun</a>
+  </nav>
+
+  <div id="story-modal" class="story-modal">
+    <div class="story-prog"><div class="story-prog-fill"></div></div>
+    <div class="story-head">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div id="sv-av" class="av" style="width:38px;height:38px;font-size:15px;">?</div>
+        <div>
+          <div id="sv-name" style="font-weight:600;font-size:15px;">-</div>
+          <div id="sv-time" style="font-size:12px;opacity:.75;">-</div>
+        </div>
+      </div>
+      <button id="sv-close" class="icon-act" style="color:#fff;"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div id="sv-body" class="story-body"></div>
   </div>
 
   <div id="modal-new" class="modal-bg">
@@ -497,17 +550,36 @@
       finally { $("#btn-send").disabled = false; }
     }
 
+    let lastStatuses = [];
     async function loadStatuses() {
       try {
         const d = await api("/api/waweb/statuses");
+        lastStatuses = d.statuses || [];
         const box = $("#status-list");
-        box.innerHTML = (d.statuses || []).length ? d.statuses.map((s) => `
-          <div class="item-card">
-            <div style="display:flex;justify-content:space-between;font-size:13px;"><b>${esc(s.fromMe ? "Status Saya" : s.pushName)}</b><span style="color:var(--wa-muted);">${esc(fmtTime(s.ts))}</span></div>
-            <div style="font-size:13.5px;color:var(--wa-muted);">${esc(s.text)}</div>
+        box.innerHTML = lastStatuses.length ? lastStatuses.map((s, idx) => `
+          <div class="st-row" data-st-idx="${idx}">
+            <div class="st-ring"><div class="av">${esc(ini(s.fromMe ? "S" : s.pushName))}</div></div>
+            <div style="flex:1;min-width:0;">
+              <div class="c-name">${esc(s.fromMe ? "Status Saya" : s.pushName)}</div>
+              <div class="c-prev">${esc(fmtTime(s.ts))} • ${esc(s.text)}</div>
+            </div>
           </div>`).join("") : '<div style="text-align:center;padding:24px;color:var(--wa-muted);font-size:13px;">Belum ada pembaruan status (24 jam).</div>';
       } catch {}
     }
+    $("#status-list").onclick = (e) => {
+      const r = e.target.closest("[data-st-idx]");
+      if (!r) return;
+      const s = lastStatuses[Number(r.dataset.stIdx)];
+      if (!s) return;
+      $("#sv-av").textContent = ini(s.fromMe ? "S" : s.pushName);
+      $("#sv-name").textContent = s.fromMe ? "Status Saya" : s.pushName;
+      $("#sv-time").textContent = fmtTime(s.ts);
+      $("#sv-body").textContent = s.text;
+      $("#story-modal").style.display = "flex";
+    };
+    $("#sv-close").onclick = () => { $("#story-modal").style.display = "none"; };
+    $("#btn-burger").onclick = () => { $("#wa-drawer").classList.add("open"); $("#wa-drawer-bg").style.display = "block"; };
+    $("#btn-drawer-close").onclick = $("#wa-drawer-bg").onclick = () => { $("#wa-drawer").classList.remove("open"); $("#wa-drawer-bg").style.display = "none"; };
 
     async function loadStarred() {
       try {
