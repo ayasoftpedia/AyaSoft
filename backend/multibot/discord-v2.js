@@ -58,6 +58,8 @@ const COMMANDS = [
 const ecoStore = new Map();
 const guildCfg = new Map();
 const musicQueue = new Map();
+const afkMap = new Map(); // uid -> { reason, since }
+const activeGames = new Map(); // channelId -> { answer, timer }
 
 function embed(title, description, color = COLORS.primary, fields = []) {
   return {
@@ -177,8 +179,11 @@ async function run({ client, channelId, guildId, author, cmdName, argsText, isAd
       ]));
     }
 
-    case "afk":
-      return send(embed("Status AFK", `<@${uid}> sekarang AFK: *${args || "Sedang tidak aktif"}*`, COLORS.info));
+    case "afk": {
+      const reason = args || "Sedang tidak aktif";
+      afkMap.set(uid, { reason, since: Date.now() });
+      return send(embed("Status AFK Aktif", `<@${uid}> sekarang AFK: *${reason}*\nKirim pesan apa saja di chat untuk keluar dari mode AFK.`, COLORS.info));
+    }
 
     case "remind": {
       const mins = Math.max(1, Math.min(1440, Number(parts[0]) || 1));
@@ -306,9 +311,26 @@ async function run({ client, channelId, guildId, author, cmdName, argsText, isAd
     }
 
     case "game": {
-      const roll = Math.floor(Math.random() * 100) + 1;
-      const coin = Math.random() < 0.5 ? "HEAD" : "TAIL";
-      return send(embed("Mini Game", `🎲 Angka keberuntungan: **${roll}**\n🪙 Lempar koin: **${coin}**`, COLORS.info));
+      if (activeGames.has(channelId)) {
+        return send(embed("Game Sedang Berlangsung", "Selesaikan game yang sedang berjalan di channel ini terlebih dahulu.", COLORS.warn));
+      }
+      const bank = [
+        { q: "Ibu kota Indonesia?", a: "jakarta" },
+        { q: "Planet terdekat dari Matahari?", a: "merkurius" },
+        { q: "Susun kata: *R E T U P M O K*", a: "komputer" },
+        { q: "Susun kata: *H A L O K E S*", a: "sekolah" },
+        { q: "Hasil dari 12 x 8?", a: "96" },
+        { q: "Susun kata: *I G N A L E P*", a: "pelangi" },
+      ];
+      const pick = bank[Math.floor(Math.random() * bank.length)];
+      const timer = setTimeout(() => {
+        if (activeGames.has(channelId)) {
+          activeGames.delete(channelId);
+          send(embed("Waktu Habis!", `Tidak ada yang menjawab benar dalam 45 detik.\nJawaban yang benar adalah: **${pick.a}**`, COLORS.danger)).catch(() => {});
+        }
+      }, 45000);
+      activeGames.set(channelId, { answer: pick.a.toLowerCase(), timer });
+      return send(embed("Mini Game — Kuis Cepat (45 Detik)", `${pick.q}\n\nKetik jawabanmu langsung di chat! Jika dalam **45 detik** tidak terjawab, bot akan memberitahu jawabannya.`, COLORS.primary));
     }
 
     case "play": {
@@ -359,4 +381,42 @@ async function run({ client, channelId, guildId, author, cmdName, argsText, isAd
   }
 }
 
-module.exports = { COMMANDS, run };
+async function onChatMessage({ client, channelId, author, content }) {
+  const uid = author?.id;
+  const text = String(content || "").trim();
+  if (!uid || !text) return;
+
+  // 1. Auto-keluar dari AFK saat user mengirim pesan
+  if (afkMap.has(uid) && !/^([./!]?afk\b)/i.test(text)) {
+    const info = afkMap.get(uid);
+    afkMap.delete(uid);
+    const dur = fmtUptime((Date.now() - info.since) / 1000);
+    await client.sendEmbed(channelId, embed("Selamat Datang Kembali", `<@${uid}> tidak lagi AFK.\nDurasi AFK: **${dur}**`, COLORS.success)).catch(() => {});
+  }
+
+  // 2. Beri tahu jika me-mention user yang sedang AFK
+  const mentions = [...text.matchAll(/<@!?(\d{17,20})>/g)].map((m) => m[1]);
+  for (const mid of mentions) {
+    if (mid !== uid && afkMap.has(mid)) {
+      const info = afkMap.get(mid);
+      const dur = fmtUptime((Date.now() - info.since) / 1000);
+      await client.sendEmbed(channelId, embed("User Sedang AFK", `<@${mid}> sedang AFK sejak **${dur}** lalu.\nAlasan: *${info.reason}*`, COLORS.warn)).catch(() => {});
+      break;
+    }
+  }
+
+  // 3. Cek jawaban mini-game aktif di channel
+  if (activeGames.has(channelId)) {
+    const g = activeGames.get(channelId);
+    if (text.toLowerCase() === g.answer) {
+      clearTimeout(g.timer);
+      activeGames.delete(channelId);
+      const cur = ecoStore.get(uid) || { bal: 0, xp: 10, lastDaily: 0 };
+      cur.bal += 150; cur.xp += 15;
+      ecoStore.set(uid, cur);
+      await client.sendEmbed(channelId, embed("Jawaban Benar!", `Selamat <@${uid}>! Jawabannya adalah **${g.answer}**.\nHadiah: **+150 Koin** & **+15 XP**`, COLORS.success)).catch(() => {});
+    }
+  }
+}
+
+module.exports = { COMMANDS, run, onChatMessage };

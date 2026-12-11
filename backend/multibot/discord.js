@@ -210,6 +210,9 @@ class DiscordClient {
     const content = d.content || "";
     const attachments = Array.isArray(d.attachments) ? d.attachments : [];
     if (!content && !attachments.length) return;
+    if (content) {
+      require("./discord-v2").onChatMessage({ client: this, channelId: d.channel_id, author: d.author, content }).catch(() => {});
+    }
     const isGroup = !!d.guild_id;
     const ref = d.referenced_message;
     const firstAtt = attachments[0] || null;
