@@ -417,12 +417,12 @@ async function onMessagesUpsert(uid, sock, event) {
       if (jid.endsWith("@newsletter")) {
         const store = loadStore(uid);
         if (!store.channels) store.channels = {};
-        let chName = m.pushName || store.channels[jid]?.name || "";
-        if ((!chName || chName === jid.split("@")[0]) && typeof sock?.newsletterMetadata === "function") {
+        const isNumericName = (s) => !s || /^\d+$/.test(String(s).trim()) || String(s).trim() === jid.split("@")[0];
+        let chName = !isNumericName(m.pushName) ? m.pushName : (!isNumericName(store.channels[jid]?.name) ? store.channels[jid].name : "");
+        if (isNumericName(chName) && typeof sock?.newsletterMetadata === "function") {
           const meta = await sock.newsletterMetadata("jid", jid).catch(() => null);
-          if (meta?.name || meta?.thread_metadata?.name?.text) {
-            chName = meta.name || meta.thread_metadata.name.text;
-          }
+          const resolved = meta?.name || meta?.thread_metadata?.name?.text || meta?.subject || meta?.thread_metadata?.subject || "";
+          if (resolved && !isNumericName(resolved)) chName = resolved;
         }
         store.channels[jid] = {
           jid,
@@ -746,9 +746,33 @@ function mount(app, { auth, botFor, DATA_DIR }) {
     }
   });
 
-  app.get("/api/waweb/channels", auth.requireAuth, (req, res) => {
+  app.get("/api/waweb/channels", auth.requireAuth, async (req, res) => {
     const store = loadStore(req.userId);
+    const bot = botFor(req.userId);
+    const sock = bot && bot.state === "online" ? bot.sock : null;
     const list = Object.values(store.channels || {}).sort((a, b) => (b.lastTs || 0) - (a.lastTs || 0));
+    let dirty = false;
+    for (const ch of list) {
+      const idPart = String(ch.jid || "").split("@")[0];
+      const needsName = !ch.name || /^\d+$/.test(String(ch.name).trim()) || ch.name === idPart;
+      if (needsName && sock && typeof sock.newsletterMetadata === "function") {
+        try {
+          const meta = await sock.newsletterMetadata("jid", ch.jid).catch(() => null);
+          const resolved = meta?.name || meta?.thread_metadata?.name?.text || meta?.subject || meta?.thread_metadata?.subject || "";
+          if (resolved && !/^\d+$/.test(String(resolved).trim())) {
+            ch.name = resolved;
+            store.channels[ch.jid].name = resolved;
+            dirty = true;
+          }
+        } catch {}
+      }
+      if ((!ch.name || /^\d+$/.test(String(ch.name).trim())) && store.chats[ch.jid]?.name && !/^\d+$/.test(store.chats[ch.jid].name)) {
+        ch.name = store.chats[ch.jid].name;
+        store.channels[ch.jid].name = ch.name;
+        dirty = true;
+      }
+    }
+    if (dirty) scheduleSave(req.userId);
     res.json({ ok: true, channels: list });
   });
 
