@@ -523,9 +523,10 @@
   .tst button { background: none; border: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; }
   .set-card, .hero-card { border-radius: 20px; }
   .hero-card { overflow: hidden; }
-  .hero-band { height: 92px; background: radial-gradient(circle at 18% 120%, rgba(236,72,153,.75), transparent 55%), radial-gradient(circle at 85% -10%, rgba(139,92,246,.9), transparent 55%), linear-gradient(120deg, #4f52e8, #7c5cf0); }
+  .hero-band { height: 220px; background: #0f172a; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  @media (max-width: 540px) { .hero-band { height: 185px; } }
   .hero-body { padding: 0 22px 22px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .avatar-wrap { position: relative; margin-top: -48px; }
+  .avatar-wrap { position: relative; z-index: 2; margin-top: -48px; }
   .avatar-box { width: 96px; height: 96px; border-radius: 50%; background: #fff; overflow: hidden; display: grid; place-items: center; border: 4px solid var(--surface); box-shadow: 0 10px 26px -10px rgba(0,0,0,.6); transition: transform .25s; }
   .avatar-wrap:hover .avatar-box { transform: scale(1.03); }
   .avatar-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
