@@ -8,7 +8,7 @@ const gamemore = require("./gamemore"); // game tambahan (tebakkata, math, ticta
 const ACTIONS = new Set(["kuis", "family100", "tebakgambar", ...gamemore.ACTIONS]);
 
 const TIME = { kuis: 30_000, tebakgambar: 40_000, family100: 120_000 };
-const REWARD = { kuis: 300, tebakgambar: 300, family100: 10 };
+const REWARD = { kuis: 2500, tebakgambar: 3500, family100: 1000 };
 
 // Bank soal (singkat, dipilih acak, tidak diulang sampai habis).
 const KUIS = [
@@ -154,7 +154,7 @@ async function inspect({ sock, uid, jid, m, sender, text, prefixChars }) {
     const idx = st.answers.findIndex((a, i) => a === guess && !st.revealed.has(i));
     if (idx < 0) return false;
     st.revealed.add(idx);
-    reward(uid, sender, REWARD.family100, 0);
+    reward(uid, sender, REWARD.family100, 20);
     await sock.sendMessage(jid, { text: `✅ @${sender} benar: *${st.list[idx]}* (+${REWARD.family100} balance)`, mentions: mention }).catch(() => {});
     if (st.revealed.size === st.answers.length) endFamily(keyOf(uid, jid), "Semua jawaban sudah ditemukan!");
     return true;
@@ -165,7 +165,7 @@ async function inspect({ sock, uid, jid, m, sender, text, prefixChars }) {
   st.done = true;
   clearTimeout(st.timer);
   active.delete(keyOf(uid, jid));
-  reward(uid, sender, REWARD[st.kind], 20);
+  reward(uid, sender, REWARD[st.kind], 50);
   await sock.sendMessage(jid, { text: `🎉 @${sender} benar! Hadiah ${rp(REWARD[st.kind])} balance, +20 XP.`, mentions: mention }).catch(() => {});
   return true;
 }
