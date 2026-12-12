@@ -13,9 +13,12 @@
     .topbar-in { max-width:960px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
     .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:800; font-size:17px; }
     .brand img { width:30px; height:30px; border-radius:10px; box-shadow:var(--su-raise-sm); }
-    .nav-links { display:flex; align-items:center; gap:10px; font-size:13px; flex-wrap:wrap; }
-    .nav-links a { color:var(--text-2); text-decoration:none; font-weight:600; padding:7px 14px; }
-    .nav-links a.active { color:var(--text); }
+    .nav-links { display:flex; align-items:center; gap:8px; font-size:13px; flex-wrap:wrap; }
+    .chip { display:inline-flex; align-items:center; gap:6px; border-radius:12px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--su-raise-sm); color:var(--text-2); text-decoration:none; font-weight:600; transition:transform .12s, color .15s; }
+    .nav-links a.chip { padding:7px 14px; }
+    .nav-links a.chip:hover { color:var(--text); }
+    .nav-links a.chip:active { transform:scale(.97); box-shadow:var(--su-inset); }
+    .nav-links a.chip.active { background:#6366f1; color:#fff; border-color:transparent; }
     .container { max-width:960px; margin:28px auto 64px; padding:0 20px; }
     .hero-card { padding:28px; margin-bottom:22px; }
     .hero-card .chip { display:inline-block; padding:5px 12px; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:12px; }
