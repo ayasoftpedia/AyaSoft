@@ -688,7 +688,7 @@ document.addEventListener("click", function (e) {
           <div class="dev-id">
             <div class="dev-av"><img src="/assets/logo-ayasoft.png" alt="Satya — AyaSoft" /></div>
             <div class="dev-name-wrap">
-              <h1 class="dev-name">Satya <svg class="dev-verif" viewBox="0 0 24 24" aria-label="Verified"><circle cx="12" cy="12" r="10.5" fill="#1D9BF0"/><path d="M8.4 12.2l2.4 2.4 4.9-5.1" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
+              <h1 class="dev-name">Satya <svg class="dev-verif" viewBox="0 0 24 24" aria-label="Verified"><path fill="#1D9BF0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/><path d="M9.2 12.3l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
               <p class="dev-role">Founder &amp; Lead Developer · AyaSoft</p>
               <div class="dev-status-pill"><span class="dev-dot"></span>Support Aktif · 08.00 – 22.00 WIB</div>
             </div>
@@ -960,32 +960,38 @@ document.addEventListener("click", function (e) {
     }, 650);
   }, 3600);
 
+  var tick = 0;
   function draw() {
+    tick += 0.035;
     ctx.clearRect(0, 0, W, H);
     var n = Math.min(pts.length, Math.max(targets.length, 60));
     for (var i = 0; i < n; i++) {
       var p = pts[i];
       if (scatter) {
         p.x += p.vx; p.y += p.vy;
-        p.vx *= 0.96; p.vy *= 0.96;
+        p.vx *= 0.94; p.vy *= 0.94;
       } else {
-        p.x += (p.tx - p.x) * 0.11;
-        p.y += (p.ty - p.y) * 0.11;
+        var bx = p.tx + Math.sin(tick + i * 0.35) * 1.1;
+        var by = p.ty + Math.cos(tick + i * 0.28) * 1.1;
+        p.vx = (p.vx + (bx - p.x) * 0.045) * 0.80;
+        p.vy = (p.vy + (by - p.y) * 0.045) * 0.80;
+        p.x += p.vx;
+        p.y += p.vy;
       }
       ctx.beginPath();
-      ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(99,102,241,0.9)";
+      ctx.arc(p.x, p.y, 1.7, 0, Math.PI * 2);
+      ctx.fillStyle = i % 3 === 0 ? "rgba(56,189,248,0.9)" : "rgba(99,102,241,0.9)";
       ctx.fill();
       for (var j = i + 1; j < n; j++) {
         var q = pts[j], dx = p.x - q.x, dy = p.y - q.y;
-        if (Math.abs(dx) > 15 || Math.abs(dy) > 15) continue;
+        if (Math.abs(dx) > 16 || Math.abs(dy) > 16) continue;
         var d = Math.hypot(dx, dy);
-        if (d < 15) {
+        if (d < 16) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = "rgba(99,102,241," + ((1 - d / 15) * 0.65).toFixed(2) + ")";
-          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = "rgba(99,102,241," + ((1 - d / 16) * 0.58).toFixed(2) + ")";
+          ctx.lineWidth = 1.05;
           ctx.stroke();
         }
       }
