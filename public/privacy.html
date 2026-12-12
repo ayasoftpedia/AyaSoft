@@ -4,95 +4,115 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kebijakan Privasi — AyaSoft</title>
-  <link rel="icon" href="/assets/ayasoft-icon-192.png" />
+  <meta name="description" content="Kebijakan Privasi resmi platform otomasi bot multi-platform AyaSoft (ayasoft.my.id)." />
+  <link rel="icon" href="/assets/logo-ayasoft.png" />
   <link rel="stylesheet" href="/soft-ui.css" />
+  <script src="/soft-theme.js"></script>
   <style>
     * { box-sizing: border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
-    .topbar { position:sticky; top:0; z-index:40; }
-    .topbar-in { max-width:960px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:800; font-size:17px; }
-    .brand img { width:30px; height:30px; border-radius:10px; box-shadow:var(--su-raise-sm); }
-    .nav-links { display:flex; align-items:center; gap:10px; font-size:13px; flex-wrap:wrap; }
-    .nav-links a { color:var(--text-2); text-decoration:none; font-weight:600; padding:7px 14px; }
-    .nav-links a.active { color:var(--text); }
-    .container { max-width:960px; margin:28px auto 64px; padding:0 20px; }
-    .hero-card { padding:28px; margin-bottom:22px; }
-    .hero-card .chip { display:inline-block; padding:5px 12px; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:12px; }
-    .hero-card h1 { margin:0 0 8px; font-size:26px; letter-spacing:-0.02em; color:var(--text); }
-    .hero-card p { margin:0; color:var(--muted); font-size:14.5px; max-width:680px; }
-    .doc { padding:28px; }
-    .doc h2 { font-size:17.5px; margin:26px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--border); color:var(--text); }
-    .doc h2:first-child { margin-top:0; }
-    .doc p, .doc li { color:var(--text-2); font-size:14.5px; }
-    .doc ul { padding-left:20px; margin:8px 0 14px; }
-    .doc li { margin-bottom:6px; }
-    .doc strong { color:var(--text); }
-    .doc a { color:#6366f1; text-decoration:none; font-weight:600; }
-    .foot { text-align:center; margin-top:26px; font-size:13px; color:var(--muted); }
-    .foot a { color:#6366f1; text-decoration:none; font-weight:600; }
-    @media (max-width:640px) { .hero-card, .doc { padding:20px 18px; } .hero-card h1 { font-size:21px; } }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.72; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--su-raise-sm); }
+    .topbar-in { max-width: 960px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 17px; }
+    .brand img { width: 32px; height: 32px; border-radius: 10px; background: #fff; box-shadow: var(--su-raise-sm); object-fit: cover; }
+    .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-pill { display: inline-flex; align-items: center; padding: 7px 13px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); box-shadow: var(--su-raise-sm); color: var(--text-2); text-decoration: none; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit; transition: transform .12s, color .15s; }
+    .nav-pill:hover { color: var(--text); }
+    .nav-pill.active { background: #6366f1; color: #fff; border-color: transparent; }
+    .container { max-width: 960px; margin: 28px auto 64px; padding: 0 20px; }
+    .hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--su-raise); padding: 28px; margin-bottom: 20px; }
+    .meta-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: #6366f1; margin-bottom: 12px; }
+    .hero-card h1 { margin: 0 0 8px; font-size: 26px; font-weight: 800; letter-spacing: -.02em; color: var(--text); }
+    .hero-card p { margin: 0; color: var(--muted); font-size: 14px; max-width: 720px; }
+    .doc { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--su-raise); padding: 28px 30px; }
+    .doc h2 { font-size: 17px; font-weight: 700; margin: 28px 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text); }
+    .doc h2:first-child { margin-top: 0; }
+    .doc p, .doc li { color: var(--text-2); font-size: 14px; }
+    .doc ul { padding-left: 20px; margin: 8px 0 14px; }
+    .doc li { margin-bottom: 7px; }
+    .doc strong { color: var(--text); }
+    .doc a { color: #6366f1; text-decoration: none; font-weight: 600; }
+    .doc a:hover { text-decoration: underline; }
+    .foot { text-align: center; margin-top: 28px; font-size: 13px; color: var(--muted); }
+    .foot a { color: #6366f1; text-decoration: none; font-weight: 600; }
+    @media (max-width: 640px) { .hero-card, .doc { padding: 20px 18px; } .hero-card h1 { font-size: 21px; } }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-in">
-      <a class="brand" href="/"><img src="/assets/ayasoft-icon-192.png" alt="AyaSoft" /><span>AyaSoft</span></a>
+      <a class="brand" href="/"><img src="/assets/logo-ayasoft.png" alt="AyaSoft" /><span>AyaSoft</span></a>
       <nav class="nav-links">
-        <a href="/terms" class="chip">Syarat &amp; Ketentuan</a>
-        <a href="/privacy" class="chip active">Kebijakan Privasi</a>
-        <a href="/login" class="chip">Masuk</a>
+        <a href="/terms" class="nav-pill">Syarat &amp; Ketentuan</a>
+        <a href="/privacy" class="nav-pill active">Kebijakan Privasi</a>
+        <a href="/developer" class="nav-pill">Developer</a>
+        <a href="/login" class="nav-pill">Masuk</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="card hero-card">
-      <span class="chip">Dokumen Resmi • Diperbarui Desember 2026</span>
+    <section class="hero-card">
+      <span class="meta-badge">Dokumen Resmi · Berlaku Efektif Desember 2026</span>
       <h1>Kebijakan Privasi (Privacy Policy)</h1>
-      <p>AyaSoft berkomitmen melindungi privasi dan keamanan data pribadi Anda saat menggunakan dashboard web maupun layanan bot WhatsApp, Telegram, dan Discord.</p>
+      <p><strong>AyaSoft</strong> (ayasoft.my.id) menghormati dan melindungi privasi data pribadi Anda. Dokumen ini menjelaskan jenis data yang dikumpulkan, tujuan pemrosesan, keamanan penyimpanan, serta hak Anda sebagai pengguna.</p>
     </section>
 
-    <article class="card doc">
-      <h2>1. Informasi yang Kami Kumpulkan</h2>
+    <article class="doc">
+      <h2>1. Data yang Kami Kumpulkan</h2>
       <ul>
-        <li><strong>Informasi Akun:</strong> Nama tampilan, alamat email, kata sandi (disimpan dalam bentuk hash terenkripsi), serta informasi profil dasar saat Anda mendaftar atau masuk (termasuk login Google).</li>
-        <li><strong>Data Konfigurasi Bot:</strong> Token bot (Discord/Telegram), sesi autentikasi WhatsApp, pengaturan perintah, daftar owner, dan preferensi fitur yang Anda simpan di dashboard.</li>
-        <li><strong>Data Interaksi Platform:</strong> ID pengguna, ID grup/server (seperti Discord Guild ID, Channel ID, atau ID grup WhatsApp), serta isi perintah yang dikirim ke bot semata-mata untuk memproses respons perintah.</li>
-        <li><strong>Data Transaksi &amp; Log Teknis:</strong> Riwayat pembelian paket, alamat IP, jenis browser, dan catatan aktivitas sistem untuk keamanan serta pencegahan penyalahgunaan.</li>
+        <li><strong>Data Akun:</strong> Nama tampilan, alamat email, kata sandi (disimpan dalam bentuk hash kriptografi satu arah), nomor WhatsApp (jika diisi), serta data profil dasar saat mendaftar atau masuk menggunakan Google.</li>
+        <li><strong>Data Konfigurasi &amp; Sesi Bot:</strong> Token bot (Discord/Telegram), sesi autentikasi WhatsApp Multi-Device, daftar owner, pengaturan command, dan preferensi dashboard yang Anda konfigurasi.</li>
+        <li><strong>Data Percakapan &amp; WhatsApp Web:</strong> Riwayat pesan, kontak, grup, status, dan arsip pesan yang diterima instance bot milik Anda semata-mata untuk ditampilkan di dashboard WhatsApp Web Anda secara terisolasi.</li>
+        <li><strong>Data Transaksi &amp; Log Teknis:</strong> Riwayat invoice pembayaran paket, alamat IP, informasi perangkat/browser, serta log aktivitas sistem untuk pemeliharaan keamanan dan pencegahan penyalahgunaan.</li>
       </ul>
 
-      <h2>2. Cara Kami Menggunakan Informasi</h2>
+      <h2>2. Tujuan Penggunaan Data</h2>
       <ul>
-        <li>Menjalankan, memelihara, dan meningkatkan performa layanan bot multi-platform Anda.</li>
-        <li>Memproses autentikasi akun, reset kata sandi, notifikasi masa aktif, dan transaksi pembayaran.</li>
-        <li>Mencegah spam, akses tidak sah, dan pelanggaran keamanan pada infrastruktur AyaSoft.</li>
-        <li>Memberikan bantuan teknis melalui sistem tiket atau dukungan resmi.</li>
+        <li>Menjalankan, memelihara, dan menyinkronkan layanan bot WhatsApp, Telegram, Discord, serta dashboard WhatsApp Web milik Anda.</li>
+        <li>Memproses autentikasi akun, pemulihan kata sandi, notifikasi masa aktif paket, dan verifikasi transaksi pembayaran.</li>
+        <li>Mendeteksi serta mencegah spam, penyalahgunaan API, akses tidak sah, dan gangguan keamanan infrastruktur.</li>
+        <li>Memberikan layanan dukungan teknis melalui sistem tiket maupun kontak resmi.</li>
       </ul>
 
-      <h2>3. Penyimpanan &amp; Keamanan Data</h2>
-      <p>Kami menerapkan langkah keamanan teknis untuk melindungi data Anda, termasuk enkripsi kata sandi, pembatasan akses server, dan koneksi HTTPS. Kami <strong>tidak pernah menjual, menyewakan, atau memperdagangkan</strong> data pribadi Anda kepada pihak ketiga mana pun.</p>
+      <h2>3. Isolasi Data &amp; Keamanan</h2>
+      <ul>
+        <li>Setiap akun pengguna memiliki direktori penyimpanan dan sesi bot yang <strong>terisolasi secara ketat</strong>; pengguna lain tidak dapat mengakses percakapan, media, arsip, maupun kredensial bot milik Anda.</li>
+        <li>Kredensial sesi bot dan token disimpan secara aman di sisi server dan tidak pernah diekspos ke publik.</li>
+        <li>Kami <strong>tidak pernah menjual, menyewakan, atau memperdagangkan</strong> data pribadi pengguna kepada pihak ketiga mana pun.</li>
+      </ul>
 
-      <h2>4. Layanan Pihak Ketiga</h2>
-      <p>Dalam mengoperasikan layanan, data tertentu dapat diproses melalui penyedia pihak ketiga yang Anda hubungkan, seperti <strong>Discord API</strong>, <strong>Telegram Bot API</strong>, <strong>WhatsApp</strong>, penyedia gerbang pembayaran (<em>payment gateway</em>), serta layanan pengiriman email (SMTP). Penggunaan layanan pihak ketiga tersebut tunduk pada kebijakan privasi masing-masing penyedia.</p>
+      <h2>4. Media Sekali Lihat (View Once)</h2>
+      <p>Sesuai prinsip privasi WhatsApp, AyaSoft tidak membobol, memalsukan akses, atau mengarsipkan paksa isi media <em>View Once</em>. Sistem hanya menampilkan penanda metadata yang sah secara protokol.</p>
 
-      <h2>5. Cookie &amp; Penyimpanan Lokal</h2>
-      <p>Website kami menggunakan cookie sesi dan <em>localStorage</em> untuk menjaga status login Anda, menyimpan preferensi tema (terang/gelap), serta meningkatkan pengalaman navigasi.</p>
+      <h2>5. Layanan Pihak Ketiga</h2>
+      <p>Untuk menjalankan fitur yang Anda aktifkan, data tertentu diproses melalui layanan pihak ketiga terkait, seperti <strong>WhatsApp</strong>, <strong>Discord API</strong>, <strong>Telegram Bot API</strong>, penyedia pembayaran QRIS, dan layanan email SMTP. Pemrosesan oleh pihak ketiga tersebut tunduk pada kebijakan privasi masing-masing penyedia.</p>
 
-      <h2>6. Hak Pengguna &amp; Penghapusan Data</h2>
-      <p>Anda berhak untuk mengakses, memperbarui, mencabut koneksi bot, atau meminta penghapusan data akun Anda kapan saja. Untuk permintaan penghapusan data permanen (termasuk data terkait bot Discord), silakan hubungi kami melalui kontak resmi di bawah ini.</p>
+      <h2>6. Cookie &amp; Penyimpanan Browser</h2>
+      <p>Kami menggunakan cookie sesi terautentikasi dan <em>localStorage</em> browser untuk menjaga status login Anda, mengingat preferensi tema (terang/gelap), serta menyimpan pengaturan antarmuka.</p>
 
-      <h2>7. Perubahan Kebijakan Privasi</h2>
-      <p>Kami dapat memperbarui Kebijakan Privasi ini sewaktu-waktu untuk menyesuaikan dengan perkembangan fitur atau regulasi. Tanggal pembaruan terakhir akan selalu dicantumkan di bagian atas halaman ini.</p>
+      <h2>7. Retensi &amp; Penghapusan Data</h2>
+      <ul>
+        <li>Data akun dan konfigurasi disimpan selama akun Anda aktif atau selama diperlukan untuk menyediakan layanan.</li>
+        <li>Anda dapat memutuskan sesi bot, menghapus arsip pesan, atau mengajukan penghapusan akun beserta seluruh data terkait secara permanen kapan saja melalui kontak resmi kami.</li>
+      </ul>
 
-      <h2>8. Hubungi Kami</h2>
-      <p>Apabila Anda memiliki pertanyaan atau permintaan terkait privasi data, silakan hubungi tim AyaSoft melalui <strong>ayasoft.my.id</strong> atau email <strong>notify@ayasoft.my.id</strong>.</p>
+      <h2>8. Hak Pengguna</h2>
+      <p>Anda memiliki hak untuk mengakses, memperbarui, mengoreksi, mencabut izin integrasi bot, serta meminta penghapusan data pribadi Anda sesuai ketentuan peraturan perlindungan data pribadi yang berlaku di Indonesia.</p>
+
+      <h2>9. Perubahan Kebijakan Privasi</h2>
+      <p>Kami dapat memperbarui Kebijakan Privasi ini sewaktu-waktu seiring pengembangan fitur atau penyesuaian regulasi. Tanggal berlaku efektif terbaru akan selalu ditampilkan di bagian atas halaman ini.</p>
+
+      <h2>10. Hubungi Kami</h2>
+      <p>Jika Anda memiliki pertanyaan, keluhan, atau permintaan penghapusan data terkait privasi, silakan hubungi pengembang resmi <strong>AyaSoft (Satya)</strong> melalui:</p>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:notify@ayasoft.my.id">notify@ayasoft.my.id</a></li>
+        <li><strong>WhatsApp Support:</strong> <a href="https://wa.me/6283182359943" target="_blank" rel="noopener">+62 831-8235-9943</a></li>
+        <li><strong>Website:</strong> <a href="https://ayasoft.my.id">https://ayasoft.my.id</a> · <a href="/developer">Tentang Developer</a></li>
+      </ul>
     </article>
 
-    <div class="foot">
-      &copy; 2026 AyaSoft • <a href="/terms">Syarat &amp; Ketentuan</a> • <a href="/login">Kembali ke Login</a>
-    </div>
+    <div class="foot">&copy; 2026 AyaSoft · Dikembangkan oleh <a href="/developer">Satya</a> · <a href="/terms">Syarat &amp; Ketentuan</a></div>
   </main>
-  <script src="/soft-theme.js"></script>
 </body>
 </html>
