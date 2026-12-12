@@ -500,10 +500,11 @@ document.addEventListener("click", function (e) {
 
   /* Hero Profile Card */
   .dev-hero{background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--su-raise);overflow:hidden}
-  .dev-banner{height:164px;background:var(--surface-2);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+  .dev-banner{height:220px;background:#0f172a;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
   #dev-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+  .dev-time-badge{position:absolute;top:14px;right:16px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(15,23,42,.48);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.02em}
   .dev-status-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);box-shadow:var(--su-raise-sm);font-size:11.5px;font-weight:600;color:var(--text-2);margin-top:6px}
-  @media(max-width:540px){.dev-banner{height:146px}}
+  @media(max-width:540px){.dev-banner{height:185px}}
   .dev-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.7)}
   .dev-hero-inner{padding:0 26px 26px}
   .dev-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
@@ -681,7 +682,8 @@ document.addEventListener("click", function (e) {
 
     <section class="dev-hero">
       <div class="dev-banner">
-        <canvas id="dev-canvas" aria-label="Animasi garis 2D Satya AyaSoft"></canvas>
+        <canvas id="dev-canvas" aria-label="Pemandangan alam real-time AyaSoft"></canvas>
+        <div id="dev-time-badge" class="dev-time-badge">Memuat waktu...</div>
       </div>
       <div class="dev-hero-inner">
         <div class="dev-head-row">
@@ -900,114 +902,231 @@ document.addEventListener("click", function (e) {
 <script>
 (function(){
   var c = document.getElementById("dev-canvas");
+  var badge = document.getElementById("dev-time-badge");
   if (!c) return;
   var ctx = c.getContext("2d");
-  var off = document.createElement("canvas");
-  var octx = off.getContext("2d");
-  var words = ["SATYA", "AYASOFT", "DEVELOPER", "INDONESIA"];
-  var wi = 0, W = 0, H = 0, pts = [], targets = [], scatter = false;
+  var W = 0, H = 0, t = 0;
 
-  function sampleWord(word) {
-    off.width = W; off.height = H;
-    octx.clearRect(0, 0, W, H);
-    // Ukuran font & ketebalan seragam untuk semua kata, dengan jarak antar-huruf yang rapi
-    var fs = Math.min(Math.floor(H * 0.44), Math.floor(W / 10.5));
-    fs = Math.max(22, Math.min(fs, 54));
-    var gap = Math.max(4, Math.floor(fs * 0.22));
-    octx.font = "800 " + fs + "px -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif";
-    octx.textBaseline = "middle";
-    octx.fillStyle = "#fff";
-    var chars = word.split("");
-    var widths = chars.map(function (ch) { return octx.measureText(ch).width; });
-    var totalW = widths.reduce(function (a, b) { return a + b; }, 0) + gap * (chars.length - 1);
-    var curX = (W - totalW) / 2;
-    for (var i = 0; i < chars.length; i++) {
-      octx.fillText(chars[i], curX, H * 0.45);
-      curX += widths[i] + gap;
-    }
-    var data = octx.getImageData(0, 0, W, H).data;
-    var step = W < 500 ? 5 : 6;
-    var out = [];
-    for (var y = 0; y < H; y += step) {
-      for (var x = 0; x < W; x += step) {
-        if (data[(y * W + x) * 4 + 3] > 140) out.push({ x: x, y: y });
-      }
-    }
-    return out;
-  }
-
-  function assignWord() {
-    targets = sampleWord(words[wi]);
-    while (pts.length < targets.length) {
-      pts.push({ x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, tx: W / 2, ty: H / 2 });
-    }
-    for (var i = 0; i < pts.length; i++) {
-      var t = targets[i % Math.max(1, targets.length)] || { x: Math.random() * W, y: Math.random() * H };
-      pts[i].tx = t.x; pts[i].ty = t.y;
-    }
-  }
+  var stars = Array.from({ length: 65 }, function () {
+    return { x: Math.random(), y: Math.random() * 0.56, r: 0.6 + Math.random() * 1.4, ph: Math.random() * 6.28, sp: 0.02 + Math.random() * 0.03 };
+  });
+  var clouds = Array.from({ length: 7 }, function (_, i) {
+    return { x: i / 7 + Math.random() * 0.1, y: 0.11 + Math.random() * 0.24, s: 0.65 + Math.random() * 0.75, sp: 0.00018 + Math.random() * 0.00022 };
+  });
+  var birds = Array.from({ length: 5 }, function (_, i) {
+    return { x: Math.random(), y: 0.18 + i * 0.045, sp: 0.0006 + Math.random() * 0.0005, ph: Math.random() * 6.28 };
+  });
+  var fireflies = Array.from({ length: 18 }, function () {
+    return { x: Math.random(), y: 0.56 + Math.random() * 0.34, ph: Math.random() * 6.28, sp: 0.015 + Math.random() * 0.02 };
+  });
+  var shoot = null;
 
   function resize() {
     var r = c.parentElement.getBoundingClientRect();
-    W = c.width = Math.max(100, Math.floor(r.width));
-    H = c.height = Math.max(80, Math.floor(r.height));
-    assignWord();
+    W = c.width = Math.max(200, Math.floor(r.width));
+    H = c.height = Math.max(120, Math.floor(r.height));
   }
   resize();
   window.addEventListener("resize", resize);
 
-  setInterval(function () {
-    scatter = true;
-    for (var i = 0; i < pts.length; i++) {
-      pts[i].vx = (Math.random() - .5) * 7;
-      pts[i].vy = (Math.random() - .5) * 5;
-    }
-    setTimeout(function () {
-      wi = (wi + 1) % words.length;
-      scatter = false;
-      assignWord();
-    }, 650);
-  }, 3600);
-
-  var tick = 0;
-  function draw() {
-    tick += 0.035;
-    ctx.clearRect(0, 0, W, H);
-    var n = Math.min(pts.length, Math.max(targets.length, 60));
-    for (var i = 0; i < n; i++) {
-      var p = pts[i];
-      if (scatter) {
-        p.x += p.vx; p.y += p.vy;
-        p.vx *= 0.94; p.vy *= 0.94;
-      } else {
-        var bx = p.tx + Math.sin(tick + i * 0.35) * 1.1;
-        var by = p.ty + Math.cos(tick + i * 0.28) * 1.1;
-        p.vx = (p.vx + (bx - p.x) * 0.045) * 0.80;
-        p.vy = (p.vy + (by - p.y) * 0.045) * 0.80;
-        p.x += p.vx;
-        p.y += p.vy;
-      }
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 1.7, 0, Math.PI * 2);
-      ctx.fillStyle = i % 3 === 0 ? "rgba(56,189,248,0.9)" : "rgba(99,102,241,0.9)";
-      ctx.fill();
-      for (var j = i + 1; j < n; j++) {
-        var q = pts[j], dx = p.x - q.x, dy = p.y - q.y;
-        if (Math.abs(dx) > 16 || Math.abs(dy) > 16) continue;
-        var d = Math.hypot(dx, dy);
-        if (d < 16) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = "rgba(99,102,241," + ((1 - d / 16) * 0.58).toFixed(2) + ")";
-          ctx.lineWidth = 1.05;
-          ctx.stroke();
-        }
-      }
-    }
-    requestAnimationFrame(draw);
+  function phaseOf(h) {
+    if (h >= 4.5 && h < 6.2) return { name: "Subuh", sky: ["#141b3a", "#4a3b69", "#e08e79"], m1: "#2c2849", m2: "#1f1d38", m3: "#141426", tree: "#0d0f1e", cloud: "rgba(255,214,195,0.48)", sunAlpha: 0.75, moonAlpha: 0.35, starAlpha: 0.45, night: false };
+    if (h >= 6.2 && h < 10.5) return { name: "Pagi", sky: ["#2b7de9", "#6ec1f8", "#fde2b8"], m1: "#5e87b8", m2: "#3b6591", m3: "#234a66", tree: "#163547", cloud: "rgba(255,255,255,0.82)", sunAlpha: 1, moonAlpha: 0, starAlpha: 0, night: false };
+    if (h >= 10.5 && h < 15.5) return { name: "Siang", sky: ["#1a6fd4", "#55b0f5", "#bae6fd"], m1: "#5a88b5", m2: "#386890", m3: "#214b63", tree: "#143845", cloud: "rgba(255,255,255,0.9)", sunAlpha: 1, moonAlpha: 0, starAlpha: 0, night: false };
+    if (h >= 15.5 && h < 18.6) return { name: "Sore", sky: ["#262052", "#b84a62", "#f59e42"], m1: "#523254", m2: "#36203e", m3: "#21142b", tree: "#120c1a", cloud: "rgba(255,190,140,0.62)", sunAlpha: 0.95, moonAlpha: 0.1, starAlpha: 0.15, night: false };
+    return { name: "Malam", sky: ["#060918", "#0f1938", "#1d2d57"], m1: "#182447", m2: "#101933", m3: "#0a1024", tree: "#050914", cloud: "rgba(148,163,184,0.18)", sunAlpha: 0, moonAlpha: 1, starAlpha: 1, night: true };
   }
-  requestAnimationFrame(draw);
+
+  function drawMountain(points, color) {
+    ctx.beginPath();
+    ctx.moveTo(0, H * 0.72);
+    for (var i = 0; i < points.length; i++) ctx.lineTo(points[i][0] * W, points[i][1] * H);
+    ctx.lineTo(W, H * 0.72);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function drawPine(x, baseY, h, color, sway) {
+    ctx.fillStyle = color;
+    for (var k = 0; k < 3; k++) {
+      var ty = baseY - h * (0.35 + k * 0.28);
+      var w = h * (0.42 - k * 0.09);
+      ctx.beginPath();
+      ctx.moveTo(x + sway * (k + 1) * 0.4, ty - h * 0.34);
+      ctx.lineTo(x - w, ty + h * 0.12);
+      ctx.lineTo(x + w, ty + h * 0.12);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  function drawCloud(cx, cy, s, col) {
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 16 * s, 0, Math.PI * 2);
+    ctx.arc(cx + 15 * s, cy - 5 * s, 20 * s, 0, Math.PI * 2);
+    ctx.arc(cx + 34 * s, cy, 15 * s, 0, Math.PI * 2);
+    ctx.arc(cx + 17 * s, cy + 4 * s, 16 * s, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  var lastLabel = "";
+  function render() {
+    t += 0.016;
+    var now = new Date();
+    var h = now.getHours() + now.getMinutes() / 60;
+    var ph = phaseOf(h);
+    var hh = String(now.getHours()).padStart(2, "0");
+    var mm = String(now.getMinutes()).padStart(2, "0");
+    var lbl = ph.name + " · " + hh + ":" + mm;
+    if (badge && lbl !== lastLabel) { badge.textContent = lbl; lastLabel = lbl; }
+
+    var lakeY = H * 0.70;
+
+    // 1. Langit
+    var g = ctx.createLinearGradient(0, 0, 0, lakeY);
+    g.addColorStop(0, ph.sky[0]);
+    g.addColorStop(0.58, ph.sky[1]);
+    g.addColorStop(1, ph.sky[2]);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, lakeY + 2);
+
+    // 2. Bintang & bintang jatuh (malam / subuh)
+    if (ph.starAlpha > 0) {
+      for (var i = 0; i < stars.length; i++) {
+        var st = stars[i];
+        var al = ph.starAlpha * (0.45 + 0.55 * Math.sin(t * 2 + st.ph));
+        ctx.fillStyle = "rgba(255,255,255," + al.toFixed(2) + ")";
+        ctx.beginPath();
+        ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (ph.night && !shoot && Math.random() < 0.004) {
+        shoot = { x: W * (0.2 + Math.random() * 0.6), y: H * (0.06 + Math.random() * 0.2), vx: 5.5, vy: 2.2, life: 1 };
+      }
+      if (shoot) {
+        ctx.strokeStyle = "rgba(255,255,255," + shoot.life.toFixed(2) + ")";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(shoot.x, shoot.y);
+        ctx.lineTo(shoot.x - shoot.vx * 5, shoot.y - shoot.vy * 5);
+        ctx.stroke();
+        shoot.x += shoot.vx; shoot.y += shoot.vy; shoot.life -= 0.035;
+        if (shoot.life <= 0) shoot = null;
+      }
+    }
+
+    // 3. Matahari / Bulan
+    var celX = W * 0.72, celY = H * 0.26;
+    if (ph.sunAlpha > 0) {
+      var prog = Math.max(0, Math.min(1, (h - 5) / 13.5));
+      celX = W * (0.14 + prog * 0.72);
+      celY = lakeY - Math.sin(prog * Math.PI) * (lakeY * 0.74) - 8;
+      var sg = ctx.createRadialGradient(celX, celY, 4, celX, celY, 44);
+      sg.addColorStop(0, "rgba(255,248,200," + ph.sunAlpha + ")");
+      sg.addColorStop(0.35, "rgba(255,210,120," + (ph.sunAlpha * 0.45) + ")");
+      sg.addColorStop(1, "rgba(255,180,90,0)");
+      ctx.fillStyle = sg;
+      ctx.beginPath(); ctx.arc(celX, celY, 44, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255,252,225," + ph.sunAlpha + ")";
+      ctx.beginPath(); ctx.arc(celX, celY, 13, 0, Math.PI * 2); ctx.fill();
+    }
+    if (ph.moonAlpha > 0) {
+      celX = W * 0.78; celY = H * 0.22;
+      var mg = ctx.createRadialGradient(celX, celY, 4, celX, celY, 38);
+      mg.addColorStop(0, "rgba(226,238,255," + ph.moonAlpha + ")");
+      mg.addColorStop(0.45, "rgba(186,214,255," + (ph.moonAlpha * 0.28) + ")");
+      mg.addColorStop(1, "rgba(186,214,255,0)");
+      ctx.fillStyle = mg;
+      ctx.beginPath(); ctx.arc(celX, celY, 38, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(241,245,255," + ph.moonAlpha + ")";
+      ctx.beginPath(); ctx.arc(celX, celY, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = ph.sky[0];
+      ctx.beginPath(); ctx.arc(celX + 5, celY - 3, 10, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // 4. Awan bergerak
+    for (var ci = 0; ci < clouds.length; ci++) {
+      var cl = clouds[ci];
+      cl.x += cl.sp;
+      if (cl.x > 1.15) cl.x = -0.15;
+      drawCloud(cl.x * W, cl.y * H, cl.s, ph.cloud);
+    }
+
+    // 5. Burung terbang (pagi/siang/sore)
+    if (!ph.night) {
+      ctx.strokeStyle = "rgba(20,30,50,0.45)";
+      ctx.lineWidth = 1.3;
+      for (var bi = 0; bi < birds.length; bi++) {
+        var b = birds[bi];
+        b.x += b.sp;
+        if (b.x > 1.08) b.x = -0.08;
+        var bx = b.x * W, by = b.y * H + Math.sin(t * 2 + b.ph) * 4;
+        var flap = Math.sin(t * 8 + b.ph) * 3.5;
+        ctx.beginPath();
+        ctx.moveTo(bx - 5, by + flap);
+        ctx.quadraticCurveTo(bx - 2, by - 3, bx, by);
+        ctx.quadraticCurveTo(bx + 2, by - 3, bx + 5, by + flap);
+        ctx.stroke();
+      }
+    }
+
+    // 6. Pegunungan 3 lapis
+    drawMountain([[0, 0.56], [0.14, 0.36], [0.28, 0.52], [0.46, 0.28], [0.64, 0.50], [0.80, 0.33], [0.94, 0.49], [1, 0.44]], ph.m1);
+    drawMountain([[0, 0.62], [0.12, 0.48], [0.26, 0.58], [0.40, 0.42], [0.58, 0.57], [0.74, 0.43], [0.88, 0.56], [1, 0.52]], ph.m2);
+    drawMountain([[0, 0.68], [0.18, 0.58], [0.35, 0.66], [0.55, 0.59], [0.75, 0.67], [0.90, 0.60], [1, 0.65]], ph.m3);
+
+    // 7. Pohon cemara di tepi danau
+    var treeCount = Math.max(14, Math.floor(W / 32));
+    for (var ti = 0; ti < treeCount; ti++) {
+      var tx = (ti / (treeCount - 1)) * W;
+      var th = 16 + ((ti * 19) % 16);
+      var sway = Math.sin(t * 1.6 + ti) * 1.2;
+      drawPine(tx, lakeY + 2, th, ph.tree, sway);
+    }
+
+    // 8. Danau + refleksi langit + riak air
+    var lg = ctx.createLinearGradient(0, lakeY, 0, H);
+    lg.addColorStop(0, ph.sky[2]);
+    lg.addColorStop(0.55, ph.sky[1]);
+    lg.addColorStop(1, ph.sky[0]);
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, lakeY, W, H - lakeY);
+    ctx.fillStyle = ph.night ? "rgba(6,10,24,0.45)" : "rgba(15,23,42,0.22)";
+    ctx.fillRect(0, lakeY, W, H - lakeY);
+
+    // Pantulan cahaya matahari / bulan di permukaan danau
+    for (var ri = 0; ri < 14; ri++) {
+      var ry = lakeY + 4 + (ri / 14) * (H - lakeY - 6);
+      var rw = (22 + ri * 4) * (0.7 + 0.3 * Math.sin(t * 3 + ri));
+      var rx = celX - rw / 2 + Math.sin(t * 2 + ri * 1.3) * 6;
+      ctx.fillStyle = ph.night ? "rgba(220,235,255,0.22)" : "rgba(255,235,175,0.32)";
+      ctx.fillRect(rx, ry, rw, 1.8);
+    }
+    // Riak halus seluruh danau
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    for (var wi = 0; wi < 12; wi++) {
+      var wy = lakeY + 6 + ((wi * 17) % Math.max(10, H - lakeY - 8));
+      var wx = ((wi * 97 + t * 18) % (W + 60)) - 30;
+      ctx.fillRect(wx, wy, 28 + (wi % 3) * 14, 1);
+    }
+
+    // 9. Kunang-kunang (malam)
+    if (ph.night) {
+      for (var fi = 0; fi < fireflies.length; fi++) {
+        var f = fireflies[fi];
+        var fx = f.x * W + Math.sin(t * 0.9 + f.ph) * 14;
+        var fy = f.y * H + Math.cos(t * 1.1 + f.ph) * 8;
+        var fa = 0.25 + 0.75 * Math.abs(Math.sin(t * 2.2 + f.ph));
+        ctx.fillStyle = "rgba(253,224,71," + fa.toFixed(2) + ")";
+        ctx.beginPath(); ctx.arc(fx, fy, 1.8, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
 })();
 </script>
 </body>
