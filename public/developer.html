@@ -548,9 +548,20 @@ document.addEventListener("click", function (e) {
   .dev-tile-txt small{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px}
   .dev-tile-txt strong{display:block;font-size:13.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-  /* Tech Chips */
-  .dev-chips{display:flex;flex-wrap:wrap;gap:9px}
-  .dev-chip{padding:8px 13px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);box-shadow:var(--su-raise-sm);font-size:12.5px;font-weight:600;color:var(--text-2)}
+  /* Pillars & Professional Resource List */
+  .dev-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media(max-width:740px){.dev-pillars{grid-template-columns:1fr}}
+  .dev-pillar{padding:16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--border);box-shadow:var(--su-raise-sm)}
+  .dev-pillar strong{display:block;font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:6px}
+  .dev-pillar p{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+  .dev-links-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media(max-width:640px){.dev-links-grid{grid-template-columns:1fr}}
+  .dev-link-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);box-shadow:var(--su-raise-sm);text-decoration:none;color:var(--text);transition:transform .14s}
+  .dev-link-item:hover{transform:translateY(-1px)}
+  .dev-link-item:active{transform:scale(.98);box-shadow:var(--su-inset)}
+  .dev-link-item strong{display:block;font-size:13px;font-weight:700;color:var(--text)}
+  .dev-link-item small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .dev-link-item svg{width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2;flex-shrink:0}
 
   @media(max-width:540px){
     .dev-hero-inner{padding:0 18px 20px}
@@ -765,24 +776,51 @@ document.addEventListener("click", function (e) {
 
     <section class="dev-sec">
       <div class="dev-sec-head">
-        <h2>Teknologi &amp; Tautan Cepat</h2>
-        <span>Ekosistem AyaSoft</span>
+        <h2>Fokus &amp; Standar Pengembangan</h2>
+        <span>Komitmen Kualitas AyaSoft</span>
       </div>
-      <div class="dev-chips" style="margin-bottom:16px">
-        <span class="dev-chip">Node.js &amp; Express</span>
-        <span class="dev-chip">Baileys Multi-Device</span>
-        <span class="dev-chip">WhatsApp Web SSE</span>
-        <span class="dev-chip">Discord Bot v2</span>
-        <span class="dev-chip">Telegram Bot API</span>
-        <span class="dev-chip">FFmpeg Media Engine</span>
-        <span class="dev-chip">AyaSoft Soft UI</span>
+      <div class="dev-pillars">
+        <div class="dev-pillar">
+          <strong>Otomasi Multi-Platform</strong>
+          <p>Satu dashboard terpadu untuk mengelola bot WhatsApp, Telegram, dan Discord secara bersamaan dengan sesi terisolasi.</p>
+        </div>
+        <div class="dev-pillar">
+          <strong>Stabilitas &amp; Privasi</strong>
+          <p>Pengelolaan sesi aman per pengguna, pemisahan data antar-akun, serta pemantauan kestabilan sistem secara berkelanjutan.</p>
+        </div>
+        <div class="dev-pillar">
+          <strong>Antarmuka Modern</strong>
+          <p>Dirancang dengan AyaSoft Soft UI yang ringan dan responsif di desktop maupun smartphone, termasuk integrasi WhatsApp Web.</p>
+        </div>
       </div>
-      <div class="dev-cta-row">
-        <a class="dev-cta soft" href="ticket">Tiket Bantuan</a>
-        <a class="dev-cta soft" href="changelog">Changelog</a>
-        <a class="dev-cta soft" href="pricing">Paket &amp; Harga</a>
-        <a class="dev-cta soft" href="terms">Syarat &amp; Ketentuan</a>
-        <a class="dev-cta soft" href="privacy">Kebijakan Privasi</a>
+    </section>
+
+    <section class="dev-sec">
+      <div class="dev-sec-head">
+        <h2>Pusat Bantuan &amp; Dokumen Resmi</h2>
+        <span>Akses layanan dan kebijakan</span>
+      </div>
+      <div class="dev-links-grid">
+        <a class="dev-link-item" href="ticket">
+          <div><strong>Tiket Bantuan</strong><small>Laporkan kendala atau ajukan pertanyaan teknis</small></div>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a class="dev-link-item" href="changelog">
+          <div><strong>Riwayat Pembaruan</strong><small>Catatan fitur baru dan peningkatan sistem</small></div>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a class="dev-link-item" href="pricing">
+          <div><strong>Paket &amp; Harga</strong><small>Informasi paket langganan dan masa aktif</small></div>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a class="dev-link-item" href="terms">
+          <div><strong>Syarat &amp; Ketentuan</strong><small>Aturan penggunaan resmi layanan AyaSoft</small></div>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a class="dev-link-item" href="privacy">
+          <div><strong>Kebijakan Privasi</strong><small>Perlindungan data dan keamanan akun pengguna</small></div>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
       </div>
     </section>
 
