@@ -236,12 +236,14 @@ function load() {
     }
     const raw = JSON.parse(fs.readFileSync(FILE, "utf8"));
     const def = defaultData();
+    const contacts = { ...def.contacts, ...(raw.contacts || {}) };
+    if (!contacts.docsUrl || contacts.docsUrl === "/changelog") contacts.docsUrl = "/dokumentasi";
     return {
       ...def,
       ...raw,
       profile: { ...def.profile, ...(raw.profile || {}) },
       stats: { ...def.stats, ...(raw.stats || {}) },
-      contacts: { ...def.contacts, ...(raw.contacts || {}) },
+      contacts,
       publication: {
         sectionOrder: Array.isArray(raw.publication?.sectionOrder) && raw.publication.sectionOrder.length
           ? raw.publication.sectionOrder.filter((k) => SECTION_KEYS.includes(k))
