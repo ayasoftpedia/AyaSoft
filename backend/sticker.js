@@ -439,7 +439,7 @@ async function autoConvert({ sock, m, jid, settings, bot }) {
 
 // Dipanggil dari handler saat ada audio/VN masuk tanpa command, untuk melanjutkan sesi .stickeraudio.
 async function onPendingAudio({ sock, m }) {
-  if (!m?.message || m.key?.fromMe) return false;
+  if (!m?.message) return false;
   const jid = m.key.remoteJid;
   const pKey = `${jid}|${phoneOf(m.key.participant || jid)}`;
   const pending = pendingStickerAudio.get(pKey);
@@ -449,10 +449,12 @@ async function onPendingAudio({ sock, m }) {
   if (!own || own.kind !== "audio") return false;
   pendingStickerAudio.delete(pKey);
   try {
-    const audioBuf = await download({ media: own, full: m }, sock);
+    const audioBuf = await download({ key: m.key, message: unwrap(m.message), media: own }, sock);
     const mp4 = await makePtvMp4(pending.buf, pending.kind, pending.animated, audioBuf);
     await sock.sendMessage(jid, { video: mp4, ptv: true, mimetype: "video/mp4" }, { quoted: m });
-  } catch {}
+  } catch (err) {
+    await sock.sendMessage(jid, { text: `Gagal membuat stickeraudio: ${err.message}` }, { quoted: m }).catch(() => {});
+  }
   return true;
 }
 
