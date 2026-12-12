@@ -3,7 +3,7 @@
 const phoneOf = (jid) => String(jid || "").split("@")[0].split(":")[0].replace(/\D/g, "");
 
 const ACTIONS = new Set([
-  "kick", "add", "promote", "demote", "open", "close", "hidetag", "tagall",
+  "kick", "add", "promote", "demote", "open", "close", "hidetag", "tagall", "everyone",
   "linkgroup", "setname", "setdesc", "groupinfo",
 ]);
 
@@ -54,6 +54,19 @@ async function run({ bot, sock, jid, m, name, args, uid, owner, reply, phoneOfSe
       `Status Bot: ${me ? "Aktif di grup" : "Tidak terdeteksi"}`,
       `Admin Bot: ${botIsAdmin ? "Ya" : "Tidak"}`,
     ].join("\n") }, { quoted: m });
+  }
+
+  if (name === "everyone") {
+    const quoted = m.message?.extendedTextMessage?.contextInfo?.quotedMessage;
+    const quotedText = quoted?.conversation
+      || quoted?.extendedTextMessage?.text
+      || quoted?.imageMessage?.caption
+      || quoted?.videoMessage?.caption
+      || "";
+    const msgText = args.join(" ").trim() || quotedText.trim();
+    const mentions = meta.participants.map((p) => p.id);
+    const text = msgText ? `@everyone\n\n${msgText}` : "@everyone";
+    return sock.sendMessage(jid, { text, mentions }, { quoted: m });
   }
 
   if (!botIsAdmin) return reply("BotAdmin");
