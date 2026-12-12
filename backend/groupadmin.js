@@ -32,17 +32,28 @@ async function run({ bot, sock, jid, m, name, args, uid, owner, reply, phoneOfSe
   const botIsAdmin = !!me?.admin;
 
   if (name === "groupinfo") {
+    const total = meta.participants.length;
     const admins = meta.participants.filter((p) => p.admin).length;
-    const created = meta.creation ? new Date(meta.creation * 1000).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" }) : "-";
+    const members = Math.max(0, total - admins);
+    const creator = meta.owner ? `+${phoneOf(meta.owner)}` : "Tidak tersedia";
+    const approval = typeof meta.joinApprovalMode === "boolean"
+      ? (meta.joinApprovalMode ? "Aktif" : "Nonaktif")
+      : "Tidak tersedia";
     return sock.sendMessage(jid, { text: [
-      `*${meta.subject}*`,
-      `ID: ${jid}`,
-      `Dibuat: ${created}`,
-      `Pemilik: ${meta.owner ? "+" + phoneOf(meta.owner) : "-"}`,
-      `Anggota: ${meta.participants.length} (admin ${admins})`,
-      `Pengaturan pesan: ${meta.announce ? "hanya admin" : "semua anggota"}`,
-      meta.desc ? `\nDeskripsi:\n${meta.desc}` : "",
-    ].filter((x) => x !== "").join("\n") }, { quoted: m });
+      "INFO GRUP", "",
+      `Nama Grup: ${meta.subject || "-"}`,
+      `ID Grup: ${jid}`,
+      `Deskripsi: ${meta.desc ? String(meta.desc).trim() : "-"}`,
+      `Total Anggota: ${total}`,
+      `Jumlah Admin: ${admins}`,
+      `Anggota Biasa: ${members}`,
+      `Pembuat Grup: ${creator}`,
+      `Kirim Pesan: ${meta.announce ? "Hanya Admin" : "Semua Anggota"}`,
+      `Edit Info Grup: ${meta.restrict ? "Hanya Admin" : "Semua Anggota"}`,
+      `Persetujuan Anggota: ${approval}`,
+      `Status Bot: ${me ? "Aktif di grup" : "Tidak terdeteksi"}`,
+      `Admin Bot: ${botIsAdmin ? "Ya" : "Tidak"}`,
+    ].join("\n") }, { quoted: m });
   }
 
   if (!botIsAdmin) return reply("BotAdmin");

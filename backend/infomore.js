@@ -137,21 +137,49 @@ async function run({ sock, jid, m, uid, name, args, sender, settings, isOwner, s
   }
 
   if (name === "cekchannel") {
-    const mm = args.join(" ").match(/whatsapp\.com\/channel\/([A-Za-z0-9_-]+)/i);
-    if (!mm) return say(`Kirim tautan saluran WhatsApp.\nContoh: ${p}cekchannel https://whatsapp.com/channel/xxxxxxxx`);
+    const raw = args.join(" ").trim();
+    if (!raw) return say(`Format penggunaan: ${p}cekchannel <link_channel>`);
+    const mm = raw.match(/whatsapp\.com\/channel\/([A-Za-z0-9_-]+)/i);
+    if (!mm) {
+      return say([
+        "CEK CHANNEL", "",
+        "Status: Gagal memeriksa channel",
+        "Nama Channel: Tidak tersedia",
+        "ID Channel: Tidak tersedia",
+        "Deskripsi: Tidak tersedia",
+        "Jumlah Pengikut: Tidak tersedia",
+        "Status Link: Tidak valid",
+        "Status Akses: Tautan bukan link channel WhatsApp",
+      ].join("\n"));
+    }
     try {
       const meta = await sock.newsletterMetadata("invite", mm[1]);
-      const created = meta.creation_time ? new Intl.DateTimeFormat("id-ID", { dateStyle: "long", timeZone: "Asia/Jakarta" }).format(new Date(Number(meta.creation_time) * 1000)) : "-";
+      const chName = meta?.name || meta?.thread_metadata?.name?.text || "Tidak tersedia";
+      const chId = meta?.id || "Tidak tersedia";
+      const chDesc = (meta?.description || meta?.thread_metadata?.description?.text || "").trim() || "Tidak tersedia";
+      const subsRaw = meta?.subscribers ?? meta?.thread_metadata?.subscribers_count;
+      const subs = subsRaw !== undefined && subsRaw !== null ? rp(subsRaw) : "Tidak tersedia";
       return say([
-        "*INFO SALURAN*", "",
-        `• Nama      : ${meta.name || "-"}`,
-        `• ID        : ${meta.id || "-"}`,
-        `• Pengikut  : ${rp(meta.subscribers)}`,
-        `• Dibuat    : ${created}`,
-        `• Deskripsi : ${(meta.description || "-").slice(0, 300)}`,
+        "CEK CHANNEL", "",
+        "Status: Ditemukan",
+        `Nama Channel: ${chName}`,
+        `ID Channel: ${chId}`,
+        `Deskripsi: ${chDesc.slice(0, 300)}`,
+        `Jumlah Pengikut: ${subs}`,
+        "Status Link: Valid",
+        "Status Akses: Dapat diakses",
       ].join("\n"));
     } catch (err) {
-      return say(`Gagal mengambil info saluran: ${err.message || "tidak ditemukan"}.\nPastikan tautannya benar dan versi Baileys mendukung fitur saluran.`);
+      return say([
+        "CEK CHANNEL", "",
+        "Status: Tidak ditemukan",
+        "Nama Channel: Tidak tersedia",
+        "ID Channel: Tidak tersedia",
+        "Deskripsi: Tidak tersedia",
+        "Jumlah Pengikut: Tidak tersedia",
+        "Status Link: Tidak valid",
+        `Status Akses: Tidak dapat diakses (${err?.message || "gagal mengambil metadata"})`,
+      ].join("\n"));
     }
   }
 

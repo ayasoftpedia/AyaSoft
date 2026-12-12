@@ -2440,7 +2440,9 @@
       "cat": "info",
       "aliases": [
         "cekchannel",
-        "cek",
+        "checkchannel",
+        "channelinfo",
+        "infchannel",
         "cekch"
       ],
       "desc": "Info saluran WhatsApp dari tautannya",
@@ -2452,7 +2454,7 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}cekchannel <link_channel>"
     },
     {
       "name": "cekgroupcron",
@@ -4722,8 +4724,11 @@
       "name": "groupinfo",
       "cat": "group",
       "aliases": [
+        "infogrup",
+        "grupinfo",
         "groupinfo",
-        "infogrup"
+        "infogroup",
+        "cekgrup"
       ],
       "desc": "Info grup",
       "limit": 0,
@@ -4736,7 +4741,7 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}infogrup"
     },
     {
       "name": "grouponlypremium",
