@@ -522,9 +522,9 @@
   .tst span { flex: 1; }
   .tst button { background: none; border: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; }
   .set-card, .hero-card { border-radius: 20px; }
-  .hero-card { overflow: hidden; }
-  .hero-band { height: 220px; background: #0f172a; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
-  @media (max-width: 540px) { .hero-band { height: 185px; } }
+  .hero-card { padding: 0; overflow: hidden; }
+  .hero-band { width: 100%; height: 155px; background: #0f172a; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  @media (max-width: 540px) { .hero-band { height: 135px; } }
   .hero-body { padding: 0 22px 22px; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .avatar-wrap { position: relative; z-index: 2; margin-top: -48px; }
   .avatar-box { width: 96px; height: 96px; border-radius: 50%; background: #fff; overflow: hidden; display: grid; place-items: center; border: 4px solid var(--surface); box-shadow: 0 10px 26px -10px rgba(0,0,0,.6); transition: transform .25s; }
