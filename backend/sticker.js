@@ -112,7 +112,7 @@ async function animatedWebp(buf, inExt) {
     let result = null;
     for (const a of attempts) {
       await runFfmpeg(["-y", "-i", input, "-t", String(a.sec), "-vf", vf(a.fps),
-        "-an", "-c:v", "libwebp", "-lossless", "0", "-q:v", String(a.q), "-loop", "0", "-preset", "default", output]);
+        "-an", "-c:v", "libwebp", "-lossless", "0", "-compression_level", "1", "-q:v", String(a.q), "-loop", "0", "-preset", "default", output]);
       result = fs.readFileSync(output);
       if (result.length <= MAX_BYTES) break;
     }
@@ -255,7 +255,7 @@ async function circleAnimated(buf, inExt) {
     let result = null;
     for (const a of attempts) {
       await runFfmpeg(["-y", "-i", input, "-t", String(a.sec), "-vf", vf(a.fps),
-        "-an", "-c:v", "libwebp", "-lossless", "0", "-q:v", String(a.q), "-loop", "0", "-preset", "default", output]);
+        "-an", "-c:v", "libwebp", "-lossless", "0", "-compression_level", "1", "-q:v", String(a.q), "-loop", "0", "-preset", "default", output]);
       result = fs.readFileSync(output);
       if (result.length <= MAX_BYTES) break;
     }
@@ -277,7 +277,7 @@ async function audioSticker(buf) {
     for (const a of attempts) {
       await runFfmpeg(["-y", "-i", input, "-t", String(MAX_VIDEO_SEC),
         "-filter_complex", `[0:a]showwaves=s=512x512:mode=cline:rate=${a.rate}:colors=0x25D366,format=rgba[v]`,
-        "-map", "[v]", "-c:v", "libwebp", "-lossless", "0", "-q:v", String(a.q), "-loop", "0", "-preset", "default", output]);
+        "-map", "[v]", "-c:v", "libwebp", "-lossless", "0", "-compression_level", "1", "-q:v", String(a.q), "-loop", "0", "-preset", "default", output]);
       result = fs.readFileSync(output);
       if (result.length <= MAX_BYTES) break;
     }
@@ -446,6 +446,7 @@ async function run({ bot, sock, jid, m, name, args, uid, owner, settings, say, U
       const kind = src.media.kind;
       // 1. Jika video: langsung jadikan Sound Sticker asli (WebP + audio Ogg/Opus di dalamnya).
       if (kind === "video") {
+        sock.sendMessage(jid, { react: { text: "⏳", key: m.key } }).catch(() => {});
         const vBuf = await download(src, sock);
         const [webp, ogg] = await Promise.all([makeSticker(src, sock, settings), toOpus10s(vBuf, ".mp4")]);
         return sendSoundSticker(sock, jid, m, webp, ogg, settings);
