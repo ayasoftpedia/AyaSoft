@@ -15,6 +15,7 @@ const { spawn } = require("child_process");
 const ACTIONS = new Set(["sticker", "toimg", "autosticker", "takesticker", "stickerwm", "stickercircle", "stickeraudio"]);
 const MAX_BYTES = 1024 * 1024;   // batas ukuran stiker WhatsApp (1 MB)
 const MAX_VIDEO_SEC = 10;        // batas durasi stiker animasi WhatsApp
+const pendingStickerAudio = new Map(); // "jid|sender" -> { kind, animated, buf, at }
 const phoneOf = (jid) => String(jid || "").split("@")[0].split(":")[0].replace(/\D/g, "");
 
 // ---------- Sumber media ----------
@@ -286,6 +287,27 @@ async function audioSticker(buf) {
   }
 }
 
+// Gabung stiker/gambar/video + audio -> video pendek MP4 bersuara (maks 30 detik).
+async function mergeMediaAudio(visualBuf, kind, animated, audioBuf) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "stka-"));
+  const vExt = kind === "video" ? ".mp4" : kind === "sticker" ? ".webp" : ".jpg";
+  const vIn = path.join(dir, "in" + vExt);
+  const aIn = path.join(dir, "in.audio");
+  const out = path.join(dir, "out.mp4");
+  try {
+    fs.writeFileSync(vIn, visualBuf);
+    fs.writeFileSync(aIn, audioBuf);
+    const vf = "scale=trunc(iw/2)*2:trunc(ih/2)*2";
+    const ffArgs = animated
+      ? ["-y", "-stream_loop", "-1", "-i", vIn, "-i", aIn, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "libx264", "-c:a", "aac", "-b:a", "128k", "-pix_fmt", "yuv420p", "-vf", vf, "-movflags", "+faststart", "-shortest", "-t", "30", out]
+      : ["-y", "-loop", "1", "-i", vIn, "-i", aIn, "-c:v", "libx264", "-tune", "stillimage", "-c:a", "aac", "-b:a", "128k", "-pix_fmt", "yuv420p", "-vf", vf, "-movflags", "+faststart", "-shortest", "-t", "30", out];
+    await runFfmpeg(ffArgs);
+    return fs.readFileSync(out);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 async function makeCircle(src, sock, settings) {
   const buf = await download(src, sock);
   const { kind, node } = src.media;
@@ -365,8 +387,23 @@ async function run({ bot, sock, jid, m, name, args, uid, owner, settings, say, U
       return sock.sendMessage(jid, { sticker: buffer }, { quoted: m });
     }
     if (name === "stickeraudio") {
-      if (src.media.kind !== "audio") return say("Yang di-reply harus berupa audio atau voice note.");
+      const pKey = `${jid}|${phoneOf(m.key.participant || m.key.remoteJid)}`;
+      const kind = src.media.kind;
+      if (kind === "sticker" || kind === "video" || kind === "image") {
+        const buf = await download(src, sock);
+        const animated = kind === "video" || (kind === "sticker" && !!src.media.node?.isAnimated);
+        pendingStickerAudio.set(pKey, { kind, animated, buf, at: Date.now() });
+        return say(`Media (${kind}) tersimpan!\nSekarang *reply audio / voice note* lalu ketik *${prefix}stickeraudio* untuk menggabungkannya jadi video bersuara.`);
+      }
+      if (kind !== "audio") return say(`Reply stiker/video terlebih dahulu dengan *${prefix}stickeraudio*, lalu reply audio/VN dengan *${prefix}stickeraudio*.`);
       if ((src.media.node.seconds || 0) > 300) return say("Audio terlalu panjang. Pakai audio di bawah 5 menit.");
+      const pending = pendingStickerAudio.get(pKey);
+      if (pending && Date.now() - pending.at < 5 * 60 * 1000) {
+        pendingStickerAudio.delete(pKey);
+        const audioBuf = await download(src, sock);
+        const mp4 = await mergeMediaAudio(pending.buf, pending.kind, pending.animated, audioBuf);
+        return sock.sendMessage(jid, { video: mp4, mimetype: "video/mp4", caption: "🎬 *Sticker Audio*" }, { quoted: m });
+      }
       const webp = withPackMeta(await audioSticker(await download(src, sock)), { packname: settings.packname, author: settings.author });
       return sock.sendMessage(jid, { sticker: webp }, { quoted: m });
     }
