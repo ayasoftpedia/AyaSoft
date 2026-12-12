@@ -1052,5 +1052,45 @@ document.addEventListener("click", function (e) {
 })();
 </script>
 <script src="https://panelpediabot.com/livechat.js" data-id="c58417b5542677b71b98c45ca5029b18" defer></script>
+<!-- Popup Saluran WhatsApp -->
+<style>
+  .ch-pop-bg{position:fixed;inset:0;z-index:9999;background:rgba(10,12,24,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px}
+  .ch-pop-bg.open{display:flex;animation:chFade .2s ease}
+  .ch-pop{width:100%;max-width:380px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:22px;padding:26px 22px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .ch-pop-ic{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(37,211,102,.35)}
+  .ch-pop-ic svg{width:34px;height:34px;fill:#fff}
+  .ch-pop h3{margin:0 0 8px;font-size:18px;font-weight:700}
+  .ch-pop p{margin:0 0 20px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+  .ch-pop-btns{display:flex;flex-direction:column;gap:8px}
+  .ch-pop-btns a,.ch-pop-btns button{display:block;width:100%;padding:12px;border-radius:14px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;border:none;font-family:inherit}
+  .ch-pop-go{background:#25D366;color:#fff}
+  .ch-pop-go:hover{filter:brightness(1.06)}
+  .ch-pop-later{background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)!important}
+  @keyframes chFade{from{opacity:0}to{opacity:1}}
+</style>
+<div id="ch-pop-bg" class="ch-pop-bg" role="dialog" aria-modal="true" aria-labelledby="ch-pop-title">
+  <div class="ch-pop">
+    <div class="ch-pop-ic"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.2-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.46 9.48-9.46 2.53 0 4.9.99 6.69 2.78a9.4 9.4 0 0 1 2.77 6.69c0 5.22-4.25 9.46-9.46 9.46zm8.05-17.51A11.32 11.32 0 0 0 12.04.67C5.77.67.66 5.77.66 12.04c0 2 .52 3.96 1.52 5.69L.57 23.33l5.73-1.5a11.36 11.36 0 0 0 5.73 1.46h.01c6.27 0 11.37-5.1 11.38-11.37 0-3.04-1.18-5.9-3.33-8.05z"/></svg></div>
+    <h3 id="ch-pop-title">Yuk, ikuti Saluran WhatsApp AyaSoft</h3>
+    <p>Biar kamu nggak ketinggalan info update fitur, jadwal maintenance, dan promo, jangan lupa ikuti saluran WhatsApp resmi kami.</p>
+    <div class="ch-pop-btns">
+      <a id="ch-pop-go" class="ch-pop-go" href="https://whatsapp.com/channel/0029VbEFLqrA89MfVnQlnQ3M" target="_blank" rel="noopener">Ikuti Saluran</a>
+      <button id="ch-pop-later" class="ch-pop-later" type="button">Nanti saja</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = "ayasoft_ch_popup";
+  var bg = document.getElementById("ch-pop-bg");
+  var st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  if (st.followed || (st.later && Date.now() - st.later < 24 * 3600 * 1000)) return;
+  setTimeout(function () { bg.classList.add("open"); }, 800);
+  function close(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} bg.classList.remove("open"); }
+  document.getElementById("ch-pop-go").onclick = function () { close({ followed: true }); };
+  document.getElementById("ch-pop-later").onclick = function () { close({ later: Date.now() }); };
+  bg.onclick = function (e) { if (e.target === bg) close({ later: Date.now() }); };
+})();
+</script>
 </body>
 </html>
