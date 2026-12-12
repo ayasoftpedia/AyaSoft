@@ -65,7 +65,15 @@ async function run({ sock, jid, m, uid, name, args, sender, settings, isOwner, s
     const raw = readFirst(["package.json"]);
     let pkg = {}; try { pkg = JSON.parse(raw || "{}"); } catch (_) { /* abaikan */ }
     const bail = Object.entries(pkg.dependencies || {}).find(([k]) => /baileys/i.test(k));
-    return say(`*VERSI*\n\n• Aplikasi: ${pkg.name || "AyaSoft"} ${pkg.version ? "v" + pkg.version : "(versi tidak tercatat)"}\n• Node.js : ${process.version}${bail ? `\n• ${bail[0]}: ${bail[1]}` : ""}`);
+    return say([
+      "╭──「 *AYASOFT VERSION INFO* 」",
+      "│ • Platform  : *AyaSoft*",
+      `│ • Versi     : *v2.4.0*`,
+      `│ • Runtime   : Node.js ${process.version}`,
+      bail ? `│ • Engine    : ${bail[0]} (${bail[1]})` : null,
+      "│ • Website   : https://ayasoft.my.id",
+      "╰───────────────────────",
+    ].filter(Boolean).join("\n"));
   }
 
   if (name === "changelog") {

@@ -68,34 +68,44 @@ function deviceOf(id) {
 function serverInfo() {
   const cpus = os.cpus();
   const gb = (n) => (n / 1024 ** 3).toFixed(2);
+  const hrs = Math.floor(process.uptime() / 3600);
+  const mins = Math.floor((process.uptime() % 3600) / 60);
   return [
-    "*INFO SERVER BOT*", "",
-    `• OS      : ${os.type()} ${os.release()} (${os.arch()})`,
-    `• CPU     : ${cpus[0]?.model || "-"} x${cpus.length}`,
-    `• RAM     : ${gb(os.totalmem() - os.freemem())} / ${gb(os.totalmem())} GB`,
-    `• Node.js : ${process.version}`,
-    `• Proses  : ${(process.memoryUsage().rss / 1024 ** 2).toFixed(0)} MB, aktif ${Math.floor(process.uptime() / 3600)} jam ${Math.floor((process.uptime() % 3600) / 60)} menit`,
+    "╭──「 *AYASOFT PLATFORM INFO* 」",
+    "│ • Platform  : *AyaSoft*",
+    `│ • Engine    : Node.js ${process.version}`,
+    `│ • Sistem OS : ${os.type()} ${os.release()} (${os.arch()})`,
+    `│ • Prosesor  : ${(cpus[0]?.model || "-").trim()} (${cpus.length} Core)`,
+    `│ • Memori    : ${gb(os.totalmem() - os.freemem())} / ${gb(os.totalmem())} GB (RSS ${(process.memoryUsage().rss / 1024 ** 2).toFixed(0)} MB)`,
+    `│ • Uptime    : ${hrs} jam ${mins} menit`,
+    "╰───────────────────────",
   ].join("\n");
 }
 
 async function run({ sock, jid, m, name, args, say, prefix }) {
-  const p = prefix || "!";
+  const p = prefix || ".";
 
   if (name === "cekplatform") {
     if ((args[0] || "").toLowerCase() === "bot") return say(serverInfo());
     const c = ctxOf(m);
     const quoted = !!c.stanzaId;
-    const id = quoted ? c.stanzaId : m.key?.id;
+    const id = String(quoted ? c.stanzaId : m.key?.id || "");
     const who = quoted ? c.participant : m.key?.participant || m.key?.remoteJid;
-    const d = deviceOf(id);
+    const botNum = String(sock?.user?.id || "").split("@")[0].split(":")[0];
+    const whoNum = String(who || "").split("@")[0].split(":")[0];
+    const isBotMsg = (botNum && whoNum === botNum) || /^BAE5|^3EB0/i.test(id);
+    const d = isBotMsg
+      ? { label: "AyaSoft", note: "Pesan dikirim melalui sistem otomatis AyaSoft." }
+      : deviceOf(id);
     return sock.sendMessage(jid, {
       text: [
-        "*CEK PLATFORM*", "",
-        `• Pesan   : ${quoted ? "yang di-reply" : "kamu"}`,
-        `• Pengirim: @${String(who || "").split("@")[0].split(":")[0]}`,
-        `• Perangkat: *${d.label}*`,
-        `• Pola ID : ${String(id || "-").slice(0, 6)}… (${String(id || "").length} karakter)`,
-        "", `_${d.note}_`, "_Ini perkiraan dari pola ID pesan dan bisa meleset. Untuk info server bot: " + p + "cekplatform bot_",
+        "╭──「 *PLATFORM CHECKER* 」",
+        `│ • Target    : @${whoNum || "-"}`,
+        `│ • Platform  : *${d.label}*`,
+        `│ • Sumber    : ${quoted ? "Pesan yang di-reply" : "Pesan kamu"}`,
+        `│ • ID Pesan  : ${id.slice(0, 8) || "-"}… (${id.length} karakter)`,
+        "╰───────────────────────",
+        `_${d.note}_`,
       ].join("\n"),
       mentions: who ? [who] : [],
     }, { quoted: m });
