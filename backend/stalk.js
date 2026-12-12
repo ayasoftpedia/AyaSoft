@@ -1,6 +1,6 @@
 "use strict";
 
-const ACTIONS = new Set(["tiktokstalk", "telestalk", "dcstalk", "mlstalk", "ffstalk", "igstalk"]);
+const ACTIONS = new Set(["tiktokstalk", "telestalk", "dcstalk", "mlstalk", "ffstalk", "igstalk", "twitterstalk", "cekiphone"]);
 
 const HDR = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36",
@@ -189,6 +189,61 @@ async function run({ sock, jid, m, name, args, prefix, say }) {
     } catch {
       return say("Gagal mengambil data Instagram. Coba lagi sebentar.");
     }
+  }
+
+  if (name === "twitterstalk") {
+    const user = q.replace(/^@/, "").split(/\s+/)[0];
+    if (!user) return say(`Format: *${p}xstalk <username>*`);
+    try {
+      const r = await fetch(`https://api.fxtwitter.com/${encodeURIComponent(user)}`, { headers: HDR, signal: AbortSignal.timeout(10000) }).then((x) => x.json());
+      const u = r?.user;
+      if (!u) return say(`Akun X/Twitter *@${user}* tidak ditemukan.`);
+      const text = [
+        "╭──「 *X / TWITTER STALK* 」",
+        `│ • Nama      : ${u.name || "-"}`,
+        `│ • Username  : @${u.screen_name || user}`,
+        `│ • Verified  : ${u.verification?.verified ? "Ya" : "Tidak"}`,
+        `│ • Followers : ${fmtNum(u.followers)}`,
+        `│ • Following : ${fmtNum(u.following)}`,
+        `│ • Tweets    : ${fmtNum(u.tweets)}`,
+        `│ • Likes     : ${fmtNum(u.likes)}`,
+        `│ • Bergabung : ${u.joined || "-"}`,
+        `│ • Bio       : ${(u.description || "-").replace(/\n/g, " ").slice(0, 200)}`,
+        `│ • Link      : https://x.com/${u.screen_name || user}`,
+        "╰───────────────────────",
+      ].join("\n");
+      return sendCard(sock, jid, m, text, u.avatar_url || "");
+    } catch {
+      return say("Gagal mengambil data X/Twitter. Coba lagi sebentar.");
+    }
+  }
+
+  if (name === "cekiphone") {
+    const ctx = m.message?.extendedTextMessage?.contextInfo || m.message?.contextInfo || {};
+    const quoted = !!ctx.stanzaId;
+    const id = String(quoted ? ctx.stanzaId : m.key?.id || "");
+    const who = quoted ? ctx.participant : m.key?.participant || m.key?.remoteJid;
+    const whoNum = String(who || "").split("@")[0].split(":")[0];
+    const botNum = String(sock?.user?.id || "").split("@")[0].split(":")[0];
+    const isBot = (botNum && whoNum === botNum) || /^BAE5|^3EB0/i.test(id);
+    const isIos = !isBot && /^3A.{18}$/.test(id);
+    let device = "Tidak diketahui";
+    if (isBot) device = "AyaSoft";
+    else if (isIos) device = "iPhone (iOS)";
+    else if (/^3E.{20}$/.test(id)) device = "WhatsApp Web";
+    else if (/^(.{21}|.{32})$/.test(id)) device = "Android";
+    else if (/^(3F|.{18}$)/.test(id)) device = "Desktop (Windows/Mac)";
+    return sock.sendMessage(jid, {
+      text: [
+        "╭──「 *CEK HP IPHONE* 」",
+        `│ • Target    : @${whoNum || "-"}`,
+        `│ • Sumber    : ${quoted ? "Pesan Reply" : "Pesan Langsung"}`,
+        `│ • Perangkat : *${device}*`,
+        `│ • Status    : ${isIos ? "✅ Terdeteksi iPhone (iOS)" : "❌ Bukan iPhone"}`,
+        "╰───────────────────────",
+      ].join("\n"),
+      mentions: who ? [who] : [],
+    }, { quoted: m });
   }
 }
 
