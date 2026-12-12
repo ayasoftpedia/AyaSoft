@@ -764,17 +764,25 @@ async function handleOne(bot, sock, m) {
     const q = body.slice(word.length).trim();
     if (!q) return sock.sendMessage(jid, { text: `Format: ${prefix}pin <kata kunci>` }, { quoted: m });
     try {
-      const html = await fetch(`https://www.pinterest.com/search/pins/?q=${encodeURIComponent(q)}`, {
-        headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36" },
-      }).then((r) => r.text());
-      const imgs = [...new Set((html.match(/https:\/\/i\.pinimg\.com\/(?:736x|originals|564x)\/[a-zA-Z0-9/_-]+\.(?:jpg|jpeg|png|webp)/g) || []))];
-      if (imgs.length) {
-        const pick = imgs[Math.floor(Math.random() * Math.min(imgs.length, 10))];
+      const hdr = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36" };
+      const fetchBing = async (query) => {
+        const u = `https://www.bing.com/images/async?q=${encodeURIComponent(query)}&first=1&count=25&relp=25&scenario=ImageBasicHover&datsrc=N_I&layout=RowBased&mmasync=1`;
+        const h = await fetch(u, { headers: hdr }).then((r) => r.text());
+        const matches = [...h.matchAll(/murl&quot;:&quot;(https?:\/\/[^&]+?)&quot;/g)].map((x) => x[1]);
+        return [...new Set(matches)].filter((u) => /\.(?:jpg|jpeg|png|webp)(?:\?|$)/i.test(u));
+      };
+      let imgs = await fetchBing(`site:pinterest.com ${q}`);
+      if (!imgs.length) imgs = await fetchBing(`${q} pinterest`);
+      if (!imgs.length) imgs = await fetchBing(q);
+      const pinOnly = imgs.filter((u) => u.includes("pinimg.com"));
+      const pool = pinOnly.length ? pinOnly : imgs;
+      if (pool.length) {
+        const pick = pool[Math.floor(Math.random() * Math.min(pool.length, 10))];
         return sock.sendMessage(jid, { image: { url: pick }, caption: `📌 *Pinterest:* ${q}` }, { quoted: m });
       }
-      return sock.sendMessage(jid, { text: `📌 Hasil pencarian Pinterest untuk *${q}*:\nhttps://www.pinterest.com/search/pins/?q=${encodeURIComponent(q)}` }, { quoted: m });
+      return sock.sendMessage(jid, { text: `📌 Gambar untuk *${q}* tidak ditemukan.` }, { quoted: m });
     } catch {
-      return sock.sendMessage(jid, { text: `📌 Hasil pencarian Pinterest untuk *${q}*:\nhttps://www.pinterest.com/search/pins/?q=${encodeURIComponent(q)}` }, { quoted: m });
+      return sock.sendMessage(jid, { text: `📌 Gagal mencari gambar untuk *${q}*, coba lagi sebentar.` }, { quoted: m });
     }
   }
   if (cmd.name === "play") {
