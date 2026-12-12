@@ -1056,16 +1056,17 @@ document.addEventListener("click", function (e) {
 <style>
   .ch-pop-bg{position:fixed;inset:0;z-index:9999;background:rgba(10,12,24,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px}
   .ch-pop-bg.open{display:flex;animation:chFade .2s ease}
-  .ch-pop{width:100%;max-width:380px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:22px;padding:26px 22px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-  .ch-pop-ic{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(37,211,102,.35)}
-  .ch-pop-ic svg{width:34px;height:34px;fill:#fff}
-  .ch-pop h3{margin:0 0 8px;font-size:18px;font-weight:700}
+  .ch-pop{width:100%;max-width:400px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--su-r,20px);padding:26px 22px 22px;text-align:center;box-shadow:var(--su-raise)}
+  .ch-pop-ic{width:60px;height:60px;margin:0 auto 14px;border-radius:18px;background:var(--surface-2);border:1px solid var(--border);box-shadow:var(--su-raise-sm);display:flex;align-items:center;justify-content:center}
+  .ch-pop-ic svg{width:30px;height:30px;fill:#25D366}
+  .ch-pop h3{margin:0 0 8px;font-size:17px;font-weight:700;color:var(--text)}
   .ch-pop p{margin:0 0 20px;font-size:13.5px;line-height:1.55;color:var(--muted)}
-  .ch-pop-btns{display:flex;flex-direction:column;gap:8px}
-  .ch-pop-btns a,.ch-pop-btns button{display:block;width:100%;padding:12px;border-radius:14px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;border:none;font-family:inherit}
-  .ch-pop-go{background:#25D366;color:#fff}
-  .ch-pop-go:hover{filter:brightness(1.06)}
-  .ch-pop-later{background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)!important}
+  .ch-pop-btns{display:flex;flex-direction:row;gap:10px}
+  .ch-pop-btns a,.ch-pop-btns button{flex:1;display:inline-flex;align-items:center;justify-content:center;padding:11px 14px;border-radius:14px;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;border:1px solid var(--border);font-family:inherit;box-shadow:var(--su-raise-sm);transition:transform .12s,filter .15s}
+  .ch-pop-btns a:active,.ch-pop-btns button:active{transform:scale(.98);box-shadow:var(--su-inset)}
+  .ch-pop-go{background:var(--accent,#6366f1);color:#fff;border-color:transparent!important}
+  .ch-pop-go:hover{filter:brightness(1.07)}
+  .ch-pop-later{background:var(--surface-2);color:var(--text-2)}
   @keyframes chFade{from{opacity:0}to{opacity:1}}
 </style>
 <div id="ch-pop-bg" class="ch-pop-bg" role="dialog" aria-modal="true" aria-labelledby="ch-pop-title">
@@ -1074,8 +1075,8 @@ document.addEventListener("click", function (e) {
     <h3 id="ch-pop-title">Yuk, ikuti Saluran WhatsApp AyaSoft</h3>
     <p>Biar kamu nggak ketinggalan info update fitur, jadwal maintenance, dan promo, jangan lupa ikuti saluran WhatsApp resmi kami.</p>
     <div class="ch-pop-btns">
-      <a id="ch-pop-go" class="ch-pop-go" href="https://whatsapp.com/channel/0029VbEFLqrA89MfVnQlnQ3M" target="_blank" rel="noopener">Ikuti Saluran</a>
       <button id="ch-pop-later" class="ch-pop-later" type="button">Nanti saja</button>
+      <a id="ch-pop-go" class="ch-pop-go" href="https://whatsapp.com/channel/0029VbEFLqrA89MfVnQlnQ3M" target="_blank" rel="noopener">Ikuti Saluran</a>
     </div>
   </div>
 </div>
