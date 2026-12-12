@@ -589,8 +589,10 @@ async function handleOne(bot, sock, m) {
     const isOwnerT = settings.owners.slice(0, maxOwners).some((o) => phoneOf(o.phone) === rawT || (realJid && phoneOf(o.phone) === phoneOf(realJid)));
     const isDevT = rawT === botNum;
     const status = statusOf({ isDev: isDevT, isOwner: isOwnerT, premium: tv.premium });
-    // Nama: nama WhatsApp pengirim. Untuk orang lain, pakai nama yang pernah terlihat di bot ini.
-    const name = rawT === sender ? (m.pushName || t) : (bot.names?.get(rawT) || "Tidak diketahui");
+    // Nama: cek pushName, cache bot.names (LID maupun PN), atau fallback ke nomor agar tidak "Tidak diketahui".
+    const name = rawT === sender
+      ? (m.pushName || shownT)
+      : (bot.names?.get(rawT) || bot.names?.get(shownT) || sock.store?.contacts?.[realJid || targetRaw]?.notify || sock.store?.contacts?.[realJid || targetRaw]?.name || `+${shownT}`);
     const since = tv.since
       ? new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Asia/Jakarta" }).format(new Date(tv.since))
       : "-";
@@ -620,8 +622,9 @@ async function handleOne(bot, sock, m) {
     const ttl = cached && cached.url ? 5 * 60 * 1000 : 60 * 1000;
     if (cached && Date.now() - cached.at < ttl) photo = cached.url;
     else {
+      const tryPP = async (j) => j ? sock.profilePictureUrl(j, "image").catch(() => sock.profilePictureUrl(j, "preview").catch(() => null)) : null;
       photo = await Promise.race([
-        sock.profilePictureUrl(targetJid, "image").catch(() => null),
+        (async () => (await tryPP(targetJid)) || (targetRaw && targetRaw !== targetJid ? await tryPP(targetRaw) : null))(),
         new Promise((r) => setTimeout(() => r(null), 6000)),
       ]);
       if (photo) photoCache.set(targetJid, { url: photo, at: Date.now() });
