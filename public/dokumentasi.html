@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>Dokumentasi Resmi — AyaSoft</title>
-<meta name="description" content="Dokumentasi lengkap platform web AyaSoft dari awal hingga akhir: pendaftaran, dashboard, bot WhatsApp/Telegram/Discord, WhatsApp Web, custom script, paket, dan keamanan." />
+<title>Dokumentasi Resmi Lengkap — AyaSoft</title>
+<meta name="description" content="Dokumentasi lengkap platform web AyaSoft dari awal sampai akhir: pendaftaran, dashboard, bot WhatsApp, Telegram, Discord, WhatsApp Web, command, custom script, paket, dan keamanan." />
 <link rel="icon" type="image/png" href="/assets/logo-ayasoft.png" />
 <link rel="stylesheet" href="/soft-ui.css" />
 <script src="/soft-theme.js" defer></script>
 <style>
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg,#0e1322);color:var(--text,#eef2ff);line-height:1.68}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg,#0e1322);color:var(--text,#eef2ff);line-height:1.7}
   a{color:inherit}
 
-  /* Standalone Sticky Topbar (Soft UI) */
+  /* Standalone Soft UI Topbar */
   .doc-top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg,#0e1322) 84%,transparent);border-bottom:1px solid var(--border,rgba(255,255,255,.08))}
-  .doc-top-in{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .doc-top-in{max-width:1200px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
   .doc-brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:15.5px;letter-spacing:-.02em}
   .doc-brand img{width:32px;height:32px;border-radius:10px;background:#fff;padding:2px;box-shadow:var(--su-raise-sm)}
   .doc-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -26,11 +26,11 @@
   .su-btn.pri{background:linear-gradient(135deg,#6366f1,#7c3aed);color:#fff;border-color:transparent}
 
   /* Hero */
-  .doc-wrap{max-width:1180px;margin:0 auto;padding:24px 18px 44px}
+  .doc-wrap{max-width:1200px;margin:0 auto;padding:24px 18px 48px}
   .doc-hero{background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:26px;box-shadow:var(--su-raise);padding:28px 26px;margin-bottom:22px}
   .doc-kicker{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--surface-2,#1c2540);box-shadow:var(--su-inset);color:#818cf8;margin-bottom:12px}
   .doc-hero h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.2}
-  .doc-hero p{margin:0 0 18px;color:var(--muted,#94a3b8);max-width:740px;font-size:14.2px}
+  .doc-hero p{margin:0 0 18px;color:var(--muted,#94a3b8);max-width:780px;font-size:14.2px}
   .doc-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   .doc-search{flex:1;min-width:220px;position:relative}
   .doc-search input{width:100%;padding:12px 14px 12px 40px;border-radius:15px;border:1px solid var(--border,rgba(255,255,255,.08));background:var(--surface-2,#1c2540);box-shadow:var(--su-inset);color:var(--text,#eef2ff);font-size:13.5px;outline:none}
@@ -40,17 +40,17 @@
   .pf-btn{width:28px;height:28px;border-radius:9px;border:1px solid var(--border,rgba(255,255,255,.08));background:var(--surface,#151c31);box-shadow:var(--su-raise-sm);color:var(--text,#eef2ff);font-weight:800;cursor:pointer}
   .pf-btn.on{background:#6366f1;color:#fff;border-color:transparent}
 
-  /* Main Grid */
-  .doc-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}
-  @media(max-width:920px){.doc-grid{grid-template-columns:1fr}}
+  /* Layout */
+  .doc-grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+  @media(max-width:940px){.doc-grid{grid-template-columns:1fr}}
 
   /* Sticky Soft UI TOC */
-  .toc{position:sticky;top:74px;background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:22px;box-shadow:var(--su-raise);padding:16px}
+  .toc{position:sticky;top:74px;background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:22px;box-shadow:var(--su-raise);padding:16px;max-height:calc(100vh - 96px);overflow-y:auto}
   .toc-title{margin:0 0 10px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted,#94a3b8)}
-  .toc a{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:12px;font-size:13px;font-weight:600;color:var(--muted,#94a3b8);text-decoration:none;transition:background .15s,color .15s}
+  .toc a{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:12px;font-size:12.8px;font-weight:600;color:var(--muted,#94a3b8);text-decoration:none;transition:background .15s,color .15s}
   .toc a:hover,.toc a.on{background:var(--surface-2,#1c2540);box-shadow:var(--su-inset);color:var(--text,#eef2ff)}
   .toc-n{width:22px;height:22px;border-radius:7px;display:inline-grid;place-items:center;font-size:11px;font-weight:800;background:var(--surface,#151c31);box-shadow:var(--su-raise-sm);color:#818cf8;flex-shrink:0}
-  @media(max-width:920px){.toc{position:static;display:flex;overflow-x:auto;gap:6px;padding:10px}.toc-title{display:none}.toc a{white-space:nowrap}}
+  @media(max-width:940px){.toc{position:static;display:flex;overflow-x:auto;gap:6px;padding:10px;max-height:none}.toc-title{display:none}.toc a{white-space:nowrap}}
 
   /* Sections */
   .doc-main{display:flex;flex-direction:column;gap:20px;min-width:0}
@@ -59,8 +59,9 @@
   .sec-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border,rgba(255,255,255,.08))}
   .sec-head h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
   .sec-badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--surface-2,#1c2540);box-shadow:var(--su-inset);color:#818cf8}
-  .doc-sec p{margin:0 0 12px;font-size:13.8px;color:var(--text-2,var(--muted,#94a3b8))}
-  .doc-sec ul{margin:0 0 12px;padding-left:18px;font-size:13.5px;color:var(--text-2,var(--muted,#94a3b8))}
+  .doc-sec h3{margin:16px 0 8px;font-size:14.5px;font-weight:700;color:var(--text,#eef2ff)}
+  .doc-sec p{margin:0 0 11px;font-size:13.8px;color:var(--text-2,var(--muted,#94a3b8))}
+  .doc-sec ul,.doc-sec ol{margin:0 0 12px;padding-left:20px;font-size:13.5px;color:var(--text-2,var(--muted,#94a3b8))}
   .doc-sec li{margin-bottom:6px}
   .doc-sec a.lnk{color:#818cf8;font-weight:600;text-decoration:none}
   .doc-sec a.lnk:hover{text-decoration:underline}
@@ -77,6 +78,12 @@
   .copy-ic{flex-shrink:0;width:32px;height:32px;border-radius:10px;border:1px solid var(--border,rgba(255,255,255,.08));background:var(--surface,#151c31);box-shadow:var(--su-raise-sm);color:var(--muted,#94a3b8);display:grid;place-items:center;cursor:pointer}
   .copy-ic:hover{color:var(--text,#eef2ff)}
 
+  .doc-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+  .doc-table th,.doc-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border,rgba(255,255,255,.08))}
+  .doc-table th{color:var(--muted,#94a3b8);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .doc-table code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#818cf8}
+  .tbl-wrap{overflow-x:auto;border-radius:14px;background:var(--surface-2,#1c2540);box-shadow:var(--su-inset);padding:4px 8px}
+
   .code-box{position:relative;background:var(--surface-2,#1c2540);border:1px solid var(--border,rgba(255,255,255,.08));box-shadow:var(--su-inset);border-radius:16px;padding:14px 46px 14px 14px;margin:10px 0;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--text,#eef2ff);line-height:1.6}
   .code-box .copy-ic{position:absolute;top:10px;right:10px}
 
@@ -89,8 +96,7 @@
 
   .empty-q{display:none;text-align:center;padding:34px 18px;color:var(--muted,#94a3b8);background:var(--surface,#151c31);border-radius:20px;box-shadow:var(--su-raise)}
 
-  /* Standalone Soft UI Footer */
-  .doc-foot{border-top:1px solid var(--border,rgba(255,255,255,.08));padding:22px 18px;text-align:center;font-size:12.5px;color:var(--muted,#94a3b8)}
+  .doc-foot{border-top:1px solid var(--border,rgba(255,255,255,.08));padding:24px 18px;text-align:center;font-size:12.5px;color:var(--muted,#94a3b8)}
   .doc-foot-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
   .doc-foot-links a{text-decoration:none;font-weight:600}
   .doc-foot-links a:hover{color:var(--text,#eef2ff)}
@@ -117,12 +123,12 @@
 <div class="doc-wrap">
   <section class="doc-hero">
     <div class="doc-kicker">Dokumentasi Resmi · Panduan Lengkap Platform Web</div>
-    <h1>Panduan Lengkap AyaSoft</h1>
-    <p>Dokumentasi menyeluruh dari awal hingga akhir tentang cara kerja website AyaSoft: pendaftaran akun, koneksi bot WhatsApp, Telegram, dan Discord, pengaturan command, WhatsApp Web, custom script, pembayaran, hingga keamanan akun.</p>
+    <h1>Dokumentasi Lengkap AyaSoft</h1>
+    <p>Panduan menyeluruh dari awal hingga akhir tentang cara kerja website AyaSoft: pendaftaran akun, koneksi bot WhatsApp, Telegram, dan Discord, pengaturan pesan &amp; command, WhatsApp Web, custom script, statistik, paket langganan, hingga pemecahan masalah.</p>
     <div class="doc-tools">
       <div class="doc-search">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="docSearch" type="search" placeholder="Cari topik atau command (mis. pairing, wa-web, addrespon, script, qris)..." />
+        <input id="docSearch" type="search" placeholder="Cari panduan, halaman, atau command (mis. pairing, mess, wa-web, everyone, script, qris)..." />
       </div>
       <div class="pf-wrap" title="Ubah prefix contoh command">
         <span>Prefix:</span>
@@ -136,16 +142,19 @@
 
   <div class="doc-grid">
     <aside class="toc" aria-label="Daftar Isi Dokumentasi">
-      <div class="toc-title">Daftar Isi</div>
+      <div class="toc-title">Daftar Isi (12 Bab)</div>
       <a href="#pengenalan" class="on"><span class="toc-n">1</span>Pengenalan AyaSoft</a>
       <a href="#akun-awal"><span class="toc-n">2</span>Daftar, Login &amp; Trial</a>
       <a href="#dashboard"><span class="toc-n">3</span>Dashboard &amp; Koneksi Bot</a>
-      <a href="#konfigurasi"><span class="toc-n">4</span>Config, Mess &amp; Command</a>
-      <a href="#wa-web"><span class="toc-n">5</span>WhatsApp Web &amp; Grup</a>
-      <a href="#multi"><span class="toc-n">6</span>Telegram &amp; Discord</a>
-      <a href="#script"><span class="toc-n">7</span>Custom Script</a>
-      <a href="#paket"><span class="toc-n">8</span>Paket, QRIS &amp; Affiliate</a>
-      <a href="#keamanan"><span class="toc-n">9</span>Pengaturan &amp; Bantuan</a>
+      <a href="#konfigurasi"><span class="toc-n">4</span>Config, Mess &amp; Menu</a>
+      <a href="#command"><span class="toc-n">5</span>Panduan Command WA</a>
+      <a href="#wa-web"><span class="toc-n">6</span>WhatsApp Web &amp; Grup</a>
+      <a href="#multi"><span class="toc-n">7</span>Telegram &amp; Discord</a>
+      <a href="#script"><span class="toc-n">8</span>Custom Script</a>
+      <a href="#statistik"><span class="toc-n">9</span>Statistik &amp; Monitoring</a>
+      <a href="#paket"><span class="toc-n">10</span>Paket, QRIS &amp; Affiliate</a>
+      <a href="#pengaturan"><span class="toc-n">11</span>Pengaturan &amp; Keamanan</a>
+      <a href="#troubleshoot"><span class="toc-n">12</span>Troubleshooting &amp; Bantuan</a>
     </aside>
 
     <main class="doc-main">
@@ -154,108 +163,160 @@
       <!-- 1 -->
       <section class="doc-sec" id="pengenalan">
         <div class="sec-head"><h2>1. Pengenalan Platform AyaSoft</h2><span class="sec-badge">Ringkasan</span></div>
-        <p><b>AyaSoft</b> adalah platform web manajemen bot multi-platform yang dikembangkan oleh Satya di Indonesia. Melalui satu akun web, Anda dapat menjalankan dan mengatur bot <b>WhatsApp</b>, <b>Telegram</b>, dan <b>Discord</b> secara terisolasi tanpa perlu menyewa VPS atau mengelola server sendiri.</p>
+        <p><b>AyaSoft</b> adalah platform web manajemen bot multi-platform yang dirancang dan dikembangkan oleh <b>Satya</b> di Indonesia. Melalui satu dashboard web, pengguna dapat menjalankan dan mengendalikan bot <b>WhatsApp</b>, <b>Telegram</b>, dan <b>Discord</b> tanpa perlu mengelola server atau VPS secara manual.</p>
         <div class="cards2">
-          <div class="sub-card"><h4>Satu Akun, Multi-Platform</h4><p>Kelola sesi WhatsApp, Telegram, dan Discord dari satu dashboard dengan pengaturan command dan masa aktif terpisah per platform.</p></div>
-          <div class="sub-card"><h4>Data &amp; Sesi Terisolasi</h4><p>Setiap akun memiliki direktori sesi, daftar command, pengaturan respon, dan log aktivitasnya sendiri.</p></div>
+          <div class="sub-card"><h4>Arsitektur Multi-Platform</h4><p>Satu akun AyaSoft mendukung WhatsApp, Telegram, dan Discord dengan konfigurasi command, menu, serta masa aktif terpisah per platform.</p></div>
+          <div class="sub-card"><h4>Isolasi Data Per Pengguna</h4><p>Setiap akun memiliki sesi bot, daftar command, pengaturan respon, custom script, dan log aktivitas yang terpisah dari akun lain.</p></div>
         </div>
       </section>
 
       <!-- 2 -->
       <section class="doc-sec" id="akun-awal">
         <div class="sec-head"><h2>2. Pendaftaran, Login &amp; Masa Trial</h2><span class="sec-badge">Langkah Awal</span></div>
-        <ul>
-          <li>Buka halaman <a class="lnk" href="/register">Daftar Akun</a> untuk membuat akun baru menggunakan email dan password, atau gunakan login cepat di halaman <a class="lnk" href="/login">Login</a>.</li>
-          <li>Pengguna baru secara otomatis mendapatkan masa <b>Trial Gratis</b> (durasi mengikuti pengaturan sistem aktif) agar bisa langsung mencoba seluruh fitur bot.</li>
-          <li>Jika lupa kata sandi, gunakan fitur reset sandi atau hubungi admin melalui <a class="lnk" href="/ticket">Tiket Bantuan</a>.</li>
-        </ul>
+        <ol>
+          <li>Buka halaman <a class="lnk" href="/register">Register</a> lalu isi nama, email aktif, dan kata sandi (minimal 8 karakter).</li>
+          <li>Masuk melalui halaman <a class="lnk" href="/login">Login</a> menggunakan email/password atau akun Google jika sudah tertaut.</li>
+          <li>Akun baru otomatis menerima <b>Trial Gratis</b> sesuai durasi aktif sistem sehingga Anda bisa langsung menghubungkan bot dan mencoba seluruh fitur.</li>
+          <li>Jika lupa kata sandi, minta tautan reset sandi melalui admin atau buat laporan di <a class="lnk" href="/ticket">Tiket Bantuan</a>.</li>
+        </ol>
       </section>
 
       <!-- 3 -->
       <section class="doc-sec" id="dashboard">
         <div class="sec-head"><h2>3. Dashboard Utama &amp; Koneksi Bot WhatsApp</h2><span class="sec-badge">Dashboard</span></div>
-        <p>Di halaman <a class="lnk" href="/dashboard">Dashboard</a>, Anda dapat menyalakan, memantau, dan menghentikan bot WhatsApp secara real-time:</p>
+        <p>Halaman <a class="lnk" href="/dashboard">Dashboard</a> adalah pusat kontrol utama bot WhatsApp Anda. Tersedia dua cara menghubungkan nomor WhatsApp:</p>
         <div class="cards2">
-          <div class="sub-card"><h4>Scan QR Code</h4><p>Klik <b>Mulai Bot</b>, tunggu QR tampil, lalu pindai dari menu <i>Perangkat Tertaut</i> di aplikasi WhatsApp HP Anda.</p></div>
-          <div class="sub-card"><h4>Pairing Code (Nomor HP)</h4><p>Pilih metode <b>Pairing</b>, masukkan nomor WhatsApp dengan kode negara (mis. <code>62812...</code>), lalu masukkan kode 8 digit yang muncul ke WhatsApp HP Anda.</p></div>
-          <div class="sub-card"><h4>Bot Tambahan</h4><p>Melalui menu <b>Bot Tambahan</b>, Anda dapat menautkan hingga 3 nomor WhatsApp tambahan dengan kontrol mulai, berhenti, dan keluar perangkat masing-masing.</p></div>
-          <div class="sub-card"><h4>Log Aktivitas Real-Time</h4><p>Pantau status koneksi, command yang masuk, dan peringatan error langsung dari panel log di dashboard.</p></div>
+          <div class="sub-card"><h4>Scan QR Code</h4><p>Klik <b>Mulai Bot</b>, tunggu QR muncul, lalu pindai lewat <i>WhatsApp → Perangkat Tertaut → Tautkan Perangkat</i> di HP Anda.</p></div>
+          <div class="sub-card"><h4>Pairing Code (Nomor HP)</h4><p>Klik opsi <b>Pairing</b>, masukkan nomor WhatsApp diawali kode negara (mis. <code>6281234567890</code>), lalu masukkan kode 8 digit yang tampil ke aplikasi WhatsApp HP Anda.</p></div>
+          <div class="sub-card"><h4>Bot Tambahan (Multi-Nomor)</h4><p>Di menu <b>Bot Tambahan</b>, Anda dapat menautkan hingga 3 nomor WhatsApp tambahan dengan tombol mulai, hentikan, dan keluar perangkat secara terpisah.</p></div>
+          <div class="sub-card"><h4>Log Aktivitas Real-Time</h4><p>Setiap status koneksi, command masuk, dan pesan error tampil langsung di panel log dashboard untuk memudahkan pemantauan.</p></div>
         </div>
+        <div class="note"><b>Tips Koneksi:</b> Setelah scan QR atau pairing berhasil, bot langsung terhubung tanpa sinkronisasi riwayat lama sehingga respon command cepat dan ringan.</div>
       </section>
 
       <!-- 4 -->
       <section class="doc-sec" id="konfigurasi">
-        <div class="sec-head"><h2>4. Konfigurasi, Pesan Respon &amp; Command</h2><span class="sec-badge">Kontrol Bot</span></div>
-        <p>AyaSoft menyediakan halaman pengaturan khusus agar perilaku bot bisa disesuaikan sepenuhnya tanpa menulis kode:</p>
-        <ul>
-          <li><b>Config (`/config`):</b> Atur nama bot, nama owner, nomor owner, prefix command, serta opsi autoread/autotyping.</li>
-          <li><b>Message (`/mess`):</b> Ubah teks respon bawaan bot (seperti pesan tunggu, pesan khusus owner/grup/admin, respon profil, downloader, dll.) — setiap perubahan langsung berlaku pada balasan bot.</li>
-          <li><b>Command (`/command`):</b> Aktifkan/nonaktifkan ratusan command, atur cooldown, limit, dan lihat alias yang tersedia.</li>
-          <li><b>Menu (`/menu`):</b> Sesuaikan teks tampilan menu bot yang dikirim saat pengguna mengetik <code data-cmd="menu">.menu</code>.</li>
-        </ul>
-        <div class="cards2">
-          <div class="cmd-card"><div><code data-cmd="ping">.ping</code><p>Cek status respon bot, runtime, dan indikator <code>Mode: PUBLIC/SELF</code>.</p></div><button class="copy-ic" data-copy-cmd="ping" aria-label="Salin"></button></div>
-          <div class="cmd-card"><div><code data-cmd="me">.me</code><p>Lihat profil, level, XP, rank, balance, dan limit (bisa reply user lain).</p></div><button class="copy-ic" data-copy-cmd="me" aria-label="Salin"></button></div>
-          <div class="cmd-card"><div><code data-cmd="stickeraudio">.stickeraudio</code><p>Buat stiker suara (alias: <code>sa</code>, <code>saudio</code>) dari video atau foto/stiker + VN.</p></div><button class="copy-ic" data-copy-cmd="stickeraudio" aria-label="Salin"></button></div>
-          <div class="cmd-card"><div><code data-cmd="addrespon halo | Halo juga!">.addrespon halo | Halo juga!</code><p><b>Khusus Owner:</b> Daftarkan auto-respon global yang menjawab di grup maupun PC. Kelola dengan <code>listrespon</code> &amp; <code>delrespon</code>.</p></div><button class="copy-ic" data-copy-cmd="addrespon halo | Halo juga!" aria-label="Salin"></button></div>
+        <div class="sec-head"><h2>4. Konfigurasi Bot, Pesan Respon &amp; Menu</h2><span class="sec-badge">Kustomisasi</span></div>
+        <div class="tbl-wrap">
+          <table class="doc-table">
+            <thead><tr><th>Halaman</th><th>Fungsi Utama</th></tr></thead>
+            <tbody>
+              <tr><td><code>/config</code></td><td>Mengatur nama bot, nama owner, nomor owner, karakter prefix (<code>.</code>, <code>!</code>, <code>/</code>, <code>#</code>), autoread, dan autotyping.</td></tr>
+              <tr><td><code>/mess</code></td><td>Mengubah seluruh teks balasan bawaan bot (pesan tunggu, khusus owner, khusus grup, bot admin, profil, downloader, dll.). Perubahan langsung berpengaruh ke respon bot.</td></tr>
+              <tr><td><code>/command</code></td><td>Mengaktifkan/menonaktifkan ratusan command, mengatur cooldown, limit pemakaian, level minimal, serta melihat seluruh alias.</td></tr>
+              <tr><td><code>/menu</code></td><td>Mengubah format teks menu utama yang dikirim saat pengguna mengetik <code data-cmd="menu">.menu</code>, mendukung variabel seperti <code>{namebot}</code>, <code>{pushname}</code>, <code>{prefix}</code>, <code>{runtime}</code>.</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
       <!-- 5 -->
-      <section class="doc-sec" id="wa-web">
-        <div class="sec-head"><h2>5. WhatsApp Web &amp; Manajemen Grup</h2><span class="sec-badge">WhatsApp Web</span></div>
-        <p>Halaman <a class="lnk" href="/wa-web">WhatsApp Web</a> memungkinkan Anda membaca dan membalas chat langsung dari browser dengan navigasi ringkas 5 ikon (<b>Chat</b>, <b>Status</b>, <b>Komunitas</b>, <b>Panggilan</b>, <b>Profil</b>), termasuk akses pesan berbintang dan arsip di dalam menu Profil.</p>
+      <section class="doc-sec" id="command">
+        <div class="sec-head"><h2>5. Panduan Lengkap Command WhatsApp</h2><span class="sec-badge">Command</span></div>
+        <p>AyaSoft memiliki ratusan command aktif yang terbagi ke beberapa kategori. Gunakan tombol prefix di atas halaman untuk menyesuaikan contoh command.</p>
+
+        <h3>Umum, Profil &amp; Economy</h3>
         <div class="cards2">
-          <div class="cmd-card"><div><code data-cmd="infogrup">.infogrup</code><p>Lihat info lengkap grup (nama, ID, deskripsi, admin, anggota, pengaturan grup).</p></div><button class="copy-ic" data-copy-cmd="infogrup" aria-label="Salin"></button></div>
-          <div class="cmd-card"><div><code data-cmd="everyone Pengumuman">.everyone Pengumuman</code><p>Mention semua anggota grup secara rapi (alias: <code>ev</code>), tanpa wajib admin bot.</p></div><button class="copy-ic" data-copy-cmd="everyone " aria-label="Salin"></button></div>
-          <div class="cmd-card"><div><code data-cmd="cekch <link_saluran>">.cekch &lt;link_saluran&gt;</code><p>Periksa detail saluran WhatsApp (nama, ID, pengikut, deskripsi, status akses).</p></div><button class="copy-ic" data-copy-cmd="cekch " aria-label="Salin"></button></div>
-          <div class="cmd-card"><div><code data-cmd="hidetag Halo semua">.hidetag Halo semua</code><p>Kirim pengumuman dengan mention tersembunyi ke seluruh anggota grup.</p></div><button class="copy-ic" data-copy-cmd="hidetag " aria-label="Salin"></button></div>
+          <div class="cmd-card"><div><code data-cmd="ping">.ping</code><p>Cek kecepatan respon, runtime bot, serta indikator <code>Mode: PUBLIC / SELF</code>.</p></div><button class="copy-ic" data-copy-cmd="ping" aria-label="Salin"></button></div>
+          <div class="cmd-card"><div><code data-cmd="me">.me</code><p>Lihat profil, level, XP, rank (Warrior III s/d Mythical Immortal), balance, dan limit. Bisa reply pesan user lain.</p></div><button class="copy-ic" data-copy-cmd="me" aria-label="Salin"></button></div>
+        </div>
+
+        <h3>Stiker, Media &amp; Downloader</h3>
+        <div class="cards2">
+          <div class="cmd-card"><div><code data-cmd="stickeraudio">.stickeraudio</code><p>Buat stiker suara (alias: <code>sa</code>, <code>saaudio</code>, <code>saudio</code>). Reply video atau kirim foto/stiker lalu kirim VN.</p></div><button class="copy-ic" data-copy-cmd="stickeraudio" aria-label="Salin"></button></div>
+          <div class="cmd-card"><div><code data-cmd="qc Halo semua">.qc Halo semua</code><p>Membuat stiker kutipan chat (Quoted Chat) dengan foto profil pengirim.</p></div><button class="copy-ic" data-copy-cmd="qc Halo semua" aria-label="Salin"></button></div>
+          <div class="cmd-card"><div><code data-cmd="tiktok <link>">.tiktok &lt;link&gt;</code><p>Unduh video TikTok tanpa watermark langsung ke chat.</p></div><button class="copy-ic" data-copy-cmd="tiktok " aria-label="Salin"></button></div>
+          <div class="cmd-card"><div><code data-cmd="pin anime aesthetic">.pin anime aesthetic</code><p>Cari dan kirim gambar dari Pinterest sesuai kata kunci.</p></div><button class="copy-ic" data-copy-cmd="pin anime aesthetic" aria-label="Salin"></button></div>
+        </div>
+
+        <h3>Stalking &amp; Informasi</h3>
+        <div class="cards2">
+          <div class="cmd-card"><div><code data-cmd="cekch <link_saluran>">.cekch &lt;link_saluran&gt;</code><p>Periksa detail saluran WhatsApp (nama, ID, jumlah pengikut, tanggal dibuat, deskripsi).</p></div><button class="copy-ic" data-copy-cmd="cekch " aria-label="Salin"></button></div>
+          <div class="cmd-card"><div><code data-cmd="tiktokstalk <user>">.tiktokstalk &lt;user&gt;</code><p>Cek profil akun media sosial &amp; game (tersedia juga <code>igstalk</code>, <code>twitterstalk</code>, <code>telestalk</code>, <code>dcstalk</code>, <code>mlstalk</code>, <code>ffstalk</code>).</p></div><button class="copy-ic" data-copy-cmd="tiktokstalk " aria-label="Salin"></button></div>
+        </div>
+
+        <h3>Khusus Owner Bot</h3>
+        <div class="cards2">
+          <div class="cmd-card"><div><code data-cmd="addrespon halo | Halo juga!">.addrespon halo | Halo juga!</code><p>Daftarkan auto-respon global yang menjawab di grup maupun PC (alias: <code>addres</code>, <code>setrespon</code>). Kelola dengan <code>listrespon</code> &amp; <code>delrespon</code>.</p></div><button class="copy-ic" data-copy-cmd="addrespon halo | Halo juga!" aria-label="Salin"></button></div>
+          <div class="cmd-card"><div><code data-cmd="self">.self</code><p>Ubah bot ke mode SELF (hanya merespon owner). Gunakan <code data-cmd="public">.public</code> untuk membuka kembali ke semua pengguna.</p></div><button class="copy-ic" data-copy-cmd="self" aria-label="Salin"></button></div>
         </div>
       </section>
 
       <!-- 6 -->
-      <section class="doc-sec" id="multi">
-        <div class="sec-head"><h2>6. Integrasi Bot Telegram &amp; Discord</h2><span class="sec-badge">Multi-Platform</span></div>
+      <section class="doc-sec" id="wa-web">
+        <div class="sec-head"><h2>6. WhatsApp Web &amp; Manajemen Grup</h2><span class="sec-badge">WhatsApp Web</span></div>
+        <p>Menu <a class="lnk" href="/wa-web">WhatsApp Web</a> menyediakan antarmuka chat langsung di browser dengan 5 ikon navigasi utama: <b>Chat</b>, <b>Status</b>, <b>Komunitas</b>, <b>Panggilan</b>, dan <b>Profil</b> (berisi pintasan Pesan Berbintang dan Arsip). Anda juga dapat mengelola grup (tautan undangan, nama grup, daftar anggota) dan melihat nama saluran asli.</p>
         <div class="cards2">
-          <div class="sub-card"><h4>Bot Telegram (<a class="lnk" href="/telegram">/telegram</a>)</h4><p>Dapatkan token dari <b>@BotFather</b> di Telegram, tempel di halaman Telegram dashboard, lalu aktifkan bot. Command &amp; menu diatur lewat <code>/command-telegram</code> dan <code>/menu-telegram</code>.</p></div>
-          <div class="sub-card"><h4>Bot Discord (<a class="lnk" href="/discord">/discord</a>)</h4><p>Buat aplikasi di Discord Developer Portal, nyalakan <b>Message Content Intent</b>, salin Bot Token, lalu hubungkan di halaman Discord dashboard.</p></div>
+          <div class="cmd-card"><div><code data-cmd="infogrup">.infogrup</code><p>Tampilkan detail grup lengkap (nama, ID, deskripsi, jumlah admin/anggota, pengaturan kirim pesan &amp; edit info, status bot).</p></div><button class="copy-ic" data-copy-cmd="infogrup" aria-label="Salin"></button></div>
+          <div class="cmd-card"><div><code data-cmd="everyone Pengumuman">.everyone Pengumuman</code><p>Mention semua anggota grup secara rapi (alias: <code>ev</code>), berfungsi walau bot bukan admin.</p></div><button class="copy-ic" data-copy-cmd="everyone " aria-label="Salin"></button></div>
+          <div class="cmd-card"><div><code data-cmd="hidetag Halo semua">.hidetag Halo semua</code><p>Kirim pesan ke grup dengan mention tersembunyi ke seluruh anggota (memerlukan bot admin).</p></div><button class="copy-ic" data-copy-cmd="hidetag " aria-label="Salin"></button></div>
+          <div class="cmd-card"><div><code data-cmd="kick @user">.kick @user</code><p>Moderasi anggota grup (tersedia juga <code>add</code>, <code>promote</code>, <code>demote</code>, <code>open</code>, <code>close</code>, <code>antilink</code>, <code>welcome</code>).</p></div><button class="copy-ic" data-copy-cmd="kick " aria-label="Salin"></button></div>
         </div>
       </section>
 
       <!-- 7 -->
-      <section class="doc-sec" id="script">
-        <div class="sec-head"><h2>7. Custom Script &amp; Galeri Kode</h2><span class="sec-badge">Lanjutan</span></div>
-        <p>Pengguna dapat membuat command kustom dan event handler sendiri di halaman <a class="lnk" href="/script">Script</a>. Demi keamanan bersama, setiap script baru akan ditinjau oleh admin sebelum aktif dijalankan.</p>
-        <div class="code-box"><button class="copy-ic" data-copy-raw="await reply('Halo ' + pushname + ', pesan kamu diterima!');" aria-label="Salin kode"></button>// Contoh Custom Script sederhana
-await reply('Halo ' + pushname + ', pesan kamu diterima!');</div>
-        <div class="note warn"><b>Perhatian:</b> Jangan menaruh token rahasia, kredensial akun, atau perintah berbahaya di dalam custom script.</div>
+      <section class="doc-sec" id="multi">
+        <div class="sec-head"><h2>7. Integrasi Bot Telegram &amp; Discord</h2><span class="sec-badge">Multi-Platform</span></div>
+        <div class="cards2">
+          <div class="sub-card"><h4>Bot Telegram (<a class="lnk" href="/telegram">/telegram</a>)</h4><p>1) Chat <b>@BotFather</b> di Telegram → ketik <code>/newbot</code>.<br>2) Salin Bot Token yang diberikan.<br>3) Tempel di halaman Telegram dashboard lalu klik <b>Mulai Bot</b>.<br>4) Atur command &amp; menu di <code>/command-telegram</code> dan <code>/menu-telegram</code>.</p></div>
+          <div class="sub-card"><h4>Bot Discord (<a class="lnk" href="/discord">/discord</a>)</h4><p>1) Buka Discord Developer Portal → buat aplikasi baru.<br>2) Di tab <b>Bot</b>, aktifkan <b>Message Content Intent</b> lalu salin Bot Token.<br>3) Tempel di halaman Discord dashboard dan nyalakan bot.<br>4) Undang bot ke server Discord Anda.</p></div>
+        </div>
       </section>
 
       <!-- 8 -->
-      <section class="doc-sec" id="paket">
-        <div class="sec-head"><h2>8. Paket Langganan, Pembayaran QRIS &amp; Affiliate</h2><span class="sec-badge">Langganan</span></div>
-        <ul>
-          <li><b>Paket &amp; Harga (<a class="lnk" href="/pricing">/pricing</a>):</b> Pilih platform (WhatsApp, Telegram, atau Discord) dan durasi paket. Anda bisa memasukkan kode voucher diskon saat checkout.</li>
-          <li><b>Pembayaran QRIS Otomatis:</b> Setelah pembayaran terverifikasi, masa aktif akun bertambah otomatis tanpa menunggu konfirmasi manual.</li>
-          <li><b>Riwayat Invoice (<a class="lnk" href="/invoices">/invoices</a>):</b> Lihat seluruh riwayat pesanan dan status pembayaran Anda.</li>
-          <li><b>Program Affiliate (<a class="lnk" href="/affiliate">/affiliate</a>):</b> Bagikan kode referral Anda untuk mendapatkan bonus masa aktif saat pengguna yang diundang membeli paket.</li>
-        </ul>
+      <section class="doc-sec" id="script">
+        <div class="sec-head"><h2>8. Custom Script &amp; Event Handler</h2><span class="sec-badge">Lanjutan</span></div>
+        <p>Melalui halaman <a class="lnk" href="/script">Script</a>, Anda dapat membuat command kustom maupun event handler yang berjalan otomatis di setiap pesan masuk. Setiap script baru melewati tinjauan admin sebelum aktif.</p>
+        <div class="code-box"><button class="copy-ic" data-copy-raw="await reply('Halo ' + pushname + '! Argumen kamu: ' + (args.join(' ') || '-'));" aria-label="Salin kode"></button>// Contoh Custom Script (trigger: .sapa)
+await reply('Halo ' + pushname + '! Argumen kamu: ' + (args.join(' ') || '-'));</div>
+        <div class="note warn"><b>Aturan Keamanan Script:</b> Jangan menaruh token rahasia atau kode berbahaya di dalam script. Script yang melanggar akan ditolak oleh admin.</div>
       </section>
 
       <!-- 9 -->
-      <section class="doc-sec" id="keamanan">
-        <div class="sec-head"><h2>9. Pengaturan Akun, Keamanan &amp; Pusat Bantuan</h2><span class="sec-badge">Bantuan</span></div>
+      <section class="doc-sec" id="statistik">
+        <div class="sec-head"><h2>9. Statistik &amp; Pemantauan</h2><span class="sec-badge">Analitik</span></div>
+        <p>Halaman <a class="lnk" href="/statistik">Statistik</a> menampilkan ringkasan penggunaan bot Anda: jumlah pesan yang diproses, command paling sering digunakan, serta tren aktivitas harian untuk membantu mengevaluasi performa bot di komunitas Anda.</p>
+      </section>
+
+      <!-- 10 -->
+      <section class="doc-sec" id="paket">
+        <div class="sec-head"><h2>10. Paket Langganan, Pembayaran QRIS &amp; Affiliate</h2><span class="sec-badge">Langganan</span></div>
+        <ul>
+          <li><b>Paket &amp; Harga (<a class="lnk" href="/pricing">/pricing</a>):</b> Pilih platform (WhatsApp, Telegram, atau Discord) dan durasi paket. Jika tersedia promo diskon otomatis atau kode voucher, potongan harga langsung dihitung sebelum bayar.</li>
+          <li><b>Pembayaran QRIS Otomatis:</b> Pindai kode QRIS dari e-wallet/mobile banking apa pun. Setelah pembayaran terverifikasi, masa aktif langsung bertambah otomatis.</li>
+          <li><b>Invoice (<a class="lnk" href="/invoices">/invoices</a>):</b> Pantau seluruh riwayat transaksi dan status pesanan Anda.</li>
+          <li><b>Affiliate (<a class="lnk" href="/affiliate">/affiliate</a>):</b> Bagikan kode referral Anda; setiap pengguna baru yang mendaftar lewat kode Anda dan membeli paket memenuhi syarat akan memberikan bonus masa aktif tambahan.</li>
+        </ul>
+      </section>
+
+      <!-- 11 -->
+      <section class="doc-sec" id="pengaturan">
+        <div class="sec-head"><h2>11. Pengaturan Akun, Keamanan &amp; Privasi</h2><span class="sec-badge">Akun</span></div>
+        <ul>
+          <li><b>Profil &amp; Foto (<a class="lnk" href="/setting">/setting</a>):</b> Unggah foto profil (JPG/PNG maks 5MB) yang tampil di web sekaligus menjadi gambar menu bot, ubah nama akun, dan ganti password secara berkala.</li>
+          <li><b>Manajemen Sesi Perangkat:</b> Lihat daftar perangkat yang sedang login ke akun Anda dan keluarkan sesi perangkat lain kapan saja.</li>
+          <li><b>Dokumen Legal:</b> Baca ketentuan layanan lengkap di <a class="lnk" href="/terms">Syarat &amp; Ketentuan</a> dan perlindungan data di <a class="lnk" href="/privacy">Kebijakan Privasi</a>.</li>
+        </ul>
+      </section>
+
+      <!-- 12 -->
+      <section class="doc-sec" id="troubleshoot">
+        <div class="sec-head"><h2>12. Troubleshooting &amp; Pusat Bantuan</h2><span class="sec-badge">Bantuan</span></div>
         <details class="faq" open>
-          <summary>Bot tersambung tapi tidak membalas chat user lain?</summary>
-          <p>Cek mode bot dengan mengirim <code data-cmd="ping">.ping</code>. Jika tertulis <code>Mode: SELF</code>, kirim <code data-cmd="public">.public</code> dari nomor owner agar bot merespon semua orang.</p>
+          <summary>Bot sudah tersambung tetapi tidak merespon pesan user lain?</summary>
+          <p>Kirim <code data-cmd="ping">.ping</code> untuk memeriksa indikator <code>Mode</code>. Jika tertulis <code>Mode: SELF</code>, bot hanya merespon owner. Kirim <code data-cmd="public">.public</code> dari nomor owner agar semua pengguna bisa memakai bot.</p>
         </details>
         <details class="faq">
-          <summary>Bagaimana cara mengganti foto profil, nama, atau password akun?</summary>
-          <p>Buka halaman <a class="lnk" href="/setting">Pengaturan</a>. Anda juga dapat memantau dan mengeluarkan sesi login dari perangkat lain.</p>
+          <summary>Muncul pesan "Bot harus menjadi admin grup"?</summary>
+          <p>Command moderasi (<code>kick</code>, <code>add</code>, <code>promote</code>, <code>demote</code>, <code>open</code>, <code>close</code>) mewajibkan nomor bot menjadi admin grup terlebih dahulu.</p>
         </details>
         <details class="faq">
-          <summary>Ke mana saya harus menghubungi jika ada kendala teknis?</summary>
-          <p>Buat laporan melalui <a class="lnk" href="/ticket">Tiket Bantuan</a> atau hubungi kontak resmi di halaman <a class="lnk" href="/developer">Tentang Developer</a>.</p>
+          <summary>QR Code atau Pairing gagal tersambung?</summary>
+          <p>Pastikan nomor HP diawali kode negara (mis. <code>628...</code> tanpa tanda <code>+</code>), koneksi internet stabil, dan tidak melebihi batas 4 perangkat tertaut di akun WhatsApp Anda.</p>
+        </details>
+        <details class="faq">
+          <summary>Bagaimana cara menghubungi tim dukungan AyaSoft?</summary>
+          <p>Buat laporan kendala di <a class="lnk" href="/ticket">Tiket Bantuan</a> atau hubungi kontak resmi di halaman <a class="lnk" href="/developer">Tentang Developer</a>.</p>
         </details>
       </section>
     </main>
