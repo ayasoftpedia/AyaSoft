@@ -1081,15 +1081,14 @@ document.addEventListener("click", function (e) {
 </div>
 <script>
 (function () {
-  var KEY = "ayasoft_ch_popup";
+  var KEY = "ayasoft_ch_show";
   var bg = document.getElementById("ch-pop-bg");
-  var st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
-  if (st.followed || (st.later && Date.now() - st.later < 24 * 3600 * 1000)) return;
+  var show = false; try { show = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  if (!show) return;
   setTimeout(function () { bg.classList.add("open"); }, 800);
-  function close(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} bg.classList.remove("open"); }
-  document.getElementById("ch-pop-go").onclick = function () { close({ followed: true }); };
-  document.getElementById("ch-pop-later").onclick = function () { close({ later: Date.now() }); };
-  bg.onclick = function (e) { if (e.target === bg) close({ later: Date.now() }); };
+  function close() { try { localStorage.removeItem(KEY); } catch (e) {} bg.classList.remove("open"); }
+  document.getElementById("ch-pop-go").onclick = close;
+  document.getElementById("ch-pop-later").onclick = close;
 })();
 </script>
 </body>

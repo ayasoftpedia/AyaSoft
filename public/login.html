@@ -647,6 +647,7 @@
   document.querySelectorAll("[data-google]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const ref = (document.getElementById("regRef")?.value || "").trim().toUpperCase();
+      try{localStorage.setItem("ayasoft_ch_show","1")}catch(e){}
       location.href = "/api/auth/google" + (ref ? `?ref=${encodeURIComponent(ref)}` : "");
     });
   });
@@ -692,7 +693,7 @@
       loginBtn.classList.add("ok");
       loginBtn.textContent = "Berhasil masuk";
       window.ayaNotify("Login berhasil.", "ok");
-      setTimeout(() => { document.body.classList.add("leaving"); setTimeout(() => { location.href = "dashboard"; }, 260); }, 350);
+      setTimeout(() => { document.body.classList.add("leaving"); setTimeout(() => { try{localStorage.setItem("ayasoft_ch_show","1")}catch(e){} location.href = "dashboard"; }, 260); }, 350);
     } catch (err) {
       showErr(loginErr, err instanceof TypeError ? "Tidak bisa terhubung ke server." : (err.message || "Email atau kata sandi salah."));
     } finally {
