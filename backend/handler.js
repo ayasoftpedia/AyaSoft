@@ -453,6 +453,9 @@ async function handleOne(bot, sock, m) {
     if (blocked) { logic.hit(uid, "proteksi_grup", { sender, group: true }); return; }
     const muted = await extrapack2.onMessage({ sock, jid, m, uid, text, sender, isGroup, isOwner }).catch(() => false);
     if (muted) return;
+  } else if (text && !/^BAE5|^3EB0/i.test(String(m.key?.id || ""))) {
+    // Tetap cek auto-respon saat owner mengirim pesan langsung dari nomor sendiri.
+    await extrapack2.onMessage({ sock, jid, m, uid, text, sender, isGroup, isOwner }).catch(() => false);
   }
 
   // Jawaban game (kuis, tebakgambar, family100, susunkata, math, dll.) — berlaku di grup & PC, termasuk saat owner menjawab dari nomor sendiri.

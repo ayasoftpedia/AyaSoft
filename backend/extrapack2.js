@@ -300,30 +300,46 @@ async function run({ bot, sock, jid, m, uid, name, args, sender, isGroup, isOwne
   }
 
   if (name === "addrespon") {
-    const parts = rest.split("|");
-    const k = String(parts[0] || "").trim().toLowerCase();
-    const v = parts.slice(1).join("|").trim();
-    if (!k || !v) return say(`Format: ${prefix}addrespon kata|balasan`);
+    if (!isOwner) return say("Perintah ini khusus owner bot.");
+    const q = quotedFrom(m);
+    const qText = q?.conversation || q?.extendedTextMessage?.text || q?.imageMessage?.caption || q?.videoMessage?.caption || "";
+    let k = "";
+    let v = "";
+    if (rest.includes("|")) {
+      const idx = rest.indexOf("|");
+      k = rest.slice(0, idx).trim().toLowerCase();
+      v = rest.slice(idx + 1).trim();
+    } else if (rest && qText) {
+      k = rest.trim().toLowerCase();
+      v = qText.trim();
+    }
+    if (!k || !v) {
+      return say(`Format tidak lengkap.\n\n1. ${prefix}addrespon kata kunci | balasan\n2. Reply pesan lalu ketik: ${prefix}addrespon kata kunci`);
+    }
     d.respons[k] = v; save(uid);
-    return say(`✅ Auto-respon *"${k}"* berhasil disimpan.`);
+    return say(`Auto-respon berhasil disimpan.\nKata kunci: ${k}\nBalasan: ${v}`);
   }
 
   if (name === "delrespon") {
-    const k = rest.toLowerCase();
-    if (!k || !d.respons[k]) return say(`Auto-respon "${k}" tidak ditemukan.`);
+    if (!isOwner) return say("Perintah ini khusus owner bot.");
+    const k = rest.trim().toLowerCase();
+    if (!k) return say(`Masukkan kata kunci yang ingin dihapus.\nContoh: ${prefix}delrespon halo`);
+    if (!Object.prototype.hasOwnProperty.call(d.respons, k)) return say(`Auto-respon "${k}" tidak ditemukan.`);
     delete d.respons[k]; save(uid);
-    return say(`🗑️ Auto-respon *"${k}"* dihapus.`);
+    return say(`Auto-respon "${k}" berhasil dihapus.`);
   }
 
   if (name === "listrespon") {
+    if (!isOwner) return say("Perintah ini khusus owner bot.");
     const keys = Object.keys(d.respons);
     if (!keys.length) return say("Belum ada auto-respon tersimpan.");
-    return say(`📋 *Daftar Auto-Respon (${keys.length})*\n\n` + keys.map((k, i) => `${i + 1}. *${k}* → ${d.respons[k].slice(0, 60)}`).join("\n"));
+    return say(`DAFTAR AUTO-RESPON (${keys.length})\n\n` + keys.map((k, i) => `${i + 1}. ${k} -> ${d.respons[k].slice(0, 60)}`).join("\n"));
   }
 
   if (name === "resetresponse") {
+    if (!isOwner) return say("Perintah ini khusus owner bot.");
     d.respons = {}; save(uid);
-    return say("♻️ Semua auto-respon berhasil direset.");
+    return say("Semua auto-respon berhasil direset.");
   }
 
   if (name === "block") {

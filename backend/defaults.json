@@ -370,9 +370,12 @@
       "cat": "owner",
       "aliases": [
         "addrespon",
-        "addres"
+        "addres",
+        "addresponse",
+        "tambahrespon",
+        "setrespon"
       ],
-      "desc": "Segera hadir",
+      "desc": "Tambah auto-respon global (khusus owner)",
       "limit": 0,
       "level": 0,
       "cd": 5,
@@ -383,7 +386,7 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}addrespon halo | Halo juga!"
     },
     {
       "name": "addsewa",
@@ -3546,9 +3549,12 @@
       "cat": "owner",
       "aliases": [
         "delrespon",
-        "delres"
+        "delres",
+        "delresponse",
+        "hapusrespon",
+        "rmrespon"
       ],
-      "desc": "Segera hadir",
+      "desc": "Hapus auto-respon global (khusus owner)",
       "limit": 0,
       "level": 0,
       "cd": 5,
@@ -3559,7 +3565,7 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}delrespon halo"
     },
     {
       "name": "delsewa",
@@ -6161,9 +6167,12 @@
       "cat": "owner",
       "aliases": [
         "listrespon",
-        "listres"
+        "listres",
+        "listresponse",
+        "daftarrespon",
+        "cekrespon"
       ],
-      "desc": "Segera hadir",
+      "desc": "Lihat daftar auto-respon global (khusus owner)",
       "limit": 0,
       "level": 0,
       "cd": 5,
@@ -6174,7 +6183,7 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}listrespon"
     },
     {
       "name": "listtotalpesan",
