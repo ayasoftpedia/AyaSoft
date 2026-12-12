@@ -7413,8 +7413,7 @@
       "name": "quote",
       "cat": "sticker",
       "aliases": [
-        "quote",
-        "qc"
+        "quote"
       ],
       "desc": "Stiker kutipan chat",
       "limit": 1,

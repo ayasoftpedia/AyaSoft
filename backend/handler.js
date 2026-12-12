@@ -1040,10 +1040,10 @@ async function handleOne(bot, sock, m) {
     const say = (t) => sock.sendMessage(jid, { text: t }, { quoted: m });
     return randomfun.run({ name: cmd.name, rest: parts.join(" "), args: parts, settings, prefix, say });
   }
-  if (stalk.ACTIONS.has(cmd.name)) {
+  if (stalk.ACTIONS.has(cmd.name) || cmd.name === "quote") {
     const args = body.split(/\s+/).slice(1);
     const say = (t) => sock.sendMessage(jid, { text: t }, { quoted: m });
-    return stalk.run({ sock, jid, m, name: cmd.name, args, prefix: ctx.prefix, say });
+    return stalk.run({ sock, jid, m, name: cmd.name === "quote" ? "qc" : cmd.name, args, prefix: ctx.prefix, say });
   }
   if (extracmds.ACTIONS.has(cmd.name)) {
     const args = body.split(/\s+/).slice(1);
