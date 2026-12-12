@@ -500,7 +500,12 @@ document.addEventListener("click", function (e) {
 
   /* Hero Profile Card */
   .dev-hero{background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--su-raise);overflow:hidden}
-  .dev-banner{height:96px;background:radial-gradient(120% 140% at 15% 15%,rgba(99,102,241,.42),transparent 60%),radial-gradient(100% 140% at 88% 20%,rgba(139,92,246,.35),transparent 60%),var(--surface-2);border-bottom:1px solid var(--border);position:relative}
+  .dev-banner{height:108px;background:radial-gradient(120% 140% at 15% 15%,rgba(99,102,241,.42),transparent 60%),radial-gradient(100% 140% at 88% 20%,rgba(139,92,246,.35),transparent 60%),var(--surface-2);border-bottom:1px solid var(--border);position:relative;display:flex;align-items:center;padding:0 24px 18px}
+  .dev-banner-text{font-size:22px;font-weight:800;letter-spacing:.04em;background:linear-gradient(90deg,var(--text),#6366f1,#a855f7,var(--text));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:devShimmer 5s linear infinite;display:inline-flex;align-items:center;gap:2px}
+  .dev-cursor{display:inline-block;width:2.5px;height:22px;background:#6366f1;border-radius:2px;animation:devBlink .85s step-end infinite}
+  @keyframes devShimmer{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+  @keyframes devBlink{0%,100%{opacity:1}50%{opacity:0}}
+  @media(max-width:540px){.dev-banner-text{font-size:17px}.dev-cursor{height:17px}}
   .dev-status-pill{position:absolute;top:14px;right:16px;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--su-raise-sm);font-size:11.5px;font-weight:600;color:var(--text-2);z-index:2}
   .dev-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.7)}
   .dev-hero-inner{padding:0 26px 26px}
@@ -679,6 +684,7 @@ document.addEventListener("click", function (e) {
 
     <section class="dev-hero">
       <div class="dev-banner">
+        <div class="dev-banner-text" aria-label="Satya"><span id="dev-type">Satya</span><span class="dev-cursor" aria-hidden="true"></span></div>
         <div class="dev-status-pill"><span class="dev-dot"></span>Support Aktif · 08.00 – 22.00 WIB</div>
       </div>
       <div class="dev-hero-inner">
@@ -894,5 +900,22 @@ document.addEventListener("click", function (e) {
 })();
 </script>
 <script src="https://panelpediabot.com/livechat.js" data-id="c58417b5542677b71b98c45ca5029b18" defer></script>
+<script>
+(function(){
+  var el = document.getElementById("dev-type");
+  if (!el) return;
+  var words = ["Satya", "Satya · AyaSoft", "Lead Developer", "Building AyaSoft"];
+  var wi = 0, ci = 5, del = false;
+  function tick() {
+    var w = words[wi];
+    el.textContent = w.slice(0, ci);
+    if (!del && ci === w.length) { del = true; return setTimeout(tick, 1800); }
+    if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; return setTimeout(tick, 350); }
+    ci += del ? -1 : 1;
+    setTimeout(tick, del ? 55 : 95);
+  }
+  setTimeout(tick, 1400);
+})();
+</script>
 </body>
 </html>
