@@ -11755,6 +11755,26 @@
       "nitro": false,
       "cons": [],
       "example": "Kirim {prefix}iqc Halo semua!"
+    },
+    {
+      "name": "qc",
+      "cat": "sticker",
+      "aliases": [
+        "qc",
+        "quotedchat",
+        "quotechat",
+        "qchat"
+      ],
+      "desc": "Buat stiker Quoted Chat (bubble chat + avatar): qc <teks> atau reply pesan",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}qc Halo semua!"
     }
   ]
 }

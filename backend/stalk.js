@@ -1,6 +1,6 @@
 "use strict";
 
-const ACTIONS = new Set(["tiktokstalk", "telestalk", "dcstalk", "mlstalk", "ffstalk", "igstalk", "twitterstalk", "iqc"]);
+const ACTIONS = new Set(["tiktokstalk", "telestalk", "dcstalk", "mlstalk", "ffstalk", "igstalk", "twitterstalk", "iqc", "qc"]);
 
 const HDR = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36",
@@ -286,6 +286,58 @@ async function run({ sock, jid, m, name, args, prefix, say }) {
       return sock.sendMessage(jid, { image: png, caption: "" }, { quoted: m });
     } catch (err) {
       return say("Gagal membuat gambar IQC: " + err.message);
+    }
+  }
+
+  if (name === "qc") {
+    const ctx = m.message?.extendedTextMessage?.contextInfo || m.message?.contextInfo || {};
+    const quotedMsg = ctx.quotedMessage || {};
+    const quotedText = quotedMsg.conversation || quotedMsg.extendedTextMessage?.text || quotedMsg.imageMessage?.caption || "";
+    const rawText = q || quotedText.trim();
+    if (!rawText) return say(`Format: *${p}qc <teks>* atau reply pesan lalu ketik *${p}qc*`);
+    const targetJid = ctx.participant || m.key?.participant || m.key?.remoteJid;
+    const senderName = (ctx.participant ? String(ctx.participant).split("@")[0] : (m.pushName || "User")).slice(0, 24);
+    const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const words = rawText.slice(0, 200).split(/\s+/);
+    const lines = [];
+    let cur = "";
+    for (const w of words) {
+      if ((cur + " " + w).trim().length > 22) { if (cur) lines.push(cur); cur = w; }
+      else cur = (cur + " " + w).trim();
+    }
+    if (cur) lines.push(cur);
+    const lineH = 34;
+    const bH = Math.max(108, 72 + lines.length * lineH);
+    const bW = Math.min(390, Math.max(210, Math.max(senderName.length, ...lines.map((l) => l.length)) * 14 + 68));
+    const bx = 96, by = Math.max(24, Math.floor((512 - bH) / 2));
+    const timeStr = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }).format(new Date());
+    let avHref = "";
+    try {
+      const pp = await sock.profilePictureUrl(targetJid, "image").catch(() => "");
+      if (pp) {
+        const r = await fetch(pp, { signal: AbortSignal.timeout(4000) });
+        if (r.ok) avHref = "data:image/jpeg;base64," + Buffer.from(await r.arrayBuffer()).toString("base64");
+      }
+    } catch {}
+    const initial = esc((senderName[0] || "U").toUpperCase());
+    const textSvg = lines.map((l, i) => `<text x="${bx + 22}" y="${by + 68 + i * lineH}" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="24" fill="#F1F5F9">${esc(l)}</text>`).join("");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+      <defs><clipPath id="avc"><circle cx="48" cy="${by + 36}" r="32"/></clipPath></defs>
+      ${avHref
+        ? `<image href="${avHref}" x="16" y="${by + 4}" width="64" height="64" clip-path="url(#avc)" preserveAspectRatio="xMidYMid slice"/>`
+        : `<circle cx="48" cy="${by + 36}" r="32" fill="#6366F1"/><text x="48" y="${by + 46}" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="28" font-weight="700" fill="#FFF">${initial}</text>`}
+      <rect x="${bx}" y="${by}" width="${bW}" height="${bH}" rx="22" fill="#1E293B"/>
+      <path d="M${bx + 6} ${by + 16} L${bx - 12} ${by + 24} L${bx + 6} ${by + 38} Z" fill="#1E293B"/>
+      <text x="${bx + 22}" y="${by + 34}" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="20" font-weight="700" fill="#38BDF8">${esc(senderName)}</text>
+      ${textSvg}
+      <text x="${bx + bW - 18}" y="${by + bH - 14}" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="15" fill="#94A3B8">${esc(timeStr)}</text>
+    </svg>`;
+    try {
+      const sharp = require("sharp");
+      const webp = await sharp(Buffer.from(svg)).webp({ quality: 90 }).toBuffer();
+      return sock.sendMessage(jid, { sticker: webp }, { quoted: m });
+    } catch (err) {
+      return say("Gagal membuat stiker QC: " + err.message);
     }
   }
 }
