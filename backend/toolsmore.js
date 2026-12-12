@@ -104,12 +104,15 @@ async function run({ sock, jid, m, name, args, say, prefix }) {
     const quoted = !!c.stanzaId;
     const id = String(quoted ? c.stanzaId : m.key?.id || "");
     const who = quoted ? c.participant : m.key?.participant || m.key?.remoteJid;
-    const botNum = String(sock?.user?.id || "").split("@")[0].split(":")[0];
-    const whoNum = String(who || "").split("@")[0].split(":")[0];
-    const isBotMsg = (botNum && whoNum === botNum) || /^BAE5|^3EB0/i.test(id);
-    const d = isBotMsg
+    const botNum = String(sock?.user?.id || "").split("@")[0].split(":")[0].replace(/\D/g, "");
+    const whoNum = String(who || "").split("@")[0].split(":")[0].replace(/\D/g, "");
+    const isAyaSoft = !!(global.__ayasoftSentIds?.has(id) || (whoNum && (whoNum === botNum || global.__ayasoftBotPhones?.has(whoNum))));
+    const isOtherBot = !isAyaSoft && /^BAE5|^3EB0/i.test(id);
+    const d = isAyaSoft
       ? { label: "AyaSoft" }
-      : deviceOf(id);
+      : isOtherBot
+        ? { label: "Bot Lain (Non-AyaSoft)" }
+        : deviceOf(id);
     return sock.sendMessage(jid, {
       text: [
         "╭──「 *PLATFORM CHECKER* 」",

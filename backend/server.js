@@ -449,14 +449,21 @@ class Bot {
       browser: browserIdentity(),
     });
     this.sock = sock;
-    // Catat ID pesan yang dikirim bot, supaya balasan bot tidak diproses lagi sebagai command.
+    // Catat ID pesan yang dikirim bot, supaya balasan bot tidak diproses lagi sebagai command,
+    // sekaligus menandai pesan resmi ekosistem AyaSoft untuk fitur cekplatform.
     this.sentIds = new Set();
+    if (!global.__ayasoftSentIds) global.__ayasoftSentIds = new Set();
+    if (!global.__ayasoftBotPhones) global.__ayasoftBotPhones = new Set();
     const rawSend = sock.sendMessage.bind(sock);
     sock.sendMessage = async (...args) => {
       const r = await rawSend(...args);
+      const myNum = String(sock.user?.id || "").split("@")[0].split(":")[0].replace(/\D/g, "");
+      if (myNum) global.__ayasoftBotPhones.add(myNum);
       if (r?.key?.id) {
         this.sentIds.add(r.key.id);
         if (this.sentIds.size > 500) this.sentIds.delete(this.sentIds.values().next().value);
+        global.__ayasoftSentIds.add(r.key.id);
+        if (global.__ayasoftSentIds.size > 5000) global.__ayasoftSentIds.delete(global.__ayasoftSentIds.values().next().value);
       }
       return r;
     };
