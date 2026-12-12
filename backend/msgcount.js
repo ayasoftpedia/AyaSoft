@@ -88,10 +88,8 @@ async function run({ uid, name, args, say, sock, jid, isGroup, botPhone }) {
       const nm = hits.map((h) => h.name).find(Boolean) || "";
       const show = phoneOf(p.phoneNumber) || phoneOf(p.id);
       const mentionJid = p.phoneNumber || p.id;
-      const isBot = show === botPhone;
-      return { show, mentionJid, total, name: nm, keys, isBot };
+      return { show, mentionJid, total, name: nm, keys };
     })
-    .filter((m) => !m.isBot || m.total > 0)
     .sort((a, b) => b.total - a.total);
 
   // Bersihkan data member yang sudah keluar, supaya file tidak membengkak.
