@@ -287,30 +287,80 @@ async function audioSticker(buf) {
   }
 }
 
-// Gabung stiker/foto/video + audio -> Video Note (ptv: true) kotak 512x512 bersuara (maks 30 detik).
-async function makePtvMp4(visualBuf, kind, animated, audioBuf) {
+// Tambah EXIF packname/author (+ opsional sound-sha256 untuk WhatsApp Sound Sticker) ke WebP.
+function withSoundPackMeta(webp, meta) {
+  const payload = {
+    "sticker-pack-id": "com.ayasoft.bot",
+    "sticker-pack-name": meta.packname || "AyaSoft",
+    "sticker-pack-publisher": meta.author || "",
+    emojis: ["🎵"],
+  };
+  if (meta.soundSha256) payload["sound-sha256"] = meta.soundSha256;
+  const json = Buffer.from(JSON.stringify(payload), "utf8");
+  const exifHeader = Buffer.from([
+    0x49, 0x49, 0x2a, 0x00, 0x08, 0x00, 0x00, 0x00, 0x01, 0x00, 0x41, 0x57, 0x07, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x16, 0x00, 0x00, 0x00,
+  ]);
+  exifHeader.writeUInt32LE(json.length, 14);
+  const exif = Buffer.concat([exifHeader, json]);
+  const chunk = Buffer.alloc(8 + exif.length + (exif.length % 2));
+  chunk.write("EXIF", 0, 4, "ascii");
+  chunk.writeUInt32LE(exif.length, 4);
+  exif.copy(chunk, 8);
+  const clean = stripExif(webp);
+  const out = Buffer.concat([clean, chunk]);
+  out.writeUInt32LE(out.length - 8, 4);
+  return out;
+}
+
+// Konversi audio (atau audio dari video) -> Ogg/Opus mono 48kHz (maks 10 detik) untuk Sound Sticker.
+async function toOpus10s(buf, ext = ".audio") {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "stka-"));
-  const vExt = kind === "video" ? ".mp4" : kind === "sticker" ? ".webp" : ".jpg";
-  const vIn = path.join(dir, "in" + vExt);
-  const out = path.join(dir, "out.mp4");
-  const vf = "scale=512:512:force_original_aspect_ratio=increase:flags=lanczos,crop=512:512";
+  const inp = path.join(dir, "in" + ext);
+  const out = path.join(dir, "out.ogg");
   try {
-    fs.writeFileSync(vIn, visualBuf);
-    let ffArgs;
-    if (audioBuf) {
-      const aIn = path.join(dir, "in.audio");
-      fs.writeFileSync(aIn, audioBuf);
-      ffArgs = animated
-        ? ["-y", "-stream_loop", "-1", "-i", vIn, "-i", aIn, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "libx264", "-c:a", "aac", "-b:a", "128k", "-pix_fmt", "yuv420p", "-vf", vf, "-movflags", "+faststart", "-shortest", "-t", "30", out]
-        : ["-y", "-loop", "1", "-i", vIn, "-i", aIn, "-c:v", "libx264", "-tune", "stillimage", "-c:a", "aac", "-b:a", "128k", "-pix_fmt", "yuv420p", "-vf", vf, "-movflags", "+faststart", "-shortest", "-t", "30", out];
-    } else {
-      ffArgs = ["-y", "-i", vIn, "-c:v", "libx264", "-c:a", "aac", "-b:a", "128k", "-pix_fmt", "yuv420p", "-vf", vf, "-movflags", "+faststart", "-t", "30", out];
-    }
-    await runFfmpeg(ffArgs);
+    fs.writeFileSync(inp, buf);
+    await runFfmpeg(["-y", "-i", inp, "-vn", "-t", "10", "-ac", "1", "-ar", "48000", "-c:a", "libopus", "-b:a", "64k", out]);
     return fs.readFileSync(out);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+}
+
+// Patch runtime proto Baileys untuk menyisipkan StickerMessage.audioMessage (field 26) pada Sound Sticker.
+let soundProtoPatched = false;
+function ensureSoundStickerProto(proto) {
+  if (soundProtoPatched || !proto?.Message?.StickerMessage?.encode) return;
+  soundProtoPatched = true;
+  const SM = proto.Message.StickerMessage;
+  const AM = proto.Message.AudioMessage;
+  const origEncode = SM.encode.bind(SM);
+  SM.encode = function (message, writer) {
+    const w = origEncode(message, writer);
+    if (message && message._soundAudio && AM) {
+      // Field 26 (wire type 2 = length-delimited): (26 << 3) | 2 = 210 -> varint [0xd2, 0x01]
+      const ab = AM.encode(message._soundAudio).finish();
+      w.uint32(210).bytes(ab);
+    }
+    return w;
+  };
+}
+
+// Kirim WhatsApp Sound Sticker asli (WebP + EXIF sound-sha256 + nested AudioMessage field 26).
+async function sendSoundSticker(sock, jid, quoted, webpBuf, oggBuf, settings) {
+  const { prepareWAMessageMedia, generateWAMessageFromContent, proto } = require("@whiskeysockets/baileys");
+  ensureSoundStickerProto(proto);
+  const soundSha256 = crypto.createHash("sha256").update(oggBuf).digest("base64");
+  const taggedWebp = withSoundPackMeta(webpBuf, { packname: settings.packname, author: settings.author, soundSha256 });
+  const [stkMedia, audMedia] = await Promise.all([
+    prepareWAMessageMedia({ sticker: taggedWebp }, { upload: sock.waUploadToServer }),
+    prepareWAMessageMedia({ audio: oggBuf, mimetype: "audio/ogg; codecs=opus", ptt: false }, { upload: sock.waUploadToServer }),
+  ]);
+  const sm = stkMedia.stickerMessage;
+  sm.isAnimated = true;
+  sm._soundAudio = audMedia.audioMessage;
+  const msg = generateWAMessageFromContent(jid, { stickerMessage: sm }, { userJid: sock.user?.id, quoted });
+  await sock.relayMessage(jid, msg.message, { messageId: msg.key.id });
 }
 
 async function makeCircle(src, sock, settings) {
@@ -394,18 +444,17 @@ async function run({ bot, sock, jid, m, name, args, uid, owner, settings, say, U
     if (name === "stickeraudio") {
       const pKey = `${jid}|${phoneOf(m.key.participant || m.key.remoteJid)}`;
       const kind = src.media.kind;
-      // 1. Jika video: langsung jadikan Video Note (ptv: true) bersuara tanpa perlu kirim VN lagi.
+      // 1. Jika video: langsung jadikan Sound Sticker asli (WebP + audio Ogg/Opus di dalamnya).
       if (kind === "video") {
         const vBuf = await download(src, sock);
-        const mp4 = await makePtvMp4(vBuf, "video", true, null);
-        return sock.sendMessage(jid, { video: mp4, ptv: true, mimetype: "video/mp4" }, { quoted: m });
+        const [webp, ogg] = await Promise.all([makeSticker(src, sock, settings), toOpus10s(vBuf, ".mp4")]);
+        return sendSoundSticker(sock, jid, m, webp, ogg, settings);
       }
-      // 2. Jika stiker atau foto: simpan dulu, lalu tunggu user kirim audio/VN tanpa perlu ketik command lagi.
+      // 2. Jika stiker atau foto: simpan WebP dulu, lalu tunggu user kirim audio/VN tanpa ketik command lagi.
       if (kind === "sticker" || kind === "image") {
-        const buf = await download(src, sock);
-        const animated = kind === "sticker" && !!src.media.node?.isAnimated;
-        pendingStickerAudio.set(pKey, { kind, animated, buf, at: Date.now() });
-        return say("Media siap! Sekarang kirim *audio / voice note* (tidak perlu ketik command lagi).");
+        const webp = kind === "sticker" ? await download(src, sock) : await makeSticker(src, sock, settings);
+        pendingStickerAudio.set(pKey, { webp, settings, at: Date.now() });
+        return say("Stiker siap! Sekarang kirim *audio / voice note* (tidak perlu ketik command lagi) untuk dijadikan Sound Sticker.");
       }
       if (kind !== "audio") return say(`Reply video, stiker, atau foto dengan *${prefix}stickeraudio*.`);
       if ((src.media.node.seconds || 0) > 300) return say("Audio terlalu panjang. Pakai audio di bawah 5 menit.");
@@ -450,10 +499,10 @@ async function onPendingAudio({ sock, m }) {
   pendingStickerAudio.delete(pKey);
   try {
     const audioBuf = await download({ key: m.key, message: unwrap(m.message), media: own }, sock);
-    const mp4 = await makePtvMp4(pending.buf, pending.kind, pending.animated, audioBuf);
-    await sock.sendMessage(jid, { video: mp4, ptv: true, mimetype: "video/mp4" }, { quoted: m });
+    const ogg = await toOpus10s(audioBuf, ".audio");
+    await sendSoundSticker(sock, jid, m, pending.webp, ogg, pending.settings || {});
   } catch (err) {
-    await sock.sendMessage(jid, { text: `Gagal membuat stickeraudio: ${err.message}` }, { quoted: m }).catch(() => {});
+    await sock.sendMessage(jid, { text: `Gagal membuat Sound Sticker: ${err.message}` }, { quoted: m }).catch(() => {});
   }
   return true;
 }
