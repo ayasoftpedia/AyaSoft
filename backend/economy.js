@@ -32,6 +32,7 @@ function resetDay(now = Date.now()) {
 }
 
 const xpNeeded = (level) => 500 * (level + 1);
+const MAX_BALANCE = 9999999999999999999999;
 
 function tierOf(level) {
   if (level >= 100) return "Mythical Immortal";
@@ -143,8 +144,8 @@ function consume(uid, phone, { limitCost, levelReq }, settings) {
 // Untuk halaman admin/owner: ubah saldo, limit, level, atau XP secara manual.
 function adminEdit(uid, phone, patch, settings) {
   const u = getUser(uid, phone);
-  if (typeof patch.balance === "number") u.balance = Math.max(0, Math.floor(patch.balance));
-  if (typeof patch.addBalance === "number") u.balance = Math.max(0, u.balance + Math.floor(patch.addBalance));
+  if (typeof patch.balance === "number") u.balance = Math.min(MAX_BALANCE, Math.max(0, Math.floor(patch.balance)));
+  if (typeof patch.addBalance === "number") u.balance = Math.min(MAX_BALANCE, Math.max(0, u.balance + Math.floor(patch.addBalance)));
   if (typeof patch.level === "number") u.level = Math.max(0, Math.floor(patch.level));
   if (typeof patch.xp === "number") u.xp = Math.max(0, Math.floor(patch.xp));
   if (typeof patch.addLimit === "number") u.limitUsed = Math.max(0, u.limitUsed - Math.floor(patch.addLimit));
