@@ -442,7 +442,9 @@ class Bot {
       auth: authState,
       logger,
       printQRInTerminal: false,
-      syncFullHistory: true,
+      syncFullHistory: false,
+      shouldSyncHistoryMessage: () => false,
+      markOnlineOnConnect: true,
       browser: browserIdentity(),
     });
     this.sock = sock;
