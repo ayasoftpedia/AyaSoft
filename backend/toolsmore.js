@@ -79,7 +79,7 @@ function fmtUp(sec) {
   return `${d ? d + "d " : ""}${h}h ${m}m ${s}s`;
 }
 
-async function serverInfo() {
+async function serverInfo(platformLabel = "AyaSoft") {
   const t0 = Date.now();
   const cpus = os.cpus() || [];
   const totalMem = os.totalmem();
@@ -155,7 +155,7 @@ async function serverInfo() {
   return [
     "乂 PLATFORM SYSTEM DIAGNOSTICS",
     "",
-    "• Platform      : AyaSoft",
+    `• Platform      : ${platformLabel}`,
     `• OS            : ${os.type()} ${os.release()}`,
     `• Architecture  : ${os.arch()}`,
     `• Kernel        : ${os.version ? os.version().slice(0, 48) : os.release()}`,
@@ -271,29 +271,16 @@ async function run({ sock, jid, m, name, args, say, prefix }) {
   if (name === "cekplatform") {
     const c = ctxOf(m);
     const quoted = !!c.stanzaId;
-    if ((args[0] || "").toLowerCase() === "bot" || !quoted) return say(await serverInfo());
-    const id = String(quoted ? c.stanzaId : m.key?.id || "");
-    const who = quoted ? c.participant : m.key?.participant || m.key?.remoteJid;
+    if ((args[0] || "").toLowerCase() === "bot" || !quoted) return say(await serverInfo("AyaSoft"));
+    const id = String(c.stanzaId || "");
+    const who = c.participant || m.key?.remoteJid;
     const botNum = String(sock?.user?.id || "").split("@")[0].split(":")[0].replace(/\D/g, "");
     const whoNum = String(who || "").split("@")[0].split(":")[0].replace(/\D/g, "");
     const isAyaSoft = !!(global.__ayasoftSentIds?.has(id) || (whoNum && (whoNum === botNum || global.__ayasoftBotPhones?.has(whoNum))));
     const isOtherBot = !isAyaSoft && /^BAE5|^3EB0/i.test(id);
-    const extBrand = isOtherBot && quoted ? detectExternalBrand(c.quotedMessage) : null;
-    const d = isAyaSoft
-      ? { label: "AyaSoft" }
-      : isOtherBot
-        ? { label: extBrand || "WhatsApp Web / Bot (Baileys)" }
-        : deviceOf(id);
-    return sock.sendMessage(jid, {
-      text: [
-        "╭──「 *PLATFORM CHECKER* 」",
-        `│ • Target    : @${whoNum || "-"}`,
-        `│ • Platform  : *${d.label}*`,
-        `│ • Sumber    : ${quoted ? "Pesan Reply" : "Pesan Langsung"}`,
-        "╰───────────────────────",
-      ].join("\n"),
-      mentions: who ? [who] : [],
-    }, { quoted: m });
+    const extBrand = isOtherBot ? detectExternalBrand(c.quotedMessage) : null;
+    const label = isAyaSoft ? "AyaSoft" : (isOtherBot ? (extBrand || "WhatsApp Web / Bot (Baileys)") : deviceOf(id).label);
+    return say(await serverInfo(label));
   }
 
   if (name === "font") {
