@@ -77,10 +77,15 @@ async function run({ sock, jid, m, uid, name, args, sender, settings, isOwner, s
   }
 
   if (name === "changelog") {
-    const txt = readFirst(["CHANGELOG.md", "changelog.md", "changelog.txt", "CHANGELOG.txt"]);
-    if (!txt) return say("Belum ada catatan perubahan. Buat file *CHANGELOG.md* di folder backend, isinya akan tampil di sini.");
+    const wantDev = (args?.[0] || "").toLowerCase() === "dev";
+    if (wantDev && !isOwner) return say("Changelog developer hanya untuk Owner.");
+    const files = wantDev
+      ? ["CHANGELOG.dev.md", "CHANGELOG.md"]
+      : ["CHANGELOG.md", "changelog.md", "changelog.txt", "CHANGELOG.txt"];
+    const txt = readFirst(files);
+    if (!txt) return say("Belum ada catatan perubahan.");
     const cut = txt.trim().slice(0, 1800);
-    return say(`*CHANGELOG*\n\n${cut}${txt.trim().length > 1800 ? "\n\n…(dipotong)" : ""}`);
+    return say(`${wantDev ? "*CHANGELOG DEVELOPER*" : "*CHANGELOG AYASOFT*"}\n\n${cut}${txt.trim().length > 1800 ? "\n\n…(dipotong)" : ""}`);
   }
 
   if (name === "sender") {
