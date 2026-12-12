@@ -479,6 +479,10 @@
   }
 </style>
 <script id="ayaNavScript">
+/* Cek sesi login: jika belum login / sudah logout, arahkan ke halaman login */
+fetch("/api/auth/me", { credentials: "same-origin" })
+  .then(function (r) { if (r.status === 401) location.replace("/login"); })
+  .catch(function () { location.replace("/login"); });
 /* Navigasi seragam: menu profil, tombol Keluar, logo, dan item menu yang belum tersedia */
 document.addEventListener("click", function (e) {
   var soon = e.target.closest(".nav-link.soon");
@@ -487,8 +491,13 @@ document.addEventListener("click", function (e) {
   if (logo) { location.href = "dashboard"; return; }
   var it = e.target.closest(".pm-item");
   if (!it) return;
-  var map = { profile: "setting", pricing: "pricing", faq: "faq", keluar: "login" };
   var key = it.textContent.trim().toLowerCase();
+  if (key === "keluar") {
+    fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" })
+      .finally(function () { location.href = "/login"; });
+    return;
+  }
+  var map = { profile: "setting", pricing: "pricing", faq: "faq" };
   if (map[key]) location.href = map[key];
 });
 </script>
