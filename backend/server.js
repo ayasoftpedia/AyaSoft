@@ -458,7 +458,9 @@ class Bot {
     sock.sendMessage = async (...args) => {
       const r = await rawSend(...args);
       const myNum = String(sock.user?.id || "").split("@")[0].split(":")[0].replace(/\D/g, "");
+      const myLid = String(sock.user?.lid || "").split("@")[0].split(":")[0].replace(/\D/g, "");
       if (myNum) global.__ayasoftBotPhones.add(myNum);
+      if (myLid) global.__ayasoftBotPhones.add(myLid);
       if (r?.key?.id) {
         this.sentIds.add(r.key.id);
         if (this.sentIds.size > 500) this.sentIds.delete(this.sentIds.values().next().value);

@@ -272,15 +272,44 @@ async function run({ sock, jid, m, name, args, say, prefix }) {
     const c = ctxOf(m);
     const quoted = !!c.stanzaId;
     if ((args[0] || "").toLowerCase() === "bot" || !quoted) return say(await serverInfo("AyaSoft"));
+    const t0 = Date.now();
     const id = String(c.stanzaId || "");
     const who = c.participant || m.key?.remoteJid;
     const botNum = String(sock?.user?.id || "").split("@")[0].split(":")[0].replace(/\D/g, "");
+    const botLid = String(sock?.user?.lid || "").split("@")[0].split(":")[0].replace(/\D/g, "");
     const whoNum = String(who || "").split("@")[0].split(":")[0].replace(/\D/g, "");
-    const isAyaSoft = !!(global.__ayasoftSentIds?.has(id) || (whoNum && (whoNum === botNum || global.__ayasoftBotPhones?.has(whoNum))));
-    const isOtherBot = !isAyaSoft && /^BAE5|^3EB0/i.test(id);
-    const extBrand = isOtherBot ? detectExternalBrand(c.quotedMessage) : null;
-    const label = isAyaSoft ? "AyaSoft" : (isOtherBot ? (extBrand || "WhatsApp Web / Bot (Baileys)") : deviceOf(id).label);
-    return say(await serverInfo(label));
+    const isAyaSoft = !!(
+      global.__ayasoftSentIds?.has(id)
+      || (whoNum && (whoNum === botNum || whoNum === botLid || global.__ayasoftBotPhones?.has(whoNum)))
+    );
+    if (isAyaSoft) return say(await serverInfo("AyaSoft"));
+
+    const isOtherBot = /^BAE5|^3EB0/i.test(id);
+    const extBrand = detectExternalBrand(c.quotedMessage);
+    const dev = deviceOf(id);
+    const label = extBrand || (isOtherBot ? "Bot Eksternal (WhatsApp Web / Baileys)" : dev.label);
+    const tipe = isOtherBot ? "Bot Otomatis (Eksternal)" : "Perangkat Pengguna";
+    const ts = new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeStyle: "medium", timeZone: "Asia/Jakarta" }).format(new Date()) + " WIB";
+    const reportId = `AYA-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+    return sock.sendMessage(jid, {
+      text: [
+        "乂 PLATFORM SYSTEM DIAGNOSTICS",
+        "",
+        `• Target        : @${whoNum || "-"}`,
+        `• Platform      : ${label}`,
+        `• Tipe          : ${tipe}`,
+        `• Sumber        : Pesan Reply`,
+        `• Panjang ID    : ${id.length} karakter`,
+        `• Keterangan    : ${extBrand ? `Terdeteksi identitas "${extBrand}" pada pesan target.` : dev.note}`,
+        "",
+        `• Generated At  : ${ts}`,
+        `• Execution Time: ${Date.now() - t0} ms`,
+        `• Report ID     : ${reportId}`,
+        "",
+        "© AYA SOFT",
+      ].join("\n"),
+      mentions: who ? [who] : [],
+    }, { quoted: m });
   }
 
   if (name === "font") {
