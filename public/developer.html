@@ -918,12 +918,12 @@ document.addEventListener("click", function (e) {
   var fireflies = Array.from({ length: 18 }, function () {
     return { x: Math.random(), y: 0.56 + Math.random() * 0.34, ph: Math.random() * 6.28, sp: 0.015 + Math.random() * 0.02 };
   });
-  var fishes = Array.from({ length: 5 }, function (_, i) {
-    return { x: Math.random(), y: 0.78 + (i % 3) * 0.06, dir: i % 2 === 0 ? 1 : -1, sp: 0.00045 + Math.random() * 0.00035, ph: Math.random() * 6.28 };
-  });
+  // Ikan hanya muncul saat melompat ke atas permukaan air + riak cincin
+  var jumpFish = { active: false, x: 0.3, t: 0, dir: 1, cooldown: 110 };
+  var ripples = [];
   var smoke = [];
-  // Hewan darat (rusa): kadang muncul, berjalan dari tepi sampai keluar layar tanpa tiba-tiba hilang
-  var animal = { active: false, x: -0.08, dir: 1, sp: 0.00042, cooldown: 140, ph: 0 };
+  // Rusa realistis di daratan kanan: muncul dari balik pohon -> jalan ke tepi danau -> berhenti -> minum air -> balik jalan ke balik pohon
+  var animal = { state: "idle", x: 1.05, dir: -1, timer: 90, ph: 0, headDip: 0 };
   var shoot = null;
 
   function resize() {
@@ -1113,48 +1113,56 @@ document.addEventListener("click", function (e) {
       ctx.fillRect(wx, wy, 28 + (wi % 3) * 14, 1);
     }
 
-    // 8b. Ikan-ikan berenang di dalam danau
-    for (var fsi = 0; fsi < fishes.length; fsi++) {
-      var fs = fishes[fsi];
-      fs.x += fs.sp * fs.dir;
-      if (fs.x > 1.06) { fs.x = 1.06; fs.dir = -1; }
-      if (fs.x < -0.06) { fs.x = -0.06; fs.dir = 1; }
-      var fx2 = fs.x * W, fy2 = fs.y * H + Math.sin(t * 2.5 + fs.ph) * 2;
+    // 8b. Ikan hanya muncul saat melompat ke atas permukaan air + riak cincin air
+    if (!jumpFish.active) {
+      jumpFish.cooldown--;
+      if (jumpFish.cooldown <= 0) {
+        jumpFish.active = true;
+        jumpFish.t = 0;
+        jumpFish.dir = Math.random() < 0.5 ? 1 : -1;
+        jumpFish.x = 0.14 + Math.random() * 0.42;
+        ripples.push({ x: jumpFish.x * W, y: lakeY + 12, r: 2, a: 0.65 });
+      }
+    } else {
+      jumpFish.t += 0.032;
+      var p = jumpFish.t;
+      var fx2 = jumpFish.x * W + jumpFish.dir * p * 34;
+      var fy2 = (lakeY + 12) - Math.sin(p * Math.PI) * 26;
+      var ang = Math.atan2(-Math.cos(p * Math.PI) * 26, jumpFish.dir * 34);
       ctx.save();
       ctx.translate(fx2, fy2);
-      ctx.scale(fs.dir, 1);
-      ctx.fillStyle = ph.night ? "rgba(148,197,255,0.38)" : "rgba(15,45,75,0.42)";
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 5.5, 2.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      var wag = Math.sin(t * 9 + fs.ph) * 1.8;
-      ctx.beginPath();
-      ctx.moveTo(-5, 0);
-      ctx.lineTo(-9.5, -2.8 + wag);
-      ctx.lineTo(-9.5, 2.8 + wag);
-      ctx.closePath();
-      ctx.fill();
+      ctx.rotate(ang);
+      ctx.fillStyle = ph.night ? "#93c5fd" : "#e2e8f0";
+      ctx.beginPath(); ctx.ellipse(0, 0, 5.5, 2.3, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-5, 0); ctx.lineTo(-9, -2.6); ctx.lineTo(-9, 2.6); ctx.closePath(); ctx.fill();
       ctx.restore();
+      if (jumpFish.t >= 1) {
+        ripples.push({ x: fx2, y: lakeY + 12, r: 2, a: 0.7 });
+        jumpFish.active = false;
+        jumpFish.cooldown = 160 + Math.floor(Math.random() * 240);
+      }
+    }
+    for (var rpi = ripples.length - 1; rpi >= 0; rpi--) {
+      var rp = ripples[rpi];
+      rp.r += 0.45; rp.a -= 0.018;
+      if (rp.a <= 0) { ripples.splice(rpi, 1); continue; }
+      ctx.strokeStyle = "rgba(255,255,255," + rp.a.toFixed(2) + ")";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.35, 0, 0, Math.PI * 2); ctx.stroke();
     }
 
-    // 8c. Daratan tepi danau (kiri & kanan) + rumah kabin hangat + hewan darat berjalan
+    // 8c. Daratan tepi danau (hanya di sebelah kanan)
     var landCol = ph.night ? "#08121a" : (ph.name === "Sore" ? "#1d1826" : "#1e4631");
     ctx.fillStyle = landCol;
     ctx.beginPath();
-    ctx.moveTo(0, lakeY + 2);
-    ctx.quadraticCurveTo(W * 0.22, lakeY - 6, W * 0.42, lakeY + 14);
-    ctx.quadraticCurveTo(W * 0.26, H * 0.88, 0, H * 0.90);
-    ctx.closePath();
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(W, lakeY + 4);
-    ctx.quadraticCurveTo(W * 0.82, lakeY - 4, W * 0.68, lakeY + 14);
-    ctx.quadraticCurveTo(W * 0.84, H * 0.86, W, H * 0.88);
+    ctx.moveTo(W, lakeY + 2);
+    ctx.quadraticCurveTo(W * 0.78, lakeY - 6, W * 0.60, lakeY + 14);
+    ctx.quadraticCurveTo(W * 0.78, H * 0.88, W, H * 0.92);
     ctx.closePath();
     ctx.fill();
 
     // Rumah kabin kayu di daratan kanan
-    var hx = W * 0.80, hy = lakeY + 4;
+    var hx = W * 0.84, hy = lakeY + 4;
     // Cerobong & asap tipis
     ctx.fillStyle = ph.night ? "#1e293b" : "#5c4033";
     ctx.fillRect(hx + 18, hy - 34, 6, 14);
@@ -1191,30 +1199,49 @@ document.addEventListener("click", function (e) {
       ctx.beginPath(); ctx.arc(hx + 3, hy - 10, 26, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Hewan darat (rusa kecil) berjalan melintasi daratan kiri — kadang muncul, berjalan sampai keluar layar
-    if (!animal.active) {
-      animal.cooldown--;
-      if (animal.cooldown <= 0) {
-        animal.active = true;
-        animal.dir = Math.random() < 0.5 ? 1 : -1;
-        animal.x = animal.dir === 1 ? -0.05 : 0.36;
-      }
-    } else {
-      animal.x += animal.sp * animal.dir;
-      animal.ph += 0.14;
-      var ax = animal.x * W, ay = lakeY + 9;
+    // Hewan darat (rusa) di daratan kanan: jalan ke tepi danau -> berhenti -> minum air -> balik jalan ke balik pohon
+    var edgeX = 0.64;
+    if (animal.state === "idle") {
+      animal.timer--;
+      if (animal.timer <= 0) { animal.state = "walk_in"; animal.x = 1.04; animal.dir = -1; animal.headDip = 0; }
+    } else if (animal.state === "walk_in") {
+      animal.x -= 0.00045; animal.ph += 0.14;
+      if (animal.x <= edgeX) { animal.x = edgeX; animal.state = "pause"; animal.timer = 45; }
+    } else if (animal.state === "pause") {
+      animal.timer--;
+      if (animal.timer <= 0) { animal.state = "drink"; animal.timer = 150; }
+    } else if (animal.state === "drink") {
+      animal.headDip = Math.min(1, animal.headDip + 0.05);
+      animal.timer--;
+      if (animal.timer % 45 === 0) ripples.push({ x: (edgeX - 0.025) * W, y: lakeY + 13, r: 2, a: 0.45 });
+      if (animal.timer <= 0) { animal.state = "lift"; animal.timer = 35; }
+    } else if (animal.state === "lift") {
+      animal.headDip = Math.max(0, animal.headDip - 0.06);
+      animal.timer--;
+      if (animal.timer <= 0) { animal.state = "walk_out"; animal.dir = 1; }
+    } else if (animal.state === "walk_out") {
+      animal.x += 0.00045; animal.ph += 0.14;
+      if (animal.x >= 1.06) { animal.state = "idle"; animal.timer = 240 + Math.floor(Math.random() * 260); }
+    }
+
+    if (animal.state !== "idle") {
+      var ax = animal.x * W, ay = lakeY + 11;
+      var moving = animal.state === "walk_in" || animal.state === "walk_out";
       ctx.save();
       ctx.translate(ax, ay);
       ctx.scale(animal.dir, 1);
-      var aCol = ph.night ? "#1e293b" : "#8b5a2b";
+      var aCol = ph.night ? "#253147" : "#8b5a2b";
       ctx.fillStyle = aCol;
-      // Badan & leher & kepala
       ctx.beginPath(); ctx.ellipse(0, -6, 6.5, 3.2, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillRect(4, -12, 2.5, 6);
-      ctx.beginPath(); ctx.ellipse(6.8, -12.5, 3, 2, 0, 0, Math.PI * 2); ctx.fill();
-      // Kaki berjalan
-      var lg1 = Math.sin(animal.ph) * 2.2, lg2 = -lg1;
-      ctx.strokeStyle = aCol; ctx.lineWidth = 1.5;
+      // Leher & kepala (menunduk saat minum air)
+      var dip = animal.headDip;
+      var neckX = 4.5 + dip * 2.5, neckY = -12 + dip * 10;
+      ctx.strokeStyle = aCol; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(4.5, -6.5); ctx.lineTo(neckX, neckY); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(neckX + 2, neckY, 3, 1.9, dip * 0.5, 0, Math.PI * 2); ctx.fill();
+      // Kaki (bergerak hanya saat berjalan, diam saat berhenti/minum)
+      var lg1 = moving ? Math.sin(animal.ph) * 2.2 : 0, lg2 = -lg1;
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(-4, -4); ctx.lineTo(-4 + lg1, 1);
       ctx.moveTo(-1, -4); ctx.lineTo(-1 + lg2, 1);
@@ -1222,10 +1249,6 @@ document.addEventListener("click", function (e) {
       ctx.moveTo(5, -4); ctx.lineTo(5 + lg1, 1);
       ctx.stroke();
       ctx.restore();
-      if ((animal.dir === 1 && animal.x > 0.37) || (animal.dir === -1 && animal.x < -0.06)) {
-        animal.active = false;
-        animal.cooldown = 240 + Math.floor(Math.random() * 320);
-      }
     }
 
     // 9. Kunang-kunang (malam)
