@@ -506,16 +506,17 @@ document.addEventListener("click", function (e) {
 <script src="soft-theme.js" defer></script>
 <style>
   .dev-page{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:20px;padding-bottom:24px}
+  #devDynamic{display:flex;flex-direction:column;gap:20px}
 
   /* Hero Profile Card */
   .dev-hero{background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--su-raise);overflow:hidden}
-  .dev-banner{height:220px;background:#0f172a;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+  .dev-banner{width:100%;height:clamp(165px,26vw,235px);background:#0f172a;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
   #dev-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-  .dev-hud-left{position:absolute;top:12px;left:14px;z-index:4}
-  .dev-hud-right{position:absolute;top:12px;right:14px;z-index:4}
-  .dev-hud-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(15,23,42,.52);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.02em}
+  .dev-hud-left{position:absolute;top:12px;left:12px;z-index:4;max-width:42%}
+  .dev-hud-right{position:absolute;top:12px;right:12px;z-index:4;max-width:56%;text-align:right}
+  .dev-hud-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(15,23,42,.56);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.02em;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #dev-clock{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-  @media(max-width:540px){.dev-banner{height:185px}}
+  @media(max-width:480px){.dev-hud-pill{font-size:10.5px;padding:4px 8px;gap:5px}.dev-hud-left{top:9px;left:9px}.dev-hud-right{top:9px;right:9px}}
   .dev-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.7)}
   .dev-hero-inner{padding:0 26px 26px}
   .dev-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
@@ -547,9 +548,14 @@ document.addEventListener("click", function (e) {
 
   /* Contact Tiles */
   .dev-sec{background:var(--surface);border:1px solid var(--border);border-radius:22px;box-shadow:var(--su-raise);padding:22px 24px}
-  .dev-sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}
+  .dev-sec-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px;gap:6px 10px}
   .dev-sec-head h2{margin:0;font-size:15.5px;font-weight:700;color:var(--text);letter-spacing:-.01em}
   .dev-sec-head span{font-size:12px;color:var(--muted)}
+  .dev-chip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;background:var(--surface);border:1px solid var(--border);color:var(--text-2);white-space:nowrap}
+  .dev-proj-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+  .dev-proj-links a{display:inline-flex;align-items:center;padding:4px 10px;border-radius:10px;font-size:11.5px;font-weight:600;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border)}
+  .dev-proj-links a:hover{filter:brightness(1.08)}
+  .dev-cl-list{display:flex;flex-direction:column;gap:10px}
   .dev-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   @media(max-width:680px){.dev-tiles{grid-template-columns:1fr}}
   .dev-tile{display:flex;align-items:center;gap:13px;padding:13px 15px;border-radius:16px;background:var(--surface-2);border:1px solid var(--border);box-shadow:var(--su-raise-sm);text-decoration:none;color:var(--text);transition:transform .14s,box-shadow .14s}
@@ -774,15 +780,15 @@ document.addEventListener("click", function (e) {
             <div class="dev-sec-head"><h2>Proyek &amp; Produk</h2><span>${list.length} proyek diterbitkan</span></div>
             ${list.length ? `<div class="dev-tiles">${list.map((p) => `
               <div class="dev-tile" style="align-items:flex-start;flex-direction:column;gap:8px">
-                <div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px">
+                <div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;flex-wrap:wrap">
                   <strong>${esc(p.name)} ${p.version ? `<small style="opacity:.7">${esc(p.version)}</small>` : ""}</strong>
-                  <small style="opacity:.8">${esc(p.status)}</small>
+                  <span class="dev-chip">${esc(p.status)}</span>
                 </div>
                 <small style="opacity:.85;line-height:1.5">${esc(p.shortDesc || p.fullDesc || "")}</small>
                 ${(p.techs || []).length ? `<small style="opacity:.7">${p.techs.map(esc).join(" · ")}</small>` : ""}
-                <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px">
-                  ${p.productUrl ? `<a href="${esc(p.productUrl)}" target="_blank" rel="noopener">Produk</a>` : ""}
-                  ${p.docsUrl ? `<a href="${esc(p.docsUrl)}">Dokumentasi</a>` : ""}
+                <div class="dev-proj-links">
+                  ${p.productUrl ? `<a href="${esc(p.productUrl)}"${/^https?:\/\//.test(p.productUrl) ? ' target="_blank" rel="noopener"' : ""}>Buka Produk</a>` : ""}
+                  ${p.docsUrl ? `<a href="${esc(p.docsUrl)}"${/^https?:\/\//.test(p.docsUrl) ? ' target="_blank" rel="noopener"' : ""}>Dokumentasi</a>` : ""}
                   ${p.repoUrl ? `<a href="${esc(p.repoUrl)}" target="_blank" rel="noopener">Repositori</a>` : ""}
                 </div>
               </div>`).join("")}</div>` : `<p class="dev-bio" style="margin:0;opacity:.75">Belum ada proyek yang diterbitkan.</p>`}
@@ -804,9 +810,9 @@ document.addEventListener("click", function (e) {
           const list = Array.isArray(d.changelogs) ? d.changelogs : [];
           return `<section class="dev-sec">
             <div class="dev-sec-head"><h2>Riwayat Pengembangan</h2><span>Pembaruan terbaru</span></div>
-            ${list.length ? `<div class="dev-links-grid">${list.slice(0, 6).map((c) => `
+            ${list.length ? `<div class="dev-cl-list">${list.slice(0, 6).map((c) => `
               <div class="dev-link-item" style="flex-direction:column;align-items:flex-start;gap:4px">
-                <div style="display:flex;justify-content:space-between;width:100%;gap:8px"><strong>${esc(c.version)} — ${esc(c.title)}</strong><small style="opacity:.7">${esc(c.date)}</small></div>
+                <div style="display:flex;justify-content:space-between;width:100%;gap:8px;flex-wrap:wrap"><strong>${esc(c.version)} — ${esc(c.title)}</strong><small style="opacity:.7">${esc(c.date)}</small></div>
                 ${(c.features || []).length ? `<small>Fitur: ${c.features.map(esc).join("; ")}</small>` : ""}
                 ${(c.fixes || []).length ? `<small>Perbaikan: ${c.fixes.map(esc).join("; ")}</small>` : ""}
                 ${(c.security || []).length ? `<small>Keamanan: ${c.security.map(esc).join("; ")}</small>` : ""}
@@ -817,8 +823,8 @@ document.addEventListener("click", function (e) {
         contacts: () => {
           const c = d.contacts || {};
           const tiles = [];
-          if (c.whatsapp) tiles.push(`<div class="dev-tile" style="justify-content:space-between"><a href="https://wa.me/${esc(c.whatsapp)}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex:1"><div class="dev-tile-ic wa">WA</div><div class="dev-tile-txt"><small>WhatsApp Developer / CS</small><strong>+${esc(c.whatsapp)}</strong></div></a><button type="button" class="dev-cta soft" data-copy="+${esc(c.whatsapp)}" style="padding:6px 10px;font-size:11.5px">Salin</button></div>`);
-          if (c.email) tiles.push(`<div class="dev-tile" style="justify-content:space-between"><a href="mailto:${esc(c.email)}" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex:1"><div class="dev-tile-ic">@</div><div class="dev-tile-txt"><small>Email Resmi</small><strong>${esc(c.email)}</strong></div></a><button type="button" class="dev-cta soft" data-copy="${esc(c.email)}" style="padding:6px 10px;font-size:11.5px">Salin</button></div>`);
+          if (c.whatsapp) tiles.push(`<div class="dev-tile" style="justify-content:space-between"><a href="https://wa.me/${esc(c.whatsapp)}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex:1;min-width:0"><div class="dev-tile-ic wa">WA</div><div class="dev-tile-txt"><small>WhatsApp Developer / CS</small><strong>+${esc(c.whatsapp)}</strong></div></a><button type="button" class="dev-cta soft" data-copy="+${esc(c.whatsapp)}" style="padding:6px 10px;font-size:11.5px;flex:0 0 auto">Salin</button></div>`);
+          if (c.email) tiles.push(`<div class="dev-tile" style="justify-content:space-between"><a href="mailto:${esc(c.email)}" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex:1;min-width:0"><div class="dev-tile-ic">@</div><div class="dev-tile-txt"><small>Email Resmi</small><strong>${esc(c.email)}</strong></div></a><button type="button" class="dev-cta soft" data-copy="${esc(c.email)}" style="padding:6px 10px;font-size:11.5px;flex:0 0 auto">Salin</button></div>`);
           if (c.whatsappChannel) tiles.push(`<a class="dev-tile" href="${esc(c.whatsappChannel)}" target="_blank" rel="noopener"><div class="dev-tile-ic wa">CH</div><div class="dev-tile-txt"><small>Saluran WhatsApp</small><strong>Saluran Resmi AyaSoft</strong></div></a>`);
           if (c.website) tiles.push(`<a class="dev-tile" href="${esc(c.website)}" target="_blank" rel="noopener"><div class="dev-tile-ic">WEB</div><div class="dev-tile-txt"><small>Website Utama</small><strong>${esc(c.website)}</strong></div></a>`);
           if (c.repoUrl) tiles.push(`<a class="dev-tile" href="${esc(c.repoUrl)}" target="_blank" rel="noopener"><div class="dev-tile-ic">GIT</div><div class="dev-tile-txt"><small>Repositori Publik</small><strong>${esc(c.repoUrl)}</strong></div></a>`);
@@ -1058,11 +1064,18 @@ document.addEventListener("click", function (e) {
 
   function resize() {
     var r = c.parentElement.getBoundingClientRect();
-    W = c.width = Math.max(200, Math.floor(r.width));
-    H = c.height = Math.max(120, Math.floor(r.height));
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(200, Math.round(r.width));
+    H = Math.max(120, Math.round(r.height));
+    c.width = Math.round(W * dpr);
+    c.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
   window.addEventListener("resize", resize);
+  if (typeof ResizeObserver !== "undefined" && c.parentElement) {
+    new ResizeObserver(resize).observe(c.parentElement);
+  }
 
   function drawMountain(points, color) {
     ctx.beginPath();
