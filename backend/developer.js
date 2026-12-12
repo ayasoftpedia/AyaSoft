@@ -198,10 +198,11 @@ function defaultData() {
       whatsappChannel: "https://whatsapp.com/channel/0029VbEFLqrA89MfVnQlnQ3M",
       website: "https://ayasoft.my.id",
       repoUrl: "",
-      docsUrl: "/changelog",
+      docsUrl: "/dokumentasi",
       updatedAt: now,
     },
     docs: [
+      { id: "doc-guide", title: "Dokumentasi Pengguna", slug: "dokumentasi-pengguna", summary: "Panduan lengkap setup bot, command, custom script, dan troubleshooting.", content: "", category: "Dokumentasi", url: "/dokumentasi", status: "published", publishedAt: now, updatedAt: now },
       { id: "doc-ticket", title: "Tiket Bantuan", slug: "tiket-bantuan", summary: "Kirim laporan kendala atau pertanyaan langsung ke tim AyaSoft.", content: "", category: "Pusat Bantuan", url: "/ticket", status: "published", publishedAt: now, updatedAt: now },
       { id: "doc-changelog", title: "Riwayat Pembaruan", slug: "riwayat-pembaruan", summary: "Catatan rilis fitur baru dan perbaikan bug terbaru.", content: "", category: "Dokumentasi", url: "/changelog", status: "published", publishedAt: now, updatedAt: now },
       { id: "doc-pricing", title: "Paket & Harga", slug: "paket-harga", summary: "Informasi paket langganan multi-platform AyaSoft.", content: "", category: "Layanan", url: "/pricing", status: "published", publishedAt: now, updatedAt: now },
