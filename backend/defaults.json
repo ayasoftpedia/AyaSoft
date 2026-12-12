@@ -11736,26 +11736,6 @@
       "example": "Kirim {prefix}twitterstalk"
     },
     {
-      "name": "iqc",
-      "cat": "tools",
-      "aliases": [
-        "iqc",
-        "iphonechat",
-        "iqchat",
-        "qciphone"
-      ],
-      "desc": "Buat gambar chat iPhone (iPhone Quoted Chat): iqc <teks> atau iqc <jam>|<baterai>|<teks>",
-      "limit": 1,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}iqc Halo semua!"
-    },
-    {
       "name": "qc",
       "cat": "sticker",
       "aliases": [

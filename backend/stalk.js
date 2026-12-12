@@ -1,6 +1,6 @@
 "use strict";
 
-const ACTIONS = new Set(["tiktokstalk", "telestalk", "dcstalk", "mlstalk", "ffstalk", "igstalk", "twitterstalk", "iqc", "qc"]);
+const ACTIONS = new Set(["tiktokstalk", "telestalk", "dcstalk", "mlstalk", "ffstalk", "igstalk", "twitterstalk", "qc"]);
 
 const HDR = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36",
@@ -215,77 +215,6 @@ async function run({ sock, jid, m, name, args, prefix, say }) {
       return sendCard(sock, jid, m, text, u.avatar_url || "");
     } catch {
       return say("Gagal mengambil data X/Twitter. Coba lagi sebentar.");
-    }
-  }
-
-  if (name === "iqc") {
-    if (!q) return say(`Format: *${p}iqc <teks>*\nAtau: *${p}iqc <jam>|<baterai>|<teks>*\nContoh: ${p}iqc 21:30|88|Halo semuanya!`);
-    const now = new Date();
-    const defTime = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }).format(now);
-    let timeStr = defTime, bat = 87, msgText = q;
-    const parts = q.split("|");
-    if (parts.length >= 3) {
-      timeStr = parts[0].trim() || defTime;
-      bat = Math.max(1, Math.min(100, parseInt(parts[1], 10) || 87));
-      msgText = parts.slice(2).join("|").trim();
-    } else if (parts.length === 2 && /^\d{1,2}[:.]\d{2}$/.test(parts[0].trim())) {
-      timeStr = parts[0].trim().replace(".", ":");
-      msgText = parts[1].trim();
-    }
-    if (!msgText) return say(`Teks tidak boleh kosong. Contoh: *${p}iqc Halo dunia*`);
-    const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    // Bungkus teks otomatis per ~30 karakter
-    const words = msgText.slice(0, 260).split(/\s+/);
-    const lines = [];
-    let cur = "";
-    for (const w of words) {
-      if ((cur + " " + w).trim().length > 30) { if (cur) lines.push(cur); cur = w; }
-      else cur = (cur + " " + w).trim();
-    }
-    if (cur) lines.push(cur);
-    const lineH = 32;
-    const bubbleH = Math.max(76, 44 + lines.length * lineH);
-    const bubbleW = Math.min(540, Math.max(220, Math.max(...lines.map((l) => l.length)) * 14 + 90));
-    const W = 720, H = Math.max(460, 280 + bubbleH);
-    const bx = W - bubbleW - 36, by = Math.floor((H - bubbleH) / 2) + 10;
-    const batW = Math.round((bat / 100) * 30);
-    const textSvg = lines.map((l, i) => `<text x="${bx + 22}" y="${by + 42 + i * lineH}" font-family="-apple-system,SF Pro Text,Segoe UI,Roboto,sans-serif" font-size="24" fill="#E9EDEF">${esc(l)}</text>`).join("");
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-      <rect width="${W}" height="${H}" fill="#0B141A"/>
-      <!-- iOS Status Bar -->
-      <text x="42" y="46" font-family="-apple-system,SF Pro Display,Segoe UI,sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">${esc(timeStr)}</text>
-      <!-- Dynamic Island -->
-      <rect x="${W / 2 - 78}" y="18" width="156" height="36" rx="18" fill="#000000"/>
-      <!-- Signal + 5G + Battery -->
-      <rect x="${W - 178}" y="38" width="5" height="8" rx="1.5" fill="#FFF"/>
-      <rect x="${W - 170}" y="34" width="5" height="12" rx="1.5" fill="#FFF"/>
-      <rect x="${W - 162}" y="29" width="5" height="17" rx="1.5" fill="#FFF"/>
-      <rect x="${W - 154}" y="24" width="5" height="22" rx="1.5" fill="#FFF"/>
-      <text x="${W - 138}" y="44" font-family="-apple-system,Segoe UI,sans-serif" font-size="18" font-weight="600" fill="#FFF">5G</text>
-      <rect x="${W - 96}" y="26" width="38" height="20" rx="5" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2"/>
-      <rect x="${W - 92}" y="30" width="${batW}" height="12" rx="2.5" fill="${bat <= 20 ? "#EF4444" : "#22C55E"}"/>
-      <rect x="${W - 56}" y="32" width="3" height="8" rx="1.5" fill="rgba(255,255,255,0.55)"/>
-      <text x="${W - 44}" y="42" font-family="-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="600" fill="#CBD5E1">${bat}%</text>
-      <!-- Date Pill -->
-      <rect x="${W / 2 - 66}" y="92" width="132" height="34" rx="12" fill="#182229"/>
-      <text x="${W / 2}" y="114" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#8696A0">Hari Ini</text>
-      <!-- iPhone WhatsApp Bubble -->
-      <rect x="${bx}" y="${by}" width="${bubbleW}" height="${bubbleH}" rx="20" fill="#005C4B"/>
-      <path d="M${bx + bubbleW - 10} ${by + bubbleH - 18} L${bx + bubbleW + 10} ${by + bubbleH} L${bx + bubbleW - 18} ${by + bubbleH} Z" fill="#005C4B"/>
-      ${textSvg}
-      <text x="${bx + bubbleW - 58}" y="${by + bubbleH - 14}" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="16" fill="rgba(233,237,239,0.7)">${esc(timeStr)}</text>
-      <!-- Blue double check -->
-      <path d="M${bx + bubbleW - 48} ${by + bubbleH - 19} l5 5 l10 -11" fill="none" stroke="#53BDEB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M${bx + bubbleW - 40} ${by + bubbleH - 19} l5 5 l10 -11" fill="none" stroke="#53BDEB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- iOS Home Indicator -->
-      <rect x="${W / 2 - 90}" y="${H - 22}" width="180" height="7" rx="3.5" fill="rgba(255,255,255,0.45)"/>
-    </svg>`;
-    try {
-      const sharp = require("sharp");
-      const png = await sharp(Buffer.from(svg)).png().toBuffer();
-      return sock.sendMessage(jid, { image: png, caption: "" }, { quoted: m });
-    } catch (err) {
-      return say("Gagal membuat gambar IQC: " + err.message);
     }
   }
 
