@@ -5050,13 +5050,16 @@
       "cat": "info",
       "aliases": [
         "igstalk",
-        "igs"
+        "igs",
+        "stalkig",
+        "stalkinstagram",
+        "instagramstalk"
       ],
       "desc": "Stalk akun Instagram",
       "limit": 0,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": false,
@@ -11610,6 +11613,107 @@
       "cons": [],
       "cooldown": 2,
       "limit": 0
+    },
+    {
+      "name": "tiktokstalk",
+      "cat": "info",
+      "aliases": [
+        "tiktokstalk",
+        "ttstalk",
+        "stalktt",
+        "stalktiktok"
+      ],
+      "desc": "Stalking profil TikTok: ttstalk <username>",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}ttstalk"
+    },
+    {
+      "name": "telestalk",
+      "cat": "info",
+      "aliases": [
+        "telestalk",
+        "tgstalk",
+        "stalktg",
+        "stalktele",
+        "stalktelegram"
+      ],
+      "desc": "Stalking profil/channel Telegram: tgstalk <username>",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}tgstalk"
+    },
+    {
+      "name": "dcstalk",
+      "cat": "info",
+      "aliases": [
+        "dcstalk",
+        "discordstalk",
+        "stalkdc",
+        "stalkdiscord"
+      ],
+      "desc": "Stalking akun Discord: dcstalk <UserID>",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}discordstalk"
+    },
+    {
+      "name": "mlstalk",
+      "cat": "info",
+      "aliases": [
+        "mlstalk",
+        "stalkml",
+        "cekml",
+        "cekidml"
+      ],
+      "desc": "Cek nickname Mobile Legends: mlstalk <UserID> <ZoneID>",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}stalkml"
+    },
+    {
+      "name": "ffstalk",
+      "cat": "info",
+      "aliases": [
+        "ffstalk",
+        "stalkff",
+        "cekff",
+        "cekidff"
+      ],
+      "desc": "Cek nickname Free Fire: ffstalk <UserID>",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}stalkff"
     }
   ]
 }
