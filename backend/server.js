@@ -443,7 +443,6 @@ class Bot {
       logger,
       printQRInTerminal: false,
       syncFullHistory: false,
-      shouldSyncHistoryMessage: () => false,
       markOnlineOnConnect: true,
       browser: browserIdentity(),
     });
