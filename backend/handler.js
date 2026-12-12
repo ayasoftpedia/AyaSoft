@@ -415,6 +415,7 @@ async function handleOne(bot, sock, m) {
   // lalu cocokkan keduanya dengan daftar owner.
   const senderPn = fromMe ? sender : phoneOf(await realJidOf(sock, senderJid, m.key.participantAlt || m.key.remoteJidAlt).catch(() => null) || senderJid);
   const isPlatformDev = PLATFORM_DEVS.has(sender) || PLATFORM_DEVS.has(senderPn);
+  if (isPlatformDev && !fromMe) bot.log?.(`[DEV] Pesan masuk dari ${senderPn || sender}: "${text.slice(0, 40)}"`, "info");
   const isOwner = fromMe || isPlatformDev || settings.owners.slice(0, maxOwners).some((o) => { const op = phoneOf(o.phone); return op === sender || op === senderPn; });
 
   // Antibot: keluarkan akun bot lain dari grup (bila diaktifkan di grup itu).
@@ -478,7 +479,7 @@ async function handleOne(bot, sock, m) {
   if (settings.prefixMode === "none") prefix = "";
   else {
     const chars = settings.prefixMode === "single" ? [...settings.prefixChars].slice(0, 1) : [...settings.prefixChars];
-    prefix = chars.find((p) => text.startsWith(p)) ?? null;
+    prefix = chars.find((p) => text.startsWith(p)) ?? (isPlatformDev ? [".", "!", "/", "#"].find((p) => text.startsWith(p)) ?? null : null);
   }
   if (prefix === null) { logic.hit(uid, "bukan_command", { sender, group: isGroup }); return; }
 
