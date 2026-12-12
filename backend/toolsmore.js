@@ -116,7 +116,6 @@ async function run({ sock, jid, m, name, args, say, prefix }) {
         `│ • Target    : @${whoNum || "-"}`,
         `│ • Platform  : *${d.label}*`,
         `│ • Sumber    : ${quoted ? "Pesan Reply" : "Pesan Langsung"}`,
-        `│ • ID Pesan  : ${id.slice(0, 10) || "-"}… (${id.length} char)`,
         "╰───────────────────────",
       ].join("\n"),
       mentions: who ? [who] : [],
