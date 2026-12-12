@@ -338,7 +338,7 @@ function registerAll(def, helpers) {
     const rows = U.readStats(c.uid, 7).filter((x) => String(x.user || "").startsWith(KEY_PREFIX[c.msg.platform] + ":"));
     return c.say(`📊 *Statistik 7 Hari*\n• Total command: ${num(rows.length)}\n• Uptime: ${fmtDur(Date.now() - startedAt)}`);
   });
-  def("changelog", "Umum", "all", "Riwayat pembaruan bot", async (c) => c.say(`📝 *Changelog AyaSoft*\n• v4.0: Dukungan penuh Telegram & Discord multi-fitur (Moderasi, Keamanan, Ekonomi, Game, AI, Ticket, Search, Media).`));
+  def("changelog", "Umum", "all", "Riwayat pembaruan bot", async (c) => c.say(`📝 *Changelog AyaSoft*\n• *v2.4.0*: Seluruh 583 command bot aktif penuh & perbaikan pencarian .pin/.pinterest.\n• *v2.3.0*: WhatsApp Web terintegrasi (/wa-web) dengan Status, Channel, VN, Stiker, Kelola Grup & Message Archive.\n• *v2.2.0*: Discord Bot v2 (40 slash command), batas waktu game 45d, auto-unAFK & pengaturan trial admin.\n• *v2.1.0*: Statistik real-time landing page, Clean URL & halaman Syarat/Privasi Soft UI.`));
   def("version", "Umum", "all", "Versi bot & server", async (c) => c.say(`⚙️ *${c.settings.botName || "AyaBot"}* — v4.0 (ayasoft.my.id)`));
   def("owner", "Umum", "all", "Info kontak owner bot", async (c) => {
     const owners = S.load(c.uid)[c.msg.platform].owners || [];
