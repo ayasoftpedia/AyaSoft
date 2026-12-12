@@ -452,7 +452,19 @@ class Bot {
     // Catat ID pesan yang dikirim bot, supaya balasan bot tidak diproses lagi sebagai command,
     // sekaligus menandai pesan resmi ekosistem AyaSoft untuk fitur cekplatform.
     this.sentIds = new Set();
-    if (!global.__ayasoftSentIds) global.__ayasoftSentIds = new Set();
+    if (!global.__ayasoftSentIds) {
+      global.__ayasoftSentIds = new Set();
+      try {
+        const arr = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "ayasoft-sent-ids.json"), "utf8"));
+        if (Array.isArray(arr)) arr.slice(-5000).forEach((x) => global.__ayasoftSentIds.add(x));
+      } catch (_) {}
+      global.__ayasoftSaveIds = () => {
+        clearTimeout(global.__ayasoftSaveT);
+        global.__ayasoftSaveT = setTimeout(() => {
+          try { fs.writeFileSync(path.join(DATA_DIR, "ayasoft-sent-ids.json"), JSON.stringify([...global.__ayasoftSentIds].slice(-5000))); } catch (_) {}
+        }, 1500);
+      };
+    }
     if (!global.__ayasoftBotPhones) global.__ayasoftBotPhones = new Set();
     const rawSend = sock.sendMessage.bind(sock);
     sock.sendMessage = async (...args) => {
@@ -466,6 +478,7 @@ class Bot {
         if (this.sentIds.size > 500) this.sentIds.delete(this.sentIds.values().next().value);
         global.__ayasoftSentIds.add(r.key.id);
         if (global.__ayasoftSentIds.size > 5000) global.__ayasoftSentIds.delete(global.__ayasoftSentIds.values().next().value);
+        global.__ayasoftSaveIds?.();
       }
       return r;
     };

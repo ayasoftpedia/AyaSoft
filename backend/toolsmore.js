@@ -278,14 +278,14 @@ async function run({ sock, jid, m, name, args, say, prefix }) {
     const botNum = String(sock?.user?.id || "").split("@")[0].split(":")[0].replace(/\D/g, "");
     const botLid = String(sock?.user?.lid || "").split("@")[0].split(":")[0].replace(/\D/g, "");
     const whoNum = String(who || "").split("@")[0].split(":")[0].replace(/\D/g, "");
-    const isAyaSoft = !!(
-      global.__ayasoftSentIds?.has(id)
-      || (whoNum && (whoNum === botNum || whoNum === botLid || global.__ayasoftBotPhones?.has(whoNum)))
-    );
+    // Hanya pesan yang benar-benar dikirim oleh sistem bot AyaSoft (dicek dari ID pesan), bukan dari nomornya.
+    // Nomor bot juga dipakai manusia untuk chat manual, jadi pencocokan nomor tidak dipakai.
+    void botNum; void botLid;
+    const isAyaSoft = !!global.__ayasoftSentIds?.has(id);
     if (isAyaSoft) return say(await serverInfo("AyaSoft"));
 
     const isOtherBot = /^BAE5|^3EB0/i.test(id);
-    const extBrand = detectExternalBrand(c.quotedMessage);
+    const extBrand = isOtherBot ? detectExternalBrand(c.quotedMessage) : null;
     const dev = deviceOf(id);
     const label = extBrand || (isOtherBot ? "Bot Eksternal (WhatsApp Web / Baileys)" : dev.label);
     const tipe = isOtherBot ? "Bot Otomatis (Eksternal)" : "Perangkat Pengguna";
