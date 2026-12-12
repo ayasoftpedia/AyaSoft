@@ -9317,7 +9317,14 @@
       "cat": "sticker",
       "aliases": [
         "stickeraudio",
-        "saudio"
+        "saudio",
+        "sa",
+        "saaudio",
+        "stikeraudio",
+        "soundsticker",
+        "sticksuara",
+        "stikersuara",
+        "sasticker"
       ],
       "desc": "Audio atau voice note jadi stiker animasi gelombang suara",
       "limit": 0,
