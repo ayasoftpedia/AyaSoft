@@ -990,6 +990,7 @@ async function onMessages(bot, sock, event) {
       sock.readMessages([m.key]).catch(() => {});
     }
     try {
+      if (await sticker.onPendingAudio({ sock, m })) continue;
       if (await aichat.onVoiceNote({ bot, sock, m })) continue;
       await handleOne(bot, sock, m);
     } catch (err) {
