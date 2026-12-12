@@ -24,48 +24,52 @@ function load(uid) {
   return cache.get(uid);
 }
 
-// Tulis ke disk setelah 3 detik tanpa perubahan lagi, supaya tidak menulis setiap pesan.
+// Tulis langsung ke disk secara atomik (tanpa delay) agar tidak ada pesan yang hilang.
 function save(uid) {
-  const f = fileOf(uid);
-  fs.mkdirSync(path.dirname(f), { recursive: true });
-  const tmp = f + ".tmp";
-  fs.writeFileSync(tmp, JSON.stringify(load(uid)));
-  fs.renameSync(tmp, f);
-}
-function markDirty(uid) {
-  clearTimeout(timers.get(uid));
-  timers.set(uid, setTimeout(() => {
-    timers.delete(uid);
-    try { save(uid); } catch (_) {}
-  }, 3000));
+  try {
+    const f = fileOf(uid);
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    const tmp = f + ".tmp";
+    fs.writeFileSync(tmp, JSON.stringify(load(uid)));
+    fs.renameSync(tmp, f);
+  } catch (_) {}
 }
 
 const enabled = (uid) => !!U.getSettings(uid).totalPesan;
 
-// Dipanggil dari handler untuk setiap pesan grup masuk (bukan dari nomor bot sendiri).
-function count(uid, { jid, phone, name }) {
-  if (!uid || !jid || !jid.endsWith("@g.us") || !phone || !enabled(uid)) return;
+// Dipanggil dari handler untuk setiap pesan grup masuk (langsung tercatat tanpa delay).
+function count(uid, { jid, phone, altPhone, name }) {
+  if (!uid || !jid || !jid.endsWith("@g.us") || !enabled(uid)) return;
+  const key = altPhone || phone;
+  if (!key) return;
   const d = load(uid);
   const g = d[jid] || (d[jid] = {});
-  const e = g[phone] || (g[phone] = { total: 0, name: "", last: 0 });
+  const e = g[key] || (g[key] = { total: 0, name: "", last: 0 });
   e.total += 1;
   if (name) e.name = String(name).slice(0, 60);
   e.last = Date.now();
-  markDirty(uid);
+  save(uid);
 }
 
 async function run({ uid, name, args, say, sock, jid, isGroup, botPhone }) {
   if (name === "totalpesan") {
     const on = enabled(uid);
     const arg = args[0] === undefined ? undefined : String(args[0]).toLowerCase();
+    if (arg === "reset") {
+      if (!isGroup) return say("Perintah reset hanya bisa dipakai di dalam grup.");
+      const d = load(uid);
+      delete d[jid];
+      save(uid);
+      return say("Data total pesan di grup ini berhasil direset.");
+    }
     let want;
     if (arg === undefined) want = !on;
     else if (["on", "aktif", "1", "true"].includes(arg)) want = true;
     else if (["off", "nonaktif", "0", "false"].includes(arg)) want = false;
-    else return say("Tulis on atau off.\nContoh: totalpesan on");
+    else return say("Tulis on, off, atau reset.\nContoh: totalpesan on");
     U.setSettings(uid, { totalPesan: want });
     return say(want
-      ? "Penghitungan total pesan diaktifkan. Pesan mulai dihitung dari sekarang."
+      ? "Penghitungan total pesan diaktifkan. Semua pesan grup mulai dihitung langsung dari sekarang."
       : "Penghitungan total pesan dinonaktifkan. Data yang sudah tersimpan tetap ada.");
   }
 
@@ -75,18 +79,19 @@ async function run({ uid, name, args, say, sock, jid, isGroup, botPhone }) {
   const data = load(uid);
   const stored = data[jid] || {};
 
-  // Member sekarang. Pencocokan lewat nomor biasa maupun nomor PN (untuk ID LID).
+  // Member sekarang. Pencocokan lewat nomor biasa maupun nomor PN (untuk ID LID), tanpa duplikasi kunci.
   const members = meta.participants
-    .filter((p) => phoneOf(p.phoneNumber || p.id) !== botPhone)
     .map((p) => {
-      const keys = [phoneOf(p.id), phoneOf(p.phoneNumber)].filter(Boolean);
+      const keys = [...new Set([phoneOf(p.id), phoneOf(p.phoneNumber)].filter(Boolean))];
       const hits = keys.map((k) => stored[k]).filter(Boolean);
       const total = hits.reduce((n, h) => n + h.total, 0);
       const nm = hits.map((h) => h.name).find(Boolean) || "";
       const show = phoneOf(p.phoneNumber) || phoneOf(p.id);
       const mentionJid = p.phoneNumber || p.id;
-      return { show, mentionJid, total, name: nm, keys };
+      const isBot = show === botPhone;
+      return { show, mentionJid, total, name: nm, keys, isBot };
     })
+    .filter((m) => !m.isBot || m.total > 0)
     .sort((a, b) => b.total - a.total);
 
   // Bersihkan data member yang sudah keluar, supaya file tidak membengkak.
@@ -95,7 +100,7 @@ async function run({ uid, name, args, say, sock, jid, isGroup, botPhone }) {
   for (const k of Object.keys(stored)) {
     if (!current.has(k)) { delete stored[k]; pruned = true; }
   }
-  if (pruned) { data[jid] = stored; markDirty(uid); }
+  if (pruned) { data[jid] = stored; save(uid); }
 
   const grand = members.reduce((n, m) => n + m.total, 0);
   const lines = ["*List Total Pesan*", ""];

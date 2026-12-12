@@ -381,8 +381,11 @@ async function handleOne(bot, sock, m) {
   if (!fromMe && mod.isNumberBanned(sender)) { logic.hit(uid, "blacklist", { sender, group: isGroup }); if (bot.metrics) bot.metrics.blocked++; return; }
   // Ban dari owner bot ini, dan chat yang dibanned owner (keduanya diabaikan diam-diam).
   if (!fromMe && ownerextra.isBanned(uid, sender)) { logic.hit(uid, "blacklist", { sender, group: isGroup }); return; }
-  // Hitung total pesan per user (hanya bila totalpesan aktif).
-  if (!fromMe && isGroup) msgcount.count(uid, { jid, phone: sender, name: m.pushName });
+  // Hitung total pesan per user langsung tanpa delay (termasuk pesan manual dari nomor sendiri, kecuali balasan otomatis bot).
+  if (isGroup && !(fromMe && /^BAE5|^3EB0/i.test(String(m.key?.id || "")))) {
+    const altPhone = phoneOf(m.key.participantAlt || m.key.participantPn || "");
+    msgcount.count(uid, { jid, phone: sender, altPhone, name: m.pushName });
+  }
 
   // AFK: cabut AFK saat orangnya kembali dan beri tahu bila ada yang mention/reply orang AFK.
   // Hanya berjalan bila command afk aktif dan grup itu punya data AFK.
