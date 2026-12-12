@@ -923,14 +923,30 @@ document.addEventListener("click", function (e) {
   var ripples = [];
   var droplets = [];
   var smoke = [];
-  // Kapal perahu layar: muncul berkala & bergantung waktu (pagi/siang/sore lebih sering, malam pakai lentera)
-  var boat = { active: false, x: -0.14, dir: 1, sp: 0.00024, cooldown: 140 };
+  // Cuaca real-time dunia nyata (Open-Meteo Indonesia WIB, refresh tiap 15 menit)
+  var weather = { target: 0, cur: 0, wind: 1.0, cloudCover: 0.4 };
+  function fetchRealWeather() {
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=-6.2088&longitude=106.8456&current=weather_code,wind_speed_10m,cloud_cover")
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var cur = d && d.current;
+        if (!cur) return;
+        var code = Number(cur.weather_code || 0);
+        // WMO code >= 51 = gerimis/hujan/badai
+        weather.target = code >= 61 ? 1 : (code >= 51 ? 0.55 : 0);
+        weather.wind = Math.max(0.4, Math.min(2.6, Number(cur.wind_speed_10m || 8) / 10));
+        weather.cloudCover = Math.max(0.15, Math.min(1, Number(cur.cloud_cover || 40) / 100));
+      }).catch(function () {});
+  }
+  fetchRealWeather();
+  setInterval(fetchRealWeather, 15 * 60 * 1000);
+
+  // Kapal perahu: jarang muncul, berlayar -> berhenti menebar jaring/memancing -> lanjut pergi (tidak bolak-balik)
+  var boat = { state: "away", x: -0.14, tx: 0.28, dir: 1, sp: 0.00018, timer: 420 };
   // Rusa dengan siklus hidup realistis (roam, graze, look, drink, rest, leave)
   var animal = { state: "graze", x: 0.62, tx: 0.60, dir: -1, timer: 240, ph: 0, headDip: 0.7, acts: 0 };
   // Orang (penghuni kabin): bisa berdiri, jalan, memancing di tepi danau, atau masuk ke rumah
   var person = { state: "stand", x: 0.78, tx: 0.74, dir: -1, timer: 260, ph: 0 };
-  // Cuaca halus (cerah <-> hujan bertahap)
-  var weather = { target: 0, cur: 0, timer: 900 };
   var raindrops = Array.from({ length: 45 }, function () {
     return { x: Math.random(), y: Math.random(), l: 7 + Math.random() * 6, sp: 0.022 + Math.random() * 0.015 };
   });
@@ -1028,13 +1044,8 @@ document.addEventListener("click", function (e) {
     t += 0.016;
     var now = new Date();
     var h = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
-    // Transisi cuaca perlahan (slow motion) antara cerah dan hujan rintik
-    weather.timer--;
-    if (weather.timer <= 0) {
-      weather.target = weather.target > 0 ? 0 : (Math.random() < 0.35 ? 1 : 0);
-      weather.timer = 900 + Math.floor(Math.random() * 1200);
-    }
-    weather.cur += (weather.target - weather.cur) * 0.004;
+    // Transisi cuaca perlahan mengikuti cuaca real-time dunia nyata
+    weather.cur += (weather.target - weather.cur) * 0.003;
     var ph = phaseOf(h);
 
     var lakeY = H * 0.70;
@@ -1088,7 +1099,11 @@ document.addEventListener("click", function (e) {
       ctx.beginPath(); ctx.arc(celX, celY, 13, 0, Math.PI * 2); ctx.fill();
     }
     if (ph.moonAlpha > 0) {
-      celX = W * 0.78; celY = H * 0.22;
+      // Bulan juga terbit dari kiri (18:00) -> puncak (00:00) -> terbenam ke kanan (06:00)
+      var mh = h >= 18 ? (h - 18) : (h + 6);
+      var mprog = Math.max(0, Math.min(1, mh / 12));
+      celX = W * (0.14 + mprog * 0.72);
+      celY = lakeY - Math.sin(mprog * Math.PI) * (lakeY * 0.72) - 8;
       var mg = ctx.createRadialGradient(celX, celY, 4, celX, celY, 38);
       mg.addColorStop(0, "rgba(226,238,255," + ph.moonAlpha + ")");
       mg.addColorStop(0.45, "rgba(186,214,255," + (ph.moonAlpha * 0.28) + ")");
@@ -1101,10 +1116,11 @@ document.addEventListener("click", function (e) {
       ctx.beginPath(); ctx.arc(celX + 5, celY - 3, 10, 0, Math.PI * 2); ctx.fill();
     }
 
-    // 4. Awan bergerak
-    for (var ci = 0; ci < clouds.length; ci++) {
+    // 4. Awan bergerak (kecepatan bervariasi per awan & mengikuti angin real-time)
+    var activeClouds = Math.max(2, Math.round(clouds.length * weather.cloudCover));
+    for (var ci = 0; ci < activeClouds; ci++) {
       var cl = clouds[ci];
-      cl.x += cl.sp;
+      cl.x += cl.sp * weather.wind * (0.6 + (ci % 3) * 0.35);
       if (cl.x > 1.15) cl.x = -0.15;
       drawCloud(cl.x * W, cl.y * H, cl.s, ph.cloud);
     }
@@ -1180,61 +1196,59 @@ document.addEventListener("click", function (e) {
       ctx.stroke();
     }
 
-    // 8a. Kapal kayu berlayar mengikuti waktu real (malam lebih jarang & menyalakan lentera)
-    if (!boat.active) {
-      boat.cooldown--;
-      if (boat.cooldown <= 0 && weather.cur < 0.35) {
-        boat.active = true;
-        boat.dir = Math.random() < 0.5 ? 1 : -1;
-        boat.x = boat.dir === 1 ? -0.10 : 0.42;
-        boat.sp = 0.00018 + Math.random() * 0.00010;
+    // 8a. Kapal kayu jarang muncul: berlayar masuk -> berhenti memancing/menebar jaring -> lanjut pergi
+    if (boat.state === "away") {
+      boat.timer--;
+      if (boat.timer <= 0 && weather.cur < 0.35 && !ph.night) {
+        boat.state = "in";
+        boat.x = -0.14;
+        boat.dir = 1;
+        boat.tx = 0.18 + Math.random() * 0.20;
       }
-    } else {
-      boat.x += boat.sp * boat.dir;
+    } else if (boat.state === "in") {
+      boat.x += boat.sp;
+      if (boat.x >= boat.tx) { boat.state = "work"; boat.timer = 420 + Math.floor(Math.random() * 360); }
+    } else if (boat.state === "work") {
+      boat.timer--;
+      if (boat.timer <= 0 || weather.cur > 0.45) { boat.state = "out"; boat.dir = -1; }
+    } else if (boat.state === "out") {
+      boat.x -= boat.sp;
+      if (boat.x < -0.16) { boat.state = "away"; boat.timer = 900 + Math.floor(Math.random() * 900); }
+    }
+    if (boat.state !== "away") {
       var bx2 = boat.x * W;
       var by2 = lakeY + 24 + Math.sin(t * 2.0) * 1.4;
-      var tilt = Math.sin(t * 2.0 + 0.5) * 0.035;
+      var tilt = Math.sin(t * 2.0 + 0.5) * 0.032;
       ctx.save();
       ctx.translate(bx2, by2);
       ctx.rotate(tilt);
       ctx.scale(boat.dir, 1);
-      // Jejak ombak buritan halus
-      ctx.strokeStyle = "rgba(255,255,255,0.20)";
-      ctx.lineWidth = 0.9;
-      ctx.beginPath(); ctx.moveTo(-16, 2); ctx.lineTo(-30, 3.5); ctx.moveTo(-14, 3); ctx.lineTo(-24, 1); ctx.stroke();
-      // Lambung perahu kayu realistis melengkung
+      if (boat.state !== "work") {
+        ctx.strokeStyle = "rgba(255,255,255,0.20)";
+        ctx.lineWidth = 0.9;
+        ctx.beginPath(); ctx.moveTo(-16, 2); ctx.lineTo(-30, 3.5); ctx.moveTo(-14, 3); ctx.lineTo(-24, 1); ctx.stroke();
+      }
       ctx.fillStyle = ph.night ? "#1e293b" : "#5c3a21";
       ctx.beginPath();
-      ctx.moveTo(-15, -1);
-      ctx.quadraticCurveTo(0, 0, 17, -2);
-      ctx.quadraticCurveTo(14, 4.5, 10, 4.5);
-      ctx.lineTo(-10, 4.5);
-      ctx.quadraticCurveTo(-14, 4, -15, -1);
+      ctx.moveTo(-15, -1); ctx.quadraticCurveTo(0, 0, 17, -2); ctx.quadraticCurveTo(14, 4.5, 10, 4.5); ctx.lineTo(-10, 4.5); ctx.quadraticCurveTo(-14, 4, -15, -1);
       ctx.closePath(); ctx.fill();
       ctx.fillStyle = ph.night ? "#334155" : "#8c5a32";
       ctx.fillRect(-13, -2, 28, 1.5);
-      // Tiang & layar proporsional
+      // Nelayan di atas perahu + tali jaring saat berhenti bekerja
+      ctx.fillStyle = "#f5cfa0"; ctx.beginPath(); ctx.arc(-4, -9, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#334155"; ctx.fillRect(-6, -7, 4, 5);
+      if (boat.state === "work") {
+        ctx.strokeStyle = "rgba(255,255,255,0.4)"; ctx.lineWidth = 0.8;
+        ctx.beginPath(); ctx.moveTo(-2, -6); ctx.lineTo(14, -12); ctx.lineTo(18, 6); ctx.stroke();
+      }
       ctx.strokeStyle = ph.night ? "#475569" : "#3f2616"; ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.moveTo(0, -2); ctx.lineTo(0, -22); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(2, -2); ctx.lineTo(2, -22); ctx.stroke();
       ctx.fillStyle = ph.night ? "rgba(203,213,225,0.55)" : "rgba(255,252,240,0.92)";
-      ctx.beginPath(); ctx.moveTo(1, -21); ctx.quadraticCurveTo(12, -12, 11, -4); ctx.lineTo(1, -4); ctx.closePath(); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(-1, -18); ctx.quadraticCurveTo(-9, -11, -8, -4); ctx.lineTo(-1, -4); ctx.closePath(); ctx.fill();
-      // Lentera kapal saat malam / sore / subuh
+      ctx.beginPath(); ctx.moveTo(3, -21); ctx.quadraticCurveTo(13, -12, 12, -4); ctx.lineTo(3, -4); ctx.closePath(); ctx.fill();
       if (ph.night || ph.name === "Sore" || ph.name === "Subuh") {
-        ctx.fillStyle = "#fde047";
-        ctx.beginPath(); ctx.arc(13, -3.5, 1.6, 0, Math.PI * 2); ctx.fill();
-        var bg = ctx.createRadialGradient(13, -3.5, 1, 13, -3.5, 13);
-        bg.addColorStop(0, "rgba(253,224,71,0.38)"); bg.addColorStop(1, "rgba(253,224,71,0)");
-        ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(13, -3.5, 13, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(14, -3.5, 1.6, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
-      // Berbalik arah sebelum menyentuh daratan kanan (0.56), atau keluar halus ke kiri
-      if (boat.dir === 1 && boat.x > 0.42) {
-        boat.dir = -1;
-      } else if (boat.dir === -1 && boat.x < -0.14) {
-        boat.active = false;
-        boat.cooldown = ph.night ? (600 + Math.floor(Math.random() * 500)) : (260 + Math.floor(Math.random() * 320));
-      }
     }
 
     // 8b. Ikan hanya muncul saat melompat ke atas permukaan air + percikan tetes & riak
@@ -1288,23 +1302,23 @@ document.addEventListener("click", function (e) {
       ctx.beginPath(); ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.35, 0, 0, Math.PI * 2); ctx.stroke();
     }
 
-    // 8c. Daratan tepi danau yang realistis (agak ke bawah, bersih di sebelah kanan)
-    var landCol = ph.night ? "#08121a" : (ph.name === "Sore" ? "#1d1826" : "#1e4631");
-    var grassTop = ph.night ? "#0d1f26" : (ph.name === "Sore" ? "#2a2236" : "#275e3f");
+    // 8c. Daratan tepi danau yang realistis (lapisan tanah + rumput bergradasi + batu tepi pantai)
     var landY = lakeY + 12;
-    ctx.fillStyle = landCol;
+    var lgLand = ctx.createLinearGradient(0, landY - 8, 0, H);
+    lgLand.addColorStop(0, ph.night ? "#0d1f26" : (ph.name === "Sore" ? "#2e2638" : "#2d6a4f"));
+    lgLand.addColorStop(0.45, ph.night ? "#08121a" : (ph.name === "Sore" ? "#1e1928" : "#1b4332"));
+    lgLand.addColorStop(1, ph.night ? "#050a10" : "#3a2a1d");
+    ctx.fillStyle = lgLand;
     ctx.beginPath();
     ctx.moveTo(W, landY - 4);
     ctx.quadraticCurveTo(W * 0.76, landY - 8, W * 0.56, landY + 14);
     ctx.quadraticCurveTo(W * 0.68, H, W, H);
     ctx.closePath();
     ctx.fill();
-    ctx.strokeStyle = grassTop;
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(W * 0.565, landY + 13);
-    ctx.quadraticCurveTo(W * 0.76, landY - 7, W, landY - 3);
-    ctx.stroke();
+    // Tepian tanah/pasir tipis & batu-batu kecil di pinggir air
+    ctx.fillStyle = ph.night ? "#1e293b" : "#64748b";
+    ctx.beginPath(); ctx.ellipse(W * 0.59, landY + 14, 4, 2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(W * 0.63, landY + 18, 3, 1.6, 0, 0, Math.PI * 2); ctx.fill();
 
     // Beberapa pohon di atas daratan kanan (sekitar rumah)
     var sw1 = Math.sin(t * 1.4) * 1.1, sw2 = Math.sin(t * 1.2 + 2) * 1.0;
