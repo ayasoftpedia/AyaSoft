@@ -67,7 +67,7 @@ const WA_DEFAULT_AVATAR = (() => {
 const IMPLEMENTED = new Set([
   "menu", "ping", "profile", ...randomfun.ACTIONS, ...aichat.ACTIONS, ...extracmds.ACTIONS,
   ...ownerfeatures.ACTIONS, ...ownerbot.ACTIONS, ...groupadmin.ACTIONS, ...msgcount.ACTIONS, ...promotedetect.ACTIONS,
-  "play", "pinterest",
+  "play", "pinterest", "tiktok", "ytmp3", "ytmp4", "youtube", "ig", "fb", "spotify",
   ...videosound.ACTIONS, ...smeme.ACTIONS, ...brat.ACTIONS, ...sewa.ACTIONS, ...ownerbatch1.ACTIONS, ...batch2.ACTIONS, ...media2.ACTIONS, ...media3.ACTIONS, ...batch3.ACTIONS, ...batch4.ACTIONS, ...ownercontact.ACTIONS, ...sticker.ACTIONS, ...afk.ACTIONS, ...groupfeatures.ACTIONS, ...groupmore.ACTIONS, ...toolsmore.ACTIONS, ...randommore.ACTIONS, ...infomore.ACTIONS, ...searchmore.ACTIONS, ...botmode.ACTIONS, ...ownerconfig.ACTIONS, ...redeem.ACTIONS, ...broadcastmore.ACTIONS, ...economycmd.ACTIONS, ...gamecmd.ACTIONS, ...groupextra.ACTIONS, ...groupprotect.ACTIONS, ...antikudeta.ACTIONS, ...ownerextra.ACTIONS, ...basictools.ACTIONS, ...game.ACTIONS, ...funlocal.ACTIONS, ...mediatools.ACTIONS, ...toolsext.ACTIONS, ...extrapack.ACTIONS, ...extrapack2.ACTIONS,
 ]);
 const { PerformanceObserver } = require("perf_hooks");
@@ -796,18 +796,71 @@ async function handleOne(bot, sock, m) {
       return sock.sendMessage(jid, { text: `📌 Gagal mencari gambar untuk *${q}*, coba lagi sebentar.` }, { quoted: m });
     }
   }
+  if (cmd.name === "tiktok") {
+    const url = body.slice(word.length).trim();
+    if (!url || !/tiktok\.com/i.test(url)) return sock.sendMessage(jid, { text: `Format: ${prefix}tiktok <link TikTok>` }, { quoted: m });
+    const mess = U.getMess(uid);
+    if (mess.wait) sock.sendMessage(jid, { text: mess.wait }, { quoted: m }).catch(() => {});
+    try {
+      const r = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(url)}&hd=1`).then((x) => x.json());
+      const d = r?.data;
+      if (!d || (!d.play && !d.hdplay && !d.images?.length)) {
+        return sock.sendMessage(jid, { text: "Gagal mengambil video TikTok. Pastikan link publik dan valid." }, { quoted: m });
+      }
+      const tpl = mess.tiktok || "*[ Tiktok Downloader ]*\n\n- Username : {username}\n- Description : {description}";
+      const caption = render(tpl, {
+        ...ctx,
+        id: d.id || "-",
+        username: d.author?.unique_id || "-",
+        nickname: d.author?.nickname || "-",
+        type: d.images?.length ? "Slide Foto" : "Video",
+        createAt: d.create_time ? new Date(d.create_time * 1000).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }) : "-",
+        playCount: (d.play_count || 0).toLocaleString("id-ID"),
+        downloadCount: (d.download_count || 0).toLocaleString("id-ID"),
+        shareCount: (d.share_count || 0).toLocaleString("id-ID"),
+        commentCount: (d.comment_count || 0).toLocaleString("id-ID"),
+        likeCount: (d.digg_count || 0).toLocaleString("id-ID"),
+        favouriteCount: (d.collect_count || 0).toLocaleString("id-ID"),
+        description: (d.title || "-").slice(0, 500),
+      });
+      if (d.images?.length) {
+        await sock.sendMessage(jid, { image: { url: d.images[0] }, caption }, { quoted: m });
+        for (const imgUrl of d.images.slice(1, 5)) {
+          await sock.sendMessage(jid, { image: { url: imgUrl } }, { quoted: m }).catch(() => {});
+        }
+        return;
+      }
+      return sock.sendMessage(jid, { video: { url: d.hdplay || d.play }, caption, mimetype: "video/mp4" }, { quoted: m });
+    } catch {
+      return sock.sendMessage(jid, { text: "Gagal mengunduh TikTok, coba lagi sebentar." }, { quoted: m });
+    }
+  }
   if (cmd.name === "play") {
     const q = body.slice(word.length).trim();
     if (!q) return sock.sendMessage(jid, { text: `Format: ${prefix}play <judul lagu>` }, { quoted: m });
+    const mess = U.getMess(uid);
     try {
       const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&country=ID&media=music&limit=1`).then((x) => x.json());
       const t = r?.results?.[0];
       if (!t) return sock.sendMessage(jid, { text: `Lagu *${q}* tidak ditemukan.` }, { quoted: m });
       const sec = Math.floor((t.trackTimeMillis || 0) / 1000);
       const dur = sec ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}` : "-";
-      await sock.sendMessage(jid, {
-        text: `🎵 *${t.trackName}*\n• Artis: ${t.artistName || "-"}\n• Album: ${t.collectionName || "-"}\n• Durasi: ${dur}\n• Link: ${t.trackViewUrl || "-"}`,
-      }, { quoted: m });
+      const tpl = mess.play || "*[ PLAY ]*\n• Title : {title}\n• Author : {authorName}\n• Timestamp : {timestamp}";
+      const infoText = render(tpl, {
+        ...ctx,
+        videoId: String(t.trackId || "-"),
+        title: t.trackName || "-",
+        url: t.trackViewUrl || "-",
+        filesize: "-",
+        reso: "128kbps",
+        timestamp: dur,
+        ago: t.releaseDate ? String(t.releaseDate).slice(0, 10) : "-",
+        views: "-",
+        authorName: t.artistName || "-",
+        authorUrl: t.artistViewUrl || "-",
+        description: t.collectionName || "-",
+      });
+      await sock.sendMessage(jid, { text: infoText }, { quoted: m });
       if (t.previewUrl) {
         await sock.sendMessage(jid, { audio: { url: t.previewUrl }, mimetype: "audio/mp4" }, { quoted: m });
       }

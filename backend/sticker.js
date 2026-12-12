@@ -446,7 +446,8 @@ async function run({ bot, sock, jid, m, name, args, uid, owner, settings, say, U
       const kind = src.media.kind;
       // 1. Jika video: langsung jadikan Sound Sticker asli (WebP + audio Ogg/Opus di dalamnya).
       if (kind === "video") {
-        sock.sendMessage(jid, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        const waitMsg = U?.getMess?.(uid)?.wait;
+        if (waitMsg) say(waitMsg).catch(() => {});
         const vBuf = await download(src, sock);
         const [webp, ogg] = await Promise.all([makeSticker(src, sock, settings), toOpus10s(vBuf, ".mp4")]);
         return sendSoundSticker(sock, jid, m, webp, ogg, settings);
