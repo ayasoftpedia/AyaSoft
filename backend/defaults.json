@@ -11737,26 +11737,6 @@
       "example": "Kirim {prefix}twitterstalk"
     },
     {
-      "name": "cekiphone",
-      "cat": "info",
-      "aliases": [
-        "cekiphone",
-        "cekios",
-        "cekhp",
-        "isiphone"
-      ],
-      "desc": "Cek apakah pengirim/target memakai iPhone (iOS): reply chat lalu ketik cekiphone",
-      "limit": 1,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}cekiphone"
-    },
-    {
       "name": "iqc",
       "cat": "tools",
       "aliases": [
