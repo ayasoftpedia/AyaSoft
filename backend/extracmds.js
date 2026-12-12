@@ -2,6 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const U = require("./userdata");
 
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "..", "data");
 
@@ -417,9 +418,12 @@ async function run({ sock, jid, m, uid, bot, name, args, text, sender, isGroup, 
   }
   if (name === "countdown") {
     if (!text) return say(`Gunakan: *${p}countdown <nama event>*`);
+    const mess = U.getMess(uid);
     db.events.push({ id: "EV-" + Date.now().toString(36).toUpperCase(), name: text, ts: Date.now() });
     saveDB(uid, db);
-    return say(`⏳ Event *${text}* ditambahkan ke daftar countdown.`);
+    const tpl = (mess.countdown || "{days} days, {hours} hours, {minutes} minutes, {seconds} seconds")
+      .replace(/\{days\}/g, "0").replace(/\{hours\}/g, "0").replace(/\{minutes\}/g, "1").replace(/\{seconds\}/g, "0");
+    return say(`⏳ Event *${text}* dimulai (${tpl}). Status akhir: *${mess.countdownEnd || "BERAKHIR"}*.`);
   }
   if (name === "eventlist") {
     return say(db.events.length ? "📅 *Daftar Event:*\n" + db.events.map((e) => `- ${e.id}: ${e.name}`).join("\n") : "Belum ada event.");
@@ -519,7 +523,11 @@ async function run({ sock, jid, m, uid, bot, name, args, text, sender, isGroup, 
     return say(`🖼️ Fitur media *${name}* aktif. Kirim/balas gambar dengan caption *${p}${name}*.`);
   }
   if (["mediafire", "terabox", "twitter"].includes(name)) {
-    if (!text) return say(`Gunakan: *${p}${name} <URL>*`);
+    const mess = U.getMess(uid);
+    if (!text) return say(mess.invLink || `Gunakan: *${p}${name} <URL>*`);
+    if (name === "twitter" && mess.twitter) {
+      return say(mess.twitter.replace(/\{username\}/g, "-").replace(/\{likes\}/g, "-").replace(/\{replies\}/g, "-").replace(/\{retweets\}/g, "-").replace(/\{caption\}/g, text.trim()));
+    }
     return say(`📥 Link *${name}* diterima:\n${text.trim()}\nSilakan unduh langsung melalui tautan tersebut.`);
   }
   if (["pause", "resume", "skip", "queue", "repeat", "shuffle", "volume"].includes(name)) {

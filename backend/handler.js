@@ -605,20 +605,38 @@ async function handleOne(bot, sock, m) {
       ? new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Asia/Jakarta" }).format(new Date(tv.since))
       : "-";
     const limit = isOwnerT ? "Unlimited" : tv.limit;
-    const text = [
-      "╭────✎「 *User Info* 」",
-      `│• Name: ${name}`,
-      `│• Tag: @${shownT}`,
-      `│• Api: wa.me/${shownT}`,
-      `│• Status: ${status}`,
-      `│• Limit: ${limit}`,
-      `│• Balance: ${tv.balance}`,
-      `│• Level: ${tv.level}`,
-      `│• Tier: ${tv.tier}`,
-      `│• XP: ${tv.xp}/${tv.maxXp}`,
-      `│• Member since: ${since}`,
-      "╰─────────❍",
-    ].join("\n");
+    const messProfile = U.getMess(uid).profile;
+    const [dayS, monthS, yearS] = since.includes("/") ? since.split("/") : ["-", "-", "-"];
+    const text = messProfile
+      ? render(messProfile, {
+          ...ctx,
+          pushname: name,
+          number: shownT,
+          status,
+          limit: String(limit),
+          balance: String(tv.balance),
+          level: String(tv.level),
+          tier: String(tv.tier),
+          xp: String(tv.xp),
+          maxXp: String(tv.maxXp),
+          day: dayS,
+          month: monthS,
+          year: yearS,
+        })
+      : [
+          "╭────✎「 *User Info* 」",
+          `│• Name: ${name}`,
+          `│• Tag: @${shownT}`,
+          `│• Api: wa.me/${shownT}`,
+          `│• Status: ${status}`,
+          `│• Limit: ${limit}`,
+          `│• Balance: ${tv.balance}`,
+          `│• Level: ${tv.level}`,
+          `│• Tier: ${tv.tier}`,
+          `│• XP: ${tv.xp}/${tv.maxXp}`,
+          `│• Member since: ${since}`,
+          "╰─────────❍",
+        ].join("\n");
     const targetJid = realJid || `${t}@s.whatsapp.net`;
     // Foto profil pengguna bila bisa diambil. Jika tidak ada (privasi atau belum diatur) atau gagal,
     // pakai foto default WhatsApp. Kartu selalu dikirim sebagai gambar dengan kartu sebagai caption.
