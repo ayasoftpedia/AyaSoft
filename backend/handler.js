@@ -444,10 +444,10 @@ async function handleOne(bot, sock, m) {
     if (muted) return;
   }
 
-  // Jawaban game (kuis, tebakgambar, family100) dari chat grup biasa.
-  if (isGroup && !fromMe) {
+  // Jawaban game (kuis, tebakgambar, family100, susunkata, math, dll.) — berlaku di grup & PC, termasuk saat owner menjawab dari nomor sendiri.
+  if (text && !/^BAE5|^3EB0/i.test(String(m.key?.id || ""))) {
     const answered = await game.inspect({ sock, uid, jid, m, sender, text, prefixChars: settings.prefixChars }).catch(() => false);
-    if (answered) { logic.hit(uid, "jawab_game", { sender, group: true }); return; }
+    if (answered) { logic.hit(uid, "jawab_game", { sender, group: isGroup }); return; }
   }
 
   // Event handler script kustom: dijalankan untuk pesan teks orang lain, tanpa menahan alur command.
