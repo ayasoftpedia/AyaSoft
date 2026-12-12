@@ -40,17 +40,19 @@ async function run({ bot, sock, jid, m, name, args, uid, owner, reply, phoneOfSe
       ? (meta.joinApprovalMode ? "Aktif" : "Nonaktif")
       : "Tidak tersedia";
     return sock.sendMessage(jid, { text: [
-      "*INFO GRUP*", "",
-      `• Nama        : ${meta.subject || "-"}`,
-      `• ID          : ${jid}`,
-      `• Deskripsi   : ${meta.desc ? String(meta.desc).trim() : "-"}`,
-      `• Anggota     : ${total} (${admins} admin, ${members} biasa)`,
-      `• Pembuat     : ${creator}`,
-      `• Kirim Pesan : ${meta.announce ? "Hanya Admin" : "Semua Anggota"}`,
-      `• Edit Info   : ${meta.restrict ? "Hanya Admin" : "Semua Anggota"}`,
-      `• Persetujuan : ${approval}`,
-      `• Status Bot  : ${me ? "Aktif di grup" : "Tidak terdeteksi"}`,
-      `• Admin Bot   : ${botIsAdmin ? "Ya" : "Tidak"}`,
+      "INFO GRUP", "",
+      `Nama Grup: ${meta.subject || "-"}`,
+      `ID Grup: ${jid}`,
+      `Deskripsi: ${meta.desc ? String(meta.desc).trim() : "-"}`,
+      `Total Anggota: ${total}`,
+      `Jumlah Admin: ${admins}`,
+      `Anggota Biasa: ${members}`,
+      `Pembuat Grup: ${creator}`,
+      `Kirim Pesan: ${meta.announce ? "Hanya Admin" : "Semua Anggota"}`,
+      `Edit Info Grup: ${meta.restrict ? "Hanya Admin" : "Semua Anggota"}`,
+      `Persetujuan Anggota: ${approval}`,
+      `Status Bot: ${me ? "Aktif di grup" : "Tidak terdeteksi"}`,
+      `Admin Bot: ${botIsAdmin ? "Ya" : "Tidak"}`,
     ].join("\n") }, { quoted: m });
   }
 
