@@ -27,6 +27,7 @@ const insights = require("./insights");
 const logicmonitor = require("./logicmonitor");
 const maintenance = require("./maintenance");
 const aichat = require("./aichat");
+const devStore = require("./developer");
 const { COUNTRIES, checkPhone } = require("./countries");
 
 const PORT = process.env.PORT || process.env.SERVER_PORT || 3000;
@@ -1626,6 +1627,142 @@ admin.post("/sessions/revoke", (req, res) => {
   if (!auth.revokeSessionById(id)) return res.status(404).json({ error: "Sesi tidak ditemukan." });
   audit(req, "cabut-sesi", id);
   res.json({ ok: true });
+});
+
+app.get("/api/public/developer", (req, res) => {
+  try {
+    let allowDraft = false;
+    if (req.query.preview === "1") {
+      const tok = auth.getToken ? auth.getToken(req) : null;
+      const uid = tok && auth.verifyToken ? auth.verifyToken(tok) : null;
+      const u = uid ? auth.findUserById(uid) : null;
+      if (u && u.role === "admin") allowDraft = true;
+    }
+    res.json({ ok: true, ...devStore.getPublicData(allowDraft) });
+  } catch (err) {
+    res.status(500).json({ error: err.message || "Gagal memuat data developer." });
+  }
+});
+
+// ---------- Manajemen Developer (khusus admin) ----------
+admin.get("/developer", (_req, res) => {
+  try {
+    res.json({ ok: true, ...devStore.getAdminData() });
+  } catch (err) {
+    res.status(500).json({ error: err.message || "Gagal memuat data developer." });
+  }
+});
+admin.put("/developer/profile", (req, res) => {
+  try {
+    const profile = devStore.updateProfile(req.body || {});
+    audit(req, "dev-profile", profile.name);
+    res.json({ ok: true, profile });
+  } catch (err) { res.status(400).json({ error: err.message }); }
+});
+admin.put("/developer/stats", (req, res) => {
+  try {
+    const stats = devStore.updateStats(req.body || {});
+    audit(req, "dev-stats", "update statistik");
+    res.json({ ok: true, stats });
+  } catch (err) { res.status(400).json({ error: err.message }); }
+});
+admin.post("/developer/projects", (req, res) => {
+  try {
+    const project = devStore.upsertProject(null, req.body || {});
+    audit(req, "dev-project-add", project.name);
+    res.json({ ok: true, project });
+  } catch (err) { res.status(400).json({ error: err.message }); }
+});
+admin.put("/developer/projects/:id", (req, res) => {
+  try {
+    const project = devStore.upsertProject(req.params.id, req.body || {});
+    audit(req, "dev-project-edit", project.name);
+    res.json({ ok: true, project });
+  } catch (err) { res.status(400).json({ error: err.message }); }
+});
+admin.post("/developer/projects/:id/archive", (req, res) => {
+  try {
+    const project = devStore.archiveProject(req.params.id);
+    audit(req, "dev-project-archive", project.name);
+    res.json({ ok: true, project });
+  } catch (err) { res.status(400).json({ error: err.message }); }
+});
+admin.post("/developer/technologies", (req, res) => {
+  try {
+    const technology = devStore.upsertTechnology(null, req.body || {});
+    audit(req, "dev-tech-add", technology.name);
+    res.json({ ok: true, technology });
+  } catch (err) { res.status(400).json({ error: err.message }); }
+});
+admin.put("/developer/technologies/:id", (req, res) => {
+  try {
+    const technology = devStore.upsertTechnology(req.params.id, req.body || {});
+    audit(req, "dev-tech-edit", technology.name);
+    res.json({ ok: true, technology });
+  } catch (err) { res.status(400).json({ error: err.message }); }
+});
+admin.delete("/developer/technologies/:id", (req, res) => {
+  try {
+    devStore.deleteTechnology(req.params.id);
+    audit(req, "dev-tech-del", req.params.id);
+    res.json({ ok: true });
+  } catch (err) { res.status(400).json({ error: err.message }); }
+});
+admin.post("/developer/changelogs", (req, res) => {
+  try {
+    const changelog = devStore.upsertChangelog(null, req.body || {});
+    audit(req, "dev-changelog-add", `${changelog.version} ${changelog.title}`);
+    res.json({ ok: true, changelog });
+  } catch (err) { res.status(400).json({ error: err.message }); }
+});
+admin.put("/developer/changelogs/:id", (req, res) => {
+  try {
+    const changelog = devStore.upsertChangelog(req.params.id, req.body || {});
+    audit(req, "dev-changelog-edit", `${changelog.version} ${changelog.title}`);
+    res.json({ ok: true, changelog });
+  } catch (err) { res.status(400).json({ error: err.message }); }
+});
+admin.post("/developer/changelogs/:id/archive", (req, res) => {
+  try {
+    const changelog = devStore.archiveChangelog(req.params.id);
+    audit(req, "dev-changelog-archive", changelog.version);
+    res.json({ ok: true, changelog });
+  } catch (err) { res.status(400).json({ error: err.message }); }
+});
+admin.put("/developer/contacts", (req, res) => {
+  try {
+    const contacts = devStore.updateContacts(req.body || {});
+    audit(req, "dev-contacts", "update kontak");
+    res.json({ ok: true, contacts });
+  } catch (err) { res.status(400).json({ error: err.message }); }
+});
+admin.post("/developer/docs", (req, res) => {
+  try {
+    const doc = devStore.upsertDoc(null, req.body || {});
+    audit(req, "dev-doc-add", doc.title);
+    res.json({ ok: true, doc });
+  } catch (err) { res.status(400).json({ error: err.message }); }
+});
+admin.put("/developer/docs/:id", (req, res) => {
+  try {
+    const doc = devStore.upsertDoc(req.params.id, req.body || {});
+    audit(req, "dev-doc-edit", doc.title);
+    res.json({ ok: true, doc });
+  } catch (err) { res.status(400).json({ error: err.message }); }
+});
+admin.delete("/developer/docs/:id", (req, res) => {
+  try {
+    devStore.deleteDoc(req.params.id);
+    audit(req, "dev-doc-del", req.params.id);
+    res.json({ ok: true });
+  } catch (err) { res.status(400).json({ error: err.message }); }
+});
+admin.put("/developer/publication", (req, res) => {
+  try {
+    const publication = devStore.updatePublication(req.body || {});
+    audit(req, "dev-publication", "update publikasi");
+    res.json({ ok: true, publication });
+  } catch (err) { res.status(400).json({ error: err.message }); }
 });
 
 require("./customscript").adminRoutes(admin, { audit });

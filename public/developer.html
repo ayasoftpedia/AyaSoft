@@ -692,157 +692,163 @@ document.addEventListener("click", function (e) {
 <main class="wrap" id="main" tabindex="-1">
   <div class="dev-page">
 
-    <section class="dev-hero">
+    <section class="dev-hero" id="devHeroSec">
       <div class="dev-banner">
         <canvas id="dev-canvas" aria-label="Pemandangan alam real-time AyaSoft"></canvas>
         <div class="dev-hud-left"><div class="dev-hud-pill" id="dev-clock">--:--:--</div></div>
         <div class="dev-hud-right"><div class="dev-hud-pill"><span class="dev-dot"></span>Support Aktif · 08.00 – 22.00 WIB</div></div>
       </div>
-      <div class="dev-hero-inner">
+      <div class="dev-hero-inner" id="devHeroInner">
         <div class="dev-head-row">
           <div class="dev-id">
-            <div class="dev-av"><img src="/assets/logo-ayasoft.png" alt="Satya — AyaSoft" /></div>
+            <div class="dev-av"><img id="devAvatar" src="/assets/logo-ayasoft.png" alt="Developer AyaSoft" /></div>
             <div class="dev-name-wrap">
-              <h1 class="dev-name">Satya <svg class="dev-verif" viewBox="0 0 24 24" aria-label="Verified"><path fill="#1D9BF0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/><path d="M9.2 12.3l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
-              <p class="dev-role">Founder &amp; Lead Developer · AyaSoft</p>
+              <h1 class="dev-name"><span id="devName">Satya</span> <svg class="dev-verif" viewBox="0 0 24 24" aria-label="Verified"><path fill="#1D9BF0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/><path d="M9.2 12.3l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
+              <p class="dev-role" id="devRole">Founder &amp; Lead Developer · AyaSoft</p>
             </div>
           </div>
         </div>
-        <p class="dev-bio">Pengembang utama ekosistem <strong>AyaSoft</strong> — platform otomasi bot multi-platform untuk WhatsApp, Telegram, dan Discord dengan dashboard WhatsApp Web real-time, ratusan command siap pakai, dan pengalaman Soft UI yang cepat di semua perangkat.</p>
-        <div class="dev-cta-row">
-          <a class="dev-cta wa" href="https://wa.me/6283182359943" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            Chat WhatsApp
-          </a>
-          <a class="dev-cta pri" href="https://whatsapp.com/channel/0029VbEFLqrA89MfVnQlnQ3M" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            Saluran Resmi
-          </a>
-          <a class="dev-cta soft" href="https://ayasoft.my.id" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            ayasoft.my.id
-          </a>
-        </div>
+        <p class="dev-bio" id="devBio">Memuat informasi developer...</p>
+        <div class="dev-cta-row" id="devCtaRow"></div>
       </div>
     </section>
 
-    <div class="dev-stats">
-      <div class="dev-stat">
-        <div class="dev-stat-ic"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
-        <div><strong>583+</strong><span>Command Bot Aktif</span></div>
-      </div>
-      <div class="dev-stat">
-        <div class="dev-stat-ic"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-        <div><strong>3 Platform</strong><span>WhatsApp · TG · Discord</span></div>
-      </div>
-      <div class="dev-stat">
-        <div class="dev-stat-ic"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-        <div><strong>v2.4.0</strong><span>Rilis AyaSoft Terbaru</span></div>
-      </div>
+    <div id="devDynamic">
+      <section class="dev-sec"><div class="dev-sec-head"><h2>Memuat data...</h2><span>Menghubungkan ke server AyaSoft</span></div></section>
     </div>
-
-    <section class="dev-sec">
-      <div class="dev-sec-head">
-        <h2>Kontak &amp; Kanal Resmi</h2>
-        <span>Klik untuk langsung terhubung</span>
-      </div>
-      <div class="dev-tiles">
-        <a class="dev-tile" href="https://wa.me/6283182359943" target="_blank" rel="noopener">
-          <div class="dev-tile-ic wa"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-          <div class="dev-tile-txt"><small>WhatsApp Developer (Satya)</small><strong>+62 831-8235-9943</strong></div>
-        </a>
-        <a class="dev-tile" href="mailto:notify@ayasoft.my.id">
-          <div class="dev-tile-ic"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-          <div class="dev-tile-txt"><small>Email Resmi</small><strong>notify@ayasoft.my.id</strong></div>
-        </a>
-        <a class="dev-tile" href="https://whatsapp.com/channel/0029VbEFLqrA89MfVnQlnQ3M" target="_blank" rel="noopener">
-          <div class="dev-tile-ic wa"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-          <div class="dev-tile-txt"><small>Saluran WhatsApp</small><strong>Update &amp; Promo AyaSoft</strong></div>
-        </a>
-        <a class="dev-tile" href="https://ayasoft.my.id" target="_blank" rel="noopener">
-          <div class="dev-tile-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-          <div class="dev-tile-txt"><small>Website Utama</small><strong>https://ayasoft.my.id</strong></div>
-        </a>
-      </div>
-    </section>
-
-    <section class="dev-sec">
-      <div class="dev-sec-head">
-        <h2>Informasi Pengembangan</h2>
-        <span>Riwayat &amp; Detail Proyek</span>
-      </div>
-      <div class="dev-tiles">
-        <div class="dev-tile">
-          <div class="dev-tile-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
-          <div class="dev-tile-txt"><small>Mulai Dikembangkan</small><strong>November 2026</strong></div>
-        </div>
-        <div class="dev-tile">
-          <div class="dev-tile-ic"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
-          <div class="dev-tile-txt"><small>Pembaruan Terakhir</small><strong>v2.4.0 · Desember 2026</strong></div>
-        </div>
-        <div class="dev-tile">
-          <div class="dev-tile-ic"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-          <div class="dev-tile-txt"><small>Domisili &amp; Zona Waktu</small><strong>Indonesia (WIB · UTC+7)</strong></div>
-        </div>
-        <div class="dev-tile">
-          <div class="dev-tile-ic wa"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-          <div class="dev-tile-txt"><small>Status Pengembangan</small><strong>Aktif &amp; Berkelanjutan</strong></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="dev-sec">
-      <div class="dev-sec-head">
-        <h2>Fokus &amp; Standar Pengembangan</h2>
-        <span>Komitmen Kualitas AyaSoft</span>
-      </div>
-      <div class="dev-pillars">
-        <div class="dev-pillar">
-          <strong>Otomasi Multi-Platform</strong>
-          <p>Satu dashboard terpadu untuk mengelola bot WhatsApp, Telegram, dan Discord secara bersamaan dengan sesi terisolasi.</p>
-        </div>
-        <div class="dev-pillar">
-          <strong>Stabilitas &amp; Privasi</strong>
-          <p>Pengelolaan sesi aman per pengguna, pemisahan data antar-akun, serta pemantauan kestabilan sistem secara berkelanjutan.</p>
-        </div>
-        <div class="dev-pillar">
-          <strong>Antarmuka Modern</strong>
-          <p>Dirancang dengan AyaSoft Soft UI yang ringan dan responsif di desktop maupun smartphone, termasuk integrasi WhatsApp Web.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="dev-sec">
-      <div class="dev-sec-head">
-        <h2>Pusat Bantuan &amp; Dokumen Resmi</h2>
-        <span>Akses layanan dan kebijakan</span>
-      </div>
-      <div class="dev-links-grid">
-        <a class="dev-link-item" href="ticket">
-          <div><strong>Tiket Bantuan</strong><small>Laporkan kendala atau ajukan pertanyaan teknis</small></div>
-          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-        <a class="dev-link-item" href="changelog">
-          <div><strong>Riwayat Pembaruan</strong><small>Catatan fitur baru dan peningkatan sistem</small></div>
-          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-        <a class="dev-link-item" href="pricing">
-          <div><strong>Paket &amp; Harga</strong><small>Informasi paket langganan dan masa aktif</small></div>
-          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-        <a class="dev-link-item" href="terms">
-          <div><strong>Syarat &amp; Ketentuan</strong><small>Aturan penggunaan resmi layanan AyaSoft</small></div>
-          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-        <a class="dev-link-item" href="privacy">
-          <div><strong>Kebijakan Privasi</strong><small>Perlindungan data dan keamanan akun pengguna</small></div>
-          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-      </div>
-    </section>
 
   </div>
 </main>
+
+<script>
+(function () {
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const isPreview = new URLSearchParams(location.search).get("preview") === "1";
+  const endpoint = "/api/public/developer" + (isPreview ? "?preview=1" : "");
+
+  fetch(endpoint, { credentials: "same-origin" })
+    .then((r) => r.json().then((d) => ({ ok: r.ok, d })))
+    .then(({ ok, d }) => {
+      if (!ok || !d.ok) throw new Error(d.error || "Gagal memuat data halaman developer.");
+      const vis = d.sectionVisibility || {};
+      const order = Array.isArray(d.sectionOrder) ? d.sectionOrder : ["profile", "stats", "projects", "technologies", "changelogs", "contacts", "docs"];
+
+      const heroSec = document.getElementById("devHeroSec");
+      if (vis.profile === false || !d.profile) {
+        if (heroSec) heroSec.style.display = "none";
+      } else {
+        const p = d.profile;
+        const av = document.getElementById("devAvatar");
+        if (av && p.avatar) av.src = p.avatar;
+        const nm = document.getElementById("devName");
+        if (nm) nm.textContent = p.name || "Developer";
+        const rl = document.getElementById("devRole");
+        if (rl) rl.textContent = p.role || "";
+        const bio = document.getElementById("devBio");
+        if (bio) {
+          bio.innerHTML = esc(p.fullBio || p.shortBio || "") + (p.focus ? `<br><small style="opacity:.78">Fokus: ${esc(p.focus)}</small>` : "");
+        }
+        const cta = document.getElementById("devCtaRow");
+        if (cta) {
+          const btns = [];
+          if (p.contactUrl) btns.push(`<a class="dev-cta wa" href="${esc(p.contactUrl)}" target="_blank" rel="noopener">Kontak Langsung</a>`);
+          if (d.contacts?.whatsappChannel) btns.push(`<a class="dev-cta pri" href="${esc(d.contacts.whatsappChannel)}" target="_blank" rel="noopener">Saluran Resmi</a>`);
+          if (p.website) btns.push(`<a class="dev-cta soft" href="${esc(p.website)}" target="_blank" rel="noopener">${esc(p.website.replace(/^https?:\/\//, ""))}</a>`);
+          cta.innerHTML = btns.join("");
+        }
+      }
+
+      const blocks = {
+        stats: () => {
+          const items = Array.isArray(d.stats) ? d.stats : [];
+          if (!items.length) return "";
+          return `<div class="dev-stats">${items.map((s) => `
+            <div class="dev-stat">
+              <div class="dev-stat-ic"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+              <div><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>
+            </div>`).join("")}</div>`;
+        },
+        projects: () => {
+          const list = Array.isArray(d.projects) ? d.projects : [];
+          return `<section class="dev-sec">
+            <div class="dev-sec-head"><h2>Proyek &amp; Produk</h2><span>${list.length} proyek diterbitkan</span></div>
+            ${list.length ? `<div class="dev-tiles">${list.map((p) => `
+              <div class="dev-tile" style="align-items:flex-start;flex-direction:column;gap:8px">
+                <div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px">
+                  <strong>${esc(p.name)} ${p.version ? `<small style="opacity:.7">${esc(p.version)}</small>` : ""}</strong>
+                  <small style="opacity:.8">${esc(p.status)}</small>
+                </div>
+                <small style="opacity:.85;line-height:1.5">${esc(p.shortDesc || p.fullDesc || "")}</small>
+                ${(p.techs || []).length ? `<small style="opacity:.7">${p.techs.map(esc).join(" · ")}</small>` : ""}
+                <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px">
+                  ${p.productUrl ? `<a href="${esc(p.productUrl)}" target="_blank" rel="noopener">Produk</a>` : ""}
+                  ${p.docsUrl ? `<a href="${esc(p.docsUrl)}">Dokumentasi</a>` : ""}
+                  ${p.repoUrl ? `<a href="${esc(p.repoUrl)}" target="_blank" rel="noopener">Repositori</a>` : ""}
+                </div>
+              </div>`).join("")}</div>` : `<p class="dev-bio" style="margin:0;opacity:.75">Belum ada proyek yang diterbitkan.</p>`}
+          </section>`;
+        },
+        technologies: () => {
+          const list = Array.isArray(d.technologies) ? d.technologies : [];
+          if (!list.length) return "";
+          return `<section class="dev-sec">
+            <div class="dev-sec-head"><h2>Teknologi &amp; Arsitektur</h2><span>Stack yang digunakan di AyaSoft</span></div>
+            <div class="dev-tiles">${list.map((t) => `
+              <div class="dev-tile">
+                <div class="dev-tile-ic" style="font-weight:800;font-size:12px">${esc(t.icon || t.name.slice(0, 2).toUpperCase())}</div>
+                <div class="dev-tile-txt"><small>${esc(t.category)}${t.usage ? " · " + esc(t.usage) : ""}</small><strong>${esc(t.name)}</strong>${t.desc ? `<small style="display:block;margin-top:2px;opacity:.75">${esc(t.desc)}</small>` : ""}</div>
+              </div>`).join("")}</div>
+          </section>`;
+        },
+        changelogs: () => {
+          const list = Array.isArray(d.changelogs) ? d.changelogs : [];
+          return `<section class="dev-sec">
+            <div class="dev-sec-head"><h2>Riwayat Pengembangan</h2><span>Pembaruan terbaru</span></div>
+            ${list.length ? `<div class="dev-links-grid">${list.slice(0, 6).map((c) => `
+              <div class="dev-link-item" style="flex-direction:column;align-items:flex-start;gap:4px">
+                <div style="display:flex;justify-content:space-between;width:100%;gap:8px"><strong>${esc(c.version)} — ${esc(c.title)}</strong><small style="opacity:.7">${esc(c.date)}</small></div>
+                ${(c.features || []).length ? `<small>Fitur: ${c.features.map(esc).join("; ")}</small>` : ""}
+                ${(c.fixes || []).length ? `<small>Perbaikan: ${c.fixes.map(esc).join("; ")}</small>` : ""}
+                ${(c.security || []).length ? `<small>Keamanan: ${c.security.map(esc).join("; ")}</small>` : ""}
+                ${c.notes ? `<small style="opacity:.75">${esc(c.notes)}</small>` : ""}
+              </div>`).join("")}</div>` : `<p class="dev-bio" style="margin:0;opacity:.75">Belum ada riwayat rilis yang diterbitkan.</p>`}
+          </section>`;
+        },
+        contacts: () => {
+          const c = d.contacts || {};
+          const tiles = [];
+          if (c.whatsapp) tiles.push(`<a class="dev-tile" href="https://wa.me/${esc(c.whatsapp)}" target="_blank" rel="noopener"><div class="dev-tile-ic wa">WA</div><div class="dev-tile-txt"><small>WhatsApp Developer / CS</small><strong>+${esc(c.whatsapp)}</strong></div></a>`);
+          if (c.email) tiles.push(`<a class="dev-tile" href="mailto:${esc(c.email)}"><div class="dev-tile-ic">@</div><div class="dev-tile-txt"><small>Email Resmi</small><strong>${esc(c.email)}</strong></div></a>`);
+          if (c.whatsappChannel) tiles.push(`<a class="dev-tile" href="${esc(c.whatsappChannel)}" target="_blank" rel="noopener"><div class="dev-tile-ic wa">CH</div><div class="dev-tile-txt"><small>Saluran WhatsApp</small><strong>Saluran Resmi AyaSoft</strong></div></a>`);
+          if (c.website) tiles.push(`<a class="dev-tile" href="${esc(c.website)}" target="_blank" rel="noopener"><div class="dev-tile-ic">WEB</div><div class="dev-tile-txt"><small>Website Utama</small><strong>${esc(c.website)}</strong></div></a>`);
+          if (c.repoUrl) tiles.push(`<a class="dev-tile" href="${esc(c.repoUrl)}" target="_blank" rel="noopener"><div class="dev-tile-ic">GIT</div><div class="dev-tile-txt"><small>Repositori Publik</small><strong>${esc(c.repoUrl)}</strong></div></a>`);
+          if (c.docsUrl) tiles.push(`<a class="dev-tile" href="${esc(c.docsUrl)}"><div class="dev-tile-ic">DOC</div><div class="dev-tile-txt"><small>Dokumentasi</small><strong>Buka Dokumentasi</strong></div></a>`);
+          if (!tiles.length) return "";
+          return `<section class="dev-sec"><div class="dev-sec-head"><h2>Kontak &amp; Kanal Resmi</h2><span>Klik untuk langsung terhubung</span></div><div class="dev-tiles">${tiles.join("")}</div></section>`;
+        },
+        docs: () => {
+          const list = Array.isArray(d.docs) ? d.docs : [];
+          if (!list.length) return "";
+          return `<section class="dev-sec">
+            <div class="dev-sec-head"><h2>Dokumentasi &amp; Pusat Bantuan</h2><span>Tautan resmi AyaSoft</span></div>
+            <div class="dev-links-grid">${list.map((doc) => `
+              <a class="dev-link-item" href="${esc(doc.url || "#" + doc.slug)}">
+                <div><strong>${esc(doc.title)}</strong><small>${esc(doc.summary || doc.category || "")}</small></div>
+                <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </a>`).join("")}</div>
+          </section>`;
+        },
+      };
+
+      const html = (d.preview ? `<div class="dev-sec" style="padding:12px 16px;border-color:#6366f1"><strong>Mode Pratinjau Admin</strong> — Menampilkan konten termasuk draft.</div>` : "")
+        + order.filter((k) => k !== "profile" && vis[k] !== false && blocks[k]).map((k) => blocks[k]()).join("");
+      document.getElementById("devDynamic").innerHTML = html || `<section class="dev-sec"><p class="dev-bio" style="margin:0;opacity:.75">Belum ada konten yang diterbitkan.</p></section>`;
+    })
+    .catch((err) => {
+      document.getElementById("devDynamic").innerHTML = `<section class="dev-sec"><div class="dev-sec-head"><h2>Gagal Memuat Data</h2><span>${esc(err.message || "Coba muat ulang halaman")}</span></div></section>`;
+    });
+})();
+</script>
 
 <script>
   const $ = (id) => document.getElementById(id);
