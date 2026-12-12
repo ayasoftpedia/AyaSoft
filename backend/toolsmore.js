@@ -67,17 +67,30 @@ function deviceOf(id) {
 
 function serverInfo() {
   const cpus = os.cpus();
+  const totalMem = os.totalmem();
+  const freeMem = os.freemem();
+  const usedMem = totalMem - freeMem;
+  const pctMem = ((usedMem / totalMem) * 100).toFixed(1);
   const gb = (n) => (n / 1024 ** 3).toFixed(2);
-  const hrs = Math.floor(process.uptime() / 3600);
-  const mins = Math.floor((process.uptime() % 3600) / 60);
+  const mb = (n) => (n / 1024 ** 2).toFixed(1);
+  const mem = process.memoryUsage();
+  const up = process.uptime();
+  const d = Math.floor(up / 86400);
+  const h = Math.floor((up % 86400) / 3600);
+  const mn = Math.floor((up % 3600) / 60);
+  const s = Math.floor(up % 60);
+  const load = os.loadavg().map((x) => x.toFixed(2)).join(", ");
   return [
-    "╭──「 *AYASOFT PLATFORM INFO* 」",
+    "╭──「 *AYASOFT SERVER INFO* 」",
     "│ • Platform  : *AyaSoft*",
-    `│ • Engine    : Node.js ${process.version}`,
-    `│ • Sistem OS : ${os.type()} ${os.release()} (${os.arch()})`,
-    `│ • Prosesor  : ${(cpus[0]?.model || "-").trim()} (${cpus.length} Core)`,
-    `│ • Memori    : ${gb(os.totalmem() - os.freemem())} / ${gb(os.totalmem())} GB (RSS ${(process.memoryUsage().rss / 1024 ** 2).toFixed(0)} MB)`,
-    `│ • Uptime    : ${hrs} jam ${mins} menit`,
+    `│ • Hostname  : ${os.hostname()}`,
+    `│ • OS        : ${os.type()} ${os.release()} (${os.arch()})`,
+    `│ • CPU       : ${(cpus[0]?.model || "-").trim()} (${cpus.length} Core)`,
+    `│ • Load Avg  : ${load}`,
+    `│ • RAM       : ${gb(usedMem)} / ${gb(totalMem)} GB (${pctMem}%)`,
+    `│ • Heap/RSS  : ${mb(mem.heapUsed)} MB / ${mb(mem.rss)} MB`,
+    `│ • Runtime   : Node.js ${process.version}`,
+    `│ • Uptime    : ${d ? d + "h " : ""}${h}j ${mn}m ${s}d`,
     "╰───────────────────────",
   ].join("\n");
 }
@@ -95,17 +108,16 @@ async function run({ sock, jid, m, name, args, say, prefix }) {
     const whoNum = String(who || "").split("@")[0].split(":")[0];
     const isBotMsg = (botNum && whoNum === botNum) || /^BAE5|^3EB0/i.test(id);
     const d = isBotMsg
-      ? { label: "AyaSoft", note: "Pesan dikirim melalui sistem otomatis AyaSoft." }
+      ? { label: "AyaSoft" }
       : deviceOf(id);
     return sock.sendMessage(jid, {
       text: [
         "╭──「 *PLATFORM CHECKER* 」",
         `│ • Target    : @${whoNum || "-"}`,
         `│ • Platform  : *${d.label}*`,
-        `│ • Sumber    : ${quoted ? "Pesan yang di-reply" : "Pesan kamu"}`,
-        `│ • ID Pesan  : ${id.slice(0, 8) || "-"}… (${id.length} karakter)`,
+        `│ • Sumber    : ${quoted ? "Pesan Reply" : "Pesan Langsung"}`,
+        `│ • ID Pesan  : ${id.slice(0, 10) || "-"}… (${id.length} char)`,
         "╰───────────────────────",
-        `_${d.note}_`,
       ].join("\n"),
       mentions: who ? [who] : [],
     }, { quoted: m });
