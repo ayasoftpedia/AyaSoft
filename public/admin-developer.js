@@ -258,7 +258,8 @@
           { id: "slug", label: "Slug Unik", value: p?.slug || "", ph: "otomatis jika kosong" },
           { id: "category", label: "Kategori", value: p?.category || "Produk" },
           { id: "version", label: "Versi", value: p?.version || "" },
-          { id: "status", label: "Status Proyek", type: "select", opts: state.meta.PROJECT_STATUSES.map((s) => [s, s]) },
+          { id: "status", label: "Status Proyek", type: "select", value: p?.status || "Aktif", opts: state.meta.PROJECT_STATUSES.map((s) => [s, s]) },
+          { id: "logo", label: "URL Logo / Gambar (opsional)", value: p?.logo || "", ph: "/assets/logo-ayasoft.png" },
           { id: "shortDesc", label: "Deskripsi Singkat", value: p?.shortDesc || "" },
           { id: "fullDesc", label: "Deskripsi Lengkap", value: p?.fullDesc || "" },
           { id: "techs", label: "Teknologi (pisahkan koma)", value: (p?.techs || []).join(", ") },
@@ -288,12 +289,16 @@
             ["Teknologi", (t) => `<b>${esc(t.name)}</b> <span class="sub">${esc(t.usage || "")}</span><br><span class="sub">${esc(t.desc || "")}</span>`],
             ["Kategori", (t) => badge(t.category, "pri")],
             ["Status", (t) => t.published ? badge("Terbit", "ok") : badge("Tersembunyi", "warn")],
-            ["Aksi", (t) => `<button class="btn sm" data-te="${esc(t.id)}">Edit</button> <button class="btn sm err" data-td="${esc(t.id)}">Hapus</button>`],
+            ["Aksi", (t) => `<button class="btn sm" data-te="${esc(t.id)}">Edit</button> <button class="btn sm" data-tt="${esc(t.id)}">${t.published ? "Sembunyikan" : "Terbitkan"}</button> <button class="btn sm err" data-td="${esc(t.id)}">Hapus</button>`],
           ], list, { size: 15 })}
         </div>
       `);
       $("#tAdd").onclick = () => openTechForm(null);
       document.querySelectorAll("[data-te]").forEach((b) => b.onclick = () => openTechForm(list.find((x) => x.id === b.dataset.te)));
+      document.querySelectorAll("[data-tt]").forEach((b) => b.onclick = () => {
+        const t = list.find((x) => x.id === b.dataset.tt);
+        run(b, async () => { await api("PUT", "/developer/technologies/" + t.id, { ...t, published: !t.published }); await load(); renderTechnologies(); }, t.published ? "Teknologi disembunyikan." : "Teknologi diterbitkan.");
+      });
       document.querySelectorAll("[data-td]").forEach((b) => b.onclick = async () => {
         const t = list.find((x) => x.id === b.dataset.td);
         if (!await dlg({ title: "Hapus teknologi?", body: esc(t.name), ok: "Hapus", danger: true })) return;
@@ -307,7 +312,7 @@
         ok: "Simpan",
         fields: [
           { id: "name", label: "Nama Teknologi *", value: t?.name || "", req: 1 },
-          { id: "category", label: "Kategori", type: "select", opts: state.meta.TECH_CATEGORIES.map((c) => [c, c]) },
+          { id: "category", label: "Kategori", type: "select", value: t?.category || state.meta.TECH_CATEGORIES[0], opts: state.meta.TECH_CATEGORIES.map((c) => [c, c]) },
           { id: "usage", label: "Fungsi / Penggunaan", value: t?.usage || "" },
           { id: "desc", label: "Deskripsi", value: t?.desc || "" },
           { id: "icon", label: "Label Ikon Singkat (mis. JS, WA)", value: t?.icon || "" },
@@ -365,7 +370,7 @@
           { id: "fixes", label: "Perbaikan Bug (pisahkan dengan ; )", value: (c?.fixes || []).join("; ") },
           { id: "security", label: "Peningkatan Keamanan (pisahkan dengan ; )", value: (c?.security || []).join("; ") },
           { id: "notes", label: "Catatan Tambahan", value: c?.notes || "" },
-          { id: "status", label: "Status", type: "select", opts: [["draft", "Draft"], ["published", "Terbit"]] },
+          { id: "status", label: "Status", type: "select", value: c?.status || "draft", opts: [["draft", "Draft"], ["published", "Terbit"]] },
         ],
       });
       if (!v) return;
@@ -444,7 +449,7 @@
           { id: "url", label: "URL Tautan (mis. /ticket, /faq)", value: d?.url || "" },
           { id: "summary", label: "Ringkasan", value: d?.summary || "" },
           { id: "content", label: "Isi Konten (opsional)", value: d?.content || "" },
-          { id: "status", label: "Status", type: "select", opts: [["published", "Terbit"], ["draft", "Draft"]] },
+          { id: "status", label: "Status", type: "select", value: d?.status || "published", opts: [["published", "Terbit"], ["draft", "Draft"]] },
         ],
       });
       if (!v) return;
@@ -499,9 +504,11 @@
       draw();
     }
 
-    return async function renderDeveloperModule() {
+    async function renderDeveloperModule() {
       await load();
       render();
-    };
+    }
+    renderDeveloperModule.onPage = (p) => { projPg = p; if (tab === "projects") renderProjects(); };
+    return renderDeveloperModule;
   };
 })();

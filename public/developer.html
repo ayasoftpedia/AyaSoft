@@ -817,8 +817,8 @@ document.addEventListener("click", function (e) {
         contacts: () => {
           const c = d.contacts || {};
           const tiles = [];
-          if (c.whatsapp) tiles.push(`<a class="dev-tile" href="https://wa.me/${esc(c.whatsapp)}" target="_blank" rel="noopener"><div class="dev-tile-ic wa">WA</div><div class="dev-tile-txt"><small>WhatsApp Developer / CS</small><strong>+${esc(c.whatsapp)}</strong></div></a>`);
-          if (c.email) tiles.push(`<a class="dev-tile" href="mailto:${esc(c.email)}"><div class="dev-tile-ic">@</div><div class="dev-tile-txt"><small>Email Resmi</small><strong>${esc(c.email)}</strong></div></a>`);
+          if (c.whatsapp) tiles.push(`<div class="dev-tile" style="justify-content:space-between"><a href="https://wa.me/${esc(c.whatsapp)}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex:1"><div class="dev-tile-ic wa">WA</div><div class="dev-tile-txt"><small>WhatsApp Developer / CS</small><strong>+${esc(c.whatsapp)}</strong></div></a><button type="button" class="dev-cta soft" data-copy="+${esc(c.whatsapp)}" style="padding:6px 10px;font-size:11.5px">Salin</button></div>`);
+          if (c.email) tiles.push(`<div class="dev-tile" style="justify-content:space-between"><a href="mailto:${esc(c.email)}" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex:1"><div class="dev-tile-ic">@</div><div class="dev-tile-txt"><small>Email Resmi</small><strong>${esc(c.email)}</strong></div></a><button type="button" class="dev-cta soft" data-copy="${esc(c.email)}" style="padding:6px 10px;font-size:11.5px">Salin</button></div>`);
           if (c.whatsappChannel) tiles.push(`<a class="dev-tile" href="${esc(c.whatsappChannel)}" target="_blank" rel="noopener"><div class="dev-tile-ic wa">CH</div><div class="dev-tile-txt"><small>Saluran WhatsApp</small><strong>Saluran Resmi AyaSoft</strong></div></a>`);
           if (c.website) tiles.push(`<a class="dev-tile" href="${esc(c.website)}" target="_blank" rel="noopener"><div class="dev-tile-ic">WEB</div><div class="dev-tile-txt"><small>Website Utama</small><strong>${esc(c.website)}</strong></div></a>`);
           if (c.repoUrl) tiles.push(`<a class="dev-tile" href="${esc(c.repoUrl)}" target="_blank" rel="noopener"><div class="dev-tile-ic">GIT</div><div class="dev-tile-txt"><small>Repositori Publik</small><strong>${esc(c.repoUrl)}</strong></div></a>`);
@@ -831,18 +831,57 @@ document.addEventListener("click", function (e) {
           if (!list.length) return "";
           return `<section class="dev-sec">
             <div class="dev-sec-head"><h2>Dokumentasi &amp; Pusat Bantuan</h2><span>Tautan resmi AyaSoft</span></div>
-            <div class="dev-links-grid">${list.map((doc) => `
-              <a class="dev-link-item" href="${esc(doc.url || "#" + doc.slug)}">
-                <div><strong>${esc(doc.title)}</strong><small>${esc(doc.summary || doc.category || "")}</small></div>
-                <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-              </a>`).join("")}</div>
+            <div class="dev-links-grid">${list.map((doc) => doc.url
+              ? `<a class="dev-link-item" href="${esc(doc.url)}"><div><strong>${esc(doc.title)}</strong><small>${esc(doc.summary || doc.category || "")}</small></div><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>`
+              : `<button type="button" class="dev-link-item" data-doc="${esc(doc.id)}" style="text-align:left;cursor:pointer;width:100%"><div><strong>${esc(doc.title)}</strong><small>${esc(doc.summary || doc.category || "")}</small></div><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>`).join("")}</div>
           </section>`;
         },
       };
 
+      const devInfoBlock = d.devInfo ? `<section class="dev-sec">
+        <div class="dev-sec-head"><h2>Informasi Pengembangan</h2><span>Data proyek AyaSoft</span></div>
+        <div class="dev-tiles">
+          <div class="dev-tile"><div class="dev-tile-ic">TGL</div><div class="dev-tile-txt"><small>Mulai Dikembangkan</small><strong>${esc(d.devInfo.startDate)}</strong></div></div>
+          <div class="dev-tile"><div class="dev-tile-ic">VER</div><div class="dev-tile-txt"><small>Versi &amp; Pembaruan Terakhir</small><strong>${esc(d.devInfo.latestVersion)} · ${esc(d.devInfo.latestRelease)}</strong></div></div>
+          <div class="dev-tile"><div class="dev-tile-ic">WIB</div><div class="dev-tile-txt"><small>Zona Waktu Proyek</small><strong>${esc(d.devInfo.timezone)}</strong></div></div>
+          <div class="dev-tile"><div class="dev-tile-ic wa">DEV</div><div class="dev-tile-txt"><small>Status Pengembangan</small><strong>${esc(d.devInfo.devStatus)}</strong></div></div>
+        </div>
+      </section>` : "";
+
+      const standardsBlock = `<section class="dev-sec">
+        <div class="dev-sec-head"><h2>Keamanan &amp; Standar Pengembangan</h2><span>Tiga fokus utama AyaSoft</span></div>
+        <div class="dev-pillars">
+          <div class="dev-pillar"><strong>Otomasi Multi-Platform</strong><p>Pengelolaan bot WhatsApp, Telegram, dan Discord dalam satu ekosistem dengan sistem command dan antarmuka yang disesuaikan.</p></div>
+          <div class="dev-pillar"><strong>Keamanan &amp; Privasi</strong><p>Pembatasan akses berbasis sesi dan role, pemisahan data antar-akun, serta pengelolaan sesi bot yang terkontrol.</p></div>
+          <div class="dev-pillar"><strong>Antarmuka Modern</strong><p>Dashboard Soft UI yang konsisten, ringan, responsif, dan nyaman digunakan di smartphone, tablet, maupun desktop.</p></div>
+        </div>
+      </section>`;
+
       const html = (d.preview ? `<div class="dev-sec" style="padding:12px 16px;border-color:#6366f1"><strong>Mode Pratinjau Admin</strong> — Menampilkan konten termasuk draft.</div>` : "")
-        + order.filter((k) => k !== "profile" && vis[k] !== false && blocks[k]).map((k) => blocks[k]()).join("");
-      document.getElementById("devDynamic").innerHTML = html || `<section class="dev-sec"><p class="dev-bio" style="margin:0;opacity:.75">Belum ada konten yang diterbitkan.</p></section>`;
+        + order.filter((k) => k !== "profile" && vis[k] !== false && blocks[k]).map((k) => blocks[k]()).join("")
+        + devInfoBlock + standardsBlock;
+      const box = document.getElementById("devDynamic");
+      box.innerHTML = html || `<section class="dev-sec"><p class="dev-bio" style="margin:0;opacity:.75">Belum ada konten yang diterbitkan.</p></section>`;
+
+      box.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          navigator.clipboard?.writeText(btn.dataset.copy).then(() => {
+            const old = btn.textContent; btn.textContent = "Tersalin";
+            setTimeout(() => { btn.textContent = old; }, 1600);
+          }).catch(() => {});
+        });
+      });
+      box.querySelectorAll("[data-doc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const doc = (d.docs || []).find((x) => x.id === btn.dataset.doc);
+          if (!doc) return;
+          const ov = document.createElement("div");
+          ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.65);display:grid;place-items:center;padding:16px";
+          ov.innerHTML = `<div class="dev-sec" style="max-width:640px;width:100%;max-height:82vh;overflow:auto;margin:0"><div class="dev-sec-head"><h2>${esc(doc.title)}</h2><button type="button" class="dev-cta soft" id="closeDocModal" style="padding:6px 12px">Tutup</button></div><p class="dev-bio" style="white-space:pre-wrap;margin:0">${esc(doc.content || doc.summary || "Belum ada isi konten.")}</p></div>`;
+          ov.addEventListener("click", (e) => { if (e.target === ov || e.target.id === "closeDocModal") ov.remove(); });
+          document.body.appendChild(ov);
+        });
+      });
     })
     .catch((err) => {
       document.getElementById("devDynamic").innerHTML = `<section class="dev-sec"><div class="dev-sec-head"><h2>Gagal Memuat Data</h2><span>${esc(err.message || "Coba muat ulang halaman")}</span></div></section>`;
