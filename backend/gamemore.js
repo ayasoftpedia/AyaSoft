@@ -11,25 +11,25 @@ const groupadmin = require("./groupadmin");
 const BANKS = require("./gamebanks");
 
 const QUIZ = {
-  tebakkata:    { label: "TEBAK KATA",    time: 40, reward: 2500, head: "Tebak kata dari petunjuk ini:" },
-  tebakbendera: { label: "TEBAK BENDERA", time: 30, reward: 2500, head: "Bendera negara apakah ini?" },
-  tebakemoji:   { label: "TEBAK EMOJI",   time: 30, reward: 2500, head: "Apa arti emoji ini?" },
-  tekateki:     { label: "TEKA-TEKI",     time: 40, reward: 3500, head: "" },
-  asahotak:     { label: "ASAH OTAK",     time: 60, reward: 5000, head: "" },
-  caklontong:   { label: "CAK LONTONG",   time: 60, reward: 5000, head: "" },
-  siapakahaku:  { label: "SIAPAKAH AKU",  time: 40, reward: 3500, head: "" },
-  susunkata:    { label: "SUSUN KATA",    time: 45, reward: 3500, head: "Susun huruf-huruf ini menjadi kata yang benar:" },
-  susunkalimat: { label: "SUSUN KALIMAT", time: 75, reward: 5000, head: "Susun kata-kata ini menjadi kalimat (peribahasa) yang benar:" },
-  susunlirik:   { label: "SUSUN LIRIK",   time: 75, reward: 5000, head: "Susun kata-kata ini menjadi baris lagu daerah yang benar:" },
+  tebakkata:    { label: "TEBAK KATA",    time: 40, reward: 150, head: "Tebak kata dari petunjuk ini:" },
+  tebakbendera: { label: "TEBAK BENDERA", time: 30, reward: 150, head: "Bendera negara apakah ini?" },
+  tebakemoji:   { label: "TEBAK EMOJI",   time: 30, reward: 150, head: "Apa arti emoji ini?" },
+  tekateki:     { label: "TEKA-TEKI",     time: 40, reward: 150, head: "" },
+  asahotak:     { label: "ASAH OTAK",     time: 60, reward: 250, head: "" },
+  caklontong:   { label: "CAK LONTONG",   time: 60, reward: 250, head: "" },
+  siapakahaku:  { label: "SIAPAKAH AKU",  time: 40, reward: 150, head: "" },
+  susunkata:    { label: "SUSUN KATA",    time: 45, reward: 150, head: "Susun huruf-huruf ini menjadi kata yang benar:" },
+  susunkalimat: { label: "SUSUN KALIMAT", time: 75, reward: 250, head: "Susun kata-kata ini menjadi kalimat (peribahasa) yang benar:" },
+  susunlirik:   { label: "SUSUN LIRIK",   time: 75, reward: 250, head: "Susun kata-kata ini menjadi baris lagu daerah yang benar:" },
 };
 const MATH = {
-  mudah:  { time: 25, reward: 1500 },
-  sedang: { time: 40, reward: 3000 },
-  susah:  { time: 60, reward: 6000 },
+  mudah:  { time: 25, reward: 100 },
+  sedang: { time: 40, reward: 175 },
+  susah:  { time: 60, reward: 250 },
 };
 const BOM = {
-  bom:      { label: "BOM",      cols: 4, cells: 16, bombs: 3, safeReward: 500, penalty: 1000 },
-  tebakbom: { label: "TEBAK BOM", cols: 3, cells: 9,  bombs: 1, safeReward: 750, penalty: 1500 },
+  bom:      { label: "BOM",      cols: 4, cells: 16, bombs: 3, safeReward: 25, penalty: 100 },
+  tebakbom: { label: "TEBAK BOM", cols: 3, cells: 9,  bombs: 1, safeReward: 40, penalty: 150 },
 };
 const TTT_REWARD = 150;
 const SLOT = { symbols: ["🍒", "🍋", "🍇", "🔔", "⭐", "💎"], min: 10, max: 5000 };

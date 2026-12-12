@@ -8,7 +8,7 @@ const gamemore = require("./gamemore"); // game tambahan (tebakkata, math, ticta
 const ACTIONS = new Set(["kuis", "family100", "tebakgambar", ...gamemore.ACTIONS]);
 
 const TIME = { kuis: 30_000, tebakgambar: 40_000, family100: 120_000 };
-const REWARD = { kuis: 2500, tebakgambar: 3500, family100: 1000 };
+const REWARD = { kuis: 150, tebakgambar: 200, family100: 50 };
 
 // Bank soal (singkat, dipilih acak, tidak diulang sampai habis).
 const KUIS = [
