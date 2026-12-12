@@ -910,14 +910,23 @@ document.addEventListener("click", function (e) {
   function sampleWord(word) {
     off.width = W; off.height = H;
     octx.clearRect(0, 0, W, H);
-    var fs = Math.min(Math.floor(H * 0.56), Math.floor((W * 0.78) / Math.max(word.length * 0.65, 1)));
-    octx.font = "900 " + Math.max(28, fs) + "px -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif";
-    octx.textAlign = "center";
+    // Ukuran font & ketebalan seragam untuk semua kata, dengan jarak antar-huruf yang rapi
+    var fs = Math.min(Math.floor(H * 0.44), Math.floor(W / 10.5));
+    fs = Math.max(22, Math.min(fs, 54));
+    var gap = Math.max(4, Math.floor(fs * 0.22));
+    octx.font = "800 " + fs + "px -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif";
     octx.textBaseline = "middle";
     octx.fillStyle = "#fff";
-    octx.fillText(word, W / 2, H * 0.45);
+    var chars = word.split("");
+    var widths = chars.map(function (ch) { return octx.measureText(ch).width; });
+    var totalW = widths.reduce(function (a, b) { return a + b; }, 0) + gap * (chars.length - 1);
+    var curX = (W - totalW) / 2;
+    for (var i = 0; i < chars.length; i++) {
+      octx.fillText(chars[i], curX, H * 0.45);
+      curX += widths[i] + gap;
+    }
     var data = octx.getImageData(0, 0, W, H).data;
-    var step = W < 500 ? 6 : 7;
+    var step = W < 500 ? 5 : 6;
     var out = [];
     for (var y = 0; y < H; y += step) {
       for (var x = 0; x < W; x += step) {
