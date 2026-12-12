@@ -287,15 +287,27 @@ async function audioSticker(buf) {
   }
 }
 
-// Ekstrak audio dari video -> OGG Opus untuk Voice Note (VN).
-async function extractAudioOgg(videoBuf) {
+// Gabung stiker/foto/video + audio -> Video Note (ptv: true) kotak 512x512 bersuara (maks 30 detik).
+async function makePtvMp4(visualBuf, kind, animated, audioBuf) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "stka-"));
-  const vIn = path.join(dir, "in.mp4");
-  const aOut = path.join(dir, "out.ogg");
+  const vExt = kind === "video" ? ".mp4" : kind === "sticker" ? ".webp" : ".jpg";
+  const vIn = path.join(dir, "in" + vExt);
+  const out = path.join(dir, "out.mp4");
+  const vf = "scale=512:512:force_original_aspect_ratio=increase:flags=lanczos,crop=512:512";
   try {
-    fs.writeFileSync(vIn, videoBuf);
-    await runFfmpeg(["-y", "-i", vIn, "-vn", "-t", "30", "-c:a", "libopus", "-b:a", "64k", aOut]);
-    return fs.readFileSync(aOut);
+    fs.writeFileSync(vIn, visualBuf);
+    let ffArgs;
+    if (audioBuf) {
+      const aIn = path.join(dir, "in.audio");
+      fs.writeFileSync(aIn, audioBuf);
+      ffArgs = animated
+        ? ["-y", "-stream_loop", "-1", "-i", vIn, "-i", aIn, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "libx264", "-c:a", "aac", "-b:a", "128k", "-pix_fmt", "yuv420p", "-vf", vf, "-movflags", "+faststart", "-shortest", "-t", "30", out]
+        : ["-y", "-loop", "1", "-i", vIn, "-i", aIn, "-c:v", "libx264", "-tune", "stillimage", "-c:a", "aac", "-b:a", "128k", "-pix_fmt", "yuv420p", "-vf", vf, "-movflags", "+faststart", "-shortest", "-t", "30", out];
+    } else {
+      ffArgs = ["-y", "-i", vIn, "-c:v", "libx264", "-c:a", "aac", "-b:a", "128k", "-pix_fmt", "yuv420p", "-vf", vf, "-movflags", "+faststart", "-t", "30", out];
+    }
+    await runFfmpeg(ffArgs);
+    return fs.readFileSync(out);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -382,24 +394,18 @@ async function run({ bot, sock, jid, m, name, args, uid, owner, settings, say, U
     if (name === "stickeraudio") {
       const pKey = `${jid}|${phoneOf(m.key.participant || m.key.remoteJid)}`;
       const kind = src.media.kind;
-      // 1. Jika video: langsung jadikan stiker animasi + ekstrak audionya jadi VN (tanpa perlu kirim VN lagi).
+      // 1. Jika video: langsung jadikan Video Note (ptv: true) bersuara tanpa perlu kirim VN lagi.
       if (kind === "video") {
         const vBuf = await download(src, sock);
-        const stikerBuf = await makeSticker(src, sock, settings);
-        await sock.sendMessage(jid, { sticker: stikerBuf }, { quoted: m });
-        try {
-          const ogg = await extractAudioOgg(vBuf);
-          await sock.sendMessage(jid, { audio: ogg, mimetype: "audio/ogg; codecs=opus", ptt: true }, { quoted: m });
-        } catch {}
-        return;
+        const mp4 = await makePtvMp4(vBuf, "video", true, null);
+        return sock.sendMessage(jid, { video: mp4, ptv: true, mimetype: "video/mp4" }, { quoted: m });
       }
       // 2. Jika stiker atau foto: simpan dulu, lalu tunggu user kirim audio/VN tanpa perlu ketik command lagi.
       if (kind === "sticker" || kind === "image") {
-        const stikerBuf = kind === "sticker"
-          ? withPackMeta(stripExif(await download(src, sock)), { packname: settings.packname, author: settings.author })
-          : await makeSticker(src, sock, settings);
-        pendingStickerAudio.set(pKey, { sticker: stikerBuf, at: Date.now() });
-        return say("Stiker siap! Sekarang kirim *audio / voice note* (tidak perlu ketik command lagi).");
+        const buf = await download(src, sock);
+        const animated = kind === "sticker" && !!src.media.node?.isAnimated;
+        pendingStickerAudio.set(pKey, { kind, animated, buf, at: Date.now() });
+        return say("Media siap! Sekarang kirim *audio / voice note* (tidak perlu ketik command lagi).");
       }
       if (kind !== "audio") return say(`Reply video, stiker, atau foto dengan *${prefix}stickeraudio*.`);
       if ((src.media.node.seconds || 0) > 300) return say("Audio terlalu panjang. Pakai audio di bawah 5 menit.");
@@ -444,8 +450,8 @@ async function onPendingAudio({ sock, m }) {
   pendingStickerAudio.delete(pKey);
   try {
     const audioBuf = await download({ media: own, full: m }, sock);
-    await sock.sendMessage(jid, { sticker: pending.sticker }, { quoted: m });
-    await sock.sendMessage(jid, { audio: audioBuf, mimetype: own.node?.mimetype || "audio/ogg; codecs=opus", ptt: true }, { quoted: m });
+    const mp4 = await makePtvMp4(pending.buf, pending.kind, pending.animated, audioBuf);
+    await sock.sendMessage(jid, { video: mp4, ptv: true, mimetype: "video/mp4" }, { quoted: m });
   } catch {}
   return true;
 }
