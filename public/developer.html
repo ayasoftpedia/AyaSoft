@@ -500,12 +500,19 @@ document.addEventListener("click", function (e) {
 
   /* Hero Profile Card */
   .dev-hero{background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--su-raise);overflow:hidden}
-  .dev-banner{height:108px;background:radial-gradient(120% 140% at 15% 15%,rgba(99,102,241,.42),transparent 60%),radial-gradient(100% 140% at 88% 20%,rgba(139,92,246,.35),transparent 60%),var(--surface-2);border-bottom:1px solid var(--border);position:relative;display:flex;align-items:center;padding:0 24px 18px}
-  .dev-banner-text{font-size:22px;font-weight:800;letter-spacing:.04em;background:linear-gradient(90deg,var(--text),#6366f1,#a855f7,var(--text));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:devShimmer 5s linear infinite;display:inline-flex;align-items:center;gap:2px}
-  .dev-cursor{display:inline-block;width:2.5px;height:22px;background:#6366f1;border-radius:2px;animation:devBlink .85s step-end infinite}
-  @keyframes devShimmer{0%{background-position:0% 50%}100%{background-position:220% 50%}}
-  @keyframes devBlink{0%,100%{opacity:1}50%{opacity:0}}
-  @media(max-width:540px){.dev-banner-text{font-size:17px}.dev-cursor{height:17px}}
+  .dev-banner{height:152px;background:linear-gradient(125deg,#1e1b4b,#312e81,#4f46e5,#7c3aed,#1e1b4b);background-size:300% 300%;animation:devAurora 9s ease infinite;border-bottom:1px solid var(--border);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 18px 26px}
+  .dev-banner::before,.dev-banner::after{content:"";position:absolute;border-radius:50%;filter:blur(34px);opacity:.45;pointer-events:none}
+  .dev-banner::before{width:220px;height:220px;background:#38bdf8;top:-90px;left:-40px;animation:devOrb1 7s ease-in-out infinite alternate}
+  .dev-banner::after{width:240px;height:240px;background:#c084fc;bottom:-110px;right:-40px;animation:devOrb2 8s ease-in-out infinite alternate}
+  .dev-banner-title{position:relative;z-index:2;font-size:clamp(26px,5.5vw,42px);font-weight:900;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(90deg,#fff,#c7d2fe,#f0abfc,#38bdf8,#fff);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:devShimmer 4s linear infinite,devFloat 3.4s ease-in-out infinite;text-shadow:0 0 28px rgba(129,140,248,.35);line-height:1.1}
+  .dev-marquee{position:relative;z-index:2;width:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .dev-marquee-track{display:inline-flex;gap:28px;white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82);animation:devMarquee 18s linear infinite}
+  @keyframes devAurora{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @keyframes devOrb1{0%{transform:translate(0,0) scale(1)}100%{transform:translate(45px,24px) scale(1.18)}}
+  @keyframes devOrb2{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-45px,-20px) scale(1.15)}}
+  @keyframes devShimmer{0%{background-position:0% 50%}100%{background-position:250% 50%}}
+  @keyframes devFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes devMarquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
   .dev-status-pill{position:absolute;top:14px;right:16px;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--su-raise-sm);font-size:11.5px;font-weight:600;color:var(--text-2);z-index:2}
   .dev-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.7)}
   .dev-hero-inner{padding:0 26px 26px}
@@ -684,8 +691,14 @@ document.addEventListener("click", function (e) {
 
     <section class="dev-hero">
       <div class="dev-banner">
-        <div class="dev-banner-text" aria-label="Satya"><span id="dev-type">Satya</span><span class="dev-cursor" aria-hidden="true"></span></div>
         <div class="dev-status-pill"><span class="dev-dot"></span>Support Aktif · 08.00 – 22.00 WIB</div>
+        <div class="dev-banner-title">SATYA · AYASOFT</div>
+        <div class="dev-marquee" aria-hidden="true">
+          <div class="dev-marquee-track">
+            <span>FOUNDER &amp; LEAD DEVELOPER</span><span>•</span><span>WHATSAPP · TELEGRAM · DISCORD</span><span>•</span><span>AYASOFT.MY.ID</span><span>•</span><span>BUILT IN INDONESIA</span><span>•</span>
+            <span>FOUNDER &amp; LEAD DEVELOPER</span><span>•</span><span>WHATSAPP · TELEGRAM · DISCORD</span><span>•</span><span>AYASOFT.MY.ID</span><span>•</span><span>BUILT IN INDONESIA</span><span>•</span>
+          </div>
+        </div>
       </div>
       <div class="dev-hero-inner">
         <div class="dev-head-row">
