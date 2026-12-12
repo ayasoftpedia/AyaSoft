@@ -4,61 +4,56 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kebijakan Privasi — AyaSoft</title>
-  <meta name="description" content="Kebijakan Privasi resmi platform otomasi bot multi-platform AyaSoft (ayasoft.my.id)." />
-  <link rel="icon" href="/assets/logo-ayasoft.png" />
+  <link rel="icon" href="/assets/ayasoft-icon-192.png" />
   <link rel="stylesheet" href="/soft-ui.css" />
-  <script src="/soft-theme.js"></script>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.72; }
-    .topbar { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--su-raise-sm); }
-    .topbar-in { max-width: 960px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 17px; }
-    .brand img { width: 32px; height: 32px; border-radius: 10px; background: #fff; box-shadow: var(--su-raise-sm); object-fit: cover; }
-    .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .nav-pill { display: inline-flex; align-items: center; padding: 7px 13px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); box-shadow: var(--su-raise-sm); color: var(--text-2); text-decoration: none; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit; transition: transform .12s, color .15s; }
-    .nav-pill:hover { color: var(--text); }
-    .nav-pill.active { background: #6366f1; color: #fff; border-color: transparent; }
-    .container { max-width: 960px; margin: 28px auto 64px; padding: 0 20px; }
-    .hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--su-raise); padding: 28px; margin-bottom: 20px; }
-    .meta-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: #6366f1; margin-bottom: 12px; }
-    .hero-card h1 { margin: 0 0 8px; font-size: 26px; font-weight: 800; letter-spacing: -.02em; color: var(--text); }
-    .hero-card p { margin: 0; color: var(--muted); font-size: 14px; max-width: 720px; }
-    .doc { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--su-raise); padding: 28px 30px; }
-    .doc h2 { font-size: 17px; font-weight: 700; margin: 28px 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text); }
-    .doc h2:first-child { margin-top: 0; }
-    .doc p, .doc li { color: var(--text-2); font-size: 14px; }
-    .doc ul { padding-left: 20px; margin: 8px 0 14px; }
-    .doc li { margin-bottom: 7px; }
-    .doc strong { color: var(--text); }
-    .doc a { color: #6366f1; text-decoration: none; font-weight: 600; }
-    .doc a:hover { text-decoration: underline; }
-    .foot { text-align: center; margin-top: 28px; font-size: 13px; color: var(--muted); }
-    .foot a { color: #6366f1; text-decoration: none; font-weight: 600; }
-    @media (max-width: 640px) { .hero-card, .doc { padding: 20px 18px; } .hero-card h1 { font-size: 21px; } }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    .topbar { position:sticky; top:0; z-index:40; background:var(--bg); border-bottom:1px solid var(--border); }
+    .topbar-in { max-width:960px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:800; font-size:17px; }
+    .brand img { width:30px; height:30px; border-radius:10px; box-shadow:var(--su-raise-sm); }
+    .nav-links { display:flex; align-items:center; gap:10px; font-size:13px; flex-wrap:wrap; }
+    .nav-links a { color:var(--text-2); text-decoration:none; font-weight:600; padding:7px 14px; }
+    .nav-links a.active { color:var(--text); }
+    .container { max-width:960px; margin:28px auto 64px; padding:0 20px; }
+    .hero-card { padding:28px; margin-bottom:22px; }
+    .hero-card .chip { display:inline-block; padding:5px 12px; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:12px; }
+    .hero-card h1 { margin:0 0 8px; font-size:26px; letter-spacing:-0.02em; color:var(--text); }
+    .hero-card p { margin:0; color:var(--muted); font-size:14.5px; max-width:680px; }
+    .doc { padding:28px; }
+    .doc h2 { font-size:17.5px; margin:26px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--border); color:var(--text); }
+    .doc h2:first-child { margin-top:0; }
+    .doc p, .doc li { color:var(--text-2); font-size:14.5px; }
+    .doc ul { padding-left:20px; margin:8px 0 14px; }
+    .doc li { margin-bottom:6px; }
+    .doc strong { color:var(--text); }
+    .doc a { color:#6366f1; text-decoration:none; font-weight:600; }
+    .foot { text-align:center; margin-top:26px; font-size:13px; color:var(--muted); }
+    .foot a { color:#6366f1; text-decoration:none; font-weight:600; }
+    @media (max-width:640px) { .hero-card, .doc { padding:20px 18px; } .hero-card h1 { font-size:21px; } }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-in">
-      <a class="brand" href="/"><img src="/assets/logo-ayasoft.png" alt="AyaSoft" /><span>AyaSoft</span></a>
+      <a class="brand" href="/"><img src="/assets/ayasoft-icon-192.png" alt="AyaSoft" /><span>AyaSoft</span></a>
       <nav class="nav-links">
-        <a href="/terms" class="nav-pill">Syarat &amp; Ketentuan</a>
-        <a href="/privacy" class="nav-pill active">Kebijakan Privasi</a>
-        <a href="/developer" class="nav-pill">Developer</a>
-        <a href="/login" class="nav-pill">Masuk</a>
+        <a href="/terms" class="chip">Syarat &amp; Ketentuan</a>
+        <a href="/privacy" class="chip active">Kebijakan Privasi</a>
+        <a href="/login" class="chip">Masuk</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero-card">
-      <span class="meta-badge">Dokumen Resmi · Berlaku Efektif Desember 2026</span>
+    <section class="card hero-card">
+      <span class="chip">Dokumen Resmi • Diperbarui Desember 2026</span>
       <h1>Kebijakan Privasi (Privacy Policy)</h1>
-      <p><strong>AyaSoft</strong> (ayasoft.my.id) menghormati dan melindungi privasi data pribadi Anda. Dokumen ini menjelaskan jenis data yang dikumpulkan, tujuan pemrosesan, keamanan penyimpanan, serta hak Anda sebagai pengguna.</p>
+      <p>AyaSoft berkomitmen melindungi privasi dan keamanan data pribadi Anda saat menggunakan dashboard web maupun layanan bot WhatsApp, Telegram, dan Discord.</p>
     </section>
 
-    <article class="doc">
+    <article class="card doc">
       <h2>1. Data yang Kami Kumpulkan</h2>
       <ul>
         <li><strong>Data Akun:</strong> Nama tampilan, alamat email, kata sandi (disimpan dalam bentuk hash kriptografi satu arah), nomor WhatsApp (jika diisi), serta data profil dasar saat mendaftar atau masuk menggunakan Google.</li>
@@ -112,7 +107,10 @@
       </ul>
     </article>
 
-    <div class="foot">&copy; 2026 AyaSoft · Dikembangkan oleh <a href="/developer">Satya</a> · <a href="/terms">Syarat &amp; Ketentuan</a></div>
+    <div class="foot">
+      &copy; 2026 AyaSoft • <a href="/terms">Syarat &amp; Ketentuan</a> • <a href="/login">Kembali ke Login</a>
+    </div>
   </main>
+  <script src="/soft-theme.js"></script>
 </body>
 </html>
