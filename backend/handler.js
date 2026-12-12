@@ -86,14 +86,22 @@ const phoneOf = (jid) => String(jid || "").split("@")[0].split(":")[0].replace(/
 
 // Ubah ID LID (dipakai WhatsApp di grup) menjadi nomor WhatsApp asli (@s.whatsapp.net) bila diketahui.
 // Dipakai untuk foto profil dan tag, karena foto profil hanya bisa diambil dari nomor asli.
-async function realJidOf(sock, jid, hint) {
+async function realJidOf(sock, jid, hint, groupJid) {
   const j = String(jid || "");
   if (j.endsWith("@s.whatsapp.net")) return `${phoneOf(j)}@s.whatsapp.net`;
   if (j.endsWith("@lid")) {
     try {
-      const pn = await sock.signalRepository?.lidMapping?.getPNForLID?.(j.split("@")[0]);
-      if (pn) return String(pn).includes("@") ? String(pn) : `${pn}@s.whatsapp.net`;
+      const pn = await (sock.signalRepository?.lidMapping?.getPNForLID?.(j) || sock.signalRepository?.lidMapping?.getPNForLID?.(j.split("@")[0]));
+      if (pn) return `${phoneOf(pn)}@s.whatsapp.net`;
     } catch (_) {}
+    if (groupJid && groupJid.endsWith("@g.us")) {
+      try {
+        const meta = await sock.groupMetadata(groupJid);
+        const p = (meta?.participants || []).find((x) => x.id === j || x.lid === j || phoneOf(x.id) === phoneOf(j) || phoneOf(x.lid) === phoneOf(j));
+        const cand = p?.phoneNumber || (p?.id?.endsWith("@s.whatsapp.net") ? p.id : "");
+        if (cand && phoneOf(cand)) return `${phoneOf(cand)}@s.whatsapp.net`;
+      } catch (_) {}
+    }
   }
   return hint && String(hint).endsWith("@s.whatsapp.net") ? `${phoneOf(hint)}@s.whatsapp.net` : null;
 }
@@ -580,7 +588,7 @@ async function handleOne(bot, sock, m) {
     // JID WhatsApp asli sasaran (untuk foto profil dan tag). Pengirim di grup bisa berupa ID LID.
     const targetRaw = targets.length ? targets[0] : senderJid;
     const hintPn = targets.length ? null : (m.key.participantAlt || m.key.remoteJidAlt);
-    const realJid = await realJidOf(sock, targetRaw, hintPn);
+    const realJid = await realJidOf(sock, targetRaw, hintPn, isGroup ? jid : null);
     // Nomor bot sendiri ditampilkan sebagai nomor WhatsApp asli (bukan ID LID), kalau sudah diketahui.
     const botNum = phoneOf(sock.user?.id);
     const t = rawT === botNum && settings.linkedPhone ? settings.linkedPhone : rawT;
@@ -982,12 +990,12 @@ async function onMessages(bot, sock, event) {
     if (bot.metrics && !m.key?.fromMe) { bot.metrics.msgIn++; bot.metrics.lastMsgAt = Date.now(); }
     // Simpan nama WhatsApp pengirim, dipakai kartu profil untuk orang lain.
     if (m.pushName && !m.key?.fromMe) {
-      const who = phoneOf(m.key?.participant || m.key?.remoteJid);
-      if (who) {
-        bot.names ??= new Map();
-        bot.names.set(who, m.pushName);
-        if (bot.names.size > 2000) bot.names.delete(bot.names.keys().next().value);
-      }
+      bot.names ??= new Map();
+      const who1 = phoneOf(m.key?.participant || m.key?.remoteJid);
+      const who2 = phoneOf(m.key?.participantAlt || m.key?.remoteJidAlt);
+      if (who1) bot.names.set(who1, m.pushName);
+      if (who2) bot.names.set(who2, m.pushName);
+      if (bot.names.size > 2000) bot.names.delete(bot.names.keys().next().value);
     }
     if (!m.key?.fromMe && bot.userId && U.getSettings(bot.userId).autoread) {
       sock.readMessages([m.key]).catch(() => {});
