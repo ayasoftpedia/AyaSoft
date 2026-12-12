@@ -522,8 +522,8 @@
   .tst span { flex: 1; }
   .tst button { background: none; border: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; }
   .set-card, .hero-card { border-radius: 20px; }
-  .hero-card { padding: 0; overflow: hidden; }
-  .hero-band { width: 100%; height: 155px; background: #0f172a; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .card.hero-card { padding: 0 !important; overflow: hidden; }
+  .hero-band { display: block; width: 100%; height: 155px; margin: 0; background: #0f172a; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
   @media (max-width: 540px) { .hero-band { height: 135px; } }
   .hero-body { padding: 0 22px 22px; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .avatar-wrap { position: relative; z-index: 2; margin-top: -48px; }
