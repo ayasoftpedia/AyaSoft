@@ -918,14 +918,17 @@ document.addEventListener("click", function (e) {
   var fireflies = Array.from({ length: 18 }, function () {
     return { x: Math.random(), y: 0.56 + Math.random() * 0.34, ph: Math.random() * 6.28, sp: 0.015 + Math.random() * 0.02 };
   });
-  // Ikan hanya muncul saat melompat ke atas permukaan air + riak cincin
+  // Ikan lompat realistis + tetes percikan air
   var jumpFish = { active: false, x: 0.25, t: 0, dir: 1, cooldown: 110 };
   var ripples = [];
+  var droplets = [];
   var smoke = [];
+  // Kapal perahu layar: muncul berkala & bergantung waktu (pagi/siang/sore lebih sering, malam pakai lentera)
+  var boat = { active: false, x: -0.14, dir: 1, sp: 0.00024, cooldown: 140 };
   // Rusa dengan siklus hidup realistis (roam, graze, look, drink, rest, leave)
-  var animal = { state: "roam", x: 0.68, tx: 0.60, dir: -1, timer: 180, ph: 0, headDip: 0, acts: 0 };
-  // Orang (penghuni rumah) yang santai berjalan / berdiri menikmati danau
-  var person = { state: "stand", x: 0.78, tx: 0.74, dir: -1, timer: 320, ph: 0 };
+  var animal = { state: "graze", x: 0.62, tx: 0.60, dir: -1, timer: 240, ph: 0, headDip: 0.7, acts: 0 };
+  // Orang (penghuni kabin): bisa berdiri, jalan, memancing di tepi danau, atau masuk ke rumah
+  var person = { state: "stand", x: 0.78, tx: 0.74, dir: -1, timer: 260, ph: 0 };
   var shoot = null;
 
   function resize() {
@@ -1115,34 +1118,110 @@ document.addEventListener("click", function (e) {
       ctx.fillRect(wx, wy, 28 + (wi % 3) * 14, 1);
     }
 
-    // 8b. Ikan hanya muncul saat melompat ke atas permukaan air + riak cincin air
+    // Ombak air halus bergelombang di permukaan danau
+    ctx.strokeStyle = ph.night ? "rgba(186,214,255,0.12)" : "rgba(255,255,255,0.20)";
+    ctx.lineWidth = 1.1;
+    for (var wv = 0; wv < 5; wv++) {
+      var wy = lakeY + 7 + wv * ((H - lakeY - 10) / 5);
+      ctx.beginPath();
+      for (var wx = 0; wx <= W; wx += 14) {
+        var dy = Math.sin(wx * 0.035 + t * (1.8 + wv * 0.25) + wv * 1.4) * (1.2 + wv * 0.25);
+        if (wx === 0) ctx.moveTo(wx, wy + dy); else ctx.lineTo(wx, wy + dy);
+      }
+      ctx.stroke();
+    }
+
+    // 8a. Kapal kayu berlayar mengikuti waktu real (malam lebih jarang & menyalakan lentera)
+    if (!boat.active) {
+      boat.cooldown--;
+      if (boat.cooldown <= 0) {
+        boat.active = true;
+        boat.dir = Math.random() < 0.5 ? 1 : -1;
+        boat.x = boat.dir === 1 ? -0.14 : 0.58;
+        boat.sp = 0.00020 + Math.random() * 0.00012;
+      }
+    } else {
+      boat.x += boat.sp * boat.dir;
+      var bx2 = boat.x * W;
+      var by2 = lakeY + 18 + Math.sin(t * 2.2) * 1.6;
+      var tilt = Math.sin(t * 2.2 + 0.5) * 0.04;
+      ctx.save();
+      ctx.translate(bx2, by2);
+      ctx.rotate(tilt);
+      ctx.scale(boat.dir, 1);
+      // Jejak ombak buritan
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(-18, 2); ctx.lineTo(-34, 4); ctx.moveTo(-16, 3); ctx.lineTo(-28, 1); ctx.stroke();
+      // Lambung kapal kayu
+      ctx.fillStyle = ph.night ? "#1e293b" : "#5c3a21";
+      ctx.beginPath();
+      ctx.moveTo(-16, -2); ctx.lineTo(18, -2); ctx.lineTo(13, 5); ctx.lineTo(-12, 5);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = ph.night ? "#334155" : "#8c5a32";
+      ctx.fillRect(-15, -3, 32, 2);
+      // Tiang & layar kain
+      ctx.strokeStyle = ph.night ? "#475569" : "#3f2616"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(0, -3); ctx.lineTo(0, -25); ctx.stroke();
+      ctx.fillStyle = ph.night ? "rgba(203,213,225,0.55)" : "rgba(255,252,240,0.92)";
+      ctx.beginPath(); ctx.moveTo(1, -24); ctx.quadraticCurveTo(14, -14, 13, -5); ctx.lineTo(1, -5); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-1, -21); ctx.quadraticCurveTo(-11, -13, -10, -5); ctx.lineTo(-1, -5); ctx.closePath(); ctx.fill();
+      // Lentera kapal saat malam / sore / subuh
+      if (ph.night || ph.name === "Sore" || ph.name === "Subuh") {
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath(); ctx.arc(14, -4, 1.8, 0, Math.PI * 2); ctx.fill();
+        var bg = ctx.createRadialGradient(14, -4, 1, 14, -4, 14);
+        bg.addColorStop(0, "rgba(253,224,71,0.4)"); bg.addColorStop(1, "rgba(253,224,71,0)");
+        ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(14, -4, 14, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+      if ((boat.dir === 1 && boat.x > 0.62) || (boat.dir === -1 && boat.x < -0.18)) {
+        boat.active = false;
+        boat.cooldown = ph.night ? (600 + Math.floor(Math.random() * 500)) : (260 + Math.floor(Math.random() * 320));
+      }
+    }
+
+    // 8b. Ikan hanya muncul saat melompat ke atas permukaan air + percikan tetes & riak
     if (!jumpFish.active) {
       jumpFish.cooldown--;
       if (jumpFish.cooldown <= 0) {
         jumpFish.active = true;
         jumpFish.t = 0;
         jumpFish.dir = Math.random() < 0.5 ? 1 : -1;
-        jumpFish.x = 0.14 + Math.random() * 0.42;
-        ripples.push({ x: jumpFish.x * W, y: lakeY + 12, r: 2, a: 0.65 });
+        jumpFish.x = 0.12 + Math.random() * 0.34;
+        var sx = jumpFish.x * W, sy = lakeY + 13;
+        ripples.push({ x: sx, y: sy, r: 2, a: 0.7 });
+        for (var dr = 0; dr < 5; dr++) droplets.push({ x: sx, y: sy, vx: (Math.random() - 0.5) * 2.2, vy: -1.6 - Math.random() * 1.4, a: 0.85 });
       }
     } else {
-      jumpFish.t += 0.032;
+      jumpFish.t += 0.028;
       var p = jumpFish.t;
-      var fx2 = jumpFish.x * W + jumpFish.dir * p * 34;
-      var fy2 = (lakeY + 12) - Math.sin(p * Math.PI) * 26;
-      var ang = Math.atan2(-Math.cos(p * Math.PI) * 26, jumpFish.dir * 34);
+      var fx2 = jumpFish.x * W + jumpFish.dir * p * 38;
+      var fy2 = (lakeY + 13) - Math.sin(p * Math.PI) * 28;
+      var ang = Math.atan2(-Math.cos(p * Math.PI) * 28, jumpFish.dir * 38);
       ctx.save();
       ctx.translate(fx2, fy2);
       ctx.rotate(ang);
-      ctx.fillStyle = ph.night ? "#93c5fd" : "#e2e8f0";
-      ctx.beginPath(); ctx.ellipse(0, 0, 5.5, 2.3, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(-5, 0); ctx.lineTo(-9, -2.6); ctx.lineTo(-9, 2.6); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = ph.night ? "#bae6fd" : "#f1f5f9";
+      ctx.beginPath(); ctx.ellipse(0, 0, 6.2, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+      // Sirip punggung & ekor melengkung
+      ctx.fillStyle = ph.night ? "#7dd3fc" : "#94a3b8";
+      ctx.beginPath(); ctx.moveTo(-1, -2); ctx.lineTo(-4, -4.5); ctx.lineTo(2, -2); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-5.5, 0); ctx.lineTo(-10, -3.2); ctx.lineTo(-8.5, 0); ctx.lineTo(-10, 3.2); ctx.closePath(); ctx.fill();
       ctx.restore();
       if (jumpFish.t >= 1) {
-        ripples.push({ x: fx2, y: lakeY + 12, r: 2, a: 0.7 });
+        ripples.push({ x: fx2, y: lakeY + 13, r: 2, a: 0.75 });
+        for (var dr2 = 0; dr2 < 6; dr2++) droplets.push({ x: fx2, y: lakeY + 13, vx: (Math.random() - 0.5) * 2.6, vy: -1.8 - Math.random() * 1.5, a: 0.9 });
         jumpFish.active = false;
-        jumpFish.cooldown = 160 + Math.floor(Math.random() * 240);
+        jumpFish.cooldown = 180 + Math.floor(Math.random() * 260);
       }
+    }
+    for (var di = droplets.length - 1; di >= 0; di--) {
+      var dp = droplets[di];
+      dp.x += dp.vx; dp.y += dp.vy; dp.vy += 0.14; dp.a -= 0.03;
+      if (dp.a <= 0 || dp.y > lakeY + 16) { droplets.splice(di, 1); continue; }
+      ctx.fillStyle = "rgba(224,242,254," + dp.a.toFixed(2) + ")";
+      ctx.beginPath(); ctx.arc(dp.x, dp.y, 1.2, 0, Math.PI * 2); ctx.fill();
     }
     for (var rpi = ripples.length - 1; rpi >= 0; rpi--) {
       var rp = ripples[rpi];
@@ -1247,47 +1326,64 @@ document.addEventListener("click", function (e) {
       ctx.beginPath(); ctx.arc(hx + 2, hy - 10, 34, 0, Math.PI * 2); ctx.fill();
     }
 
-    // 8d. Orang (penghuni kabin) santai berdiri / berjalan di daratan
-    if (person.state === "stand") {
+    // 8d. Orang (penghuni kabin): berdiri, jalan, memancing di tepi danau, atau masuk ke rumah
+    if (person.state === "inside") {
+      person.timer--;
+      if (person.timer <= 0) { person.state = "walk"; person.x = 0.82; person.tx = 0.58 + Math.random() * 0.16; person.dir = -1; }
+    } else if (person.state === "stand" || person.state === "fish") {
       person.timer--;
       if (person.timer <= 0) {
-        person.state = "walk";
-        person.tx = 0.66 + Math.random() * 0.14;
-        person.dir = person.tx < person.x ? -1 : 1;
+        var pr = Math.random();
+        if (pr < (ph.night ? 0.55 : 0.25)) { person.state = "to_house"; person.tx = 0.82; person.dir = 1; }
+        else if (pr < 0.65) { person.state = "to_fish"; person.tx = 0.56; person.dir = person.tx < person.x ? -1 : 1; }
+        else { person.state = "walk"; person.tx = 0.64 + Math.random() * 0.15; person.dir = person.tx < person.x ? -1 : 1; }
       }
-    } else if (person.state === "walk") {
+    } else {
       var pdx = person.tx - person.x;
       if (Math.abs(pdx) < 0.004) {
-        person.state = "stand";
-        person.dir = -1; // menghadap danau
-        person.timer = 260 + Math.floor(Math.random() * 340);
+        if (person.state === "to_house") { person.state = "inside"; person.timer = ph.night ? 480 : 280; }
+        else if (person.state === "to_fish") { person.state = "fish"; person.dir = -1; person.timer = 380 + Math.floor(Math.random() * 260); }
+        else { person.state = "stand"; person.dir = -1; person.timer = 260 + Math.floor(Math.random() * 300); }
       } else {
         person.x += Math.sign(pdx) * 0.00028;
         person.ph += 0.11;
       }
     }
-    var px = person.x * W, py = lakeY + 9;
-    var pMov = person.state === "walk";
-    ctx.save();
-    ctx.translate(px, py);
-    ctx.scale(person.dir, 1);
-    // Kepala & badan
-    ctx.fillStyle = ph.night ? "#cbd5e1" : "#f5cfa0";
-    ctx.beginPath(); ctx.arc(0, -13.5, 2.4, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = ph.night ? "#3b82f6" : "#4f46e5";
-    ctx.fillRect(-2.2, -11, 4.4, 6.5);
-    // Kaki
-    var plg = pMov ? Math.sin(person.ph) * 2.2 : 0;
-    ctx.strokeStyle = ph.night ? "#1e293b" : "#1e293b";
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.moveTo(-1, -4.5); ctx.lineTo(-1 + plg, 1);
-    ctx.moveTo(1, -4.5); ctx.lineTo(1 - plg, 1);
-    ctx.stroke();
-    ctx.restore();
+    if (person.state !== "inside") {
+      var px = person.x * W, py = lakeY + 10;
+      var pMov = person.state === "walk" || person.state === "to_fish" || person.state === "to_house";
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.scale(person.dir, 1);
+      // Topi / rambut & kepala
+      ctx.fillStyle = ph.night ? "#cbd5e1" : "#f5cfa0";
+      ctx.beginPath(); ctx.arc(0, -14, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#1e293b";
+      ctx.beginPath(); ctx.arc(0, -14.8, 2.5, Math.PI, Math.PI * 2); ctx.fill();
+      // Baju & lengan
+      ctx.fillStyle = ph.night ? "#3b82f6" : "#4f46e5";
+      ctx.fillRect(-2.3, -11.5, 4.6, 6.8);
+      ctx.strokeStyle = ph.night ? "#93c5fd" : "#818cf8"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(1.5, -10); ctx.lineTo(person.state === "fish" ? 5 : 2.5, -6.5); ctx.stroke();
+      // Joran pancing saat memancing
+      if (person.state === "fish") {
+        ctx.strokeStyle = "#92400e"; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(5, -6.5); ctx.lineTo(18, -14); ctx.stroke();
+        ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 0.7;
+        ctx.beginPath(); ctx.moveTo(18, -14); ctx.lineTo(22, 6); ctx.stroke();
+      }
+      // Kaki
+      var plg = pMov ? Math.sin(person.ph) * 2.2 : 0;
+      ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-1, -4.5); ctx.lineTo(-1 + plg, 1);
+      ctx.moveTo(1, -4.5); ctx.lineTo(1 - plg, 1);
+      ctx.stroke();
+      ctx.restore();
+    }
 
-    // 8e. Rusa dengan kehidupan realistis (merumput, diam waspada, jalan santai, minum air, istirahat)
-    var edgeX = 0.53;
+    // 8e. Rusa dengan kehidupan realistis (merumput, diam waspada, jalan santai, minum pas di tepi air, istirahat)
+    var edgeX = 0.505;
     function pickNextAnimalAct() {
       animal.acts++;
       var r = Math.random();
