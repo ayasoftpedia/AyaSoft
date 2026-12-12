@@ -552,11 +552,12 @@
     drawer.addEventListener("click", function (e) {
       if (e.target.tagName === "A") { drawer.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
     });
-    document.querySelectorAll('footer a[href="/developer"]').forEach(function (link) {
+    document.querySelectorAll('footer a[href="/developer"], footer a[href="/changelog"]').forEach(function (link) {
       link.addEventListener("click", function (e) {
         e.preventDefault();
+        var target = link.getAttribute("href");
         fetch("/api/auth/me", { credentials: "same-origin" })
-          .then(function (r) { location.href = r.ok ? "/developer" : "/login"; })
+          .then(function (r) { location.href = r.ok ? target : "/login"; })
           .catch(function () { location.href = "/login"; });
       });
     });
