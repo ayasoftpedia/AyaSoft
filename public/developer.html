@@ -823,8 +823,9 @@ document.addEventListener("click", function (e) {
         contacts: () => {
           const c = d.contacts || {};
           const tiles = [];
-          if (c.whatsapp) tiles.push(`<div class="dev-tile" style="justify-content:space-between"><a href="https://wa.me/${esc(c.whatsapp)}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex:1;min-width:0"><div class="dev-tile-ic wa">WA</div><div class="dev-tile-txt"><small>WhatsApp Developer / CS</small><strong>+${esc(c.whatsapp)}</strong></div></a><button type="button" class="dev-cta soft" data-copy="+${esc(c.whatsapp)}" style="padding:6px 10px;font-size:11.5px;flex:0 0 auto">Salin</button></div>`);
-          if (c.email) tiles.push(`<div class="dev-tile" style="justify-content:space-between"><a href="mailto:${esc(c.email)}" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex:1;min-width:0"><div class="dev-tile-ic">@</div><div class="dev-tile-txt"><small>Email Resmi</small><strong>${esc(c.email)}</strong></div></a><button type="button" class="dev-cta soft" data-copy="${esc(c.email)}" style="padding:6px 10px;font-size:11.5px;flex:0 0 auto">Salin</button></div>`);
+          const copySvg = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+          if (c.whatsapp) tiles.push(`<div class="dev-tile" style="justify-content:space-between"><a href="https://wa.me/${esc(c.whatsapp)}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex:1;min-width:0"><div class="dev-tile-ic wa">WA</div><div class="dev-tile-txt"><small>WhatsApp Developer / CS</small><strong>+${esc(c.whatsapp)}</strong></div></a><button type="button" class="dev-cta soft" data-copy="+${esc(c.whatsapp)}" aria-label="Salin nomor" title="Salin" style="padding:8px;flex:0 0 auto;border-radius:11px">${copySvg}</button></div>`);
+          if (c.email) tiles.push(`<div class="dev-tile" style="justify-content:space-between"><a href="mailto:${esc(c.email)}" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex:1;min-width:0"><div class="dev-tile-ic">@</div><div class="dev-tile-txt"><small>Email Resmi</small><strong>${esc(c.email)}</strong></div></a><button type="button" class="dev-cta soft" data-copy="${esc(c.email)}" aria-label="Salin email" title="Salin" style="padding:8px;flex:0 0 auto;border-radius:11px">${copySvg}</button></div>`);
           if (c.whatsappChannel) tiles.push(`<a class="dev-tile" href="${esc(c.whatsappChannel)}" target="_blank" rel="noopener"><div class="dev-tile-ic wa">CH</div><div class="dev-tile-txt"><small>Saluran WhatsApp</small><strong>Saluran Resmi AyaSoft</strong></div></a>`);
           if (c.website) tiles.push(`<a class="dev-tile" href="${esc(c.website)}" target="_blank" rel="noopener"><div class="dev-tile-ic">WEB</div><div class="dev-tile-txt"><small>Website Utama</small><strong>${esc(c.website)}</strong></div></a>`);
           if (c.repoUrl) tiles.push(`<a class="dev-tile" href="${esc(c.repoUrl)}" target="_blank" rel="noopener"><div class="dev-tile-ic">GIT</div><div class="dev-tile-txt"><small>Repositori Publik</small><strong>${esc(c.repoUrl)}</strong></div></a>`);
@@ -872,8 +873,9 @@ document.addEventListener("click", function (e) {
       box.querySelectorAll("[data-copy]").forEach((btn) => {
         btn.addEventListener("click", () => {
           navigator.clipboard?.writeText(btn.dataset.copy).then(() => {
-            const old = btn.textContent; btn.textContent = "Tersalin";
-            setTimeout(() => { btn.textContent = old; }, 1600);
+            const old = btn.innerHTML;
+            btn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+            setTimeout(() => { btn.innerHTML = old; }, 1600);
           }).catch(() => {});
         });
       });
