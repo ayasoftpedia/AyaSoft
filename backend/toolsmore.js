@@ -95,6 +95,50 @@ function serverInfo() {
   ].join("\n");
 }
 
+function detectExternalBrand(q) {
+  if (!q || typeof q !== "object") return null;
+  const ctx = q.extendedTextMessage?.contextInfo || q.imageMessage?.contextInfo || q.videoMessage?.contextInfo || {};
+  const ad = ctx.externalAdReply || {};
+  const blob = [
+    q.conversation,
+    q.extendedTextMessage?.text,
+    q.extendedTextMessage?.title,
+    q.extendedTextMessage?.matchedText,
+    q.imageMessage?.caption,
+    q.videoMessage?.caption,
+    q.buttonsMessage?.contentText,
+    q.buttonsMessage?.footerText,
+    q.templateMessage?.hydratedTemplate?.hydratedContentText,
+    q.templateMessage?.hydratedTemplate?.hydratedFooterText,
+    ad.title,
+    ad.body,
+    ad.sourceUrl,
+  ].filter(Boolean).join(" ");
+
+  if (!blob) return null;
+  const known = [
+    [/\bwibusoft\b/i, "Wibusoft"],
+    [/\bpanelpedia\b/i, "PanelPedia"],
+    [/\bnexara\b/i, "Nexara"],
+    [/\bayasoft\b/i, "AyaSoft"],
+    [/\bbotcahx\b/i, "Botcahx"],
+    [/\bnaruya\b/i, "Naruya"],
+    [/\belaina\b/i, "Elaina"],
+  ];
+  for (const [re, label] of known) {
+    if (re.test(blob)) return label;
+  }
+  const urlMatch = blob.match(/https?:\/\/(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)/i);
+  if (urlMatch) {
+    const host = urlMatch[1].toLowerCase();
+    if (!/(whatsapp\.com|wa\.me|youtube\.com|youtu\.be|tiktok\.com|instagram\.com|google\.com|github\.com)/i.test(host)) {
+      const brand = host.split(".")[0];
+      return `${brand.charAt(0).toUpperCase() + brand.slice(1)} (${host})`;
+    }
+  }
+  return null;
+}
+
 async function run({ sock, jid, m, name, args, say, prefix }) {
   const p = prefix || ".";
 
@@ -108,10 +152,11 @@ async function run({ sock, jid, m, name, args, say, prefix }) {
     const whoNum = String(who || "").split("@")[0].split(":")[0].replace(/\D/g, "");
     const isAyaSoft = !!(global.__ayasoftSentIds?.has(id) || (whoNum && (whoNum === botNum || global.__ayasoftBotPhones?.has(whoNum))));
     const isOtherBot = !isAyaSoft && /^BAE5|^3EB0/i.test(id);
+    const extBrand = isOtherBot && quoted ? detectExternalBrand(c.quotedMessage) : null;
     const d = isAyaSoft
       ? { label: "AyaSoft" }
       : isOtherBot
-        ? { label: "Bot Lain (Non-AyaSoft)" }
+        ? { label: extBrand || "WhatsApp Web / Bot (Baileys)" }
         : deviceOf(id);
     return sock.sendMessage(jid, {
       text: [
