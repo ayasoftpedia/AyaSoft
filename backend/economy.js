@@ -34,11 +34,35 @@ function resetDay(now = Date.now()) {
 const xpNeeded = (level) => 500 * (level + 1);
 
 function tierOf(level) {
-  if (level >= 40) return "Diamond";
-  if (level >= 20) return "Platinum";
-  if (level >= 10) return "Gold";
-  if (level >= 5) return "Silver";
-  return "Bronze";
+  if (level >= 100) return "Mythical Immortal";
+  if (level >= 85) return "Mythical Glory";
+  if (level >= 70) return "Mythical Honor";
+  if (level >= 55) return "Mythic";
+  if (level >= 51) return "Legend I";
+  if (level >= 47) return "Legend II";
+  if (level >= 43) return "Legend III";
+  if (level >= 39) return "Legend IV";
+  if (level >= 35) return "Legend V";
+  if (level >= 32) return "Epic I";
+  if (level >= 29) return "Epic II";
+  if (level >= 26) return "Epic III";
+  if (level >= 23) return "Epic IV";
+  if (level >= 20) return "Epic V";
+  if (level >= 18) return "Grandmaster I";
+  if (level >= 16) return "Grandmaster II";
+  if (level >= 14) return "Grandmaster III";
+  if (level >= 12) return "Grandmaster IV";
+  if (level >= 10) return "Grandmaster V";
+  if (level >= 9) return "Master I";
+  if (level >= 8) return "Master II";
+  if (level >= 7) return "Master III";
+  if (level >= 6) return "Master IV";
+  if (level >= 5) return "Elite I";
+  if (level >= 4) return "Elite II";
+  if (level >= 3) return "Elite III";
+  if (level >= 2) return "Warrior I";
+  if (level >= 1) return "Warrior II";
+  return "Warrior III";
 }
 
 // Ambil data user dan reset limit harian jika sudah ganti hari.
