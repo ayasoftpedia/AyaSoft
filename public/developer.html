@@ -929,7 +929,53 @@ document.addEventListener("click", function (e) {
   var animal = { state: "graze", x: 0.62, tx: 0.60, dir: -1, timer: 240, ph: 0, headDip: 0.7, acts: 0 };
   // Orang (penghuni kabin): bisa berdiri, jalan, memancing di tepi danau, atau masuk ke rumah
   var person = { state: "stand", x: 0.78, tx: 0.74, dir: -1, timer: 260, ph: 0 };
+  // Cuaca halus (cerah <-> hujan bertahap)
+  var weather = { target: 0, cur: 0, timer: 900 };
+  var raindrops = Array.from({ length: 45 }, function () {
+    return { x: Math.random(), y: Math.random(), l: 7 + Math.random() * 6, sp: 0.022 + Math.random() * 0.015 };
+  });
   var shoot = null;
+
+  function hexToRgb(h) {
+    var n = parseInt(h.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function lerpHex(a, b, f) {
+    var A = hexToRgb(a), B = hexToRgb(b);
+    return "rgb(" + Math.round(A[0] + (B[0] - A[0]) * f) + "," + Math.round(A[1] + (B[1] - A[1]) * f) + "," + Math.round(A[2] + (B[2] - A[2]) * f) + ")";
+  }
+  // Keyframe 24 jam untuk transisi warna langit & alam yang 100% halus (tanpa loncatan mendadak)
+  var KEYS = [
+    { h: 0.0,  sky: ["#060918", "#0f1938", "#1d2d57"], m1: "#182447", m2: "#101933", m3: "#0a1024", tree: "#050914", sun: 0,    moon: 1,    star: 1 },
+    { h: 4.5,  sky: ["#0c132e", "#22254d", "#4c3b6b"], m1: "#212244", m2: "#161833", m3: "#0e1024", tree: "#080b18", sun: 0.15, moon: 0.7,  star: 0.75 },
+    { h: 5.8,  sky: ["#1e2b58", "#705378", "#f0a07c"], m1: "#3c355c", m2: "#2a2544", m3: "#1a1830", tree: "#101222", sun: 0.75, moon: 0.2,  star: 0.25 },
+    { h: 7.5,  sky: ["#2b7de9", "#6ec1f8", "#fde2b8"], m1: "#5e87b8", m2: "#3b6591", m3: "#234a66", tree: "#153642", sun: 1,    moon: 0,    star: 0 },
+    { h: 12.0, sky: ["#1a6fd4", "#55b0f5", "#bae6fd"], m1: "#5a88b5", m2: "#386890", m3: "#214b63", tree: "#143845", sun: 1,    moon: 0,    star: 0 },
+    { h: 16.2, sky: ["#2667ba", "#7ca8d4", "#f6c98e"], m1: "#576f96", m2: "#3a5073", m3: "#23364f", tree: "#152836", sun: 0.95, moon: 0,    star: 0 },
+    { h: 17.8, sky: ["#262052", "#b84a62", "#f59e42"], m1: "#523254", m2: "#36203e", m3: "#21142b", tree: "#120c1a", sun: 0.85, moon: 0.15, star: 0.2 },
+    { h: 19.2, sky: ["#0c132e", "#1a234a", "#2e355e"], m1: "#1d2445", m2: "#131933", m3: "#0c1124", tree: "#070b17", sun: 0,    moon: 0.85, star: 0.85 },
+    { h: 24.0, sky: ["#060918", "#0f1938", "#1d2d57"], m1: "#182447", m2: "#101933", m3: "#0a1024", tree: "#050914", sun: 0,    moon: 1,    star: 1 }
+  ];
+
+  function phaseOf(h) {
+    var a = KEYS[0], b = KEYS[KEYS.length - 1];
+    for (var i = 0; i < KEYS.length - 1; i++) {
+      if (h >= KEYS[i].h && h <= KEYS[i + 1].h) { a = KEYS[i]; b = KEYS[i + 1]; break; }
+    }
+    var f = b.h === a.h ? 0 : (h - a.h) / (b.h - a.h);
+    var night = h < 5.5 || h >= 18.6;
+    return {
+      name: night ? "Malam" : (h < 6.5 ? "Subuh" : h < 11 ? "Pagi" : h < 15.5 ? "Siang" : "Sore"),
+      sky: [lerpHex(a.sky[0], b.sky[0], f), lerpHex(a.sky[1], b.sky[1], f), lerpHex(a.sky[2], b.sky[2], f)],
+      m1: lerpHex(a.m1, b.m1, f), m2: lerpHex(a.m2, b.m2, f), m3: lerpHex(a.m3, b.m3, f),
+      tree: lerpHex(a.tree, b.tree, f),
+      cloud: night ? "rgba(148,163,184,0.20)" : "rgba(255,255,255," + (0.55 + 0.35 * (1 - weather.cur * 0.4)).toFixed(2) + ")",
+      sunAlpha: a.sun + (b.sun - a.sun) * f,
+      moonAlpha: a.moon + (b.moon - a.moon) * f,
+      starAlpha: a.star + (b.star - a.star) * f,
+      night: night
+    };
+  }
 
   function resize() {
     var r = c.parentElement.getBoundingClientRect();
@@ -938,14 +984,6 @@ document.addEventListener("click", function (e) {
   }
   resize();
   window.addEventListener("resize", resize);
-
-  function phaseOf(h) {
-    if (h >= 4.5 && h < 6.2) return { name: "Subuh", sky: ["#141b3a", "#4a3b69", "#e08e79"], m1: "#2c2849", m2: "#1f1d38", m3: "#141426", tree: "#0d0f1e", cloud: "rgba(255,214,195,0.48)", sunAlpha: 0.75, moonAlpha: 0.35, starAlpha: 0.45, night: false };
-    if (h >= 6.2 && h < 10.5) return { name: "Pagi", sky: ["#2b7de9", "#6ec1f8", "#fde2b8"], m1: "#5e87b8", m2: "#3b6591", m3: "#234a66", tree: "#163547", cloud: "rgba(255,255,255,0.82)", sunAlpha: 1, moonAlpha: 0, starAlpha: 0, night: false };
-    if (h >= 10.5 && h < 15.5) return { name: "Siang", sky: ["#1a6fd4", "#55b0f5", "#bae6fd"], m1: "#5a88b5", m2: "#386890", m3: "#214b63", tree: "#143845", cloud: "rgba(255,255,255,0.9)", sunAlpha: 1, moonAlpha: 0, starAlpha: 0, night: false };
-    if (h >= 15.5 && h < 18.6) return { name: "Sore", sky: ["#262052", "#b84a62", "#f59e42"], m1: "#523254", m2: "#36203e", m3: "#21142b", tree: "#120c1a", cloud: "rgba(255,190,140,0.62)", sunAlpha: 0.95, moonAlpha: 0.1, starAlpha: 0.15, night: false };
-    return { name: "Malam", sky: ["#060918", "#0f1938", "#1d2d57"], m1: "#182447", m2: "#101933", m3: "#0a1024", tree: "#050914", cloud: "rgba(148,163,184,0.18)", sunAlpha: 0, moonAlpha: 1, starAlpha: 1, night: true };
-  }
 
   function drawMountain(points, color) {
     ctx.beginPath();
@@ -958,14 +996,18 @@ document.addEventListener("click", function (e) {
   }
 
   function drawPine(x, baseY, h, color, sway) {
+    // Batang pohon kayu
+    ctx.fillStyle = "#3b2314";
+    ctx.fillRect(x - h * 0.055, baseY - h * 0.24, h * 0.11, h * 0.26);
+    // 4 lapis tajuk cemara yang lebih penuh & natural
     ctx.fillStyle = color;
-    for (var k = 0; k < 3; k++) {
-      var ty = baseY - h * (0.35 + k * 0.28);
-      var w = h * (0.42 - k * 0.09);
+    for (var k = 0; k < 4; k++) {
+      var ty = baseY - h * (0.24 + k * 0.22);
+      var w = h * (0.38 - k * 0.065);
       ctx.beginPath();
-      ctx.moveTo(x + sway * (k + 1) * 0.4, ty - h * 0.34);
-      ctx.lineTo(x - w, ty + h * 0.12);
-      ctx.lineTo(x + w, ty + h * 0.12);
+      ctx.moveTo(x + sway * (k + 1) * 0.35, ty - h * 0.28);
+      ctx.lineTo(x - w, ty + h * 0.08);
+      ctx.lineTo(x + w, ty + h * 0.08);
       ctx.closePath();
       ctx.fill();
     }
@@ -985,7 +1027,14 @@ document.addEventListener("click", function (e) {
   function render() {
     t += 0.016;
     var now = new Date();
-    var h = now.getHours() + now.getMinutes() / 60;
+    var h = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
+    // Transisi cuaca perlahan (slow motion) antara cerah dan hujan rintik
+    weather.timer--;
+    if (weather.timer <= 0) {
+      weather.target = weather.target > 0 ? 0 : (Math.random() < 0.35 ? 1 : 0);
+      weather.timer = 900 + Math.floor(Math.random() * 1200);
+    }
+    weather.cur += (weather.target - weather.cur) * 0.004;
     var ph = phaseOf(h);
 
     var lakeY = H * 0.70;
@@ -1134,7 +1183,7 @@ document.addEventListener("click", function (e) {
     // 8a. Kapal kayu berlayar mengikuti waktu real (malam lebih jarang & menyalakan lentera)
     if (!boat.active) {
       boat.cooldown--;
-      if (boat.cooldown <= 0) {
+      if (boat.cooldown <= 0 && weather.cur < 0.35) {
         boat.active = true;
         boat.dir = Math.random() < 0.5 ? 1 : -1;
         boat.x = boat.dir === 1 ? -0.10 : 0.42;
@@ -1333,16 +1382,19 @@ document.addEventListener("click", function (e) {
       ctx.beginPath(); ctx.arc(hx + 2, hy - 10, 34, 0, Math.PI * 2); ctx.fill();
     }
 
-    // 8d. Orang (penghuni kabin): berdiri, jalan, memancing di tepi danau, atau masuk ke rumah
+    // 8d. Orang (penghuni kabin): berteduh di rumah saat hujan/larut malam, memancing/jalan saat cerah
+    if (weather.cur > 0.45 && person.state !== "inside" && person.state !== "to_house") {
+      person.state = "to_house"; person.tx = 0.82; person.dir = 1;
+    }
     if (person.state === "inside") {
       person.timer--;
-      if (person.timer <= 0) { person.state = "walk"; person.x = 0.82; person.tx = 0.58 + Math.random() * 0.16; person.dir = -1; }
+      if (person.timer <= 0 && weather.cur < 0.35) { person.state = "walk"; person.x = 0.82; person.tx = 0.64 + Math.random() * 0.14; person.dir = -1; }
     } else if (person.state === "stand" || person.state === "fish") {
       person.timer--;
       if (person.timer <= 0) {
         var pr = Math.random();
-        if (pr < (ph.night ? 0.55 : 0.25)) { person.state = "to_house"; person.tx = 0.82; person.dir = 1; }
-        else if (pr < 0.65) { person.state = "to_fish"; person.tx = 0.60; person.dir = person.tx < person.x ? -1 : 1; }
+        if (pr < (ph.night ? 0.65 : 0.25)) { person.state = "to_house"; person.tx = 0.82; person.dir = 1; }
+        else if (pr < 0.65) { person.state = "to_fish"; person.tx = 0.61; person.dir = person.tx < person.x ? -1 : 1; }
         else { person.state = "walk"; person.tx = 0.66 + Math.random() * 0.14; person.dir = person.tx < person.x ? -1 : 1; }
       }
     } else {
@@ -1389,18 +1441,18 @@ document.addEventListener("click", function (e) {
       ctx.restore();
     }
 
-    // 8e. Rusa dengan kehidupan realistis (merumput, diam waspada, jalan santai, minum pas di tepi air, istirahat)
-    var edgeX = 0.58;
+    // 8e. Rusa ketat di atas daratan (x >= 0.60, tidak pernah jalan di air)
+    var edgeX = 0.60;
     function pickNextAnimalAct() {
       animal.acts++;
       var r = Math.random();
-      if (animal.acts >= 6 && r < 0.35) {
+      if ((weather.cur > 0.5 || animal.acts >= 6) && r < 0.45) {
         animal.state = "leave"; animal.dir = 1; animal.acts = 0; return;
       }
-      if (r < 0.28) { animal.state = "graze"; animal.timer = 260 + Math.floor(Math.random() * 240); }
+      if (r < 0.30) { animal.state = "graze"; animal.timer = 260 + Math.floor(Math.random() * 240); }
       else if (r < 0.52) { animal.state = "look"; animal.timer = 200 + Math.floor(Math.random() * 220); }
       else if (r < 0.72) { animal.state = "rest"; animal.timer = 360 + Math.floor(Math.random() * 300); }
-      else if (r < 0.88) { animal.state = "roam"; animal.tx = 0.54 + Math.random() * 0.16; animal.dir = animal.tx < animal.x ? -1 : 1; }
+      else if (r < 0.88) { animal.state = "roam"; animal.tx = 0.62 + Math.random() * 0.14; animal.dir = animal.tx < animal.x ? -1 : 1; }
       else { animal.state = "to_drink"; animal.dir = -1; }
     }
 
@@ -1470,6 +1522,26 @@ document.addEventListener("click", function (e) {
         var fa = 0.25 + 0.75 * Math.abs(Math.sin(t * 2.2 + f.ph));
         ctx.fillStyle = "rgba(253,224,71," + fa.toFixed(2) + ")";
         ctx.beginPath(); ctx.arc(fx, fy, 1.8, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // 10. Hujan bertahap (slow-motion fade in/out) + kabut tipis
+    if (weather.cur > 0.02) {
+      ctx.fillStyle = "rgba(15,23,42," + (weather.cur * 0.22).toFixed(3) + ")";
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "rgba(203,213,225," + (weather.cur * 0.48).toFixed(3) + ")";
+      ctx.lineWidth = 1;
+      for (var rdi = 0; rdi < raindrops.length; rdi++) {
+        var rd = raindrops[rdi];
+        rd.y += rd.sp; rd.x -= rd.sp * 0.25;
+        if (rd.y > 1) {
+          rd.y = -0.05; rd.x = Math.random() * 1.15;
+          if (rd.x < 0.56 && Math.random() < weather.cur * 0.35) ripples.push({ x: rd.x * W, y: lakeY + 8 + Math.random() * (H - lakeY - 12), r: 1.5, a: 0.32 });
+        }
+        ctx.beginPath();
+        ctx.moveTo(rd.x * W, rd.y * H);
+        ctx.lineTo(rd.x * W - 2.5, rd.y * H + rd.l);
+        ctx.stroke();
       }
     }
 
