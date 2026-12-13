@@ -782,7 +782,7 @@ document.addEventListener("click", function (e) {
 
 <section class="ref-sec" id="contoh" aria-labelledby="contoh-h"><h2 id="contoh-h">Contoh lengkap</h2>
 <h3>1. Rich Embed + Server Info</h3>
-<div class="ref-code"><pre><code>await dc.reply({
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>await dc.reply({
   embeds: [
     dc.embed({
       title: "Halo dari AyaSoft Discord",
@@ -796,7 +796,7 @@ document.addEventListener("click", function (e) {
   ]
 });</code></pre></div>
 <h3>2. Reaksi + Ephemeral + Counter Storage</h3>
-<div class="ref-code"><pre><code>await dc.react("✅");
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>await dc.react("✅");
 const count = ((await dc.storage.get("hits")) || 0) + 1;
 await dc.storage.set("hits", count);
 await dc.reply({ content: "Total pemanggilan: **" + count + "**", ephemeral: true });</code></pre></div>
