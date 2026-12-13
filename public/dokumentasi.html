@@ -475,11 +475,7 @@ await reply('Halo ' + nama + ', selamat datang di AyaSoft!');</div>
     entries.forEach((en) => {
       if (en.isIntersecting) {
         const id = "#" + en.target.id;
-        tocLinks.forEach((a) => {
-          const hit = a.getAttribute("href") === id;
-          a.classList.toggle("on", hit);
-          if (hit) a.scrollIntoView({ block: "nearest", inline: "nearest" });
-        });
+        tocLinks.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === id));
       }
     });
   }, { rootMargin: "-18% 0px -65% 0px" });
