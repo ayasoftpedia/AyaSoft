@@ -776,9 +776,15 @@ document.addEventListener("click", function (e) {
         stats: () => {
           const items = Array.isArray(d.stats) ? d.stats : [];
           if (!items.length) return "";
+          const statIcons = {
+            commandCount: '<svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>',
+            platformsCount: '<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+            latestVersion: '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+          };
+          const fallbackIc = '<svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>';
           return `<div class="dev-stats">${items.map((s) => `
             <div class="dev-stat">
-              <div class="dev-stat-ic"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+              <div class="dev-stat-ic">${statIcons[s.key] || fallbackIc}</div>
               <div><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>
             </div>`).join("")}</div>`;
         },
