@@ -1333,8 +1333,8 @@ admin.get("/bots", (_req, res) => {
       banned: !!mod.getUserBan(u.id),
       metrics: metricsOf(b),
       extras,
-      telegram: { state: tg.state, hasToken: tg.hasToken, username: tg.username, error: tg.error },
-      discord: { state: dc.state, hasToken: dc.hasToken, username: dc.username, error: dc.error },
+      telegram: { state: tg.state, hasToken: tg.hasToken, username: tg.username, error: tg.error, since: tg.since || null },
+      discord: { state: dc.state, hasToken: dc.hasToken, username: dc.username, error: dc.error, since: dc.since || null },
     };
   });
   res.json({ bots: rows });
