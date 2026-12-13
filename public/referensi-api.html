@@ -735,7 +735,7 @@ document.addEventListener("click", function (e) {
     </details>
     <article class="ref-body" id="refBody">
 <section class="ref-sec" id="dasar" aria-labelledby="dasar-h"><h2 id="dasar-h">Dasar</h2>
-<div class="ref-note info">Versi API <b>v1.5.0</b> · diperbarui 18 Oktober 2026 (bot v4.31.0). Riwayat perubahan ada di Riwayat versi.</div>
+<div class="ref-note info">Versi API <b>v1.5.0</b> · diperbarui 13 Desember 2026 (AyaSoft <b id="refBotVer">v2.5.0</b>). Riwayat perubahan ada di Riwayat versi.</div>
 <ul><li><b>Bahasa:</b> JavaScript. <code>async / await</code>, <code>Promise</code>, <code>JSON</code>, <code>Math</code>, <code>Date</code>, <code>String</code> / <code>Array</code> / <code>Object</code>, dll tersedia.</li><li><code>Math.random()</code> berfungsi acak (di-seed entropy host tiap eksekusi), aman dipakai untuk command acak.</li><li><b><code>Date</code> memakai jam asli.</b> <code>Date.now()</code> / <code>new Date()</code> mengembalikan waktu sekarang (zona waktu server: Asia/Jakarta). Untuk waktu pesan tetap pakai <code>bot.msg.timestamp</code> (unix detik dari host).</li><li><code>atob</code> / <code>btoa</code>, <code>TextEncoder</code> / <code>TextDecoder</code>, <code>Uint8Array</code> tersedia.</li><li><b>Rekursi dibatasi.</b> Rekursi yang terlalu dalam menghentikan script dengan error "rekursi terlalu dalam" (tidak bisa di-<code>catch</code>).</li><li><b>Tidak ada timer.</b> <code>setTimeout</code> / <code>setInterval</code> tidak tersedia. Hanya <code>Promise</code> / <code>await</code> (microtask) yang jalan. Untuk jeda nyata pakai <code>await bot.sleep(ms)</code> (lihat bawah). Tidak ada penjadwalan lintas-pesan; eksekusi sekali-jalan dengan budget 100 detik.</li><li><b>Cara dipicu:</b> script jalan saat user mengetik <code>prefix</code> + nama script (atau alias). Mis. script <code>cuaca</code> dipicu <code>#cuaca jakarta</code>.</li><li><b>Command bawaan diutamakan.</b> Kalau nama/alias sama dengan command bawaan yang aktif, yang jalan command bawaan. Tapi kalau command bawaan itu nonaktif/maintenance, bot fallback menjalankan script dengan trigger yang sama.</li><li><b>Harus di-approve.</b> Saat mode approval aktif, script jalan setelah di-approve admin. Mengedit kode setelah approve bikin perlu di-approve ulang.</li><li><b>Membalas user:</b> panggil <code>bot.reply(...)</code>. Selain itu, kalau script me-<code>return</code> sebuah string, string itu juga otomatis dibalas.</li></ul>
 <div class="ref-code"><button type="button" class="ref-copy" aria-label="Salin kode">Salin</button><pre><code>// contoh paling sederhana
 bot.reply("Halo " + bot.msg.pushName + "!")</code></pre></div>
@@ -1337,21 +1337,21 @@ try {
 </section>
 <section class="ref-sec" id="riwayat" aria-labelledby="riwayat-h"><h2 id="riwayat-h">Riwayat versi</h2>
 <p>Versi API custom script memakai semver sendiri (independen dari versi rilis bot, tetapi tiap entri mencatat di rilis bot mana fitur itu tersedia).</p>
-<h3>v1.5.0 – bot v4.31.0 (18 Oktober 2026)</h3>
+<h3>v1.5.0 – AyaSoft v2.5.0 (13 Desember 2026)</h3>
 <ul><li><code>bot.MessageBuilder</code> (alias <code>bot.MB</code>) – builder pesan lengkap: <code>Button</code>, <code>ButtonV2</code>, <code>Carousel</code>, <code>AIRich</code>, kartu A2UI/Bloks, mini app HTML, file artifact, section Meta AI, dan pembaca pesan rich.</li><li><code>bot.msg.chat</code> – JID chat pesan pemicu.</li><li><code>bot.sendHtml(html, fallbackText?, opts?)</code> – kartu HTML sekarang langsung tampil tanpa tombol unduh (<code>opts.bypassDownload</code>, bawaan <code>true</code>; beri <code>false</code> untuk mini app beranimasi).</li></ul>
-<h3>v1.4.1 – bot v4.30.1 (18 Oktober 2026)</h3>
+<h3>v1.4.1 – AyaSoft v2.4.0 (12 Desember 2026)</h3>
 <ul><li>Mesin JavaScript sandbox diganti. Script berukuran besar (puluhan sampai ratusan KB) sekarang berjalan normal; sebelumnya bisa gagal dengan error memori.</li><li>Batas data biner di JS (<code>Uint8Array</code>, <code>res.bytes()</code>, <code>body</code> / <code>multipart</code> biner) naik dari 8 KB ke <b>8 MB</b> per nilai.</li><li><code>Date.now()</code> / <code>new Date()</code> sekarang memakai jam asli (sebelumnya selalu 1 Jan 2022).</li><li>Rekursi yang terlalu dalam menghentikan script dengan error "rekursi terlalu dalam".</li></ul>
-<h3>v1.4.0 – bot v4.23.0 (20 September 2026)</h3>
+<h3>v1.4.0 – AyaSoft v2.3.0 (11 Desember 2026)</h3>
 <ul><li>Batas ukuran kode script (<code>code</code> dan <code>eventCode</code>) tidak lagi seragam 100 KB. 100 KB tetap default, tetapi admin bisa menaikkannya per akun sampai 1 MB; hubungi support jika script Anda sudah mencapai batas. Editor di dashboard otomatis mengikuti batas akun.</li></ul>
-<h3>v1.3.0 – bot v4.21.0 (4 September 2026)</h3>
+<h3>v1.3.0 – AyaSoft v2.2.0 (10 Desember 2026)</h3>
 <ul><li><code>bot.sendHtml(html, fallbackText?)</code> – kirim kartu HTML interaktif ke chat saat ini (dengan teks fallback untuk klien yang belum mendukung kartu HTML).</li></ul>
-<h3>v1.2.0 – bot v4.19.0 (28 Juli 2026)</h3>
+<h3>v1.2.0 – AyaSoft v2.1.0 (Desember 2026)</h3>
 <ul><li><code>bot.profilePic(jid, opts?)</code> – ambil URL foto profil user atau grup mana pun: <code>{ preview: true }</code> untuk thumbnail, <code>{ ok: false }</code> saat foto tidak ada atau disembunyikan privasi.</li><li><code>bot.editMsg(id, text)</code> – edit teks pesan yang sudah dikirim bot (id dari <code>bot.reply</code> / <code>bot.send</code>).</li></ul>
-<h3>v1.1.0 – bot v4.15.0 (9 Juli 2026)</h3>
+<h3>v1.1.0 – AyaSoft v2.0.0 (November 2026)</h3>
 <ul><li><code>bot.owner.addPremium</code> dan <code>bot.owner.addSewa</code> tidak lagi digate owner; script author sendiri yang menentukan siapa boleh memberi premium/sewa (mis. alur pembayaran self-service). <code>delPremium</code>, <code>delSewa</code>, <code>isPremium</code>, <code>isSewa</code> tetap owner-only.</li></ul>
-<h3>v1.0.1 – bot v4.13.0 (4 Juli 2026)</h3>
+<h3>v1.0.1 – AyaSoft v1.1.0 (November 2026)</h3>
 <ul><li><code>bot.config.anticall</code> sekarang bernilai <code>true</code> untuk semua mode anticall aktif (reject/message/block/all), bukan hanya mode yang mem-block. <code>false</code> hanya saat mode <code>off</code>.</li></ul>
-<h3>v1.0.0 – bot v4.9.0 (26 Juni 2026)</h3>
+<h3>v1.0.0 – AyaSoft v1.0.0 (November 2026)</h3>
 <p>Baseline: mulai versi ini riwayat API dicatat. Penambahan pada rilis ini:</p>
 <ul><li><code>bot.owner.addPremium</code> / <code>delPremium</code> / <code>addSewa</code> / <code>delSewa</code> – kelola premium user &amp; sewa grup (owner-only).</li><li><code>bot.owner.isPremium</code> / <code>isSewa</code> – cek status premium/sewa user atau grup mana pun (owner-only).</li><li><code>bot.user.isPremium</code> / <code>bot.group.isSewa</code> – status premium/sewa untuk konteks saat ini (sudah memperhitungkan masa berlaku).</li><li><code>bot.html.select</code> / <code>attr</code> / <code>text</code> – parsing HTML hasil <code>bot.http</code> dengan CSS selector (diproses di sisi host).</li></ul>
 <div class="ref-note info">Fitur dasar yang sudah ada sebelum pencatatan ini dimulai (tidak diberi nomor versi historis): <code>bot.msg</code> / <code>reply</code> / <code>send</code>, <code>react</code>, moderasi (<code>delete</code> / <code>kick</code>), media (<code>download</code>, <code>upload</code>, <code>createSticker</code>, <code>convertSticker</code>), <code>bot.http</code> / <code>fetch</code>, <code>bot.store</code>, <code>bot.session</code>, <code>bot.secret</code>, <code>bot.user</code> / <code>group</code> / <code>config</code> / <code>mess</code>, <code>bot.handled</code>, serta event script &amp; event grup.</div>
