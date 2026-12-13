@@ -710,7 +710,7 @@ document.addEventListener("click", function (e) {
       <div class="dev-banner">
         <canvas id="dev-canvas" aria-label="Pemandangan alam real-time AyaSoft"></canvas>
         <div class="dev-hud-left"><div class="dev-hud-pill" id="dev-clock">--:--:--</div></div>
-        <div class="dev-hud-right"><div class="dev-hud-pill"><span class="dev-dot"></span>Support Aktif · 08.00 – 22.00 WIB</div></div>
+        <div class="dev-hud-right"><div class="dev-hud-pill"><span class="dev-dot"></span>Support Online · 08.00 – 22.00 WIB</div></div>
       </div>
       <div class="dev-hero-inner" id="devHeroInner">
         <div class="dev-head-row">
@@ -765,8 +765,8 @@ document.addEventListener("click", function (e) {
         const cta = document.getElementById("devCtaRow");
         if (cta) {
           const btns = [];
-          if (p.contactUrl) btns.push(`<a class="dev-cta wa" href="${esc(p.contactUrl)}" target="_blank" rel="noopener">Kontak Langsung</a>`);
-          if (d.contacts?.whatsappChannel) btns.push(`<a class="dev-cta pri" href="${esc(d.contacts.whatsappChannel)}" target="_blank" rel="noopener">Saluran Resmi</a>`);
+          if (p.contactUrl) btns.push(`<a class="dev-cta wa" href="${esc(p.contactUrl)}" target="_blank" rel="noopener">Chat on WhatsApp</a>`);
+          if (d.contacts?.whatsappChannel) btns.push(`<a class="dev-cta pri" href="${esc(d.contacts.whatsappChannel)}" target="_blank" rel="noopener">Official Channel</a>`);
           if (p.website) btns.push(`<a class="dev-cta soft" href="${esc(p.website)}" target="_blank" rel="noopener">${esc(p.website.replace(/^https?:\/\//, ""))}</a>`);
           cta.innerHTML = btns.join("");
         }
@@ -791,7 +791,7 @@ document.addEventListener("click", function (e) {
         projects: () => {
           const list = Array.isArray(d.projects) ? d.projects : [];
           return `<section class="dev-sec">
-            <div class="dev-sec-head"><h2>Proyek &amp; Produk</h2><span>${list.length} proyek diterbitkan</span></div>
+            <div class="dev-sec-head"><h2>Projects &amp; Products</h2><span>${list.length} produk aktif di ekosistem AyaSoft</span></div>
             ${list.length ? `<div class="dev-tiles">${list.map((p) => `
               <div class="dev-tile" style="align-items:flex-start;flex-direction:column;gap:8px">
                 <div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;flex-wrap:wrap">
@@ -812,7 +812,7 @@ document.addEventListener("click", function (e) {
           const list = Array.isArray(d.technologies) ? d.technologies : [];
           if (!list.length) return "";
           return `<section class="dev-sec">
-            <div class="dev-sec-head"><h2>Teknologi &amp; Arsitektur</h2><span>Stack yang digunakan di AyaSoft</span></div>
+            <div class="dev-sec-head"><h2>Tech Stack &amp; Architecture</h2><span>Teknologi inti di balik AyaSoft</span></div>
             <div class="dev-tiles">${list.map((t) => `
               <div class="dev-tile">
                 <div class="dev-tile-ic" style="font-weight:800;font-size:12px">${esc(t.icon || t.name.slice(0, 2).toUpperCase())}</div>
@@ -823,7 +823,7 @@ document.addEventListener("click", function (e) {
         changelogs: () => {
           const list = Array.isArray(d.changelogs) ? d.changelogs : [];
           return `<section class="dev-sec">
-            <div class="dev-sec-head"><h2>Riwayat Pengembangan</h2><span>Pembaruan terbaru</span></div>
+            <div class="dev-sec-head"><h2>Release History</h2><span>Catatan rilis &amp; pembaruan terbaru</span></div>
             ${list.length ? `<div class="dev-cl-list">${list.slice(0, 6).map((c) => `
               <div class="dev-link-item" style="flex-direction:column;align-items:flex-start;gap:4px">
                 <div style="display:flex;justify-content:space-between;width:100%;gap:8px;flex-wrap:wrap"><strong>${esc(c.version)} — ${esc(c.title)}</strong><small style="opacity:.7">${esc(c.date)}</small></div>
@@ -851,13 +851,13 @@ document.addEventListener("click", function (e) {
           if (c.repoUrl) tiles.push(`<a class="dev-tile" href="${esc(c.repoUrl)}" target="_blank" rel="noopener"><div class="dev-tile-ic">${icGit}</div><div class="dev-tile-txt"><small>Repositori Publik</small><strong>${esc(c.repoUrl)}</strong></div></a>`);
           if (c.docsUrl) tiles.push(`<a class="dev-tile" href="${esc(c.docsUrl)}"><div class="dev-tile-ic">${icDoc}</div><div class="dev-tile-txt"><small>Dokumentasi</small><strong>Buka Dokumentasi</strong></div></a>`);
           if (!tiles.length) return "";
-          return `<section class="dev-sec"><div class="dev-sec-head"><h2>Kontak &amp; Kanal Resmi</h2><span>Klik untuk langsung terhubung</span></div><div class="dev-tiles">${tiles.join("")}</div></section>`;
+          return `<section class="dev-sec"><div class="dev-sec-head"><h2>Contact &amp; Official Channels</h2><span>Hubungi langsung atau ikuti update resmi</span></div><div class="dev-tiles">${tiles.join("")}</div></section>`;
         },
         docs: () => {
           const list = Array.isArray(d.docs) ? d.docs : [];
           if (!list.length) return "";
           return `<section class="dev-sec">
-            <div class="dev-sec-head"><h2>Dokumentasi &amp; Pusat Bantuan</h2><span>Tautan resmi AyaSoft</span></div>
+            <div class="dev-sec-head"><h2>Help Center &amp; Docs</h2><span>Dokumentasi, tiket bantuan, dan legal resmi</span></div>
             <div class="dev-links-grid">${list.map((doc) => doc.url
               ? `<a class="dev-link-item" href="${esc(doc.url)}"><div><strong>${esc(doc.title)}</strong><small>${esc(doc.summary || doc.category || "")}</small></div><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>`
               : `<button type="button" class="dev-link-item" data-doc="${esc(doc.id)}" style="text-align:left;cursor:pointer;width:100%"><div><strong>${esc(doc.title)}</strong><small>${esc(doc.summary || doc.category || "")}</small></div><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>`).join("")}</div>
@@ -866,21 +866,21 @@ document.addEventListener("click", function (e) {
       };
 
       const devInfoBlock = d.devInfo ? `<section class="dev-sec">
-        <div class="dev-sec-head"><h2>Informasi Pengembangan</h2><span>Data proyek AyaSoft</span></div>
+        <div class="dev-sec-head"><h2>Development Info</h2><span>Status &amp; timeline pengembangan AyaSoft</span></div>
         <div class="dev-tiles">
-          <div class="dev-tile"><div class="dev-tile-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="dev-tile-txt"><small>Mulai Dikembangkan</small><strong>${esc(d.devInfo.startDate)}</strong></div></div>
-          <div class="dev-tile"><div class="dev-tile-ic"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="dev-tile-txt"><small>Versi &amp; Pembaruan Terakhir</small><strong>${esc(d.devInfo.latestVersion)} · ${esc(d.devInfo.latestRelease)}</strong></div></div>
-          <div class="dev-tile"><div class="dev-tile-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="dev-tile-txt"><small>Zona Waktu Proyek</small><strong>${esc(d.devInfo.timezone)}</strong></div></div>
-          <div class="dev-tile"><div class="dev-tile-ic wa"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="dev-tile-txt"><small>Status Pengembangan</small><strong>${esc(d.devInfo.devStatus)}</strong></div></div>
+          <div class="dev-tile"><div class="dev-tile-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="dev-tile-txt"><small>Project Started</small><strong>${esc(d.devInfo.startDate)}</strong></div></div>
+          <div class="dev-tile"><div class="dev-tile-ic"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="dev-tile-txt"><small>Latest Release</small><strong>${esc(d.devInfo.latestVersion)} · ${esc(d.devInfo.latestRelease)}</strong></div></div>
+          <div class="dev-tile"><div class="dev-tile-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="dev-tile-txt"><small>Timezone &amp; Region</small><strong>${esc(d.devInfo.timezone)}</strong></div></div>
+          <div class="dev-tile"><div class="dev-tile-ic wa"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="dev-tile-txt"><small>Build Status</small><strong>${esc(d.devInfo.devStatus)}</strong></div></div>
         </div>
       </section>` : "";
 
       const standardsBlock = `<section class="dev-sec">
-        <div class="dev-sec-head"><h2>Keamanan &amp; Standar Pengembangan</h2><span>Tiga fokus utama AyaSoft</span></div>
+        <div class="dev-sec-head"><h2>Engineering Standards</h2><span>Tiga pilar utama kualitas AyaSoft</span></div>
         <div class="dev-pillars">
-          <div class="dev-pillar"><strong>Otomasi Multi-Platform</strong><p>Pengelolaan bot WhatsApp, Telegram, dan Discord dalam satu ekosistem dengan sistem command dan antarmuka yang disesuaikan.</p></div>
-          <div class="dev-pillar"><strong>Keamanan &amp; Privasi</strong><p>Pembatasan akses berbasis sesi dan role, pemisahan data antar-akun, serta pengelolaan sesi bot yang terkontrol.</p></div>
-          <div class="dev-pillar"><strong>Antarmuka Modern</strong><p>Dashboard Soft UI yang konsisten, ringan, responsif, dan nyaman digunakan di smartphone, tablet, maupun desktop.</p></div>
+          <div class="dev-pillar"><strong>Multi-Platform Automation</strong><p>Satu ekosistem terpadu untuk bot WhatsApp, Telegram, dan Discord dengan sistem command yang fleksibel &amp; cepat.</p></div>
+          <div class="dev-pillar"><strong>Security &amp; Privacy First</strong><p>Kontrol akses berbasis sesi dan role, isolasi data per akun, serta pengelolaan sesi bot yang aman.</p></div>
+          <div class="dev-pillar"><strong>Modern Soft UI Experience</strong><p>Antarmuka Soft UI yang clean, ringan, dan responsif di smartphone, tablet, maupun desktop.</p></div>
         </div>
       </section>`;
 
