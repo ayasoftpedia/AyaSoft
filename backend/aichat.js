@@ -20,7 +20,6 @@ const VOICE_MIME = "audio/ogg; codecs=opus";
 const SYSTEM = "Kamu asisten AI di WhatsApp. Jawab dalam bahasa Indonesia yang santai dan singkat (maksimal 3 kalimat), karena jawabanmu bisa dibacakan sebagai suara.";
 const MSG_NO_KEY = "Fitur AI belum aktif di server. Hubungi admin AyaSoft.";
 const MSG_ERROR = "Maaf, asisten AI sedang gangguan. Coba lagi sebentar.";
-const MSG_CALL = "Panggilan suara belum didukung. Kirim voice note saja, nanti aku jawab dengan suara.";
 
 // Riwayat percakapan per chat, disimpan di memori (hilang saat server restart).
 const history = new Map();
@@ -141,4 +140,4 @@ async function onVoiceNote({ bot, sock, m }) {
   return true;
 }
 
-module.exports = { ACTIONS, run, onVoiceNote, voiceEnabled, MSG_CALL };
+module.exports = { ACTIONS, run, onVoiceNote, voiceEnabled };

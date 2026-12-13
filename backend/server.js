@@ -515,11 +515,10 @@ class Bot {
     // Saat fitur AI aktif, panggilan juga ditolak dan pengirim diarahkan ke voice note.
     sock.ev.on("call", (calls) => {
       const aiOn = aichat.voiceEnabled(this.userId);
-      if (!U.getSettings(this.userId).anticall && !aiOn) return;
+      if (!U.getSettings(this.userId).anticall) return;
       for (const c of calls || []) {
         if (c.status !== "offer") continue;
         sock.rejectCall(c.id, c.from).catch(() => {});
-        if (aiOn) sock.sendMessage(c.from, { text: aichat.MSG_CALL }).catch(() => {});
         this.log(`Panggilan dari ${String(c.from).split("@")[0]} ditolak otomatis.`, "warn");
       }
     });
