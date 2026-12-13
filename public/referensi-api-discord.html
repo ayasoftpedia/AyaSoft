@@ -722,8 +722,8 @@ document.addEventListener("click", function (e) {
   </div>
   <header class="ref-head" style="flex-direction:column;align-items:flex-start">
     <div>
-      <h1 class="ref-title">Referensi API Discord</h1>
-      <p class="ref-sub">Panduan lengkap objek, fungsi, contoh kode, dan riwayat versi untuk custom script Bot Discord.</p>
+      <h1 class="ref-title">Referensi API Bot Discord</h1>
+      <p class="ref-sub">Daftar perintah <code>dc.*</code> untuk custom script Bot Discord AyaSoft. Ditulis dalam JavaScript dan berjalan di sandbox terisolasi.</p>
     </div>
     <div class="ref-actions" style="justify-content:flex-start">
       <button type="button" class="ref-btn primary" id="dlBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>Download Referensi API</button>
@@ -732,82 +732,157 @@ document.addEventListener("click", function (e) {
   <div class="ref-layout">
     <details class="ref-toc" id="toc" open>
       <summary>Daftar isi</summary>
-      <nav aria-label="Daftar isi"><a href="#dasar" data-k="dasar">Dasar</a><a href="#dc-msg" data-k="dc-msg">dc.msg</a><a href="#kirim" data-k="kirim">Pesan & Rich Embed</a><a href="#moderasi" data-k="moderasi">Role & moderasi</a><a href="#storage" data-k="storage">dc.storage, secret & http</a><a href="#batasan" data-k="batasan">Batasan & aturan</a><a href="#contoh" data-k="contoh">Contoh lengkap</a><a href="#riwayat" data-k="riwayat">Riwayat versi</a></nav>
+      <nav aria-label="Daftar isi"><a href="#dasar" data-k="dasar">Dasar</a><a href="#dc-msg" data-k="dc-msg">dc.msg</a><a href="#kirim" data-k="kirim">Mengirim & edit pesan</a><a href="#embed" data-k="embed">dc.embed (Rich Embed)</a><a href="#komponen" data-k="komponen">Button & ActionRow</a><a href="#guild" data-k="guild">Guild, Channel & Role</a><a href="#http" data-k="http">dc.http & fetch</a><a href="#store" data-k="store">dc.storage</a><a href="#secret" data-k="secret">dc.secret</a><a href="#session" data-k="session">dc.session</a><a href="#event" data-k="event">Event-script Discord</a><a href="#console" data-k="console">console & debugging</a><a href="#batasan" data-k="batasan">Batasan & aturan</a><a href="#contoh" data-k="contoh">Contoh lengkap</a><a href="#riwayat" data-k="riwayat">Riwayat versi</a></nav>
     </details>
     <div class="ref-body" id="refBody">
 
-<section class="ref-sec" id="dasar" aria-labelledby="dasar-h"><h2 id="dasar-h">Dasar</h2>
-<div class="ref-note info">Versi API Discord <b>v1.0.0</b> · diperbarui 13 Desember 2026 (AyaSoft <b>v2.5.0</b>). Riwayat perubahan ada di Riwayat versi.</div>
-<p>Custom script Bot Discord berjalan di sandbox khusus dengan objek global <code>dc</code>. Mendukung <code>async/await</code> untuk merespon command teks maupun interaksi slash command di server (guild) dan DM Discord.</p>
+<section class="ref-sec" id="dasar"><h2>Dasar</h2>
+<div class="ref-note info">Versi API Discord <b>v1.0.0</b> · diperbarui 13 Desember 2026 (AyaSoft <b>v2.5.0</b>). Riwayat perubahan ada di bagian Riwayat versi.</div>
+<p>Custom script Bot Discord ditulis dalam <b>JavaScript</b> modern (mendukung <code>async/await</code>) dan dijalankan di sandbox terisolasi dengan objek global <code>dc</code>. Tidak perlu <code>require()</code> — seluruh helper pesan, Rich Embed, tombol, role, dan storage sudah tersedia di <code>dc</code>.</p>
+<ul>
+<li><b>Slash &amp; Prefix Command:</b> Mendukung balasan interaksi slash command (<code>/nama</code>) maupun pesan teks dengan prefix.</li>
+<li><b>Message Content Intent:</b> Pastikan intent ini aktif di Discord Developer Portal agar bot dapat membaca isi pesan teks di server.</li>
+<li><b>Ephemeral Reply:</b> Tambahkan <code>ephemeral: true</code> saat membalas interaksi agar pesan hanya terlihat oleh pengirim.</li>
+</ul>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>// Contoh paling dasar
+await dc.reply("Halo **@" + dc.msg.author.username + "**! Bot Discord AyaSoft siap.");</code></pre></div>
 </section>
 
-<section class="ref-sec" id="dc-msg" aria-labelledby="dc-msg-h"><h2 id="dc-msg-h">dc.msg</h2>
+<section class="ref-sec" id="dc-msg"><h2>dc.msg</h2>
+<p>Objek <code>dc.msg</code> memuat konteks lengkap pesan atau interaksi yang memicu script.</p>
 <div class="ref-tw"><table><thead><tr><th>Properti</th><th>Tipe</th><th>Keterangan</th></tr></thead><tbody>
-<tr><td><code>dc.msg.guildId</code></td><td>String|null</td><td>ID server Discord (<code>null</code> jika DM).</td></tr>
-<tr><td><code>dc.msg.channelId</code></td><td>String</td><td>ID channel tempat pesan/interaksi dikirim.</td></tr>
-<tr><td><code>dc.msg.author</code></td><td>Object</td><td>Pengirim: <code>{ id, username, tag, avatarUrl }</code>.</td></tr>
-<tr><td><code>dc.msg.content</code></td><td>String</td><td>Isi teks pesan atau argumen command.</td></tr>
-<tr><td><code>dc.msg.args</code></td><td>String[]</td><td>Array argumen setelah trigger command.</td></tr>
+<tr><td><code>dc.msg.guildId</code></td><td>String|null</td><td>ID server (guild) Discord, atau <code>null</code> jika dikirim via DM.</td></tr>
+<tr><td><code>dc.msg.channelId</code></td><td>String</td><td>ID channel tempat pesan/interaksi berasal.</td></tr>
+<tr><td><code>dc.msg.messageId</code></td><td>String</td><td>ID pesan pemicu.</td></tr>
+<tr><td><code>dc.msg.author</code></td><td>Object</td><td>Pengirim: <code>{ id, username, tag, avatarUrl, bot }</code>.</td></tr>
+<tr><td><code>dc.msg.content</code></td><td>String</td><td>Isi teks pesan lengkap.</td></tr>
+<tr><td><code>dc.msg.args</code></td><td>String[]</td><td>Array argumen setelah command.</td></tr>
+<tr><td><code>dc.msg.argText</code></td><td>String</td><td>Gabungan seluruh argumen menjadi satu string.</td></tr>
 <tr><td><code>dc.msg.memberRoles</code></td><td>String[]</td><td>Daftar Role ID milik pengirim di server.</td></tr>
+<tr><td><code>dc.msg.isAdmin</code></td><td>Boolean</td><td><code>true</code> jika pengirim memiliki izin Administrator di server.</td></tr>
+<tr><td><code>dc.msg.isOwner</code></td><td>Boolean</td><td><code>true</code> jika pengirim adalah owner bot.</td></tr>
 </tbody></table></div>
 </section>
 
-<section class="ref-sec" id="kirim" aria-labelledby="kirim-h"><h2 id="kirim-h">Pesan &amp; Rich Embed</h2>
+<section class="ref-sec" id="kirim"><h2>Mengirim &amp; edit pesan</h2>
 <div class="ref-tw"><table><thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead><tbody>
-<tr><td><code>await dc.reply(payload)</code></td><td>Membalas pesan/interaksi (mendukung <code>content</code>, <code>embeds</code>, <code>components</code>, <code>ephemeral</code>).</td></tr>
-<tr><td><code>await dc.send(channelId, payload)</code></td><td>Mengirim pesan teks atau embed ke channel Discord tertentu.</td></tr>
-<tr><td><code>dc.embed({ title, description, color, fields })</code></td><td>Builder cepat untuk membuat Rich Embed Discord.</td></tr>
+<tr><td><code>await dc.reply(payload)</code></td><td>Membalas pesan/interaksi (string atau objek <code>{ content, embeds, components, ephemeral }</code>).</td></tr>
+<tr><td><code>await dc.send(channelId, payload)</code></td><td>Mengirim pesan atau embed ke channel Discord tertentu.</td></tr>
+<tr><td><code>await dc.edit(msgId, payload)</code></td><td>Mengubah isi pesan milik bot yang sudah terkirim.</td></tr>
+<tr><td><code>await dc.delete(msgId)</code></td><td>Menghapus pesan (butuh izin <i>Manage Messages</i> untuk pesan member lain).</td></tr>
 <tr><td><code>await dc.react(emoji)</code></td><td>Menambahkan reaksi emoji pada pesan pemicu.</td></tr>
 </tbody></table></div>
 </section>
 
-<section class="ref-sec" id="moderasi" aria-labelledby="moderasi-h"><h2 id="moderasi-h">Role &amp; moderasi</h2>
-<div class="ref-tw"><table><thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead><tbody>
-<tr><td><code>await dc.member.addRole(userId, roleId)</code></td><td>Menambahkan role ke member (butuh izin <i>Manage Roles</i>).</td></tr>
-<tr><td><code>await dc.member.removeRole(userId, roleId)</code></td><td>Mencabut role dari member server.</td></tr>
-</tbody></table></div>
+<section class="ref-sec" id="embed"><h2>dc.embed (Rich Embed)</h2>
+<p>Gunakan <code>dc.embed()</code> untuk menyusun kartu Rich Embed Discord secara rapi tanpa mengetik struktur JSON mentah.</p>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>const card = dc.embed({
+  title: "Status Server",
+  description: "Semua layanan berjalan normal.",
+  color: 0x5865F2,
+  thumbnail: "https://ayasoft.my.id/assets/logo-ayasoft.png",
+  fields: [
+    { name: "Guild", value: dc.msg.guildId || "DM", inline: true },
+    { name: "Pengirim", value: dc.msg.author.username, inline: true }
+  ],
+  footer: "AyaSoft Discord Bot"
+});
+await dc.reply({ embeds: [card] });</code></pre></div>
 </section>
 
-<section class="ref-sec" id="storage" aria-labelledby="storage-h"><h2 id="storage-h">dc.storage, secret &amp; http</h2>
-<div class="ref-tw"><table><thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead><tbody>
-<tr><td><code>await dc.storage.get(key)</code> / <code>set(key, val)</code></td><td>Penyimpanan key-value permanen per script Discord.</td></tr>
-<tr><td><code>dc.secret.get("NAMA")</code></td><td>Mengambil API key terenkripsi secara aman.</td></tr>
-<tr><td><code>await dc.http.get(url)</code> / <code>post(url, body)</code></td><td>Permintaan HTTP eksternal aman (alamat lokal/privat diblokir).</td></tr>
-</tbody></table></div>
-</section>
-
-<section class="ref-sec" id="batasan" aria-labelledby="batasan-h"><h2 id="batasan-h">Batasan &amp; aturan</h2>
-<div class="ref-note warn">Aktifkan <b>Message Content Intent</b> di Discord Developer Portal, dan pastikan posisi role bot lebih tinggi dari role target untuk aksi moderasi.</div>
-</section>
-
-<section class="ref-sec" id="contoh" aria-labelledby="contoh-h"><h2 id="contoh-h">Contoh lengkap</h2>
-<h3>1. Rich Embed + Server Info</h3>
+<section class="ref-sec" id="komponen"><h2>Button &amp; ActionRow</h2>
+<p>Tambahkan tombol tautan atau tombol interaksi di bawah pesan menggunakan <code>components</code>.</p>
 <div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>await dc.reply({
+  content: "Kunjungi portal resmi AyaSoft:",
+  components: [[
+    { type: "link", label: "Buka AyaSoft", url: "https://ayasoft.my.id" },
+    { type: "primary", label: "Verifikasi", customId: "btn_verify" }
+  ]]
+});</code></pre></div>
+</section>
+
+<section class="ref-sec" id="guild"><h2>Guild, Channel &amp; Role</h2>
+<div class="ref-tw"><table><thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td><code>await dc.guild.info()</code></td><td>Ambil info server (nama, jumlah member, icon, ownerId).</td></tr>
+<tr><td><code>await dc.member.addRole(userId, roleId)</code></td><td>Tambahkan role ke member (butuh izin <i>Manage Roles</i>).</td></tr>
+<tr><td><code>await dc.member.removeRole(userId, roleId)</code></td><td>Cabut role dari member server.</td></tr>
+<tr><td><code>await dc.member.timeout(userId, ms, reason?)</code></td><td>Beri timeout sementara kepada member.</td></tr>
+<tr><td><code>await dc.member.kick(userId, reason?)</code></td><td>Keluarkan member dari server (butuh izin <i>Kick Members</i>).</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="ref-sec" id="http"><h2>dc.http &amp; fetch</h2>
+<p>Lakukan permintaan HTTP ke API eksternal secara aman (alamat privat/localhost diblokir sandbox).</p>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>const r = await dc.http.get("https://api.open-meteo.com/v1/forecast?latitude=-6.2&amp;longitude=106.8&amp;current_weather=true");
+await dc.reply("Suhu Jakarta: **" + r.data.current_weather.temperature + "°C**");</code></pre></div>
+</section>
+
+<section class="ref-sec" id="store"><h2>dc.storage</h2>
+<p>Penyimpanan key-value permanen per script Discord.</p>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>const n = ((await dc.storage.get("uses")) || 0) + 1;
+await dc.storage.set("uses", n);
+await dc.reply("Dipakai **" + n + " kali**.");</code></pre></div>
+</section>
+
+<section class="ref-sec" id="secret"><h2>dc.secret</h2>
+<p>Ambil API key terenkripsi dari panel <b>Secret &amp; API Key</b>.</p>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>const key = dc.secret.get("API_KEY");
+if (!key) return dc.reply({ content: "API_KEY belum diatur.", ephemeral: true });</code></pre></div>
+</section>
+
+<section class="ref-sec" id="session"><h2>dc.session</h2>
+<p>Simpan state percakapan sementara per user Discord dengan TTL otomatis.</p>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>await dc.session.set(dc.msg.author.id, { step: 1 }, 120000);
+const s = await dc.session.get(dc.msg.author.id);</code></pre></div>
+</section>
+
+<section class="ref-sec" id="event"><h2>Event-script Discord</h2>
+<p>Berjalan di setiap pesan masuk di channel yang bisa dibaca bot (cocok untuk automod, auto-react, atau welcome).</p>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>if (!dc.msg.author.bot &amp;&amp; /discord\.gg\//i.test(dc.msg.content) &amp;&amp; !dc.msg.isAdmin) {
+  await dc.delete(dc.msg.messageId);
+  await dc.send(dc.msg.channelId, "Link undangan server lain tidak diizinkan.");
+}</code></pre></div>
+</section>
+
+<section class="ref-sec" id="console"><h2>console &amp; debugging</h2>
+<p>Gunakan <code>console.log(...)</code> untuk melihat output debug langsung di log dashboard Discord.</p>
+</section>
+
+<section class="ref-sec" id="batasan"><h2>Batasan &amp; aturan</h2>
+<div class="ref-note warn">Pastikan posisi role bot lebih tinggi dari role target untuk <code>addRole</code>/<code>kick</code>/<code>timeout</code>. Jangan menaruh token bot di dalam kode.</div>
+<ul>
+<li>Maksimal panjang pesan teks Discord: <b>2000 karakter</b> (deskripsi embed: <b>4096 karakter</b>).</li>
+<li>Permintaan HTTP ke IP lokal/privat diblokir sandbox.</li>
+</ul>
+</section>
+
+<section class="ref-sec" id="contoh"><h2>Contoh lengkap</h2>
+<h3>Info Server + Rich Embed + Reaksi</h3>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>await dc.react("✨");
+const g = await dc.guild.info();
+await dc.reply({
   embeds: [
     dc.embed({
-      title: "Halo dari AyaSoft Discord",
-      description: "Dipanggil oleh @" + dc.msg.author.username,
+      title: g.name || "Info Server",
+      description: "Ringkasan server Discord saat ini.",
       color: 0x5865F2,
       fields: [
-        { name: "Server ID", value: dc.msg.guildId || "DM", inline: true },
-        { name: "Channel ID", value: dc.msg.channelId, inline: true }
+        { name: "Total Member", value: String(g.memberCount || "-"), inline: true },
+        { name: "ID Server", value: dc.msg.guildId || "-", inline: true }
       ]
     })
   ]
 });</code></pre></div>
-<h3>2. Reaksi + Ephemeral + Counter Storage</h3>
-<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>await dc.react("✅");
-const count = ((await dc.storage.get("hits")) || 0) + 1;
-await dc.storage.set("hits", count);
-await dc.reply({ content: "Total pemanggilan: **" + count + "**", ephemeral: true });</code></pre></div>
 </section>
 
-<section class="ref-sec" id="riwayat" aria-labelledby="riwayat-h"><h2 id="riwayat-h">Riwayat versi</h2>
+<section class="ref-sec" id="riwayat"><h2>Riwayat versi</h2>
 <h3>v1.0.0 – AyaSoft v2.5.0 (13 Desember 2026)</h3>
-<ul><li>Rilis awal Referensi API khusus Bot Discord (<code>dc.msg</code>, <code>dc.reply</code>, <code>dc.embed</code>, <code>dc.react</code>, <code>dc.member</code>, <code>dc.storage</code>, <code>dc.secret</code>, <code>dc.http</code>).</li></ul>
+<ul><li>Rilis penuh Referensi API Bot Discord (<code>dc.msg</code>, <code>dc.reply</code>, <code>dc.embed</code>, komponen tombol, guild/role/moderasi, HTTP, storage, secret, session, dan event-script).</li></ul>
 </section>
 
     </div>
+  </div>
+    </article>
   </div>
 </main>
 <div class="ref-toast" id="toast" role="status" aria-live="polite"></div>

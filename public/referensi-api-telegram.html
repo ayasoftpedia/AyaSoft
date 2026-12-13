@@ -722,8 +722,8 @@ document.addEventListener("click", function (e) {
   </div>
   <header class="ref-head" style="flex-direction:column;align-items:flex-start">
     <div>
-      <h1 class="ref-title">Referensi API Telegram</h1>
-      <p class="ref-sub">Panduan lengkap objek, fungsi, contoh kode, dan riwayat versi untuk custom script Bot Telegram.</p>
+      <h1 class="ref-title">Referensi API Bot Telegram</h1>
+      <p class="ref-sub">Daftar perintah <code>tg.*</code> untuk custom script Bot Telegram AyaSoft. Ditulis dalam JavaScript dan berjalan di sandbox terisolasi.</p>
     </div>
     <div class="ref-actions" style="justify-content:flex-start">
       <button type="button" class="ref-btn primary" id="dlBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>Download Referensi API</button>
@@ -732,79 +732,169 @@ document.addEventListener("click", function (e) {
   <div class="ref-layout">
     <details class="ref-toc" id="toc" open>
       <summary>Daftar isi</summary>
-      <nav aria-label="Daftar isi"><a href="#dasar" data-k="dasar">Dasar</a><a href="#tg-msg" data-k="tg-msg">tg.msg</a><a href="#kirim" data-k="kirim">Mengirim pesan & media</a><a href="#keyboard" data-k="keyboard">Inline keyboard & callback</a><a href="#storage" data-k="storage">tg.storage, secret & http</a><a href="#batasan" data-k="batasan">Batasan & aturan</a><a href="#contoh" data-k="contoh">Contoh lengkap</a><a href="#riwayat" data-k="riwayat">Riwayat versi</a></nav>
+      <nav aria-label="Daftar isi"><a href="#dasar" data-k="dasar">Dasar</a><a href="#tg-msg" data-k="tg-msg">tg.msg</a><a href="#media" data-k="media">Media: photo, video, audio & doc</a><a href="#kirim" data-k="kirim">Mengirim & edit pesan</a><a href="#keyboard" data-k="keyboard">Inline Keyboard & Reply Keyboard</a><a href="#callback" data-k="callback">Callback Query</a><a href="#group" data-k="group">Grup, Supergroup & Channel</a><a href="#http" data-k="http">tg.http & fetch</a><a href="#store" data-k="store">tg.storage</a><a href="#secret" data-k="secret">tg.secret</a><a href="#session" data-k="session">tg.session</a><a href="#event" data-k="event">Event-script Telegram</a><a href="#console" data-k="console">console & debugging</a><a href="#batasan" data-k="batasan">Batasan & aturan</a><a href="#contoh" data-k="contoh">Contoh lengkap</a><a href="#riwayat" data-k="riwayat">Riwayat versi</a></nav>
     </details>
     <div class="ref-body" id="refBody">
 
-<section class="ref-sec" id="dasar" aria-labelledby="dasar-h"><h2 id="dasar-h">Dasar</h2>
-<div class="ref-note info">Versi API Telegram <b>v1.0.0</b> · diperbarui 13 Desember 2026 (AyaSoft <b>v2.5.0</b>). Riwayat perubahan ada di Riwayat versi.</div>
-<p>Custom script Bot Telegram berjalan di sandbox khusus dengan objek global <code>tg</code>. Semua fungsi pengiriman bersifat asinkron (<code>await</code>) dan dijalankan otomatis saat command trigger (mis. <code>/info</code>) dipanggil di private chat, grup, atau supergroup Telegram.</p>
+<section class="ref-sec" id="dasar"><h2>Dasar</h2>
+<div class="ref-note info">Versi API Telegram <b>v1.0.0</b> · diperbarui 13 Desember 2026 (AyaSoft <b>v2.5.0</b>). Riwayat perubahan ada di bagian Riwayat versi.</div>
+<p>Custom script Bot Telegram ditulis dalam <b>JavaScript</b> modern (mendukung <code>async/await</code>) dan berjalan di sandbox terisolasi dengan objek global <code>tg</code>. Anda tidak perlu melakukan <code>require()</code> atau <code>import</code> — seluruh fungsi sudah tersedia langsung di <code>tg</code>.</p>
+<ul>
+<li><b>Trigger command:</b> Script dijalankan saat pengguna mengirim perintah sesuai trigger (mis. <code>/info</code> atau aliasnya).</li>
+<li><b>Penanganan error:</b> Jika terjadi error yang tidak ditangani <code>try/catch</code>, eksekusi berhenti aman dan log tercatat di dashboard.</li>
+<li><b>Mode parsing teks:</b> Disarankan memakai <code>parse_mode: "HTML"</code> (<code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;a href="..."&gt;</code>) karena lebih stabil dibanding MarkdownV2.</li>
+</ul>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>// Contoh paling dasar (trigger: /halo)
+const nama = tg.msg.from.firstName || "Teman";
+await tg.reply("&lt;b&gt;Halo " + nama + "!&lt;/b&gt; Bot Telegram AyaSoft aktif.", { parse_mode: "HTML" });</code></pre></div>
 </section>
 
-<section class="ref-sec" id="tg-msg" aria-labelledby="tg-msg-h"><h2 id="tg-msg-h">tg.msg</h2>
+<section class="ref-sec" id="tg-msg"><h2>tg.msg</h2>
+<p>Objek <code>tg.msg</code> berisi seluruh informasi pesan atau perintah yang memicu script.</p>
 <div class="ref-tw"><table><thead><tr><th>Properti</th><th>Tipe</th><th>Keterangan</th></tr></thead><tbody>
-<tr><td><code>tg.msg.chatId</code></td><td>Number</td><td>ID chat Telegram (positif = private chat, negatif = grup/supergroup).</td></tr>
-<tr><td><code>tg.msg.messageId</code></td><td>Number</td><td>ID pesan pemicu (untuk reply atau edit pesan).</td></tr>
-<tr><td><code>tg.msg.from</code></td><td>Object</td><td>Pengirim: <code>{ id, username, firstName, lastName }</code>.</td></tr>
-<tr><td><code>tg.msg.text</code></td><td>String</td><td>Teks pesan lengkap atau caption media.</td></tr>
-<tr><td><code>tg.msg.args</code></td><td>String[]</td><td>Array argumen setelah command.</td></tr>
+<tr><td><code>tg.msg.chatId</code></td><td>Number</td><td>ID chat Telegram (positif untuk private chat, negatif untuk grup/supergroup).</td></tr>
+<tr><td><code>tg.msg.messageId</code></td><td>Number</td><td>ID pesan pemicu (dipakai untuk reply, edit, atau hapus pesan).</td></tr>
+<tr><td><code>tg.msg.from</code></td><td>Object</td><td>Data pengirim: <code>{ id, username, firstName, lastName, isBot, languageCode }</code>.</td></tr>
+<tr><td><code>tg.msg.text</code></td><td>String</td><td>Isi teks pesan lengkap atau caption media.</td></tr>
+<tr><td><code>tg.msg.args</code></td><td>String[]</td><td>Array argumen setelah command (mis. <code>/cari kucing lucu</code> → <code>["kucing","lucu"]</code>).</td></tr>
+<tr><td><code>tg.msg.argText</code></td><td>String</td><td>Gabungan seluruh argumen sebagai satu string (<code>"kucing lucu"</code>).</td></tr>
 <tr><td><code>tg.msg.chatType</code></td><td>String</td><td><code>"private"</code>, <code>"group"</code>, <code>"supergroup"</code>, atau <code>"channel"</code>.</td></tr>
-<tr><td><code>tg.msg.replyTo</code></td><td>Object|null</td><td>Pesan yang di-reply pengguna jika ada.</td></tr>
+<tr><td><code>tg.msg.isGroup</code></td><td>Boolean</td><td><code>true</code> jika pesan berasal dari grup atau supergroup.</td></tr>
+<tr><td><code>tg.msg.isOwner</code></td><td>Boolean</td><td><code>true</code> jika pengirim terdaftar sebagai owner bot Telegram.</td></tr>
+<tr><td><code>tg.msg.replyTo</code></td><td>Object|null</td><td>Data pesan yang di-reply (<code>{ messageId, from, text }</code>), atau <code>null</code>.</td></tr>
 </tbody></table></div>
 </section>
 
-<section class="ref-sec" id="kirim" aria-labelledby="kirim-h"><h2 id="kirim-h">Mengirim pesan &amp; media</h2>
+<section class="ref-sec" id="media"><h2>Media: photo, video, audio &amp; doc</h2>
 <div class="ref-tw"><table><thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead><tbody>
-<tr><td><code>await tg.reply(text, opts?)</code></td><td>Membalas pesan pemicu. Mendukung <code>parse_mode: "HTML" | "MarkdownV2"</code> dan <code>reply_markup</code>.</td></tr>
-<tr><td><code>await tg.sendMessage(chatId, text, opts?)</code></td><td>Mengirim pesan teks ke <code>chatId</code> tertentu.</td></tr>
-<tr><td><code>await tg.sendPhoto(chatId, urlOrId, opts?)</code></td><td>Mengirim foto beserta <code>caption</code> opsional.</td></tr>
-<tr><td><code>await tg.sendDocument(chatId, urlOrId, opts?)</code></td><td>Mengirim dokumen/file ke chat Telegram.</td></tr>
-<tr><td><code>await tg.editMessageText(chatId, msgId, text, opts?)</code></td><td>Mengubah teks pesan milik bot yang sudah terkirim.</td></tr>
+<tr><td><code>await tg.sendPhoto(chatId, src, opts?)</code></td><td>Kirim foto dari URL atau <code>file_id</code> Telegram. Mendukung <code>caption</code> &amp; <code>parse_mode</code>.</td></tr>
+<tr><td><code>await tg.sendVideo(chatId, src, opts?)</code></td><td>Kirim video MP4 dengan <code>caption</code> dan <code>supports_streaming</code>.</td></tr>
+<tr><td><code>await tg.sendAudio(chatId, src, opts?)</code></td><td>Kirim file audio/musik (<code>title</code>, <code>performer</code>, <code>caption</code>).</td></tr>
+<tr><td><code>await tg.sendVoice(chatId, src, opts?)</code></td><td>Kirim voice note (OGG Opus).</td></tr>
+<tr><td><code>await tg.sendDocument(chatId, src, opts?)</code></td><td>Kirim dokumen/file (PDF, ZIP, TXT, dll.).</td></tr>
+<tr><td><code>await tg.sendSticker(chatId, src)</code></td><td>Kirim stiker WebP/TGS/WebM dari URL atau <code>file_id</code>.</td></tr>
 </tbody></table></div>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>await tg.sendPhoto(tg.msg.chatId, "https://ayasoft.my.id/assets/logo-ayasoft.png", {
+  caption: "&lt;b&gt;AyaSoft Bot Telegram&lt;/b&gt;",
+  parse_mode: "HTML"
+});</code></pre></div>
 </section>
 
-<section class="ref-sec" id="keyboard" aria-labelledby="keyboard-h"><h2 id="keyboard-h">Inline keyboard &amp; callback</h2>
-<p>Gunakan <code>reply_markup.inline_keyboard</code> untuk tombol tautan atau tombol aksi, lalu jawab klik tombol dengan <code>await tg.answerCallback(callbackId, text?)</code>.</p>
-</section>
-
-<section class="ref-sec" id="storage" aria-labelledby="storage-h"><h2 id="storage-h">tg.storage, secret &amp; http</h2>
+<section class="ref-sec" id="kirim"><h2>Mengirim &amp; edit pesan</h2>
 <div class="ref-tw"><table><thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead><tbody>
-<tr><td><code>await tg.storage.get(key)</code> / <code>set(key, val)</code></td><td>Penyimpanan key-value permanen per script Telegram.</td></tr>
-<tr><td><code>tg.secret.get("NAMA")</code></td><td>Mengambil API key terenkripsi tanpa menuliskannya di kode.</td></tr>
-<tr><td><code>await tg.http.get(url)</code> / <code>post(url, body)</code></td><td>Permintaan HTTP eksternal aman (alamat lokal/privat diblokir).</td></tr>
+<tr><td><code>await tg.reply(text, opts?)</code></td><td>Membalas pesan pemicu (mengembalikan <code>{ messageId }</code>).</td></tr>
+<tr><td><code>await tg.sendMessage(chatId, text, opts?)</code></td><td>Mengirim pesan teks ke <code>chatId</code> tujuan.</td></tr>
+<tr><td><code>await tg.editMessageText(chatId, msgId, text, opts?)</code></td><td>Mengedit teks pesan milik bot (cocok untuk pola loading → hasil).</td></tr>
+<tr><td><code>await tg.deleteMessage(chatId, msgId)</code></td><td>Menghapus pesan (butuh hak admin di grup untuk pesan member lain).</td></tr>
+<tr><td><code>await tg.sendChatAction(chatId, action)</code></td><td>Status mengetik: <code>"typing"</code>, <code>"upload_photo"</code>, <code>"upload_document"</code>.</td></tr>
 </tbody></table></div>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>const sent = await tg.reply("Memproses data...");
+// ... proses ...
+await tg.editMessageText(tg.msg.chatId, sent.messageId, "Selesai diproses!");</code></pre></div>
 </section>
 
-<section class="ref-sec" id="batasan" aria-labelledby="batasan-h"><h2 id="batasan-h">Batasan &amp; aturan</h2>
-<div class="ref-note warn">Jangan simpan token bot atau API key langsung di kode. Gunakan panel <b>Secret &amp; API Key</b>. Permintaan ke IP privat/localhost diblokir sandbox.</div>
-</section>
-
-<section class="ref-sec" id="contoh" aria-labelledby="contoh-h"><h2 id="contoh-h">Contoh lengkap</h2>
-<h3>1. Inline Keyboard HTML</h3>
-<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>await tg.reply("&lt;b&gt;Halo " + tg.msg.from.firstName + "!&lt;/b&gt;
-Pilih menu di bawah:", {
-  parse_mode: "HTML",
+<section class="ref-sec" id="keyboard"><h2>Inline Keyboard &amp; Reply Keyboard</h2>
+<p>Gunakan <code>reply_markup</code> di dalam <code>opts</code> untuk menampilkan tombol interaktif di bawah pesan atau di area ketik pengguna.</p>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>await tg.reply("Pilih aksi:", {
   reply_markup: {
     inline_keyboard: [
-      [{ text: "Buka AyaSoft", url: "https://ayasoft.my.id" }],
-      [{ text: "Cek Status", callback_data: "cek_status" }]
+      [{ text: "Website AyaSoft", url: "https://ayasoft.my.id" }],
+      [{ text: "Info Akun", callback_data: "info_akun" }, { text: "Tutup", callback_data: "close" }]
     ]
   }
 });</code></pre></div>
-<h3>2. Kirim Foto + Counter Storage</h3>
-<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>const hits = ((await tg.storage.get("hits")) || 0) + 1;
-await tg.storage.set("hits", hits);
-await tg.sendPhoto(tg.msg.chatId, "https://ayasoft.my.id/assets/logo-ayasoft.png", {
-  caption: "Total pemanggilan: " + hits
-});</code></pre></div>
 </section>
 
-<section class="ref-sec" id="riwayat" aria-labelledby="riwayat-h"><h2 id="riwayat-h">Riwayat versi</h2>
+<section class="ref-sec" id="callback"><h2>Callback Query</h2>
+<p>Ketika user menekan tombol <code>callback_data</code>, tangani lewat event callback dan selalu panggil <code>tg.answerCallback()</code> agar ikon loading di tombol berhenti.</p>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>if (tg.callback) {
+  await tg.answerCallback(tg.callback.id, "Diproses!");
+  if (tg.callback.data === "info_akun") {
+    await tg.reply("ID Telegram kamu: " + tg.callback.from.id);
+  }
+}</code></pre></div>
+</section>
+
+<section class="ref-sec" id="group"><h2>Grup, Supergroup &amp; Channel</h2>
+<div class="ref-tw"><table><thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td><code>await tg.group.getChat(chatId)</code></td><td>Ambil metadata grup/channel (judul, deskripsi, tipe).</td></tr>
+<tr><td><code>await tg.group.getMemberCount(chatId)</code></td><td>Jumlah total anggota grup saat ini.</td></tr>
+<tr><td><code>await tg.group.getAdmins(chatId)</code></td><td>Daftar admin grup beserta status izinnya.</td></tr>
+<tr><td><code>await tg.group.ban(chatId, userId)</code> / <code>unban(...)</code></td><td>Keluarkan/cabut ban anggota (bot wajib admin grup).</td></tr>
+<tr><td><code>await tg.group.pin(chatId, msgId)</code> / <code>unpin(...)</code></td><td>Sematkan atau lepas sematan pesan di grup.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="ref-sec" id="http"><h2>tg.http &amp; fetch</h2>
+<p>Lakukan permintaan API eksternal secara aman. Semua request ke alamat IP lokal/privat otomatis diblokir sandbox.</p>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>const res = await tg.http.get("https://api.open-meteo.com/v1/forecast?latitude=-6.2&amp;longitude=106.8&amp;current_weather=true");
+await tg.reply("Suhu Jakarta: " + res.data.current_weather.temperature + "°C");</code></pre></div>
+</section>
+
+<section class="ref-sec" id="store"><h2>tg.storage</h2>
+<p>Penyimpanan key-value permanen per script Telegram (data tetap ada walau bot di-restart).</p>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>const total = ((await tg.storage.get("count")) || 0) + 1;
+await tg.storage.set("count", total);
+await tg.reply("Dipanggil ke-" + total);</code></pre></div>
+</section>
+
+<section class="ref-sec" id="secret"><h2>tg.secret</h2>
+<p>Ambil API key terenkripsi yang disimpan di panel <b>Secret &amp; API Key</b> tanpa menuliskannya di kode script.</p>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>const apiKey = tg.secret.get("OPENAI_KEY");
+if (!apiKey) return tg.reply("Secret OPENAI_KEY belum diisi.");</code></pre></div>
+</section>
+
+<section class="ref-sec" id="session"><h2>tg.session</h2>
+<p>Simpan state percakapan multi-langkah per user (misal form pendaftaran atau kuis interaktif).</p>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>await tg.session.set(tg.msg.from.id, { step: "tanya_nama" }, 120000); // aktif 2 menit
+const st = await tg.session.get(tg.msg.from.id);</code></pre></div>
+</section>
+
+<section class="ref-sec" id="event"><h2>Event-script Telegram</h2>
+<p>Event handler berjalan otomatis di setiap pesan masuk (berguna untuk filter kata terlarang, auto-welcome, atau auto-respon khusus).</p>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>if (tg.msg.isGroup &amp;&amp; /t\.me\//i.test(tg.msg.text)) {
+  await tg.deleteMessage(tg.msg.chatId, tg.msg.messageId);
+  await tg.reply("Link Telegram tidak diizinkan di grup ini.");
+}</code></pre></div>
+</section>
+
+<section class="ref-sec" id="console"><h2>console &amp; debugging</h2>
+<p>Gunakan <code>console.log(...)</code> atau <code>console.error(...)</code> untuk mencetak log yang tampil langsung di panel log dashboard Telegram.</p>
+</section>
+
+<section class="ref-sec" id="batasan"><h2>Batasan &amp; aturan</h2>
+<div class="ref-note warn">Jangan menaruh token bot atau kredensial rahasia langsung di dalam kode. Gunakan <code>tg.secret.get()</code>. Script yang membuat infinite loop atau spam akan dinonaktifkan otomatis.</div>
+<ul>
+<li>Maksimal panjang pesan teks Telegram: <b>4096 karakter</b> (caption media: <b>1024 karakter</b>).</li>
+<li>Permintaan HTTP ke <code>localhost</code> / IP privat diblokir demi keamanan server.</li>
+</ul>
+</section>
+
+<section class="ref-sec" id="contoh"><h2>Contoh lengkap</h2>
+<h3>Command Cek Cuaca + Loading Edit</h3>
+<div class="ref-code"><button type="button" class="ref-copy">Salin</button><pre><code>const sent = await tg.reply("Mengambil data cuaca...");
+try {
+  const r = await tg.http.get("https://api.open-meteo.com/v1/forecast?latitude=-6.2&amp;longitude=106.8&amp;current_weather=true");
+  const w = r.data.current_weather;
+  await tg.editMessageText(tg.msg.chatId, sent.messageId,
+    "&lt;b&gt;Cuaca Jakarta&lt;/b&gt;
+• Suhu: " + w.temperature + "°C
+• Angin: " + w.windspeed + " km/j",
+    { parse_mode: "HTML" }
+  );
+} catch (e) {
+  await tg.editMessageText(tg.msg.chatId, sent.messageId, "Gagal mengambil cuaca: " + e.message);
+}</code></pre></div>
+</section>
+
+<section class="ref-sec" id="riwayat"><h2>Riwayat versi</h2>
 <h3>v1.0.0 – AyaSoft v2.5.0 (13 Desember 2026)</h3>
-<ul><li>Rilis awal Referensi API khusus Bot Telegram (<code>tg.msg</code>, <code>tg.reply</code>, <code>tg.sendPhoto</code>, <code>tg.sendDocument</code>, <code>inline_keyboard</code>, <code>tg.storage</code>, <code>tg.secret</code>, <code>tg.http</code>).</li></ul>
+<ul><li>Rilis penuh Referensi API Bot Telegram (<code>tg.msg</code>, media, edit pesan, inline keyboard, callback query, grup, HTTP, storage, secret, session, dan event-script).</li></ul>
 </section>
 
     </div>
+  </div>
+    </article>
   </div>
 </main>
 <div class="ref-toast" id="toast" role="status" aria-live="polite"></div>
