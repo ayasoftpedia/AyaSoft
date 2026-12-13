@@ -9,6 +9,7 @@ const pino = require("pino");
 const {
   default: makeWASocket,
   useMultiFileAuthState,
+  makeCacheableSignalKeyStore,
   DisconnectReason,
   fetchLatestBaileysVersion,
 } = require("@whiskeysockets/baileys");
@@ -393,6 +394,9 @@ class Bot {
     this.wanted = false;        // true jika user menekan Start (untuk auto-reconnect)
     this.startedAt = null;
     this.clients = new Set();
+    this._connecting = false;
+    this._reconnectTimer = null;
+    this._retryCount = 0;
     // Metrik untuk halaman admin (reset saat server restart).
     this.metrics = { msgIn: 0, cmd: 0, errors: 0, blocked: 0, reconnects: 0, lastMsgAt: 0 };
   }
@@ -434,21 +438,48 @@ class Bot {
     this.setState("offline");
   }
 
-  async connect() {
-    fs.mkdirSync(this.sessionDir, { recursive: true });
-    const { state: authState, saveCreds } = await useMultiFileAuthState(this.sessionDir);
-    const version = await waVersion();
+  clearReconnectTimer() {
+    if (this._reconnectTimer) {
+      clearTimeout(this._reconnectTimer);
+      this._reconnectTimer = null;
+    }
+  }
 
-    const sock = makeWASocket({
-      version,
-      auth: authState,
-      logger,
-      printQRInTerminal: false,
-      syncFullHistory: false,
-      markOnlineOnConnect: true,
-      browser: browserIdentity(),
-    });
-    this.sock = sock;
+  async connect() {
+    if (this._connecting) return;
+    this._connecting = true;
+    this.clearReconnectTimer();
+    try {
+      // Tutup socket lama jika masih ada agar tidak bentrok (440 Connection Replaced / korup sesi).
+      if (this.sock) {
+        const oldSock = this.sock;
+        this.sock = null;
+        try { oldSock.ev.removeAllListeners(); } catch (_) {}
+        try { oldSock.end(undefined); } catch (_) {}
+      }
+      await this.credsSaving;
+      fs.mkdirSync(this.sessionDir, { recursive: true });
+      const { state: authState, saveCreds } = await useMultiFileAuthState(this.sessionDir);
+      const version = await waVersion();
+
+      const authConfig = typeof makeCacheableSignalKeyStore === "function"
+        ? { creds: authState.creds, keys: makeCacheableSignalKeyStore(authState.keys, logger) }
+        : authState;
+
+      const sock = makeWASocket({
+        version,
+        auth: authConfig,
+        logger,
+        printQRInTerminal: false,
+        syncFullHistory: false,
+        markOnlineOnConnect: true,
+        keepAliveIntervalMs: 30_000,
+        connectTimeoutMs: 60_000,
+        defaultQueryTimeoutMs: 60_000,
+        retryRequestDelayMs: 500,
+        browser: browserIdentity(),
+      });
+      this.sock = sock;
     // Catat ID pesan yang dikirim bot, supaya balasan bot tidak diproses lagi sebagai command,
     // sekaligus menandai pesan resmi ekosistem AyaSoft untuk fitur cekplatform.
     this.sentIds = new Set();
@@ -482,8 +513,11 @@ class Bot {
       }
       return r;
     };
+    // Antrikan penulisan creds.json agar tidak saling timpa/korup saat event creds.update cepat.
     sock.ev.on("creds.update", () => {
-      this.credsSaving = Promise.resolve(saveCreds()).catch(() => {});
+      this.credsSaving = (this.credsSaving || Promise.resolve())
+        .then(() => saveCreds())
+        .catch(() => {});
     });
     sock.ev.on("messages.upsert", (event) => {
       onMessages(this, sock, event);
@@ -524,6 +558,8 @@ class Bot {
     });
 
     sock.ev.on("connection.update", (update) => {
+      // Abaikan event dari socket lama yang sudah digantikan.
+      if (this.sock && this.sock !== sock) return;
       const { connection, lastDisconnect, qr } = update;
 
       if (qr) {
@@ -535,6 +571,8 @@ class Bot {
       if (connection === "open") {
         this.qr = null;
         this.pairingCode = null;
+        this._retryCount = 0;
+        this.clearReconnectTimer();
         // Simpan nomor WhatsApp asli bot (bukan ID LID), dipakai di kartu profil.
         const jidNow = this.sock?.user?.id || "";
         if (jidNow.endsWith("@s.whatsapp.net") && !this.slot) U.setSettings(this.userId, { linkedPhone: jidNow.split("@")[0].split(":")[0] });
@@ -550,7 +588,7 @@ class Bot {
       if (connection === "close") {
         const code = lastDisconnect?.error?.output?.statusCode;
         const rawErr = String(lastDisconnect?.error?.message || "");
-        this.sock = null;
+        if (this.sock === sock) this.sock = null;
         this.disconnectCode = code ?? null;
         this.disconnectedAt = Date.now();
 
@@ -569,6 +607,7 @@ class Bot {
         else this.disconnectReason = `Koneksi terputus (${code ?? "unknown"})${rawErr ? ": " + rawErr.slice(0, 80) : ""}`;
 
         if (isLoggedOut || isBanned || isReplaced || isBadSession) {
+          this.clearReconnectTimer();
           this.log(this.disconnectReason, "err");
           this.wanted = false;
           this.persistRun(false);
@@ -581,24 +620,35 @@ class Bot {
         }
         if (this.wanted) {
           this.metrics.reconnects++;
-          this.log(`${this.disconnectReason}, mencoba menyambung ulang…`, "warn");
+          this.clearReconnectTimer();
+          // Setelah pairing WhatsApp meminta restart (515): sambung ulang segera; lainnya gunakan backoff bertahap.
+          const restartRequired = code === RESTART_REQUIRED || code === 515;
+          const delays = [3000, 5000, 10000, 15000, 30000];
+          const delay = restartRequired ? 150 : delays[Math.min(this._retryCount, delays.length - 1)];
+          if (!restartRequired) this._retryCount++;
+          this.log(`${this.disconnectReason}, menyambung ulang dalam ${delay < 1000 ? "segera" : Math.round(delay / 1000) + " dtk"}…`, "warn");
           this.setState("connecting");
-          // Setelah pairing WhatsApp meminta restart (515): sambung ulang segera, tanpa jeda 3 detik.
-          const restartRequired = code === RESTART_REQUIRED;
-          setTimeout(async () => {
+          this._reconnectTimer = setTimeout(async () => {
+            this._reconnectTimer = null;
             await this.credsSaving;
             if (this.wanted) this.connect().catch((e) => this.fail(e));
-          }, restartRequired ? 100 : 3000);
+          }, delay);
         } else {
           this.setState("offline");
         }
       }
     });
+    } finally {
+      this._connecting = false;
+    }
   }
 
   async start() {
     this.wanted = true;
     this.persistRun(true);
+    if (this.state === "online" && this.sock) return;
+    if (this._connecting) return;
+    this._retryCount = 0;
     this.setState("connecting");
     this.log("Memulai bot…");
     await this.connect();
@@ -607,8 +657,11 @@ class Bot {
   stop() {
     this.wanted = false;
     this.persistRun(false);
-    try { this.sock?.end(undefined); } catch (_) {}
+    this.clearReconnectTimer();
+    const oldSock = this.sock;
     this.sock = null;
+    try { oldSock?.ev?.removeAllListeners(); } catch (_) {}
+    try { oldSock?.end(undefined); } catch (_) {}
     this.setState("offline");
     this.log("Bot dihentikan.", "warn");
   }
@@ -616,8 +669,11 @@ class Bot {
   async logout() {
     this.wanted = false;
     this.persistRun(false);
-    try { await this.sock?.logout(); } catch (_) {}
+    this.clearReconnectTimer();
+    const oldSock = this.sock;
     this.sock = null;
+    try { oldSock?.ev?.removeAllListeners(); } catch (_) {}
+    try { await oldSock?.logout(); } catch (_) {}
     fs.rmSync(this.sessionDir, { recursive: true, force: true });
     this.setState("offline");
     this.log("Sesi dihapus.", "err");
