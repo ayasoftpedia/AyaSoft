@@ -880,3 +880,30 @@ input[type="number"] {
   height: 110px;
   border-radius: 14px;
 }
+
+/* Premium tabular-nums runtime display (dashboard, telegram, discord) */
+.rt-val {
+  font-variant-numeric: tabular-nums !important;
+  font-feature-settings: "tnum" 1 !important;
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 6px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+.rt-seg {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1.5px;
+}
+.rt-seg small {
+  font-size: 0.66em;
+  font-weight: 600;
+  color: var(--muted, #9aa0bd);
+  letter-spacing: 0;
+}
+@media (max-width: 520px) {
+  .rt-val { gap: 4px; font-size: clamp(16px, 4.4vw, 20px); }
+}

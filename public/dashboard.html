@@ -588,9 +588,9 @@ document.addEventListener("click", function (e) {
     </div>
 
     <div class="card stat" style="animation-delay:.10s">
-      <div>
-        <div class="stat-label">Runtime</div>
-        <div class="stat-value" id="runtime">-</div>
+      <div style="min-width:0">
+        <div class="stat-label">Runtime Bot</div>
+        <div class="stat-value rt-val" id="runtime">—</div>
       </div>
       <div class="stat-icon ic-time"><svg viewBox="0 0 24 24"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg></div>
     </div>
@@ -767,10 +767,28 @@ document.addEventListener("click", function (e) {
   const startBtn = $("startBtn"), stopBtn = $("stopBtn");
   let state = "offline", startedAt = null, timer = null;
 
+  function formatRuntimeParts(totalSec) {
+    const s = Math.max(0, Math.floor(totalSec));
+    const days = Math.floor(s / 86400);
+    const hours = Math.floor((s % 86400) / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const secs = s % 60;
+    if (days >= 1) {
+      return [[days, "d"], [pad(hours), "h"], [pad(mins), "m"]];
+    }
+    return [[pad(hours), "h"], [pad(mins), "m"], [pad(secs), "s"]];
+  }
+
   function updateRuntime() {
     if (!startedAt) return;
-    const sec = Math.floor((Date.now() - startedAt) / 1000);
-    runtimeEl.textContent = `${pad(Math.floor(sec / 3600))}:${pad(Math.floor((sec % 3600) / 60))}:${pad(sec % 60)}`;
+    const sec = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+    const parts = formatRuntimeParts(sec);
+    const key = parts.map(([v, u]) => v + u).join(" ");
+    if (runtimeEl.dataset.v === key) return;
+    runtimeEl.dataset.v = key;
+    runtimeEl.innerHTML = parts
+      .map(([v, u]) => `<span class="rt-seg">${v}<small>${u}</small></span>`)
+      .join("");
   }
 
   // serverStartedAt: waktu bot mulai online dari server, supaya runtime tidak reset saat halaman di-refresh.
@@ -789,7 +807,8 @@ document.addEventListener("click", function (e) {
       else statusText.textContent = "Offline";
       startedAt = null;
       clearInterval(timer); timer = null;
-      runtimeEl.textContent = "-";
+      delete runtimeEl.dataset.v;
+      runtimeEl.textContent = "—";
     }
     startBtn.disabled = s !== "offline";
     stopBtn.disabled = s === "offline";

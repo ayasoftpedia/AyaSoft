@@ -669,7 +669,7 @@ document.addEventListener("click", function (e) {
   <div class="stats">
     <div class="card stat"><div><div class="stat-label">Status</div><div class="stat-value"><span class="dot" id="statusDot"></span><span id="statusText">Offline</span></div></div><div class="stat-icon ic-status"><svg viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg></div></div>
     <div class="card stat"><div><div class="stat-label">Paket</div><div class="stat-value" id="planValue">-</div></div><div class="stat-icon ic-date"><svg viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M3 10h5"/><circle cx="16" cy="16" r="6"/><path d="M16 14v2.2l1.6 1"/></svg></div></div>
-    <div class="card stat"><div><div class="stat-label">Runtime</div><div class="stat-value" id="runtime">-</div></div><div class="stat-icon ic-time"><svg viewBox="0 0 24 24"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg></div></div>
+    <div class="card stat"><div style="min-width:0"><div class="stat-label">Runtime Bot</div><div class="stat-value rt-val" id="runtime">—</div></div><div class="stat-icon ic-time"><svg viewBox="0 0 24 24"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg></div></div>
     <div class="card stat"><div><div class="stat-label">Role</div><div class="stat-value" id="roleValue">Free</div></div><div class="stat-icon ic-role"><svg viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></div></div>
   </div>
 
@@ -783,7 +783,18 @@ function render() {
   if ((d.logs || []).length) { const atEnd = lb.scrollHeight - lb.scrollTop - lb.clientHeight < 30; lb.innerHTML = d.logs.map((l) => `<div class="line"><span class="ts">[${new Date(l.t).toLocaleTimeString("id-ID")}]</span> <span class="prompt">$</span> <span class="${l.level === "err" ? "err" : l.level === "warn" ? "warn" : ""}">${esc(l.text)}</span></div>`).join(""); if (atEnd) lb.scrollTop = lb.scrollHeight; }
   updateRuntime();
 }
-function updateRuntime() { const d = data && data[P]; $("runtime").textContent = d && d.state === "online" && d.since ? dur(Date.now() - d.since) : "-"; }
+function updateRuntime() {
+  const el = $("runtime"), d = data && data[P];
+  if (!(d && d.state === "online" && d.since)) { if (el.dataset.v !== "-") { el.dataset.v = "-"; el.textContent = "—"; } return; }
+  const s = Math.max(0, Math.floor((Date.now() - d.since) / 1000));
+  const days = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sc = s % 60;
+  const p2 = (n) => String(n).padStart(2, "0");
+  const parts = days >= 1 ? [[days, "d"], [p2(h), "h"], [p2(m), "m"]] : [[p2(h), "h"], [p2(m), "m"], [p2(sc), "s"]];
+  const key = parts.map(([v, u]) => v + u).join(" ");
+  if (el.dataset.v === key) return;
+  el.dataset.v = key;
+  el.innerHTML = parts.map(([v, u]) => `<span class="rt-seg">${v}<small>${u}</small></span>`).join("");
+}
 setInterval(updateRuntime, 1000);
 
 async function loadStats() {
