@@ -64,8 +64,29 @@
   `;
   document.head.appendChild(style);
 
-  function loadGoogleTranslate() {
-    if (document.getElementById("ayaGtScript")) return;
+  function triggerCombo(lang) {
+    if (!lang || lang === "id") return;
+    let tries = 0;
+    const iv = setInterval(() => {
+      tries++;
+      const sel = document.querySelector(".goog-te-combo");
+      if (sel) {
+        if (sel.value !== lang) {
+          sel.value = lang;
+          sel.dispatchEvent(new Event("change"));
+        }
+        clearInterval(iv);
+      } else if (tries >= 20) {
+        clearInterval(iv);
+      }
+    }, 250);
+  }
+
+  function loadGoogleTranslate(targetLang) {
+    if (document.getElementById("ayaGtScript")) {
+      triggerCombo(targetLang);
+      return;
+    }
     const holder = document.createElement("div");
     holder.id = "google_translate_element";
     holder.style.display = "none";
@@ -77,6 +98,7 @@
         includedLanguages: LANGS.map((l) => l[0]).join(","),
         autoDisplay: false,
       }, "google_translate_element");
+      triggerCombo(targetLang || detectInitialLang());
     };
     const sc = document.createElement("script");
     sc.id = "ayaGtScript";
@@ -95,13 +117,11 @@
     document.querySelectorAll("#ayaLangMenu button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
 
     if (lang !== "id") {
-      loadGoogleTranslate();
+      loadGoogleTranslate(lang);
       const sel = document.querySelector(".goog-te-combo");
       if (sel) {
         sel.value = lang;
         sel.dispatchEvent(new Event("change"));
-      } else if (reloadIfNeeded) {
-        location.reload();
       }
     } else if (reloadIfNeeded) {
       location.reload();
@@ -140,7 +160,7 @@
 
     if (current !== "id") {
       setGoogTransCookie(current);
-      loadGoogleTranslate();
+      loadGoogleTranslate(current);
     }
   }
 
