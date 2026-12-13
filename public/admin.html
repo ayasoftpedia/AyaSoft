@@ -172,8 +172,9 @@ select[data-sx]{display:none!important}
     <span class="brand-tag">Admin</span>
   </a>
   <nav id="nav"></nav>
-  <div class="aside-foot">
-    <a href="/dashboard"><svg class="i"><use href="#out"/></svg>Dashboard Publik</a>
+  <div class="aside-foot" style="display:grid;gap:8px">
+    <a href="/dashboard"><svg class="i"><use href="#dash"/></svg>Dashboard Publik</a>
+    <button type="button" id="adminLogout" class="btn err sm" style="width:100%;height:36px;border-radius:12px"><svg class="i"><use href="#out"/></svg>Keluar Admin</button>
   </div>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -194,7 +195,8 @@ select[data-sx]{display:none!important}
 const $=(s,e)=>(e||document).querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp=n=>"Rp "+Number(n||0).toLocaleString("id-ID"),fd=t=>t?new Date(t).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):"-",ic=n=>`<svg class="i"><use href="#${n}"/></svg>`;
 const sz=b=>b>1e9?(b/1e9).toFixed(1)+" GB":b>1e6?(b/1e6).toFixed(1)+" MB":Math.round(b/1e3)+" KB",up=s=>{s=Math.round(s);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return(d?d+"h ":"")+h+"j "+m+"m"};
-async function api(m,u,b){const r=await fetch("/api/admin"+u,{method:m,headers:b?{"Content-Type":"application/json"}:{},body:b?JSON.stringify(b):undefined});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Gagal ("+r.status+")");return d}
+async function api(m,u,b){const r=await fetch("/api/admin"+u,{method:m,headers:b?{"Content-Type":"application/json"}:{},body:b?JSON.stringify(b):undefined});if(r.status===401){location.href="/admin-login";throw new Error("Sesi admin berakhir.");}const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Gagal ("+r.status+")");return d}
+$("#adminLogout").onclick=async()=>{await fetch("/api/admin/auth/logout",{method:"POST"}).catch(()=>{});location.href="/admin-login";};
 function toast(m,t){const e=document.createElement("div");e.className="t "+(t||"");e.textContent=m;$("#toast").appendChild(e);setTimeout(()=>e.remove(),t==="err"?5000:2800)}
 // dialog: konfirmasi / form. Mengembalikan objek nilai (atau {}) jika OK, null jika batal.
 function dlg({title,body="",fields=[],ok="OK",danger}){return new Promise(res=>{const o=document.createElement("div");o.className="ov";o.innerHTML=`<form class="dlg" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><div class="sub">${body}</div>${fields.map(f=>`<div class="fld"><label>${esc(f.label)}</label>${f.type==="select"?`<select name="${f.id}">${f.opts.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(f.value??"")?" selected":""}>${esc(l)}</option>`).join("")}</select>`:`<input name="${f.id}" type="${f.type||"text"}" value="${esc(f.value||"")}" placeholder="${esc(f.ph||"")}" ${f.req?"required":""} ${f.min!=null?`min="${f.min}"`:""}>`}</div>`).join("")}<div class="row2" style="margin-top:16px;justify-content:flex-end"><button class="btn" type="button" data-x>Batal</button><button class="btn ${danger?"err":"pri"}" type="submit">${esc(ok)}</button></div></form>`;$("#layer").appendChild(o);const f=$("form",o),done=v=>{o.remove();res(v)};$("[data-x]",o).onclick=()=>done(null);o.onclick=e=>{if(e.target===o)done(null)};f.onsubmit=e=>{e.preventDefault();done(Object.fromEntries(new FormData(f)))};const a=$("input,select",o);a&&a.focus()})}

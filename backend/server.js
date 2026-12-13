@@ -116,6 +116,35 @@ app.post("/api/auth/logout", (req, res) => {
   res.json({ ok: true });
 });
 
+// Login & logout khusus Panel Admin (sesi terpisah dari dashboard publik, tahan lama 90 hari sliding).
+app.post("/api/admin/auth/login", (req, res) => {
+  const email = String(req.body?.email || "").trim();
+  const key = `admin|${req.ip}|${email.toLowerCase()}`;
+  if (auth.loginBlocked(key)) {
+    return res.status(429).json({ error: "Terlalu banyak percobaan login admin. Coba lagi beberapa menit lagi." });
+  }
+  const user = auth.authenticate(email, String(req.body?.password || ""));
+  if (!user) {
+    auth.recordLoginFail(key);
+    return res.status(401).json({ error: "Email atau kata sandi salah." });
+  }
+  if (user.role !== "admin") {
+    auth.recordLoginFail(key);
+    return res.status(403).json({ error: "Akun ini tidak memiliki akses Administrator." });
+  }
+  auth.clearLoginFails(key);
+  const token = auth.createSession(user.id, { scope: "admin", device: describeDevice(req) + " (Admin)", ip: req.ip });
+  auth.setAdminCookie(req, res, token);
+  res.json({ ok: true, user: auth.publicUser(user) });
+});
+
+app.post("/api/admin/auth/logout", (req, res) => {
+  const token = auth.getAdminToken(req);
+  if (token) auth.deleteSession(token);
+  auth.clearAdminCookie(req, res);
+  res.json({ ok: true });
+});
+
 app.get("/api/auth/me", auth.requireAuth, (req, res) => {
   const user = auth.findUserById(req.userId);
   if (!user) return res.status(401).json({ error: "Silakan login terlebih dahulu." });
@@ -232,10 +261,14 @@ app.use((req, res, next) => {
 // Semua halaman aplikasi hanya boleh dibuka jika sudah login (login & register tetap publik).
 const PROTECTED_PAGES = /^\/(dashboard|config|config-telegram|config-discord|mess|command|command-telegram|command-discord|menu|menu-telegram|menu-discord|statistik|setting|script|galeri|galeri-kode|platform|telegram|discord|sites|ticket|affiliate)\.html$/;
 app.use((req, res, next) => {
-  // Halaman admin hanya untuk role admin.
+  // Halaman admin hanya untuk sesi admin khusus (terpisah dari login dashboard publik).
   if (req.path === "/admin.html" || req.path === "/admin-baru.html") {
     if (auth.isAdminRequest(req)) return next();
-    return res.redirect(auth.userIdFromRequest(req) ? "/dashboard" : "/login");
+    return res.redirect("/admin-login");
+  }
+  if (req.path === "/admin-login.html") {
+    if (auth.isAdminRequest(req)) return res.redirect("/admin");
+    return next();
   }
   if (PROTECTED_PAGES.test(req.path) && !auth.userIdFromRequest(req)) return res.redirect("/login");
   next();

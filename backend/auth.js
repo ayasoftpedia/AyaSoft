@@ -8,7 +8,8 @@ const mod = require("./moderation");
 const USERS_FILE = path.join(DATA_DIR, "users.json");
 const SESSIONS_FILE = path.join(DATA_DIR, "sessions.json");
 const COOKIE = "aya_sid";
-const SESSION_TTL = 7 * 24 * 60 * 60 * 1000; // 7 hari
+const ADMIN_COOKIE = "aya_admin_sid";
+const SESSION_TTL = 90 * 24 * 60 * 60 * 1000; // 90 hari (sliding, tidak mudah logout)
 const DAY = 24 * 60 * 60 * 1000;
 const TRIAL_CONFIG_FILE = path.join(DATA_DIR, "trial-config.json");
 function getTrialDays() {
@@ -325,17 +326,18 @@ function deleteUser(id) {
   return true;
 }
 
-// Hanya user dengan role admin yang lolos.
+// Hanya user dengan role admin yang login melalui sesi admin khusus (aya_admin_sid) yang lolos.
 function requireAdmin(req, res, next) {
-  requireAuth(req, res, () => {
-    const u = findUserById(req.userId);
-    if (!u || u.role !== "admin") return res.status(403).json({ error: "Khusus admin." });
-    next();
-  });
+  const userId = adminUserIdFromRequest(req);
+  if (!userId) return res.status(401).json({ error: "Silakan login admin terlebih dahulu." });
+  const u = findUserById(userId);
+  if (!u || u.role !== "admin") return res.status(403).json({ error: "Khusus admin." });
+  req.userId = userId;
+  next();
 }
 
 function isAdminRequest(req) {
-  const id = userIdFromRequest(req);
+  const id = adminUserIdFromRequest(req);
   const u = id && findUserById(id);
   return !!u && u.role === "admin";
 }
@@ -366,17 +368,18 @@ function createSession(userId, meta = {}) {
   const token = crypto.randomBytes(32).toString("hex");
   const now = Date.now();
   const ip = normIp(meta.ip);
-  // Maksimal 1 sesi per IP per akun: ganti sesi lama dari IP yang sama agar tidak menumpuk/spam.
+  const scope = meta.scope === "admin" ? "admin" : "public";
+  // Maksimal 1 sesi per IP per scope agar sesi admin dan dashboard publik tidak saling menimpa.
   if (ip) {
     for (const [t, s] of Object.entries(sessions)) {
-      if (s.userId === userId && normIp(s.ip) === ip) delete sessions[t];
+      if (s.userId === userId && normIp(s.ip) === ip && (s.scope || "public") === scope) delete sessions[t];
     }
   }
   const active = Object.entries(sessions)
-    .filter(([, s]) => s.userId === userId && s.expires > now)
+    .filter(([, s]) => s.userId === userId && (s.scope || "public") === scope && s.expires > now)
     .sort((a, b) => a[1].lastActive - b[1].lastActive);
   while (active.length >= MAX_SESSIONS) delete sessions[active.shift()[0]];
-  sessions[token] = { userId, expires: now + SESSION_TTL, device: meta.device || "", ip, created: now, lastActive: now };
+  sessions[token] = { userId, scope, expires: now + SESSION_TTL, device: meta.device || "", ip, created: now, lastActive: now };
   writeJson(SESSIONS_FILE, sessions);
   return token;
 }
@@ -456,38 +459,68 @@ function deleteSession(token) {
   }
 }
 
-function getToken(req) {
+function getCookieValue(req, name) {
   const header = req.headers.cookie || "";
-  const match = header.split(";").map((c) => c.trim()).find((c) => c.startsWith(COOKIE + "="));
-  return match ? decodeURIComponent(match.slice(COOKIE.length + 1)) : null;
+  const match = header.split(";").map((c) => c.trim()).find((c) => c.startsWith(name + "="));
+  return match ? decodeURIComponent(match.slice(name.length + 1)) : null;
 }
 
-function userIdFromRequest(req) {
-  const token = getToken(req);
+function getToken(req) {
+  return getCookieValue(req, COOKIE);
+}
+
+function getAdminToken(req) {
+  return getCookieValue(req, ADMIN_COOKIE);
+}
+
+function resolveSession(token, expectedScope) {
   const s = token && sessions[token];
   if (!s) return null;
-  if (s.expires < Date.now()) { deleteSession(token); return null; }
-  // Catat aktivitas terakhir, dibatasi sekali per 5 menit agar tidak menulis file tiap request.
-  if (Date.now() - (s.lastActive || 0) > 5 * 60 * 1000) {
-    s.lastActive = Date.now();
+  const scope = s.scope || "public";
+  if (expectedScope && scope !== expectedScope) return null;
+  const now = Date.now();
+  if (s.expires < now) { deleteSession(token); return null; }
+  // Sliding expiration: perpanjang otomatis 90 hari setiap kali user aktif (dibatasi tulis file tiap 5 menit).
+  if (now - (s.lastActive || 0) > 5 * 60 * 1000) {
+    s.lastActive = now;
+    s.expires = now + SESSION_TTL;
     writeJson(SESSIONS_FILE, sessions);
   }
   return s.userId;
 }
 
+function userIdFromRequest(req) {
+  return resolveSession(getToken(req), "public");
+}
+
+function adminUserIdFromRequest(req) {
+  return resolveSession(getAdminToken(req), "admin");
+}
+
 function isSecure(req) {
   return process.env.COOKIE_SECURE === "1" || !!req.secure;
 }
-function setCookie(req, res, token, remember) {
-  const parts = [`${COOKIE}=${token}`, "Path=/", "HttpOnly", "SameSite=Lax"];
-  if (remember) parts.push(`Max-Age=${SESSION_TTL / 1000}`);
+function setNamedCookie(req, res, name, token) {
+  const parts = [`${name}=${token}`, "Path=/", "HttpOnly", "SameSite=Lax", `Max-Age=${Math.floor(SESSION_TTL / 1000)}`];
   if (isSecure(req)) parts.push("Secure");
   res.setHeader("Set-Cookie", parts.join("; "));
 }
-function clearCookie(req, res) {
-  const parts = [`${COOKIE}=`, "Path=/", "HttpOnly", "SameSite=Lax", "Max-Age=0"];
+function clearNamedCookie(req, res, name) {
+  const parts = [`${name}=`, "Path=/", "HttpOnly", "SameSite=Lax", "Max-Age=0"];
   if (isSecure(req)) parts.push("Secure");
   res.setHeader("Set-Cookie", parts.join("; "));
+}
+function setCookie(req, res, token) {
+  setNamedCookie(req, res, COOKIE, token);
+}
+function clearCookie(req, res) {
+  clearNamedCookie(req, res, COOKIE);
+}
+function setAdminCookie(req, res, token) {
+  setNamedCookie(req, res, ADMIN_COOKIE, token);
+}
+function clearAdminCookie(req, res) {
+  clearNamedCookie(req, res, ADMIN_COOKIE);
 }
 
 function requireAuth(req, res, next) {
@@ -508,8 +541,8 @@ function findUserById(id) {
 
 module.exports = {
   validateRegister, createUser, findOrCreateGoogleUser, authenticate, publicUser,
-  createSession, deleteSession, setCookie, clearCookie,
-  userIdFromRequest, requireAuth, findUserById, getToken,
+  createSession, deleteSession, setCookie, clearCookie, setAdminCookie, clearAdminCookie,
+  userIdFromRequest, adminUserIdFromRequest, requireAuth, findUserById, getToken, getAdminToken,
   loginBlocked, recordLoginFail, clearLoginFails, recentLoginFails,
   getAccess, getAccessAll, hasNitroHistory, startPlatformTrial, getTrialDays, setTrialDays, TRIAL_FIELD, PLATFORMS, PAID_FIELD, PLATFORM_NAME, normPlatform, maxOwners, maxLimitDaily, activateDays, listUsers,
   updateUser, deleteUser, requireAdmin, isAdminRequest,
