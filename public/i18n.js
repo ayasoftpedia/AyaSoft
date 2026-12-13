@@ -191,14 +191,10 @@
       </div>
     `;
 
-    // Pasang di tengah-tengah antara tombol Notifikasi dan tombol Tema pada topbar dashboard.
+    // Hanya pasang di dalam dashboard (di antara tombol Notifikasi dan Tema pada topbar).
     const themeBtn = document.getElementById("themeBtn");
-    if (themeBtn && themeBtn.parentNode) {
-      themeBtn.parentNode.insertBefore(wrap, themeBtn);
-    } else {
-      wrap.classList.add("floating");
-      document.body.appendChild(wrap);
-    }
+    if (!themeBtn || !themeBtn.parentNode) return;
+    themeBtn.parentNode.insertBefore(wrap, themeBtn);
 
     const btn = document.getElementById("ayaLangBtn");
     const menu = document.getElementById("ayaLangMenu");
