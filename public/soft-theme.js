@@ -18,10 +18,28 @@
     if (t === "light" || t === "dark") document.body.classList.toggle("light", t === "light");
   }
 
+  // Hilangkan delay/transisi patah-patah saat ganti tema gelap <-> terang agar perubahan warna 100% instan.
+  var st = document.createElement("style");
+  st.textContent = "html.aya-theme-instant, html.aya-theme-instant *, html.aya-theme-instant *::before, html.aya-theme-instant *::after { transition: none !important; }";
+  (document.head || document.documentElement).appendChild(st);
+
+  function instantSwitch() {
+    document.documentElement.classList.add("aya-theme-instant");
+    void document.documentElement.offsetHeight;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        document.documentElement.classList.remove("aya-theme-instant");
+      });
+    });
+  }
+
   // Simpan setiap kali class "light" berubah (lewat tombol tema di halaman mana pun).
   function persistPref() {
     var v = document.body.classList.contains("light") ? "light" : "dark";
-    if (readPref() !== v) writePref(v);
+    if (readPref() !== v) {
+      instantSwitch();
+      writePref(v);
+    }
   }
 
   function syncMeta() {

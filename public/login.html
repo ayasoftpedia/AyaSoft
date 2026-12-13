@@ -38,14 +38,18 @@
     font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  body.light { --danger-text: #b91c1c; }
+  body.light {
+    --bg: #d9dfec; --surface: #f7f9fd; --surface-2: #eef1f9; --border: rgba(110, 122, 165, .3);
+    --text: #232744; --text-2: #3f4466; --muted: #5f6684; --field: #e6eaf4; --field-hover: #e1e6f2;
+    --danger-text: #b91c1c;
+  }
 
   html, body { min-height: 100%; }
   body {
     padding-left: 0 !important;
     background: var(--bg);
     color: var(--text);
-    transition: background .3s ease, color .3s ease;
+    transition: none;
   }
 
   /* ===== Full-screen edge-to-edge 2-column split ===== */
