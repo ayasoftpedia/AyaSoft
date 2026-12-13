@@ -717,14 +717,16 @@ document.addEventListener("click", function (e) {
 </aside>
 
 <main class="ref-wrap" id="main" tabindex="-1">
-  <header class="ref-head">
+  <div style="margin-bottom:12px">
+    <a class="ref-btn" href="script"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Kembali ke Script</a>
+  </div>
+  <header class="ref-head" style="flex-direction:column;align-items:flex-start">
     <div>
       <h1 class="ref-title">Referensi API Custom Script</h1>
       <p class="ref-sub">Daftar perintah <code>bot.*</code> yang bisa dipakai di dalam custom script. Script ditulis dalam JavaScript dan jalan di sandbox terisolasi.</p>
     </div>
-    <div class="ref-actions">
+    <div class="ref-actions" style="justify-content:flex-start">
       <button type="button" class="ref-btn primary" id="dlBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>Download Referensi API</button>
-      <a class="ref-btn" href="script"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Kembali ke Script</a>
     </div>
   </header>
 

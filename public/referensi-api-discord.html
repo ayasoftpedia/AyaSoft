@@ -717,17 +717,19 @@ document.addEventListener("click", function (e) {
 </aside>
 
 <main class="ref-wrap" id="main" tabindex="-1">
-  <header class="ref-head">
+  <div style="margin-bottom:12px">
+    <a class="ref-btn" href="script-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Kembali ke Script Discord</a>
+  </div>
+  <header class="ref-head" style="flex-direction:column;align-items:flex-start">
     <div>
       <h1 class="ref-title">Referensi API Discord</h1>
-      <p class="ref-sub">Panduan lengkap objek, fungsi, contoh kode, dan riwayat versi untuk custom script.</p>
+      <p class="ref-sub">Panduan lengkap objek, fungsi, contoh kode, dan riwayat versi untuk custom script Bot Discord.</p>
     </div>
-    <div class="ref-actions">
-      <a class="ref-btn" href="script-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Script Discord</a>
+    <div class="ref-actions" style="justify-content:flex-start">
       <button type="button" class="ref-btn primary" id="dlBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>Download Referensi API</button>
     </div>
   </header>
-  <div class="ref-grid">
+  <div class="ref-layout">
     <details class="ref-toc" id="toc" open>
       <summary>Daftar isi</summary>
       <nav aria-label="Daftar isi"><a href="#dasar" data-k="dasar">Dasar</a><a href="#dc-msg" data-k="dc-msg">dc.msg</a><a href="#kirim" data-k="kirim">Pesan & Rich Embed</a><a href="#moderasi" data-k="moderasi">Role & moderasi</a><a href="#storage" data-k="storage">dc.storage, secret & http</a><a href="#batasan" data-k="batasan">Batasan & aturan</a><a href="#contoh" data-k="contoh">Contoh lengkap</a><a href="#riwayat" data-k="riwayat">Riwayat versi</a></nav>
