@@ -47,16 +47,18 @@
     return "id";
   }
 
-  const style = document.createElement("style");
-  style.textContent = `
+  function injectStyle() {
+    if (document.getElementById("ayaI18nStyle")) return;
+    const style = document.createElement("style");
+    style.id = "ayaI18nStyle";
+    style.textContent = `
     .goog-te-banner-frame.skiptranslate, iframe.goog-te-banner-frame, iframe.skiptranslate,
     .goog-te-gadget-icon, #goog-gt-tt, .goog-te-balloon-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd,
     .VIpgJd-ZVi9od-aZ2wEe-wOHMyf { display: none !important; visibility: hidden !important; height: 0 !important; }
-    body { top: 0 !important; margin-top: 0 !important; position: static !important; }
+    body { top: 0 !important; }
     #google_translate_element { position: fixed !important; left: -9999px !important; top: -9999px !important; opacity: 0 !important; pointer-events: none !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
 
     #ayaLangWrap { position: relative; display: inline-flex; align-items: center; font-family: Inter, system-ui, -apple-system, sans-serif; z-index: 40; }
-    #ayaLangWrap.floating { position: fixed; left: 14px; bottom: 16px; z-index: 9990; }
 
     #ayaLangBtn {
       display: inline-flex; align-items: center; justify-content: center;
@@ -79,7 +81,6 @@
       display: none; flex-direction: column; gap: 2px; z-index: 9999;
       animation: ayaLangIn .15s ease both;
     }
-    #ayaLangWrap.floating #ayaLangMenu { left: 0; right: auto; top: auto; bottom: calc(100% + 10px); }
     #ayaLangWrap.open #ayaLangMenu { display: flex; }
     @keyframes ayaLangIn { from { opacity: 0; transform: translateY(-5px) scale(.98); } to { opacity: 1; transform: none; } }
 
@@ -102,7 +103,8 @@
       #ayaLangMenu { width: 168px; }
     }
   `;
-  document.head.appendChild(style);
+    document.head.appendChild(style);
+  }
 
   function triggerCombo(lang) {
     if (!lang || lang === "id") return;
@@ -176,6 +178,12 @@
 
   function mount() {
     if (!document.body || document.getElementById("ayaLangWrap")) return;
+    // Hanya pasang di dalam dashboard (.topbar .top-right yang punya tombol Notif & Tema), TIDAK di halaman login/publik.
+    const topRight = document.querySelector(".topbar .top-right");
+    const themeBtn = topRight && topRight.querySelector("#themeBtn");
+    if (!topRight || !themeBtn) return;
+
+    injectStyle();
     const current = detectInitialLang();
     const hit = LANGS.find(([c]) => c === current) || LANGS[0];
 
@@ -191,10 +199,7 @@
       </div>
     `;
 
-    // Hanya pasang di dalam dashboard (di antara tombol Notifikasi dan Tema pada topbar).
-    const themeBtn = document.getElementById("themeBtn");
-    if (!themeBtn || !themeBtn.parentNode) return;
-    themeBtn.parentNode.insertBefore(wrap, themeBtn);
+    topRight.insertBefore(wrap, themeBtn);
 
     const btn = document.getElementById("ayaLangBtn");
     const menu = document.getElementById("ayaLangMenu");
