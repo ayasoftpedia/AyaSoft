@@ -35,5 +35,14 @@
   syncMeta();
   window.addEventListener("load", syncMeta);
   new MutationObserver(syncMeta).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme"] });
+
+  // Muat pengubah bahasa & auto-terjemahan global AyaSoft
+  if (!document.getElementById("ayaI18nScript")) {
+    var i18n = document.createElement("script");
+    i18n.id = "ayaI18nScript";
+    i18n.src = "/i18n.js";
+    i18n.defer = true;
+    document.head.appendChild(i18n);
+  }
 })();
 
