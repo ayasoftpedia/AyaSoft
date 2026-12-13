@@ -10,7 +10,7 @@
 <script src="/soft-theme.js" defer></script>
 <style>
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
   body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg,#0e1322);color:var(--text,#eef2ff);line-height:1.72}
   a{color:inherit}
 
@@ -53,14 +53,14 @@
   @media(max-width:960px){.doc-grid{grid-template-columns:1fr;gap:16px}}
 
   /* Sticky Soft UI TOC */
-  .toc{position:sticky;top:76px;background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:22px;box-shadow:var(--su-raise);padding:16px 14px;max-height:calc(100vh - 96px);overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:4px}
-  .toc-title{margin:0 0 8px;padding:0 8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted,#94a3b8)}
-  .toc a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid transparent;font-size:13px;font-weight:600;color:var(--muted,#94a3b8);text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+  .toc{position:sticky;top:76px;background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:20px;box-shadow:var(--su-raise);padding:14px 12px;max-height:calc(100vh - 92px);overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:2px}
+  .toc-title{margin:0 0 6px;padding:0 8px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted,#94a3b8)}
+  .toc a{display:flex;align-items:center;gap:9px;padding:6px 9px;border-radius:10px;border:1px solid transparent;font-size:12.5px;font-weight:600;line-height:1.35;color:var(--muted,#94a3b8);text-decoration:none;transition:background .15s,color .15s,border-color .15s}
   .toc a:hover{background:var(--surface-2,#1c2540);color:var(--text,#eef2ff)}
   .toc a.on{background:var(--surface-2,#1c2540);box-shadow:var(--su-inset);border-color:rgba(99,102,241,.35);color:var(--text,#eef2ff)}
   .toc a.on .toc-n{background:linear-gradient(135deg,#6366f1,#7c3aed);color:#fff}
-  .toc-n{width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;background:var(--surface,#151c31);box-shadow:var(--su-raise-sm);color:#818cf8;flex-shrink:0;transition:background .15s,color .15s}
-  .toc-n svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+  .toc-n{width:22px;height:22px;border-radius:7px;display:inline-grid;place-items:center;background:var(--surface,#151c31);box-shadow:var(--su-raise-sm);color:#818cf8;flex-shrink:0;transition:background .15s,color .15s}
+  .toc-n svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
   @media(max-width:960px){.toc{position:static;flex-direction:row;overflow-x:auto;gap:8px;padding:10px;max-height:none;scrollbar-width:none}.toc::-webkit-scrollbar{display:none}.toc-title{display:none}.toc a{white-space:nowrap;flex-shrink:0;padding:7px 11px}}
 
   /* Sections */
@@ -475,10 +475,14 @@ await reply('Halo ' + nama + ', selamat datang di AyaSoft!');</div>
     entries.forEach((en) => {
       if (en.isIntersecting) {
         const id = "#" + en.target.id;
-        tocLinks.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === id));
+        tocLinks.forEach((a) => {
+          const hit = a.getAttribute("href") === id;
+          a.classList.toggle("on", hit);
+          if (hit) a.scrollIntoView({ block: "nearest", inline: "nearest" });
+        });
       }
     });
-  }, { rootMargin: "-20% 0px -65% 0px" });
+  }, { rootMargin: "-18% 0px -65% 0px" });
   secs.forEach((s) => obs.observe(s));
 
   // Reading progress & back-to-top
