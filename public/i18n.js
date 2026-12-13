@@ -61,16 +61,18 @@
     #ayaLangWrap { position: relative; display: inline-flex; align-items: center; font-family: Inter, system-ui, -apple-system, sans-serif; z-index: 40; }
 
     #ayaLangBtn {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 38px; height: 38px; padding: 0; border-radius: 14px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 38px; padding: 0 9px; border-radius: 14px;
       border: 1px solid var(--border, rgba(255,255,255,.1));
       background: var(--surface, #1e2339); color: var(--text, #eef0fa);
       box-shadow: var(--su-raise-sm, 0 6px 14px -6px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.07));
-      font-size: 18px; line-height: 1;
+      font-size: 17px; line-height: 1;
       cursor: pointer; transition: transform .16s ease, box-shadow .18s ease;
     }
     #ayaLangBtn:hover { transform: translateY(-1px); }
     #ayaLangBtn:active, #ayaLangWrap.open #ayaLangBtn { box-shadow: var(--su-inset, inset 3px 3px 8px rgba(0,0,0,.6)); transform: none; }
+    #ayaLangBtn .aya-chev { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: .75; transition: transform .2s ease; flex: none; }
+    #ayaLangWrap.open #ayaLangBtn .aya-chev { transform: rotate(180deg); opacity: 1; }
 
     #ayaLangMenu {
       position: absolute; right: 0; top: calc(100% + 10px); width: 176px; max-height: 300px;
@@ -99,7 +101,7 @@
     }
     #ayaLangMenu button .aya-flag { font-size: 16px; line-height: 1; flex: none; }
     @media (max-width: 540px) {
-      #ayaLangBtn { width: 38px; height: 38px; font-size: 17px; }
+      #ayaLangBtn { height: 38px; padding: 0 8px; font-size: 16px; }
       #ayaLangMenu { width: 168px; }
     }
   `;
@@ -112,16 +114,19 @@
     const iv = setInterval(() => {
       tries++;
       const sel = document.querySelector(".goog-te-combo");
-      if (sel) {
-        if (sel.value !== lang) {
-          sel.value = lang;
-          sel.dispatchEvent(new Event("change", { bubbles: true }));
-        }
+      const translated = document.documentElement.classList.contains("translated-ltr") || document.documentElement.classList.contains("translated-rtl");
+      if (translated && sel && sel.value === lang) {
         clearInterval(iv);
+        return;
+      }
+      if (sel) {
+        sel.value = lang;
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        if (tries >= 6) clearInterval(iv);
       } else if (tries >= 35) {
         clearInterval(iv);
       }
-    }, 200);
+    }, 300);
   }
 
   function loadGoogleTranslate(targetLang) {
@@ -193,6 +198,7 @@
     wrap.innerHTML = `
       <button type="button" id="ayaLangBtn" class="icon-btn" aria-label="Pilih Bahasa" aria-haspopup="true" aria-expanded="false" title="Ganti Bahasa">
         <span id="ayaLangCode">${hit[1]}</span>
+        <svg class="aya-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       <div id="ayaLangMenu" role="menu">
         ${LANGS.map(([c, f, n]) => `<button type="button" data-lang="${c}" class="${c === current ? "on" : ""}"><span class="aya-flag">${f}</span><span>${n}</span></button>`).join("")}
