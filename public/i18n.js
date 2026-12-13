@@ -47,19 +47,11 @@
     return hit ? hit[0] : "en";
   }
 
-  // Sembunyikan banner bar bawaan Google Translate & jaga posisi burger/topbar tidak bergeser saat diterjemahkan
+  // Sembunyikan banner bar bawaan Google Translate tanpa mengubah posisi layout asli
   const style = document.createElement("style");
   style.textContent = `
     .goog-te-banner-frame.skiptranslate, iframe.goog-te-banner-frame, iframe.skiptranslate, .goog-te-gadget-icon, #goog-gt-tt, .goog-te-balloon-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd { display: none !important; visibility: hidden !important; height: 0 !important; }
-    html, body { top: 0 !important; margin-top: 0 !important; overflow-x: clip !important; }
-    .drawer { position: fixed !important; top: 0 !important; bottom: 0 !important; left: 0 !important; overflow-x: hidden !important; }
-    .drawer, .drawer * { box-sizing: border-box !important; }
-    .drawer .nav { width: 100% !important; max-width: 100% !important; overflow-x: hidden !important; }
-    .drawer .nav-section { max-width: 100% !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
-    .drawer .nav-link { width: 100% !important; max-width: 100% !important; overflow: hidden !important; white-space: nowrap !important; text-overflow: ellipsis !important; }
-    .drawer .nav-link font, .drawer-logo font { display: inline-block !important; flex: 1 1 auto !important; min-width: 0 !important; max-width: 100% !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
-    .drawer-logo { width: 100% !important; max-width: 100% !important; overflow: hidden !important; white-space: nowrap !important; }
-    .topbar { top: 0 !important; }
+    body { top: 0 !important; margin-top: 0 !important; }
     #ayaLangWrap { position: fixed; left: 14px; bottom: 16px; z-index: 9990; font-family: Inter, system-ui, sans-serif; }
     #ayaLangBtn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 13px; border: 1px solid var(--border, rgba(255,255,255,.12)); background: var(--surface, #151c31); color: var(--text, #eef2ff); box-shadow: var(--su-raise, 0 8px 20px rgba(0,0,0,.35)); font-size: 12px; font-weight: 700; cursor: pointer; }
     #ayaLangBtn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
