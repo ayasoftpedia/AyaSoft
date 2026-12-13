@@ -411,7 +411,22 @@ html.aya-lock, html.aya-lock body { overflow: hidden; }
 /* Scroll di dalam menu tidak merambat ke halaman di belakangnya. */
 .drawer { overscroll-behavior: contain; }
 @media (max-width: 1023px) {
-  .drawer { width: 54vw !important; min-width: 200px; max-width: 240px !important; }
+  .drawer { width: clamp(195px, 56vw, 245px) !important; max-width: 66vw !important; }
+  .drawer-logo { height: 54px !important; padding: 0 12px !important; gap: 8px !important; font-size: 15.5px !important; white-space: nowrap; }
+  .drawer-logo img { width: 34px !important; height: 34px !important; }
+  .drawer .nav { padding: 10px 8px 20px !important; }
+  .drawer .nav-section { font-size: 10px !important; padding: 12px 10px 6px !important; }
+  .drawer .nav-link { padding: 8px 10px !important; gap: 9px !important; font-size: 13px !important; border-radius: 12px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .drawer .nav-link svg { width: 17px !important; height: 17px !important; flex-shrink: 0; }
+  .drawer .nav-link .beta { font-size: 9px !important; padding: 2px 5px !important; margin-left: auto; flex-shrink: 0; }
+}
+@media (max-width: 380px) {
+  .drawer { width: 62vw !important; min-width: 185px; }
+  .drawer-logo { font-size: 14.5px !important; padding: 0 10px !important; }
+  .drawer-logo img { width: 30px !important; height: 30px !important; }
+  .drawer .nav-link { padding: 7px 8px !important; gap: 8px !important; font-size: 12.2px !important; }
+  .topbar { padding: 0 12px !important; }
+  .wrap { padding: 14px 12px 32px !important; }
 }
 .overlay { touch-action: none; overscroll-behavior: contain; }
 
