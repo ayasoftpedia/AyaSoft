@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Referensi API Bot Telegram — AyaSoft</title>
+<meta name="description" content="Referensi API Custom Script khusus Bot Telegram AyaSoft: pesan, inline keyboard, media, callback query, grup/channel, dan storage." />
+<link rel="icon" type="image/png" href="/assets/logo-ayasoft.png" />
+<link rel="stylesheet" href="/soft-ui.css" />
+<script src="/soft-theme.js" defer></script>
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg,#0e1322);color:var(--text,#eef2ff);line-height:1.68}
+  .top{position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg,#0e1322) 86%,transparent);border-bottom:1px solid var(--border,rgba(255,255,255,.08))}
+  .top-in{max-width:1120px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:800;font-size:15px}
+  .brand img{width:30px;height:30px;border-radius:9px;background:#fff;padding:2px}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:12px;font-size:12.5px;font-weight:600;text-decoration:none;color:inherit;background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));box-shadow:var(--su-raise-sm)}
+  .btn.pri{background:linear-gradient(135deg,#229ED9,#38bdf8);color:#fff;border-color:transparent}
+  .wrap{max-width:1120px;margin:0 auto;padding:22px 18px 48px;display:flex;flex-direction:column;gap:18px}
+  .card{background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:22px;box-shadow:var(--su-raise);padding:22px}
+  .kicker{display:inline-flex;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(34,158,217,.16);color:#38bdf8;margin-bottom:8px}
+  h1{margin:0 0 6px;font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-.02em}
+  h2{margin:0 0 12px;font-size:17px;font-weight:800;padding-bottom:10px;border-bottom:1px solid var(--border,rgba(255,255,255,.08))}
+  p{margin:0 0 10px;font-size:13.8px;color:var(--muted,#94a3b8)}
+  .tbl-wrap{overflow-x:auto;border-radius:14px;background:var(--surface-2,#1c2540);box-shadow:var(--su-inset);padding:4px 10px}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:480px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border,rgba(255,255,255,.08))}
+  tr:last-child td{border-bottom:none}
+  th{font-size:11px;text-transform:uppercase;color:var(--muted,#94a3b8)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#38bdf8}
+  pre{margin:10px 0 0;padding:14px;border-radius:14px;background:var(--surface-2,#1c2540);box-shadow:var(--su-inset);overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--text,#eef2ff);line-height:1.6}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/script-telegram"><img src="/assets/logo-ayasoft.png" alt="AyaSoft" />Referensi API Telegram</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn" href="/script-telegram">Kembali ke Script Telegram</a>
+      <a class="btn pri" href="/telegram">Dashboard Telegram</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <div class="kicker">Telegram Bot API · AyaSoft v2.5.0</div>
+    <h1>Referensi API Custom Script Telegram</h1>
+    <p>Dokumentasi objek dan helper khusus untuk menjalankan script kustom pada <b>Bot Telegram</b> AyaSoft. Tidak menggunakan API WhatsApp.</p>
+  </section>
+
+  <section class="card">
+    <h2>1. Objek Pesan Masuk (<code>tg.msg</code>)</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Properti</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td><code>tg.msg.chatId</code></td><td>Number</td><td>ID chat Telegram (positif untuk private chat, negatif untuk grup/supergroup).</td></tr>
+          <tr><td><code>tg.msg.messageId</code></td><td>Number</td><td>ID pesan pemicu (dipakai untuk reply atau edit pesan).</td></tr>
+          <tr><td><code>tg.msg.from</code></td><td>Object</td><td>Data pengirim: <code>{ id, username, firstName, lastName }</code>.</td></tr>
+          <tr><td><code>tg.msg.text</code></td><td>String</td><td>Isi teks pesan lengkap atau caption media.</td></tr>
+          <tr><td><code>tg.msg.args</code></td><td>String[]</td><td>Array argumen setelah command (mis. <code>/halo dunia</code> → <code>["dunia"]</code>).</td></tr>
+          <tr><td><code>tg.msg.chatType</code></td><td>String</td><td>Jenis chat: <code>"private"</code>, <code>"group"</code>, <code>"supergroup"</code>, atau <code>"channel"</code>.</td></tr>
+          <tr><td><code>tg.msg.replyTo</code></td><td>Object|null</td><td>Pesan yang di-reply oleh pengguna jika ada.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Mengirim Pesan, Media &amp; Inline Keyboard</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td><code>await tg.reply(text, opts?)</code></td><td>Membalas pesan pemicu. Mendukung <code>parse_mode: "HTML" | "MarkdownV2"</code> dan <code>reply_markup</code>.</td></tr>
+          <tr><td><code>await tg.sendMessage(chatId, text, opts?)</code></td><td>Mengirim pesan teks ke <code>chatId</code> tertentu.</td></tr>
+          <tr><td><code>await tg.sendPhoto(chatId, urlOrId, opts?)</code></td><td>Mengirim foto beserta <code>caption</code> opsional.</td></tr>
+          <tr><td><code>await tg.sendDocument(chatId, urlOrId, opts?)</code></td><td>Mengirim file/dokumen ke chat Telegram.</td></tr>
+          <tr><td><code>await tg.editMessageText(chatId, msgId, text, opts?)</code></td><td>Mengubah teks pesan milik bot yang sudah terkirim.</td></tr>
+          <tr><td><code>await tg.answerCallback(callbackId, text?)</code></td><td>Menjawab klik tombol <code>inline_keyboard</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <pre>// Contoh Command Telegram dengan Inline Keyboard (/info)
+await tg.reply("&lt;b&gt;Halo " + tg.msg.from.firstName + "!&lt;/b&gt;\nPilih menu di bawah:", {
+  parse_mode: "HTML",
+  reply_markup: {
+    inline_keyboard: [
+      [{ text: "Buka AyaSoft", url: "https://ayasoft.my.id" }],
+      [{ text: "Cek Status", callback_data: "cek_status" }]
+    ]
+  }
+});</pre>
+  </section>
+
+  <section class="card">
+    <h2>3. Storage &amp; Secret Script</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td><code>await tg.storage.get(key)</code> / <code>set(key, val)</code></td><td>Penyimpanan key-value permanen per script Telegram.</td></tr>
+          <tr><td><code>tg.secret.get("NAMA")</code></td><td>Mengambil API key terenkripsi tanpa menuliskannya di kode.</td></tr>
+          <tr><td><code>await tg.http.get(url)</code></td><td>Permintaan HTTP eksternal aman (alamat lokal/privat diblokir).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>
