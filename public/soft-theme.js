@@ -24,6 +24,7 @@
     "::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }\n" +
     "::view-transition-old(root) { z-index: 1; }\n" +
     "::view-transition-new(root) { z-index: 9999; }\n" +
+    "html { background: var(--bg); }\n" +
     "html.aya-theme-instant, html.aya-theme-instant *, html.aya-theme-instant *::before, html.aya-theme-instant *::after { transition: none !important; }";
   (document.head || document.documentElement).appendChild(st);
 
@@ -44,7 +45,7 @@
       vt.ready.then(function () {
         document.documentElement.animate(
           { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + endR + "px at " + x + "px " + y + "px)"] },
-          { duration: 320, easing: "cubic-bezier(.4, 0, .2, 1)", pseudoElement: "::view-transition-new(root)" }
+          { duration: 420, easing: "cubic-bezier(.4, 0, .2, 1)", pseudoElement: "::view-transition-new(root)" }
         );
       }).catch(function () {});
       vt.finished.finally(function () {
