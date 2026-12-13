@@ -438,7 +438,11 @@ img, video, canvas { max-width: 100%; }
   .btn-row, .actions, .toolbar, .bar, .chips, .tabs { flex-wrap: wrap !important; gap: 8px !important; }
   .popover, .profile-menu, .notif-menu { max-width: calc(100vw - 24px) !important; }
   .grid, .stats, .stats-grid, .cards { grid-template-columns: 1fr !important; }
-  table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table:not(.keep-table) { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .ref-tw table { display: table !important; width: 100%; min-width: 420px; }
+  .ref-sec { overflow: hidden; padding: 16px !important; border-radius: 18px !important; }
+  .ref-sec pre { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .ref-head .ref-title { font-size: clamp(20px, 5.5vw, 28px) !important; }
 }
 @media (max-width: 380px) {
   .card, .cfg-card, .panel-card { padding: 14px !important; border-radius: 16px !important; }
