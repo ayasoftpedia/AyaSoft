@@ -429,6 +429,7 @@ class Bot {
     this.clients = new Set();
     this._connecting = false;
     this._reconnectTimer = null;
+    this._presenceTimer = null;
     this._retryCount = 0;
     // Metrik untuk halaman admin (reset saat server restart).
     this.metrics = { msgIn: 0, cmd: 0, errors: 0, blocked: 0, reconnects: 0, lastMsgAt: 0 };
@@ -477,6 +478,12 @@ class Bot {
       this._reconnectTimer = null;
     }
   }
+  clearPresenceTimer() {
+    if (this._presenceTimer) {
+      clearInterval(this._presenceTimer);
+      this._presenceTimer = null;
+    }
+  }
 
   async connect() {
     if (this._connecting) return;
@@ -505,8 +512,10 @@ class Bot {
         logger,
         printQRInTerminal: false,
         syncFullHistory: false,
+        shouldSyncHistoryMessage: () => false,
+        generateHighQualityLinkPreview: false,
         markOnlineOnConnect: true,
-        keepAliveIntervalMs: 30_000,
+        keepAliveIntervalMs: 25_000,
         connectTimeoutMs: 60_000,
         defaultQueryTimeoutMs: 60_000,
         retryRequestDelayMs: 500,
@@ -614,11 +623,20 @@ class Bot {
         this.disconnectedAt = null;
         this.setState("online");
         this.log("Bot terhubung ke WhatsApp.", "ok");
+        // Kirim presence "available" berkala agar di Perangkat Tertaut HP tetap tampil "Aktif / Terhubung" (bukan "Terakhir aktif").
+        sock.sendPresenceUpdate("available").catch(() => {});
+        this.clearPresenceTimer();
+        this._presenceTimer = setInterval(() => {
+          if (this.sock === sock && this.state === "online") {
+            sock.sendPresenceUpdate("available").catch(() => {});
+          }
+        }, 45_000);
         sewa.startWatcher(this);
         groupextra.startScheduler(this);
       }
 
       if (connection === "close") {
+        this.clearPresenceTimer();
         const code = lastDisconnect?.error?.output?.statusCode;
         const rawErr = String(lastDisconnect?.error?.message || "");
         if (this.sock === sock) this.sock = null;
@@ -691,6 +709,7 @@ class Bot {
     this.wanted = false;
     this.persistRun(false);
     this.clearReconnectTimer();
+    this.clearPresenceTimer();
     const oldSock = this.sock;
     this.sock = null;
     try { oldSock?.ev?.removeAllListeners(); } catch (_) {}
@@ -703,6 +722,7 @@ class Bot {
     this.wanted = false;
     this.persistRun(false);
     this.clearReconnectTimer();
+    this.clearPresenceTimer();
     const oldSock = this.sock;
     this.sock = null;
     try { oldSock?.ev?.removeAllListeners(); } catch (_) {}
