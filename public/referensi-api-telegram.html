@@ -83,7 +83,7 @@
         </tbody>
       </table>
     </div>
-    <pre>// Contoh Command Telegram dengan Inline Keyboard (/info)
+    <pre>// 1. Command dengan Inline Keyboard (/info)
 await tg.reply("&lt;b&gt;Halo " + tg.msg.from.firstName + "!&lt;/b&gt;\nPilih menu di bawah:", {
   parse_mode: "HTML",
   reply_markup: {
@@ -93,6 +93,22 @@ await tg.reply("&lt;b&gt;Halo " + tg.msg.from.firstName + "!&lt;/b&gt;\nPilih me
     ]
   }
 });</pre>
+    <pre>// 2. Kirim Foto dari URL (/banner)
+await tg.sendPhoto(tg.msg.chatId, "https://ayasoft.my.id/assets/logo-ayasoft.png", {
+  caption: "Logo resmi AyaSoft · dipanggil oleh @" + (tg.msg.from.username || tg.msg.from.firstName)
+});</pre>
+    <pre>// 3. Panggil API Eksternal pakai Secret &amp; Simpan ke Storage (/cuaca)
+const key = tg.secret.get("API_KEY");
+const res = await tg.http.get("https://api.open-meteo.com/v1/forecast?latitude=-6.2&amp;longitude=106.8&amp;current_weather=true");
+await tg.storage.set("last_check", Date.now());
+await tg.reply("Suhu Jakarta sekarang: " + res.data.current_weather.temperature + "°C");</pre>
+  </section>
+
+  <section class="card">
+    <h2>4. Catatan Lingkungan &amp; Batasan Keamanan</h2>
+    <p>• Gunakan <code>parse_mode: "HTML"</code> jika ingin format tebal (<code>&lt;b&gt;</code>), miring (<code>&lt;i&gt;</code>), atau kode (<code>&lt;code&gt;</code>) tanpa repot escape karakter seperti MarkdownV2.</p>
+    <p>• Semua permintaan <code>tg.http</code> ke IP lokal/privat otomatis diblokir oleh sandbox.</p>
+    <p>• Simpan API key di menu <b>Secret &amp; API Key</b>, jangan ditulis langsung di dalam kode.</p>
   </section>
 
   <section class="card">

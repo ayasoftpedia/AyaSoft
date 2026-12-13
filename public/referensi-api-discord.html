@@ -81,17 +81,34 @@
         </tbody>
       </table>
     </div>
-    <pre>// Contoh Command Discord dengan Rich Embed
+    <pre>// 1. Command Discord dengan Rich Embed
 await dc.reply({
   embeds: [
     dc.embed({
       title: "Halo dari AyaSoft Discord",
       description: "Dipanggil oleh @" + dc.msg.author.username,
       color: 0x5865F2,
-      fields: [{ name: "Server ID", value: dc.msg.guildId || "DM", inline: true }]
+      fields: [
+        { name: "Server ID", value: dc.msg.guildId || "DM", inline: true },
+        { name: "Channel ID", value: dc.msg.channelId, inline: true }
+      ]
     })
   ]
 });</pre>
+    <pre>// 2. Balasan Ephemeral (Hanya Terlihat oleh Pengirim) + Reaksi
+await dc.react("✅");
+await dc.reply({ content: "Data rahasia kamu hanya terlihat olehmu.", ephemeral: true });</pre>
+    <pre>// 3. Auto-Counter dengan Storage &amp; HTTP Request
+const count = (await dc.storage.get("hits")) || 0;
+await dc.storage.set("hits", count + 1);
+await dc.reply("Command ini sudah dipanggil sebanyak **" + (count + 1) + " kali**.");</pre>
+  </section>
+
+  <section class="card">
+    <h2>4. Catatan Lingkungan &amp; Izin Bot Discord</h2>
+    <p>• Pastikan <b>Message Content Intent</b> aktif di Discord Developer Portal agar bot dapat membaca argumen pesan teks.</p>
+    <p>• Untuk fungsi moderasi seperti <code>dc.member.addRole</code>, posisi role bot di server harus lebih tinggi daripada role target.</p>
+    <p>• Simpan API key di menu <b>Secret &amp; API Key</b> dan panggil lewat <code>dc.secret.get("NAMA")</code>.</p>
   </section>
 
   <section class="card">
