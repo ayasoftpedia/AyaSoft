@@ -18,28 +18,59 @@
     if (t === "light" || t === "dark") document.body.classList.toggle("light", t === "light");
   }
 
-  // Hilangkan delay/transisi patah-patah saat ganti tema gelap <-> terang agar perubahan warna 100% instan.
+  // Transisi perubahan tema halus menyebar langsung dari posisi tombol tema (#themeBtn) via View Transitions API.
   var st = document.createElement("style");
-  st.textContent = "html.aya-theme-instant, html.aya-theme-instant *, html.aya-theme-instant *::before, html.aya-theme-instant *::after { transition: none !important; }";
+  st.textContent =
+    "::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }\n" +
+    "::view-transition-old(root) { z-index: 1; }\n" +
+    "::view-transition-new(root) { z-index: 9999; }\n" +
+    "html.aya-theme-instant, html.aya-theme-instant *, html.aya-theme-instant *::before, html.aya-theme-instant *::after { transition: none !important; }";
   (document.head || document.documentElement).appendChild(st);
 
-  function instantSwitch() {
-    document.documentElement.classList.add("aya-theme-instant");
-    void document.documentElement.offsetHeight;
-    requestAnimationFrame(function () {
+  function toggleThemeFromButton(btn) {
+    var rect = btn.getBoundingClientRect();
+    var x = rect.left + rect.width / 2;
+    var y = rect.top + rect.height / 2;
+    var endR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+    var apply = function () {
+      document.documentElement.classList.add("aya-theme-instant");
+      document.body.classList.toggle("light");
+      writePref(document.body.classList.contains("light") ? "light" : "dark");
+    };
+
+    if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var vt = document.startViewTransition(apply);
+      vt.ready.then(function () {
+        document.documentElement.animate(
+          { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + endR + "px at " + x + "px " + y + "px)"] },
+          { duration: 320, easing: "cubic-bezier(.4, 0, .2, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      }).catch(function () {});
+      vt.finished.finally(function () {
+        document.documentElement.classList.remove("aya-theme-instant");
+      });
+    } else {
+      apply();
       requestAnimationFrame(function () {
         document.documentElement.classList.remove("aya-theme-instant");
       });
-    });
+    }
   }
 
-  // Simpan setiap kali class "light" berubah (lewat tombol tema di halaman mana pun).
+  // Tangkap klik tombol tema di fase capture agar semua halaman memakai animasi yang sama dari posisi tombol tema.
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("#themeBtn") : null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    toggleThemeFromButton(btn);
+  }, true);
+
+  // Simpan setiap kali class "light" berubah (fallback jika diubah lewat skrip lain).
   function persistPref() {
     var v = document.body.classList.contains("light") ? "light" : "dark";
-    if (readPref() !== v) {
-      instantSwitch();
-      writePref(v);
-    }
+    if (readPref() !== v) writePref(v);
   }
 
   function syncMeta() {
