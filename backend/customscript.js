@@ -284,7 +284,11 @@ function userRouter() {
   r.use(auth.requireAuth);
   const find = (req) => load(req.userId).find((x) => x.id === req.params.id);
 
-  r.get("/", (req, res) => res.json({ scripts: load(req.userId).map(publicView), sandbox: sandboxReady(), nitro: isNitroUser(req.userId) }));
+  r.get("/", (req, res) => {
+    const pf = String(req.query.platform || "").toLowerCase();
+    const list = load(req.userId).filter((x) => !pf || (x.platform || "whatsapp") === pf);
+    res.json({ scripts: list.map(publicView), sandbox: sandboxReady(), nitro: isNitroUser(req.userId, pf || undefined) });
+  });
 
   // Secret: hanya nama yang dikembalikan. Nilai tidak pernah keluar dari server.
   r.get("/secrets", (req, res) => {
@@ -349,7 +353,8 @@ function userRouter() {
     if (list.length >= MAX_SCRIPTS) return res.status(400).json({ error: `Maksimal ${MAX_SCRIPTS} script.` });
     const v = clean(req.body, req.userId, null);
     if (v.error) return res.status(400).json({ error: v.error });
-    const s = { id: newId(), ...v.data, active: false, date: today(), created: today(), ...approvalFor(v.data) };
+    const pf = ["whatsapp", "telegram", "discord"].includes(req.body?.platform) ? req.body.platform : "whatsapp";
+    const s = { id: newId(), platform: pf, ...v.data, active: false, date: today(), created: today(), ...approvalFor(v.data) };
     // Default aktif; user bisa mematikannya sebelum simpan.
     const act = resolveActive(req.userId, s, req.body?.active !== false);
     s.active = act.active;

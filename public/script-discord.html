@@ -1110,7 +1110,7 @@ document.addEventListener("click", function (e) {
     });
   }
   function reload() {
-    return api("GET", "/api/bot/scripts").then(function (j) {
+    return api("GET", "/api/bot/scripts?platform=discord").then(function (j) {
       items = j.scripts || [];
       sandboxOk = j.sandbox !== false;
       nitroOk = j.nitro !== false;
@@ -1378,6 +1378,7 @@ document.addEventListener("click", function (e) {
     var axes = {};
     document.querySelectorAll("[data-axis]").forEach(function (c) { if (c.checked) axes[c.dataset.axis] = true; });
     var data = {
+      platform: "discord",
       title: $("fTitle").value.trim(),
       trigger: $("fTrig").value.trim(),
       cat: $("fCat").value.trim(),
