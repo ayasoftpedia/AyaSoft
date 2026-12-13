@@ -410,8 +410,14 @@ html.aya-lock, html.aya-lock body { overflow: hidden; }
 
 /* Scroll di dalam menu tidak merambat ke halaman di belakangnya. */
 .drawer { overscroll-behavior: contain; }
-@media (max-width: 1023px) {
-  .drawer { width: clamp(195px, 56vw, 245px) !important; max-width: 66vw !important; }
+@media (min-width: 1024px) {
+  .drawer { width: 260px !important; max-width: 260px !important; }
+}
+@media (min-width: 641px) and (max-width: 1023px) {
+  .drawer { width: 250px !important; max-width: 250px !important; }
+}
+@media (max-width: 640px) {
+  .drawer { width: clamp(195px, 54vw, 235px) !important; max-width: 64vw !important; }
   .drawer-logo { height: 54px !important; padding: 0 12px !important; gap: 8px !important; font-size: 15.5px !important; white-space: nowrap; }
   .drawer-logo img { width: 34px !important; height: 34px !important; }
   .drawer .nav { padding: 10px 8px 20px !important; }
