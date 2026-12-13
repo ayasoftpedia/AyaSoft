@@ -431,6 +431,7 @@ class Bot {
     this._reconnectTimer = null;
     this._presenceTimer = null;
     this._retryCount = 0;
+    this._replacedRetries = 0;
     // Metrik untuk halaman admin (reset saat server restart).
     this.metrics = { msgIn: 0, cmd: 0, errors: 0, blocked: 0, reconnects: 0, lastMsgAt: 0 };
   }
@@ -519,6 +520,7 @@ class Bot {
         connectTimeoutMs: 60_000,
         defaultQueryTimeoutMs: 60_000,
         retryRequestDelayMs: 500,
+        getMessage: async () => ({ conversation: "" }),
         browser: browserIdentity(),
       });
       this.sock = sock;
@@ -614,6 +616,7 @@ class Bot {
         this.qr = null;
         this.pairingCode = null;
         this._retryCount = 0;
+        this._replacedRetries = 0;
         this.clearReconnectTimer();
         // Simpan nomor WhatsApp asli bot (bukan ID LID), dipakai di kartu profil.
         const jidNow = this.sock?.user?.id || "";
@@ -657,6 +660,21 @@ class Bot {
         else if (code === RESTART_REQUIRED || code === 515) this.disconnectReason = "Restart koneksi diminta WhatsApp (515)";
         else this.disconnectReason = `Koneksi terputus (${code ?? "unknown"})${rawErr ? ": " + rawErr.slice(0, 80) : ""}`;
 
+        // 440 sering muncul sesaat karena socket lama belum ditutup server WA: beri 1x kesempatan sambung ulang setelah 6 detik.
+        if (isReplaced && this.wanted && this._replacedRetries < 1) {
+          this._replacedRetries++;
+          this.metrics.reconnects++;
+          this.clearReconnectTimer();
+          this.log(`${this.disconnectReason}, mencoba pulihkan koneksi dalam 6 dtk…`, "warn");
+          this.setState("connecting");
+          this._reconnectTimer = setTimeout(async () => {
+            this._reconnectTimer = null;
+            await this.credsSaving;
+            if (this.wanted) this.connect().catch((e) => this.fail(e));
+          }, 6000);
+          return;
+        }
+
         if (isLoggedOut || isBanned || isReplaced || isBadSession) {
           this.clearReconnectTimer();
           this.log(this.disconnectReason, "err");
@@ -672,12 +690,12 @@ class Bot {
         if (this.wanted) {
           this.metrics.reconnects++;
           this.clearReconnectTimer();
-          // Setelah pairing WhatsApp meminta restart (515): sambung ulang segera; lainnya gunakan backoff bertahap.
+          // Setelah pairing WhatsApp meminta restart (515): beri jeda 2 detik agar creds.json & sesi di server WA benar-benar tersimpan.
           const restartRequired = code === RESTART_REQUIRED || code === 515;
           const delays = [3000, 5000, 10000, 15000, 30000];
-          const delay = restartRequired ? 150 : delays[Math.min(this._retryCount, delays.length - 1)];
+          const delay = restartRequired ? 2000 : delays[Math.min(this._retryCount, delays.length - 1)];
           if (!restartRequired) this._retryCount++;
-          this.log(`${this.disconnectReason}, menyambung ulang dalam ${delay < 1000 ? "segera" : Math.round(delay / 1000) + " dtk"}…`, "warn");
+          this.log(`${this.disconnectReason}, menyambung ulang dalam ${Math.round(delay / 1000)} dtk…`, "warn");
           this.setState("connecting");
           this._reconnectTimer = setTimeout(async () => {
             this._reconnectTimer = null;
