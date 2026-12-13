@@ -663,7 +663,7 @@ document.addEventListener("click", function (e) {
   var soon = e.target.closest(".nav-link.soon");
   if (soon) { e.preventDefault(); return; }
   var logo = e.target.closest(".drawer-logo");
-  if (logo) { location.href = "dashboard"; return; }
+  if (logo) { location.href = "/"; return; }
   var it = e.target.closest(".pm-item");
   if (!it) return;
   var map = { profile: "setting", pricing: "pricing", faq: "faq", keluar: "login" };
