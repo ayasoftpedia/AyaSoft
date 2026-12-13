@@ -142,23 +142,62 @@ const FORBIDDEN_RULES = [
 
 const PRIVATE_URL_RE = /https?:\/\/(?:localhost|127\.\d+\.\d+\.\d+|0\.0\.0\.0|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|169\.254\.\d+\.\d+|172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+|\[::1\])(?::\d+)?/i;
 
-function unsupportedApi(code) {
+const TG_SUPPORTED = {
+  msg: new Set(["chatId", "messageId", "from", "text", "args", "argText", "chatType", "isGroup", "isOwner", "replyTo"]),
+  reply: true, sendMessage: true, sendPhoto: true, sendVideo: true, sendAudio: true, sendVoice: true,
+  sendDocument: true, sendSticker: true, editMessageText: true, deleteMessage: true, sendChatAction: true,
+  answerCallback: true, callback: "any",
+  group: new Set(["getChat", "getMemberCount", "getAdmins", "ban", "unban", "pin", "unpin"]),
+  http: new Set(["get", "post", "put", "delete", "request"]),
+  storage: new Set(["get", "set", "del", "delete", "list"]),
+  secret: new Set(["get"]),
+  session: new Set(["get", "set", "del", "delete", "clear"]),
+};
+
+const DC_SUPPORTED = {
+  msg: new Set(["guildId", "channelId", "messageId", "author", "content", "args", "argText", "memberRoles", "isAdmin", "isOwner"]),
+  reply: true, send: true, edit: true, delete: true, react: true, embed: true,
+  guild: new Set(["info"]),
+  member: new Set(["addRole", "removeRole", "timeout", "kick"]),
+  http: new Set(["get", "post", "put", "delete", "request"]),
+  storage: new Set(["get", "set", "del", "delete", "list"]),
+  secret: new Set(["get"]),
+  session: new Set(["get", "set", "del", "delete", "clear"]),
+};
+
+function checkNs(cleanCode, ns, map, found) {
+  const re = new RegExp(`(^|[^\\w$.])${ns}\\.([A-Za-z_$][\\w$]*)(?:\\s*\\.\\s*([A-Za-z_$][\\w$]*))?`, "g");
+  let m;
+  while ((m = re.exec(cleanCode))) {
+    const top = m[2], sub = m[3];
+    if (!Object.prototype.hasOwnProperty.call(map, top)) { found.add(`${ns}.${top}`); continue; }
+    const rule = map[top];
+    if (rule === "any") continue;
+    if (rule instanceof Set && sub && !rule.has(sub)) found.add(`${ns}.${top}.${sub}`);
+    if (rule === true && sub) found.add(`${ns}.${top}.${sub}`);
+  }
+}
+
+function unsupportedApi(code, platform = "whatsapp") {
   const found = new Set();
+  const pf = ["whatsapp", "telegram", "discord"].includes(platform) ? platform : "whatsapp";
   const raw = String(code || "");
   const cleanCode = stripStringsAndComments(raw);
   const noComments = stripComments(raw);
 
-  // 1. Cek API bot.* yang tidak ada di whitelist Referensi API
-  const re = /(^|[^\w$.])bot\.([A-Za-z_$][\w$]*)(?:\s*\.\s*([A-Za-z_$][\w$]*))?/g;
-  let m;
-  while ((m = re.exec(cleanCode))) {
-    const top = m[2], sub = m[3];
-    const topOk = Object.prototype.hasOwnProperty.call(BOT_SUPPORTED, top);
-    if (!topOk) { found.add("bot." + top); continue; }
-    const rule = BOT_SUPPORTED[top];
-    if (rule === "any") continue;
-    if (rule instanceof Set && sub && !rule.has(sub)) found.add("bot." + top + "." + sub);
-    if (rule === true && sub) found.add("bot." + top + "." + sub);
+  // 1. Cek API sesuai platform + tolak penggunaan API platform lain
+  if (pf === "whatsapp") {
+    checkNs(cleanCode, "bot", BOT_SUPPORTED, found);
+    if (/(^|[^\w$.])tg\./.test(cleanCode)) found.add("tg.* (API Telegram tidak berlaku di script WhatsApp)");
+    if (/(^|[^\w$.])dc\./.test(cleanCode)) found.add("dc.* (API Discord tidak berlaku di script WhatsApp)");
+  } else if (pf === "telegram") {
+    checkNs(cleanCode, "tg", TG_SUPPORTED, found);
+    if (/(^|[^\w$.])bot\./.test(cleanCode)) found.add("bot.* (API WhatsApp tidak berlaku di script Telegram, gunakan tg.*)");
+    if (/(^|[^\w$.])dc\./.test(cleanCode)) found.add("dc.* (API Discord tidak berlaku di script Telegram, gunakan tg.*)");
+  } else if (pf === "discord") {
+    checkNs(cleanCode, "dc", DC_SUPPORTED, found);
+    if (/(^|[^\w$.])bot\./.test(cleanCode)) found.add("bot.* (API WhatsApp tidak berlaku di script Discord, gunakan dc.*)");
+    if (/(^|[^\w$.])tg\./.test(cleanCode)) found.add("tg.* (API Telegram tidak berlaku di script Discord, gunakan dc.*)");
   }
 
   // 2. Cek API / pola terlarang di luar Referensi API
@@ -173,10 +212,12 @@ function unsupportedApi(code) {
 
   return [...found];
 }
-function unsupportedMsg(code) {
-  const list = unsupportedApi(code);
+function unsupportedMsg(code, platform = "whatsapp") {
+  const pf = ["whatsapp", "telegram", "discord"].includes(platform) ? platform : "whatsapp";
+  const refUrl = pf === "telegram" ? "/referensi-api-telegram" : (pf === "discord" ? "/referensi-api-discord" : "/referensi-api");
+  const list = unsupportedApi(code, pf);
   return list.length
-    ? "Script ditolak karena memakai fitur di luar Referensi API: " + list.join("; ") + ". Cek /referensi-api untuk daftar API yang diizinkan."
+    ? `Script ditolak karena memakai fitur di luar Referensi API ${pf.toUpperCase()}: ${list.join("; ")}. Cek ${refUrl} untuk daftar API yang diizinkan.`
     : "";
 }
 
@@ -216,7 +257,8 @@ function clean(body, uid, selfId) {
   if (d.axes.group && d.axes.private) return { error: "Batasan 'Hanya grup' dan 'Hanya chat pribadi' tidak bisa dipakai bersamaan." };
   const se = syntaxError(d.code); if (se) return { error: "Kode error: " + se };
   if (d.event.trim()) { const ee = syntaxError(d.event); if (ee) return { error: "Event handler error: " + ee }; }
-  const ua = unsupportedMsg(d.code + "\n" + d.event); if (ua) return { error: ua };
+  const pf = ["whatsapp", "telegram", "discord"].includes(body?.platform) ? body.platform : "whatsapp";
+  const ua = unsupportedMsg(d.code + "\n" + d.event, pf); if (ua) return { error: ua };
 
   const names = [d.trigger, ...d.aliases];
   if (new Set(names).size !== names.length) return { error: "Trigger dan alias tidak boleh kembar." };
@@ -330,7 +372,7 @@ function userRouter() {
     if (s.status === "ditolak" && s.rejectedBy === "admin") return res.status(400).json({ error: "Script ditolak admin. Ubah kodenya lalu simpan untuk diajukan ulang." });
     let err = syntaxError(s.code) ? "Kode error: " + syntaxError(s.code) : "";
     if (!err && (s.event || "").trim()) { const ee = syntaxError(s.event); if (ee) err = "Event handler error: " + ee; }
-    if (!err) err = unsupportedMsg((s.code || "") + "\n" + (s.event || ""));
+    if (!err) err = unsupportedMsg((s.code || "") + "\n" + (s.event || ""), s.platform || "whatsapp");
     if (err) {
       s.status = "ditolak"; s.active = false; s.approvedHash = ""; s.reason = err.slice(0, 200); s.rejectedBy = "auto"; s.verifiedAt = "";
     } else if (autoApprove()) {
