@@ -79,8 +79,9 @@
   .sub-card h4{margin:0 0 5px;font-size:14px;font-weight:700;color:var(--text,#eef2ff)}
   .sub-card p{margin:0;font-size:12.8px;color:var(--muted,#94a3b8)}
 
-  .cmd-card{background:var(--surface-2,#1c2540);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:15px;box-shadow:var(--su-raise-sm);padding:12px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-  .cmd-card code{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:700;color:#818cf8;background:var(--surface,#151c31);box-shadow:var(--su-inset);padding:3px 8px;border-radius:8px;margin-bottom:5px}
+  .cmd-card{background:var(--surface-2,#1c2540);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:15px;box-shadow:var(--su-raise-sm);padding:12px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0;overflow:hidden}
+  .cmd-card>div{min-width:0;flex:1}
+  .cmd-card code{display:inline-block;max-width:100%;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:700;color:#818cf8;background:var(--surface,#151c31);box-shadow:var(--su-inset);padding:3px 8px;border-radius:8px;margin-bottom:5px}
   .cmd-card p{margin:0;font-size:12.4px;color:var(--muted,#94a3b8)}
   .copy-ic{flex-shrink:0;width:32px;height:32px;border-radius:10px;border:1px solid var(--border,rgba(255,255,255,.08));background:var(--surface,#151c31);box-shadow:var(--su-raise-sm);color:var(--muted,#94a3b8);display:grid;place-items:center;cursor:pointer}
   .copy-ic:hover{color:var(--text,#eef2ff)}
@@ -110,7 +111,30 @@
   .doc-foot-links a{text-decoration:none;font-weight:600}
   .doc-foot-links a:hover{color:var(--text,#eef2ff)}
   #toTop{position:fixed;right:18px;bottom:20px;z-index:45;width:42px;height:42px;border-radius:14px;border:1px solid var(--border,rgba(255,255,255,.1));background:var(--surface,#151c31);box-shadow:var(--su-raise);color:var(--text,#eef2ff);display:none;place-items:center;cursor:pointer}
-  @media(max-width:540px){.doc-hero,.doc-sec{padding:18px}}
+  @media(max-width:640px){
+    .doc-top-in{padding:10px 12px;gap:8px;flex-wrap:wrap}
+    .doc-brand{font-size:14.5px}
+    .doc-brand img{width:28px;height:28px}
+    .doc-nav{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .doc-nav::-webkit-scrollbar{display:none}
+    .su-btn{padding:6px 10px;font-size:11.8px;white-space:nowrap;flex-shrink:0}
+    .doc-wrap{padding:14px 12px 40px}
+    .doc-hero,.doc-sec{padding:16px 14px;border-radius:18px}
+    .doc-meta-row{gap:6px}
+    .meta-pill{font-size:11px;padding:4px 9px}
+    .pf-wrap{width:100%;justify-content:space-between}
+    .toc{border-radius:16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .toc::-webkit-scrollbar{display:none}
+    .toc a{flex-shrink:0;font-size:12px;padding:6px 9px}
+    .sec-head h2{font-size:16px}
+    .doc-table{min-width:460px}
+    .code-box{font-size:11.5px;padding:12px 42px 12px 12px}
+  }
+  @media(max-width:360px){
+    .doc-hero h1{font-size:21px}
+    .doc-sec{padding:14px 12px}
+    .cmd-card{padding:10px 11px}
+  }
 </style>
 </head>
 <body>
