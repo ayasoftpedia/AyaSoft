@@ -44,5 +44,30 @@
     i18n.defer = true;
     document.head.appendChild(i18n);
   }
+
+  // Sambungkan Dashboard Publik ke Panel Admin khusus untuk akun role admin (terpisah dari menu user biasa).
+  function mountAdminLink() {
+    var nav = document.querySelector(".drawer nav");
+    if (!nav || document.getElementById("ayaAdminNavGroup")) return;
+    fetch("/api/auth/me", { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.user || d.user.role !== "admin") return;
+        if (document.getElementById("ayaAdminNavGroup")) return;
+        var grp = document.createElement("div");
+        grp.id = "ayaAdminNavGroup";
+        grp.className = "nav-group";
+        grp.innerHTML =
+          '<div class="nav-label">Administrator</div>' +
+          '<a class="nav-link" href="/admin" style="border:1px solid rgba(59,130,246,.28);background:rgba(59,130,246,.08)">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' +
+          '</svg>Panel Admin</a>';
+        nav.appendChild(grp);
+      })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountAdminLink);
+  else mountAdminLink();
 })();
 
