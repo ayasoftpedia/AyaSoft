@@ -33,6 +33,9 @@ const ACTIONS = new Set([
   "delrespon",
   "listrespon",
   "resetresponse",
+  "addlist",
+  "list",
+  "dellist",
   "block",
   "mycontacts",
   "searchmessage",
@@ -113,6 +116,11 @@ async function onMessage({ sock, jid, m, uid, text, sender, isGroup, isOwner }) 
   const key = String(text || "").trim().toLowerCase();
   if (key && Object.prototype.hasOwnProperty.call(d.respons, key)) {
     await sock.sendMessage(jid, { text: d.respons[key] }, { quoted: m }).catch(() => {});
+    return false;
+  }
+  const chatList = d.lists && d.lists[jid];
+  if (key && chatList && Object.prototype.hasOwnProperty.call(chatList, key)) {
+    await sock.sendMessage(jid, { text: chatList[key] }, { quoted: m }).catch(() => {});
     return false;
   }
   return false;
@@ -340,6 +348,48 @@ async function run({ bot, sock, jid, m, uid, name, args, sender, isGroup, isOwne
     if (!isOwner) return say("Perintah ini khusus owner bot.");
     d.respons = {}; save(uid);
     return say("Semua auto-respon berhasil direset.");
+  }
+
+  if (name === "addlist") {
+    if (!d.lists) d.lists = {};
+    if (!d.lists[jid]) d.lists[jid] = {};
+    const q = quotedFrom(m);
+    const qText = q?.conversation || q?.extendedTextMessage?.text || q?.imageMessage?.caption || q?.videoMessage?.caption || "";
+    let k = "";
+    let v = "";
+    if (rest.includes("|")) {
+      const idx = rest.indexOf("|");
+      k = rest.slice(0, idx).trim().toLowerCase();
+      v = rest.slice(idx + 1).trim();
+    } else if (rest && qText) {
+      k = rest.trim().toLowerCase();
+      v = qText.trim();
+    }
+    if (!k || !v) {
+      return say(`Format tidak lengkap.\n\n1. ${prefix}addlist nama item | isi detail\n2. Reply pesan lalu ketik: ${prefix}addlist nama item`);
+    }
+    d.lists[jid][k] = v; save(uid);
+    return say(`Item list berhasil disimpan.\n• Nama : ${k}\n• Isi  : ${v}`);
+  }
+
+  if (name === "dellist") {
+    if (!d.lists || !d.lists[jid]) return say("Belum ada item list di chat ini.");
+    const k = rest.trim().toLowerCase();
+    if (!k) return say(`Masukkan nama item yang ingin dihapus.\nContoh: ${prefix}dellist diamond`);
+    if (!Object.prototype.hasOwnProperty.call(d.lists[jid], k)) return say(`Item list "${k}" tidak ditemukan.`);
+    delete d.lists[jid][k]; save(uid);
+    return say(`Item list "${k}" berhasil dihapus.`);
+  }
+
+  if (name === "list") {
+    const chatList = (d.lists && d.lists[jid]) || {};
+    const qKey = rest.trim().toLowerCase();
+    if (qKey && Object.prototype.hasOwnProperty.call(chatList, qKey)) {
+      return say(chatList[qKey]);
+    }
+    const keys = Object.keys(chatList).sort();
+    if (!keys.length) return say(`Belum ada daftar list di chat ini.\nTambahkan dengan: ${prefix}addlist nama | isi`);
+    return say(`*DAFTAR LIST (${keys.length})*\n\n${keys.map((k) => `• ${k}`).join("\n")}\n\nKetik nama item untuk melihat detailnya.`);
   }
 
   if (name === "block") {

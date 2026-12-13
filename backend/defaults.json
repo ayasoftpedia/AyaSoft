@@ -6504,8 +6504,7 @@
       "cat": "general",
       "aliases": [
         "menu",
-        "help",
-        "list"
+        "help"
       ],
       "desc": "Menampilkan menu bot",
       "limit": 0,
@@ -6517,6 +6516,63 @@
       "nitro": false,
       "cons": [],
       "example": "Kirim {prefix}{command}"
+    },
+    {
+      "name": "addlist",
+      "cat": "group",
+      "aliases": [
+        "addlist",
+        "tambahlist",
+        "setlist"
+      ],
+      "desc": "Tambah item daftar list di grup/chat",
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}addlist diamond | Harga 100DM = Rp15.000"
+    },
+    {
+      "name": "list",
+      "cat": "group",
+      "aliases": [
+        "list",
+        "ceklist",
+        "daftarlist"
+      ],
+      "desc": "Tampilkan daftar list di grup/chat",
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}list"
+    },
+    {
+      "name": "dellist",
+      "cat": "group",
+      "aliases": [
+        "dellist",
+        "hapuslist",
+        "rmlist"
+      ],
+      "desc": "Hapus item dari daftar list",
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}dellist diamond"
     },
     {
       "name": "monthly",
