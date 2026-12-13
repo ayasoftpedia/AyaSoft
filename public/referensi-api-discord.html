@@ -4,28 +4,43 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>Referensi API Bot Discord — AyaSoft</title>
-<meta name="description" content="Referensi API Custom Script khusus Bot Discord AyaSoft: Slash Command, Rich Embed, Button/ActionRow, Guild, Channel, dan Storage." />
+<meta name="description" content="Referensi API lengkap custom script Bot Discord AyaSoft: dasar, dc.msg, Rich Embed, reaksi, role, storage, secret, contoh lengkap, dan riwayat versi." />
 <link rel="icon" type="image/png" href="/assets/logo-ayasoft.png" />
 <link rel="stylesheet" href="/soft-ui.css" />
 <script src="/soft-theme.js" defer></script>
 <style>
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  html{scroll-behavior:smooth;scroll-padding-top:82px}
   body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg,#0e1322);color:var(--text,#eef2ff);line-height:1.68}
   .top{position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg,#0e1322) 86%,transparent);border-bottom:1px solid var(--border,rgba(255,255,255,.08))}
-  .top-in{max-width:1120px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .top-in{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:800;font-size:15px}
   .brand img{width:30px;height:30px;border-radius:9px;background:#fff;padding:2px}
-  .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:12px;font-size:12.5px;font-weight:600;text-decoration:none;color:inherit;background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));box-shadow:var(--su-raise-sm)}
-  .btn.pri{background:linear-gradient(135deg,#5865F2,#7c3aed);color:#fff;border-color:transparent}
-  .wrap{max-width:1120px;margin:0 auto;padding:22px 18px 48px;display:flex;flex-direction:column;gap:18px}
-  .card{background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:22px;box-shadow:var(--su-raise);padding:22px}
-  .kicker{display:inline-flex;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(88,101,242,.18);color:#a5b4fc;margin-bottom:8px}
-  h1{margin:0 0 6px;font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-.02em}
-  h2{margin:0 0 12px;font-size:17px;font-weight:800;padding-bottom:10px;border-bottom:1px solid var(--border,rgba(255,255,255,.08))}
-  p{margin:0 0 10px;font-size:13.8px;color:var(--muted,#94a3b8)}
-  .tbl-wrap{overflow-x:auto;border-radius:14px;background:var(--surface-2,#1c2540);box-shadow:var(--su-inset);padding:4px 10px}
-  table{width:100%;border-collapse:collapse;font-size:13px;min-width:480px}
+  .ref-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:12px;font-size:12.5px;font-weight:600;text-decoration:none;color:inherit;background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));box-shadow:var(--su-raise-sm);cursor:pointer}
+  .ref-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ref-btn.primary{background:linear-gradient(135deg,#5865F2,#7c3aed);color:#fff;border-color:transparent}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 18px 52px}
+  .ref-head{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:20px}
+  .ref-head h1{margin:0 0 6px;font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-.02em}
+  .ref-head p{margin:0;color:var(--muted,#94a3b8);font-size:13.8px}
+  .ref-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start}
+  @media(max-width:860px){.ref-grid{grid-template-columns:1fr}}
+  .ref-toc{position:sticky;top:78px;background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:20px;box-shadow:var(--su-raise);padding:8px 10px 12px}
+  .ref-toc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:10px 8px;font-weight:700;font-size:13.5px}
+  .ref-toc summary::-webkit-details-marker{display:none}
+  .ref-toc nav{display:grid;gap:2px}
+  .ref-toc a{display:block;padding:8px 11px;border-radius:11px;font-size:13px;color:var(--muted,#94a3b8);text-decoration:none}
+  .ref-toc a:hover,.ref-toc a.on{background:var(--surface-2,#1c2540);box-shadow:var(--su-inset);color:var(--text,#eef2ff);font-weight:600}
+  @media(max-width:860px){.ref-toc{position:static}}
+  .ref-main{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .ref-sec{background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:22px;box-shadow:var(--su-raise);padding:22px;scroll-margin-top:82px}
+  .ref-sec h2{margin:0 0 12px;font-size:17.5px;font-weight:800;padding-bottom:10px;border-bottom:1px solid var(--border,rgba(255,255,255,.08))}
+  .ref-sec h3{margin:14px 0 6px;font-size:14.5px;font-weight:700}
+  .ref-sec p,.ref-sec li{font-size:13.6px;color:var(--muted,#94a3b8)}
+  .ref-note{padding:12px 14px;border-radius:14px;background:var(--surface-2,#1c2540);box-shadow:var(--su-inset);border-left:3px solid #5865F2;font-size:13px;color:var(--text,#eef2ff);margin-bottom:12px}
+  .ref-note.warn{border-left-color:#f59e0b}
+  .tbl-wrap{overflow-x:auto;border-radius:14px;background:var(--surface-2,#1c2540);box-shadow:var(--su-inset);padding:4px 10px;margin:10px 0}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}
   th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border,rgba(255,255,255,.08))}
   tr:last-child td{border-bottom:none}
   th{font-size:11px;text-transform:uppercase;color:var(--muted,#94a3b8)}
@@ -38,51 +53,106 @@
   <div class="top-in">
     <a class="brand" href="/script-discord"><img src="/assets/logo-ayasoft.png" alt="AyaSoft" />Referensi API Discord</a>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <a class="btn" href="/script-discord">Kembali ke Script Discord</a>
-      <a class="btn pri" href="/discord">Dashboard Discord</a>
+      <a class="ref-btn" href="/script-discord">Kembali ke Script</a>
+      <button type="button" class="ref-btn primary" id="dlBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>Download Referensi API</button>
     </div>
   </div>
 </header>
-<main class="wrap">
-  <section class="card">
-    <div class="kicker">Discord Bot API · AyaSoft v2.5.0</div>
-    <h1>Referensi API Custom Script Discord</h1>
-    <p>Dokumentasi objek dan helper khusus untuk menjalankan script kustom pada <b>Bot Discord</b> AyaSoft (Slash Command, Rich Embed, Button, dan moderasi server).</p>
-  </section>
 
-  <section class="card">
-    <h2>1. Objek Interaksi &amp; Pesan (<code>dc.msg</code>)</h2>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Properti</th><th>Tipe</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td><code>dc.msg.guildId</code></td><td>String|null</td><td>ID server Discord (<code>null</code> jika DM).</td></tr>
-          <tr><td><code>dc.msg.channelId</code></td><td>String</td><td>ID channel tempat pesan/interaksi dikirim.</td></tr>
-          <tr><td><code>dc.msg.author</code></td><td>Object</td><td>Data pengirim: <code>{ id, username, tag, avatarUrl }</code>.</td></tr>
-          <tr><td><code>dc.msg.content</code></td><td>String</td><td>Isi teks pesan atau argumen command.</td></tr>
-          <tr><td><code>dc.msg.args</code></td><td>String[]</td><td>Array argumen setelah trigger command.</td></tr>
-          <tr><td><code>dc.msg.memberRoles</code></td><td>String[]</td><td>Daftar Role ID milik pengirim di server.</td></tr>
-        </tbody>
-      </table>
+<div class="wrap">
+  <div class="ref-head">
+    <div>
+      <h1>Referensi API Bot Discord</h1>
+      <p>Panduan objek, fungsi, Rich Embed, contoh lengkap, dan riwayat versi untuk custom script khusus Bot Discord AyaSoft.</p>
     </div>
-  </section>
+  </div>
 
-  <section class="card">
-    <h2>2. Mengirim Pesan, Rich Embed &amp; Tombol</h2>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td><code>await dc.reply(contentOrPayload)</code></td><td>Membalas pesan atau interaksi slash command (mendukung <code>embeds</code>, <code>components</code>, <code>ephemeral</code>).</td></tr>
-          <tr><td><code>await dc.send(channelId, payload)</code></td><td>Mengirim pesan teks atau embed ke channel Discord tertentu.</td></tr>
-          <tr><td><code>dc.embed({ title, description, color, fields })</code></td><td>Membuat objek Rich Embed Discord dengan cepat.</td></tr>
-          <tr><td><code>await dc.react(emoji)</code></td><td>Menambahkan reaksi emoji pada pesan pemicu.</td></tr>
-          <tr><td><code>await dc.member.addRole(userId, roleId)</code></td><td>Menambahkan role ke member (memerlukan izin <i>Manage Roles</i>).</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <pre>// 1. Command Discord dengan Rich Embed
-await dc.reply({
+  <div class="ref-grid">
+    <details class="ref-toc" open>
+      <summary>Daftar Isi</summary>
+      <nav>
+        <a href="#dasar" class="on">Dasar</a>
+        <a href="#dc-msg">dc.msg</a>
+        <a href="#kirim">Pesan &amp; Rich Embed</a>
+        <a href="#moderasi">Role &amp; Moderasi</a>
+        <a href="#storage">dc.storage, secret &amp; http</a>
+        <a href="#batasan">Batasan &amp; Aturan</a>
+        <a href="#contoh">Contoh Lengkap</a>
+        <a href="#riwayat">Riwayat Versi</a>
+      </nav>
+    </details>
+
+    <main class="ref-main" id="refContent">
+      <section class="ref-sec" id="dasar">
+        <h2>Dasar</h2>
+        <div class="ref-note">Versi API Discord <b>v1.0.0</b> · diperbarui 13 Desember 2026 (AyaSoft <b>v2.5.0</b>). Riwayat perubahan ada di bagian Riwayat Versi.</div>
+        <p>Custom script Discord dijalankan di sandbox khusus dengan objek global <code>dc</code>. Mendukung <code>async/await</code> untuk merespon command teks maupun interaksi slash command di server (guild) dan DM Discord.</p>
+      </section>
+
+      <section class="ref-sec" id="dc-msg">
+        <h2>dc.msg</h2>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Properti</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+          <tbody>
+            <tr><td><code>dc.msg.guildId</code></td><td>String|null</td><td>ID server Discord (<code>null</code> jika DM).</td></tr>
+            <tr><td><code>dc.msg.channelId</code></td><td>String</td><td>ID channel tempat pesan/interaksi dikirim.</td></tr>
+            <tr><td><code>dc.msg.author</code></td><td>Object</td><td>Data pengirim: <code>{ id, username, tag, avatarUrl }</code>.</td></tr>
+            <tr><td><code>dc.msg.content</code></td><td>String</td><td>Isi teks pesan atau argumen command.</td></tr>
+            <tr><td><code>dc.msg.args</code></td><td>String[]</td><td>Array argumen setelah trigger command.</td></tr>
+            <tr><td><code>dc.msg.memberRoles</code></td><td>String[]</td><td>Daftar Role ID milik pengirim di server.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="ref-sec" id="kirim">
+        <h2>Pesan &amp; Rich Embed</h2>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead>
+          <tbody>
+            <tr><td><code>await dc.reply(payload)</code></td><td>Membalas pesan/interaksi. Mendukung <code>content</code>, <code>embeds</code>, <code>components</code>, dan <code>ephemeral</code>.</td></tr>
+            <tr><td><code>await dc.send(channelId, payload)</code></td><td>Mengirim pesan atau embed ke channel Discord tertentu.</td></tr>
+            <tr><td><code>dc.embed({ title, description, color, fields })</code></td><td>Builder cepat untuk membuat Rich Embed Discord.</td></tr>
+            <tr><td><code>await dc.react(emoji)</code></td><td>Menambahkan reaksi emoji pada pesan pemicu.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="ref-sec" id="moderasi">
+        <h2>Role &amp; Moderasi</h2>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead>
+          <tbody>
+            <tr><td><code>await dc.member.addRole(userId, roleId)</code></td><td>Menambahkan role ke member (butuh izin <i>Manage Roles</i>).</td></tr>
+            <tr><td><code>await dc.member.removeRole(userId, roleId)</code></td><td>Mencabut role dari member server.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="ref-sec" id="storage">
+        <h2>dc.storage, dc.secret &amp; dc.http</h2>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead>
+          <tbody>
+            <tr><td><code>await dc.storage.get(key)</code> / <code>set(key, val)</code></td><td>Penyimpanan key-value permanen per script Discord.</td></tr>
+            <tr><td><code>dc.secret.get("NAMA")</code></td><td>Mengambil API key terenkripsi secara aman.</td></tr>
+            <tr><td><code>await dc.http.get(url)</code> / <code>post(url, body)</code></td><td>Permintaan HTTP eksternal aman (alamat lokal/privat diblokir).</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="ref-sec" id="batasan">
+        <h2>Batasan &amp; Aturan</h2>
+        <div class="ref-note warn">Pastikan <b>Message Content Intent</b> aktif di Discord Developer Portal, dan posisi role bot lebih tinggi daripada role target untuk aksi moderasi.</div>
+        <ul>
+          <li>Jangan menaruh token bot atau secret API key langsung di dalam kode script.</li>
+          <li>Permintaan jaringan ke alamat privat/localhost otomatis diblokir oleh sandbox.</li>
+        </ul>
+      </section>
+
+      <section class="ref-sec" id="contoh">
+        <h2>Contoh Lengkap</h2>
+        <h3>1. Rich Embed + Server Info</h3>
+        <pre>await dc.reply({
   embeds: [
     dc.embed({
       title: "Halo dari AyaSoft Discord",
@@ -95,35 +165,33 @@ await dc.reply({
     })
   ]
 });</pre>
-    <pre>// 2. Balasan Ephemeral (Hanya Terlihat oleh Pengirim) + Reaksi
-await dc.react("✅");
-await dc.reply({ content: "Data rahasia kamu hanya terlihat olehmu.", ephemeral: true });</pre>
-    <pre>// 3. Auto-Counter dengan Storage &amp; HTTP Request
-const count = (await dc.storage.get("hits")) || 0;
-await dc.storage.set("hits", count + 1);
-await dc.reply("Command ini sudah dipanggil sebanyak **" + (count + 1) + " kali**.");</pre>
-  </section>
+        <h3>2. Reaksi + Ephemeral + Counter Storage</h3>
+        <pre>await dc.react("✅");
+const count = ((await dc.storage.get("hits")) || 0) + 1;
+await dc.storage.set("hits", count);
+await dc.reply({ content: "Total pemanggilan: **" + count + "**", ephemeral: true });</pre>
+      </section>
 
-  <section class="card">
-    <h2>4. Catatan Lingkungan &amp; Izin Bot Discord</h2>
-    <p>• Pastikan <b>Message Content Intent</b> aktif di Discord Developer Portal agar bot dapat membaca argumen pesan teks.</p>
-    <p>• Untuk fungsi moderasi seperti <code>dc.member.addRole</code>, posisi role bot di server harus lebih tinggi daripada role target.</p>
-    <p>• Simpan API key di menu <b>Secret &amp; API Key</b> dan panggil lewat <code>dc.secret.get("NAMA")</code>.</p>
-  </section>
+      <section class="ref-sec" id="riwayat">
+        <h2>Riwayat Versi</h2>
+        <h3>v1.0.0 – AyaSoft v2.5.0 (13 Desember 2026)</h3>
+        <ul>
+          <li>Rilis awal Referensi API khusus Bot Discord (<code>dc.msg</code>, <code>dc.reply</code>, <code>dc.embed</code>, <code>dc.react</code>, <code>dc.member</code>, <code>dc.storage</code>, <code>dc.secret</code>, dan <code>dc.http</code>).</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
 
-  <section class="card">
-    <h2>3. Storage, Secret &amp; HTTP</h2>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td><code>await dc.storage.get(key)</code> / <code>set(key, val)</code></td><td>Penyimpanan key-value permanen per script Discord.</td></tr>
-          <tr><td><code>dc.secret.get("NAMA")</code></td><td>Mengambil API key terenkripsi secara aman.</td></tr>
-          <tr><td><code>await dc.http.get(url)</code></td><td>Permintaan HTTP eksternal aman (alamat lokal/privat diblokir).</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-</main>
+<script>
+document.getElementById("dlBtn").addEventListener("click", function () {
+  const secs = [...document.querySelectorAll("#refContent .ref-sec")];
+  const md = "# Referensi API Bot Discord — AyaSoft v2.5.0\n\n" + secs.map((s) => s.innerText.trim()).join("\n\n---\n\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([md], { type: "text/markdown;charset=utf-8" }));
+  a.download = "referensi-api-discord-ayasoft.md";
+  a.click();
+});
+</script>
 </body>
 </html>

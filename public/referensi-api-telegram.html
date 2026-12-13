@@ -4,28 +4,43 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>Referensi API Bot Telegram — AyaSoft</title>
-<meta name="description" content="Referensi API Custom Script khusus Bot Telegram AyaSoft: pesan, inline keyboard, media, callback query, grup/channel, dan storage." />
+<meta name="description" content="Referensi API lengkap custom script Bot Telegram AyaSoft: dasar, tg.msg, media, inline keyboard, callback query, storage, secret, contoh lengkap, dan riwayat versi." />
 <link rel="icon" type="image/png" href="/assets/logo-ayasoft.png" />
 <link rel="stylesheet" href="/soft-ui.css" />
 <script src="/soft-theme.js" defer></script>
 <style>
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  html{scroll-behavior:smooth;scroll-padding-top:82px}
   body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg,#0e1322);color:var(--text,#eef2ff);line-height:1.68}
   .top{position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg,#0e1322) 86%,transparent);border-bottom:1px solid var(--border,rgba(255,255,255,.08))}
-  .top-in{max-width:1120px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .top-in{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:800;font-size:15px}
   .brand img{width:30px;height:30px;border-radius:9px;background:#fff;padding:2px}
-  .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:12px;font-size:12.5px;font-weight:600;text-decoration:none;color:inherit;background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));box-shadow:var(--su-raise-sm)}
-  .btn.pri{background:linear-gradient(135deg,#229ED9,#38bdf8);color:#fff;border-color:transparent}
-  .wrap{max-width:1120px;margin:0 auto;padding:22px 18px 48px;display:flex;flex-direction:column;gap:18px}
-  .card{background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:22px;box-shadow:var(--su-raise);padding:22px}
-  .kicker{display:inline-flex;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(34,158,217,.16);color:#38bdf8;margin-bottom:8px}
-  h1{margin:0 0 6px;font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-.02em}
-  h2{margin:0 0 12px;font-size:17px;font-weight:800;padding-bottom:10px;border-bottom:1px solid var(--border,rgba(255,255,255,.08))}
-  p{margin:0 0 10px;font-size:13.8px;color:var(--muted,#94a3b8)}
-  .tbl-wrap{overflow-x:auto;border-radius:14px;background:var(--surface-2,#1c2540);box-shadow:var(--su-inset);padding:4px 10px}
-  table{width:100%;border-collapse:collapse;font-size:13px;min-width:480px}
+  .ref-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:12px;font-size:12.5px;font-weight:600;text-decoration:none;color:inherit;background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));box-shadow:var(--su-raise-sm);cursor:pointer}
+  .ref-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ref-btn.primary{background:linear-gradient(135deg,#229ED9,#38bdf8);color:#fff;border-color:transparent}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 18px 52px}
+  .ref-head{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:20px}
+  .ref-head h1{margin:0 0 6px;font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-.02em}
+  .ref-head p{margin:0;color:var(--muted,#94a3b8);font-size:13.8px}
+  .ref-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start}
+  @media(max-width:860px){.ref-grid{grid-template-columns:1fr}}
+  .ref-toc{position:sticky;top:78px;background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:20px;box-shadow:var(--su-raise);padding:8px 10px 12px}
+  .ref-toc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:10px 8px;font-weight:700;font-size:13.5px}
+  .ref-toc summary::-webkit-details-marker{display:none}
+  .ref-toc nav{display:grid;gap:2px}
+  .ref-toc a{display:block;padding:8px 11px;border-radius:11px;font-size:13px;color:var(--muted,#94a3b8);text-decoration:none}
+  .ref-toc a:hover,.ref-toc a.on{background:var(--surface-2,#1c2540);box-shadow:var(--su-inset);color:var(--text,#eef2ff);font-weight:600}
+  @media(max-width:860px){.ref-toc{position:static}}
+  .ref-main{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .ref-sec{background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:22px;box-shadow:var(--su-raise);padding:22px;scroll-margin-top:82px}
+  .ref-sec h2{margin:0 0 12px;font-size:17.5px;font-weight:800;padding-bottom:10px;border-bottom:1px solid var(--border,rgba(255,255,255,.08))}
+  .ref-sec h3{margin:14px 0 6px;font-size:14.5px;font-weight:700}
+  .ref-sec p,.ref-sec li{font-size:13.6px;color:var(--muted,#94a3b8)}
+  .ref-note{padding:12px 14px;border-radius:14px;background:var(--surface-2,#1c2540);box-shadow:var(--su-inset);border-left:3px solid #38bdf8;font-size:13px;color:var(--text,#eef2ff);margin-bottom:12px}
+  .ref-note.warn{border-left-color:#f59e0b}
+  .tbl-wrap{overflow-x:auto;border-radius:14px;background:var(--surface-2,#1c2540);box-shadow:var(--su-inset);padding:4px 10px;margin:10px 0}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}
   th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border,rgba(255,255,255,.08))}
   tr:last-child td{border-bottom:none}
   th{font-size:11px;text-transform:uppercase;color:var(--muted,#94a3b8)}
@@ -38,53 +53,102 @@
   <div class="top-in">
     <a class="brand" href="/script-telegram"><img src="/assets/logo-ayasoft.png" alt="AyaSoft" />Referensi API Telegram</a>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <a class="btn" href="/script-telegram">Kembali ke Script Telegram</a>
-      <a class="btn pri" href="/telegram">Dashboard Telegram</a>
+      <a class="ref-btn" href="/script-telegram">Kembali ke Script</a>
+      <button type="button" class="ref-btn primary" id="dlBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>Download Referensi API</button>
     </div>
   </div>
 </header>
-<main class="wrap">
-  <section class="card">
-    <div class="kicker">Telegram Bot API · AyaSoft v2.5.0</div>
-    <h1>Referensi API Custom Script Telegram</h1>
-    <p>Dokumentasi objek dan helper khusus untuk menjalankan script kustom pada <b>Bot Telegram</b> AyaSoft. Tidak menggunakan API WhatsApp.</p>
-  </section>
 
-  <section class="card">
-    <h2>1. Objek Pesan Masuk (<code>tg.msg</code>)</h2>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Properti</th><th>Tipe</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td><code>tg.msg.chatId</code></td><td>Number</td><td>ID chat Telegram (positif untuk private chat, negatif untuk grup/supergroup).</td></tr>
-          <tr><td><code>tg.msg.messageId</code></td><td>Number</td><td>ID pesan pemicu (dipakai untuk reply atau edit pesan).</td></tr>
-          <tr><td><code>tg.msg.from</code></td><td>Object</td><td>Data pengirim: <code>{ id, username, firstName, lastName }</code>.</td></tr>
-          <tr><td><code>tg.msg.text</code></td><td>String</td><td>Isi teks pesan lengkap atau caption media.</td></tr>
-          <tr><td><code>tg.msg.args</code></td><td>String[]</td><td>Array argumen setelah command (mis. <code>/halo dunia</code> → <code>["dunia"]</code>).</td></tr>
-          <tr><td><code>tg.msg.chatType</code></td><td>String</td><td>Jenis chat: <code>"private"</code>, <code>"group"</code>, <code>"supergroup"</code>, atau <code>"channel"</code>.</td></tr>
-          <tr><td><code>tg.msg.replyTo</code></td><td>Object|null</td><td>Pesan yang di-reply oleh pengguna jika ada.</td></tr>
-        </tbody>
-      </table>
+<div class="wrap">
+  <div class="ref-head">
+    <div>
+      <h1>Referensi API Bot Telegram</h1>
+      <p>Panduan objek, fungsi, contoh lengkap, dan riwayat versi untuk custom script khusus Bot Telegram AyaSoft.</p>
     </div>
-  </section>
+  </div>
 
-  <section class="card">
-    <h2>2. Mengirim Pesan, Media &amp; Inline Keyboard</h2>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td><code>await tg.reply(text, opts?)</code></td><td>Membalas pesan pemicu. Mendukung <code>parse_mode: "HTML" | "MarkdownV2"</code> dan <code>reply_markup</code>.</td></tr>
-          <tr><td><code>await tg.sendMessage(chatId, text, opts?)</code></td><td>Mengirim pesan teks ke <code>chatId</code> tertentu.</td></tr>
-          <tr><td><code>await tg.sendPhoto(chatId, urlOrId, opts?)</code></td><td>Mengirim foto beserta <code>caption</code> opsional.</td></tr>
-          <tr><td><code>await tg.sendDocument(chatId, urlOrId, opts?)</code></td><td>Mengirim file/dokumen ke chat Telegram.</td></tr>
-          <tr><td><code>await tg.editMessageText(chatId, msgId, text, opts?)</code></td><td>Mengubah teks pesan milik bot yang sudah terkirim.</td></tr>
-          <tr><td><code>await tg.answerCallback(callbackId, text?)</code></td><td>Menjawab klik tombol <code>inline_keyboard</code>.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <pre>// 1. Command dengan Inline Keyboard (/info)
-await tg.reply("&lt;b&gt;Halo " + tg.msg.from.firstName + "!&lt;/b&gt;\nPilih menu di bawah:", {
+  <div class="ref-grid">
+    <details class="ref-toc" open>
+      <summary>Daftar Isi</summary>
+      <nav>
+        <a href="#dasar" class="on">Dasar</a>
+        <a href="#tg-msg">tg.msg</a>
+        <a href="#kirim">Mengirim Pesan &amp; Media</a>
+        <a href="#keyboard">Inline Keyboard &amp; Callback</a>
+        <a href="#storage">tg.storage, secret &amp; http</a>
+        <a href="#batasan">Batasan &amp; Aturan</a>
+        <a href="#contoh">Contoh Lengkap</a>
+        <a href="#riwayat">Riwayat Versi</a>
+      </nav>
+    </details>
+
+    <main class="ref-main" id="refContent">
+      <section class="ref-sec" id="dasar">
+        <h2>Dasar</h2>
+        <div class="ref-note">Versi API Telegram <b>v1.0.0</b> · diperbarui 13 Desember 2026 (AyaSoft <b>v2.5.0</b>). Riwayat perubahan ada di bagian Riwayat Versi.</div>
+        <p>Custom script Telegram dijalankan di sandbox khusus dengan objek global <code>tg</code>. Setiap script mendukung <code>async/await</code> dan dijalankan otomatis saat command trigger (mis. <code>/info</code>) dipanggil pengguna di private chat, grup, maupun supergroup Telegram.</p>
+      </section>
+
+      <section class="ref-sec" id="tg-msg">
+        <h2>tg.msg</h2>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Properti</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+          <tbody>
+            <tr><td><code>tg.msg.chatId</code></td><td>Number</td><td>ID chat Telegram (positif untuk private, negatif untuk grup/supergroup).</td></tr>
+            <tr><td><code>tg.msg.messageId</code></td><td>Number</td><td>ID pesan pemicu (dipakai untuk reply atau edit pesan).</td></tr>
+            <tr><td><code>tg.msg.from</code></td><td>Object</td><td>Data pengirim: <code>{ id, username, firstName, lastName }</code>.</td></tr>
+            <tr><td><code>tg.msg.text</code></td><td>String</td><td>Isi teks pesan lengkap atau caption media.</td></tr>
+            <tr><td><code>tg.msg.args</code></td><td>String[]</td><td>Array argumen setelah command.</td></tr>
+            <tr><td><code>tg.msg.chatType</code></td><td>String</td><td><code>"private"</code>, <code>"group"</code>, <code>"supergroup"</code>, atau <code>"channel"</code>.</td></tr>
+            <tr><td><code>tg.msg.replyTo</code></td><td>Object|null</td><td>Objek pesan yang di-reply jika ada.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="ref-sec" id="kirim">
+        <h2>Mengirim Pesan &amp; Media</h2>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead>
+          <tbody>
+            <tr><td><code>await tg.reply(text, opts?)</code></td><td>Membalas pesan pemicu. Mendukung <code>parse_mode: "HTML" | "MarkdownV2"</code> dan <code>reply_markup</code>.</td></tr>
+            <tr><td><code>await tg.sendMessage(chatId, text, opts?)</code></td><td>Mengirim pesan teks ke <code>chatId</code> tertentu.</td></tr>
+            <tr><td><code>await tg.sendPhoto(chatId, urlOrId, opts?)</code></td><td>Mengirim foto beserta <code>caption</code> opsional.</td></tr>
+            <tr><td><code>await tg.sendDocument(chatId, urlOrId, opts?)</code></td><td>Mengirim file/dokumen ke chat Telegram.</td></tr>
+            <tr><td><code>await tg.editMessageText(chatId, msgId, text, opts?)</code></td><td>Mengubah teks pesan milik bot yang sudah terkirim.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="ref-sec" id="keyboard">
+        <h2>Inline Keyboard &amp; Callback</h2>
+        <p>Gunakan <code>reply_markup.inline_keyboard</code> untuk menambahkan tombol tautan maupun tombol aksi, lalu tangani klik tombol dengan <code>await tg.answerCallback(callbackId, text?)</code>.</p>
+      </section>
+
+      <section class="ref-sec" id="storage">
+        <h2>tg.storage, tg.secret &amp; tg.http</h2>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead>
+          <tbody>
+            <tr><td><code>await tg.storage.get(key)</code> / <code>set(key, val)</code></td><td>Penyimpanan key-value permanen per script Telegram.</td></tr>
+            <tr><td><code>tg.secret.get("NAMA")</code></td><td>Mengambil API key terenkripsi tanpa menuliskannya di kode.</td></tr>
+            <tr><td><code>await tg.http.get(url)</code> / <code>post(url, body)</code></td><td>Permintaan HTTP eksternal aman (alamat lokal/privat diblokir).</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="ref-sec" id="batasan">
+        <h2>Batasan &amp; Aturan</h2>
+        <div class="ref-note warn">Jangan menyimpan token bot atau API key rahasia langsung di kode script. Gunakan menu <b>Secret &amp; API Key</b>. Permintaan jaringan ke IP privat/localhost otomatis ditolak oleh sandbox.</div>
+        <ul>
+          <li>Gunakan <code>parse_mode: "HTML"</code> agar format teks lebih aman tanpa perlu escape banyak karakter.</li>
+          <li>Batas waktu eksekusi per panggilan script dibatasi agar sesi bot tetap responsif.</li>
+        </ul>
+      </section>
+
+      <section class="ref-sec" id="contoh">
+        <h2>Contoh Lengkap</h2>
+        <h3>1. Inline Keyboard HTML</h3>
+        <pre>await tg.reply("&lt;b&gt;Halo " + tg.msg.from.firstName + "!&lt;/b&gt;\nPilih menu di bawah:", {
   parse_mode: "HTML",
   reply_markup: {
     inline_keyboard: [
@@ -93,37 +157,34 @@ await tg.reply("&lt;b&gt;Halo " + tg.msg.from.firstName + "!&lt;/b&gt;\nPilih me
     ]
   }
 });</pre>
-    <pre>// 2. Kirim Foto dari URL (/banner)
+        <h3>2. Kirim Foto + Storage Counter</h3>
+        <pre>const hits = ((await tg.storage.get("hits")) || 0) + 1;
+await tg.storage.set("hits", hits);
 await tg.sendPhoto(tg.msg.chatId, "https://ayasoft.my.id/assets/logo-ayasoft.png", {
-  caption: "Logo resmi AyaSoft · dipanggil oleh @" + (tg.msg.from.username || tg.msg.from.firstName)
+  caption: "Total pemanggilan: " + hits
 });</pre>
-    <pre>// 3. Panggil API Eksternal pakai Secret &amp; Simpan ke Storage (/cuaca)
-const key = tg.secret.get("API_KEY");
-const res = await tg.http.get("https://api.open-meteo.com/v1/forecast?latitude=-6.2&amp;longitude=106.8&amp;current_weather=true");
-await tg.storage.set("last_check", Date.now());
-await tg.reply("Suhu Jakarta sekarang: " + res.data.current_weather.temperature + "°C");</pre>
-  </section>
+      </section>
 
-  <section class="card">
-    <h2>4. Catatan Lingkungan &amp; Batasan Keamanan</h2>
-    <p>• Gunakan <code>parse_mode: "HTML"</code> jika ingin format tebal (<code>&lt;b&gt;</code>), miring (<code>&lt;i&gt;</code>), atau kode (<code>&lt;code&gt;</code>) tanpa repot escape karakter seperti MarkdownV2.</p>
-    <p>• Semua permintaan <code>tg.http</code> ke IP lokal/privat otomatis diblokir oleh sandbox.</p>
-    <p>• Simpan API key di menu <b>Secret &amp; API Key</b>, jangan ditulis langsung di dalam kode.</p>
-  </section>
+      <section class="ref-sec" id="riwayat">
+        <h2>Riwayat Versi</h2>
+        <h3>v1.0.0 – AyaSoft v2.5.0 (13 Desember 2026)</h3>
+        <ul>
+          <li>Rilis awal Referensi API khusus Bot Telegram (<code>tg.msg</code>, <code>tg.reply</code>, <code>tg.sendPhoto</code>, <code>tg.sendDocument</code>, <code>inline_keyboard</code>, <code>tg.storage</code>, <code>tg.secret</code>, dan <code>tg.http</code>).</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
 
-  <section class="card">
-    <h2>3. Storage &amp; Secret Script</h2>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Fungsi</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td><code>await tg.storage.get(key)</code> / <code>set(key, val)</code></td><td>Penyimpanan key-value permanen per script Telegram.</td></tr>
-          <tr><td><code>tg.secret.get("NAMA")</code></td><td>Mengambil API key terenkripsi tanpa menuliskannya di kode.</td></tr>
-          <tr><td><code>await tg.http.get(url)</code></td><td>Permintaan HTTP eksternal aman (alamat lokal/privat diblokir).</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-</main>
+<script>
+document.getElementById("dlBtn").addEventListener("click", function () {
+  const secs = [...document.querySelectorAll("#refContent .ref-sec")];
+  const md = "# Referensi API Bot Telegram — AyaSoft v2.5.0\n\n" + secs.map((s) => s.innerText.trim()).join("\n\n---\n\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([md], { type: "text/markdown;charset=utf-8" }));
+  a.download = "referensi-api-telegram-ayasoft.md";
+  a.click();
+});
+</script>
 </body>
 </html>
