@@ -409,10 +409,12 @@ html.aya-lock, html.aya-lock body { overflow: hidden; }
 .overlay { overscroll-behavior: contain; touch-action: none; }
 
 /* Scroll di dalam menu tidak merambat ke halaman di belakangnya. */
-.drawer { overscroll-behavior: contain; overflow-x: hidden; }
-.drawer .nav { overflow-x: hidden !important; width: 100%; box-sizing: border-box; }
-.drawer .nav-section, .drawer .nav-link { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-sizing: border-box; }
-.drawer .nav-link svg { flex-shrink: 0; }
+.drawer { overscroll-behavior: contain; overflow-x: hidden !important; }
+.drawer .nav { overflow-x: hidden !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box; }
+.drawer .nav-section { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-sizing: border-box; }
+.drawer .nav-link { width: 100% !important; max-width: 100% !important; min-width: 0 !important; overflow: hidden !important; white-space: nowrap !important; box-sizing: border-box; }
+.drawer .nav-link > :not(svg):not(.beta), .drawer .nav-link font { display: block !important; flex: 1 1 0% !important; min-width: 0 !important; max-width: 100% !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+.drawer .nav-link svg, .drawer .nav-link .beta { flex-shrink: 0 !important; }
 @media (min-width: 1024px) {
   .drawer { width: 260px !important; max-width: 260px !important; }
 }
