@@ -503,6 +503,18 @@ async function handleOne(bot, sock, m) {
   }
   if (!cmd) { logic.hit(uid, "tidak_dikenal", { cmd: word, sender, group: isGroup }); bot.log?.(`Command "${word}" tidak dikenal.`, "warn"); return; }
   if (!cmd.active || cmd.maintenance) { logic.hit(uid, "nonaktif", { cmd: cmd.name, sender, group: isGroup }); bot.log?.(`Command "${word}" sedang nonaktif.`, "warn"); return; }
+  // Pembatasan fitur Free vs Nitro: fitur bertanda nitro hanya terbuka untuk akun Nitro aktif atau Admin.
+  if (cmd.nitro) {
+    const ownerAcc = auth.findUserById(uid);
+    const hasNitro = !!ownerAcc && (ownerAcc.role === "admin" || auth.getAccess(ownerAcc, "whatsapp").status === "paid");
+    if (!hasNitro) {
+      logic.hit(uid, "nitro_only", { cmd: cmd.name, sender, group: isGroup });
+      await sock.sendMessage(jid, {
+        text: `🔒 Fitur *${prefix || "."}${cmd.name}* khusus pengguna *AyaSoft Nitro*.\n\nAkun Free hanya dapat menggunakan fitur dasar. Upgrade ke paket *Nitro* di dashboard untuk membuka semua fitur tanpa batas.`,
+      }, { quoted: m }).catch(() => {});
+      return;
+    }
+  }
   // Grup yang di-mute: semua command diabaikan kecuali unmute.
   if (isGroup && cmd.name !== "unmute" && groupextra.isMuted(uid, jid)) { logic.hit(uid, "grup_mute", { cmd: cmd.name, sender, group: true }); return; }
   bot.log?.(`Command "${word}" dari ${sender}${fromMe ? " (nomor bot)" : ""}.`);
