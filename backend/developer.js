@@ -8,6 +8,7 @@ const { DATA_DIR } = require("./config");
 const FILE = path.join(DATA_DIR, "developer-content.json");
 const DEFAULTS_FILE = path.join(__dirname, "defaults.json");
 const PKG_FILE = path.join(__dirname, "..", "package.json");
+const CHANGELOG_FILE = path.join(__dirname, "..", "CHANGELOG.md");
 
 const SECTION_KEYS = ["profile", "stats", "projects", "technologies", "changelogs", "contacts", "docs"];
 const PROJECT_STATUSES = ["Aktif", "Dalam Pengembangan", "Pemeliharaan", "Diarsipkan"];
@@ -50,22 +51,47 @@ function isValidWa(w) {
   return digits.length >= 8 && digits.length <= 16;
 }
 
+function parseSemver(v) {
+  const m = String(v || "").match(/(\d+)\.(\d+)\.(\d+)/);
+  return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : [0, 0, 0];
+}
+function pickHighestVersion(list) {
+  let best = "";
+  let bestNum = [0, 0, 0];
+  for (const raw of list) {
+    const m = String(raw || "").match(/v?(\d+\.\d+\.\d+)/i);
+    if (!m) continue;
+    const cur = parseSemver(m[1]);
+    if (cur[0] > bestNum[0] || (cur[0] === bestNum[0] && (cur[1] > bestNum[1] || (cur[1] === bestNum[1] && cur[2] > bestNum[2])))) {
+      bestNum = cur;
+      best = `v${m[1]}`;
+    }
+  }
+  return best;
+}
+
 function getAutoStats() {
   let commandCount = 0;
   try {
     const def = JSON.parse(fs.readFileSync(DEFAULTS_FILE, "utf8"));
     if (Array.isArray(def.commands)) commandCount = def.commands.length;
   } catch {}
-  let latestVersion = "";
+  const candidates = [];
   try {
     const pkg = JSON.parse(fs.readFileSync(PKG_FILE, "utf8"));
-    if (pkg.version) latestVersion = `v${pkg.version}`;
+    if (pkg.version) candidates.push(`v${pkg.version}`);
   } catch {}
+  try {
+    const cl = fs.readFileSync(CHANGELOG_FILE, "utf8");
+    const m = cl.match(/v(\d+\.\d+\.\d+)/i);
+    if (m) candidates.push(`v${m[1]}`);
+  } catch {}
+  const latestVersion = pickHighestVersion(candidates) || "v2.5.0";
   return {
     commandCount,
     platformsCount: 3, // WhatsApp, Telegram, Discord
     platformsLabel: "WhatsApp, Telegram, Discord",
-    latestVersion: latestVersion || "-",
+    latestVersion,
     computedAt: Date.now(),
   };
 }

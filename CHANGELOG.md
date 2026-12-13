@@ -1,3 +1,9 @@
+*v2.5.0 (2026-12-13) — Manajemen Developer, Dokumentasi & Peningkatan Bot*
+• Integrasi modul Manajemen Developer di Panel Admin & halaman /developer dinamis.
+• Halaman Dokumentasi Resmi standalone Soft UI (/dokumentasi).
+• Fitur .everyone, auto-respon global owner (.addrespon/.listrespon/.delrespon), .totalpesan real-time tanpa delay, serta diagnostik .cekplatform.
+• Peningkatan responsivitas tampilan mobile di semua ukuran layar.
+
 *v2.4.0 (2026-12-12) — Command Lengkap & Fitur Media*
 • Seluruh 583 command bot aktif (AI, Ekonomi, Game, Fun, Search, Utilities, Sosial, Event, Grup & Moderasi).
 • Pencarian .pin / .pinterest lebih akurat sesuai kata kunci.
