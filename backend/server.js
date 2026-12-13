@@ -538,6 +538,9 @@ class Bot {
         // Simpan nomor WhatsApp asli bot (bukan ID LID), dipakai di kartu profil.
         const jidNow = this.sock?.user?.id || "";
         if (jidNow.endsWith("@s.whatsapp.net") && !this.slot) U.setSettings(this.userId, { linkedPhone: jidNow.split("@")[0].split(":")[0] });
+        this.disconnectReason = "";
+        this.disconnectCode = null;
+        this.disconnectedAt = null;
         this.setState("online");
         this.log("Bot terhubung ke WhatsApp.", "ok");
         sewa.startWatcher(this);
@@ -546,10 +549,27 @@ class Bot {
 
       if (connection === "close") {
         const code = lastDisconnect?.error?.output?.statusCode;
+        const rawErr = String(lastDisconnect?.error?.message || "");
         this.sock = null;
+        this.disconnectCode = code ?? null;
+        this.disconnectedAt = Date.now();
 
-        if (code === DisconnectReason.loggedOut) {
-          this.log("Sesi keluar dari perangkat tertaut.", "err");
+        const isBanned = code === 403 || code === 405 || /ban|blocked|restricted|forbidden/i.test(rawErr);
+        const isReplaced = code === DisconnectReason.connectionReplaced || code === 440;
+        const isBadSession = code === DisconnectReason.badSession || code === 500;
+        const isLoggedOut = code === DisconnectReason.loggedOut || code === 401;
+
+        if (isBanned) this.disconnectReason = "Akun WhatsApp dibatasi / terkena ban (" + (code || "403") + ")";
+        else if (isLoggedOut) this.disconnectReason = "Keluar dari perangkat tertaut (Logout 401)";
+        else if (isReplaced) this.disconnectReason = "Sesi digantikan oleh koneksi lain (440)";
+        else if (isBadSession) this.disconnectReason = "Sesi rusak, perlu reset sesi & tautkan ulang (500)";
+        else if (code === DisconnectReason.timedOut || code === 408) this.disconnectReason = "Koneksi timeout (408)";
+        else if (code === DisconnectReason.connectionClosed || code === 428) this.disconnectReason = "Koneksi ditutup server WhatsApp (428)";
+        else if (code === RESTART_REQUIRED || code === 515) this.disconnectReason = "Restart koneksi diminta WhatsApp (515)";
+        else this.disconnectReason = `Koneksi terputus (${code ?? "unknown"})${rawErr ? ": " + rawErr.slice(0, 80) : ""}`;
+
+        if (isLoggedOut || isBanned || isReplaced || isBadSession) {
+          this.log(this.disconnectReason, "err");
           this.wanted = false;
           this.persistRun(false);
           if (this.slot) {
@@ -561,7 +581,7 @@ class Bot {
         }
         if (this.wanted) {
           this.metrics.reconnects++;
-          this.log(`Koneksi terputus (${code ?? "?"}), mencoba menyambung ulang…`, "warn");
+          this.log(`${this.disconnectReason}, mencoba menyambung ulang…`, "warn");
           this.setState("connecting");
           // Setelah pairing WhatsApp meminta restart (515): sambung ulang segera, tanpa jeda 3 detik.
           const restartRequired = code === RESTART_REQUIRED;
@@ -1215,6 +1235,9 @@ admin.get("/bots", (_req, res) => {
       id: u.id, name: u.name, email: u.email,
       state: b?.state || "offline",
       startedAt: b?.startedAt || null,
+      disconnectReason: b?.disconnectReason || "",
+      disconnectCode: b?.disconnectCode ?? null,
+      disconnectedAt: b?.disconnectedAt || null,
       phone: U.getSettings(u.id).linkedPhone || "",
       active: auth.getAccess(u).active,
       linked: fs.existsSync(path.join(SESSIONS_ROOT, u.id, "creds.json")),
