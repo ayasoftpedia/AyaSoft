@@ -671,6 +671,17 @@ document.addEventListener("click", function (e) {
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .scr-btn:hover:not(:disabled) { transform: none; } }
 </style>
 
+<style>
+  .scr-head{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:16px}
+  .scr-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  .scr-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .scr-field{flex:1;min-width:210px}
+  .scr-filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  .scr-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px}
+  @media(min-width:860px){
+    #listGrid, .scr-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  }
+</style>
 </head>
 <body>
 
@@ -972,25 +983,33 @@ document.addEventListener("click", function (e) {
         <textarea class="scr-input mono" id="fHelp" rows="4" placeholder="Ditampilkan saat user mengetik perintah --help"></textarea>
       </div>
 
-      <div class="scr-field-group" id="secretBox" hidden>
-        <label class="scr-lab">Secret <span class="scr-opt">(dipakai lewat bot.secret.get("NAMA"))</span></label>
-        <p class="scr-hint">Nilai disimpan terenkripsi dan tidak pernah ditampilkan lagi. Script-level menimpa secret akun untuk nama yang sama.</p>
-        <div id="secretScript"></div>
-        <div id="secretAccount"></div>
-        <div class="scr-row3">
-          <div class="scr-field-group"><label class="scr-lab" for="secKey">Nama</label><input class="scr-input mono" id="secKey" placeholder="OPENAI_KEY" maxlength="40" /></div>
-          <div class="scr-field-group"><label class="scr-lab" for="secVal">Nilai</label><input class="scr-input" id="secVal" type="password" autocomplete="off" maxlength="4096" /></div>
-          <div class="scr-field-group"><label class="scr-lab" for="secScope">Tingkat</label>
-            <select class="scr-input" id="secScope"><option value="script">Script ini</option><option value="account">Akun (semua script)</option></select></div>
-        </div>
-        <button type="button" class="scr-btn ghost" id="secSave">Simpan secret</button>
-      </div>
-
       <div class="scr-foot">
-        <button type="button" class="scr-btn ghost" id="cancelBtn">Batal</button>
-        <button type="submit" class="scr-btn primary" id="saveBtn">Simpan</button>
+        <button type="button" class="scr-btn ghost" id="toggleSecretBtn" hidden>Kelola Secret / API Key</button>
+        <div style="display:flex;gap:10px;margin-left:auto">
+          <button type="button" class="scr-btn ghost" id="cancelBtn">Batal</button>
+          <button type="submit" class="scr-btn primary" id="saveBtn">Simpan</button>
+        </div>
       </div>
     </form>
+
+    <section class="scr-card" id="secretBox" hidden style="margin-top:18px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <div>
+          <h3 style="margin:0;font-size:15px">Secret &amp; API Key</h3>
+          <p class="scr-hint" style="margin:4px 0 0">Dipakai lewat <code>bot.secret.get("NAMA")</code>. Nilai terenkripsi dan tidak pernah ditampilkan lagi.</p>
+        </div>
+        <button type="button" class="scr-btn ghost" id="closeSecretBtn">Sembunyikan</button>
+      </div>
+      <div id="secretScript"></div>
+      <div id="secretAccount"></div>
+      <div class="scr-row3" style="margin-top:12px">
+        <div class="scr-field-group"><label class="scr-lab" for="secKey">Nama</label><input class="scr-input mono" id="secKey" placeholder="OPENAI_KEY" maxlength="40" /></div>
+        <div class="scr-field-group"><label class="scr-lab" for="secVal">Nilai</label><input class="scr-input" id="secVal" type="password" autocomplete="off" maxlength="4096" /></div>
+        <div class="scr-field-group"><label class="scr-lab" for="secScope">Tingkat</label>
+          <select class="scr-input" id="secScope"><option value="script">Script ini</option><option value="account">Akun (semua script)</option></select></div>
+      </div>
+      <button type="button" class="scr-btn ghost" id="secSave" style="margin-top:10px">Simpan secret</button>
+    </section>
   </section>
 </main>
 <div class="scr-toast" id="toast" role="status" aria-live="polite"></div>
@@ -1246,13 +1265,23 @@ document.addEventListener("click", function (e) {
     });
   }
   function loadSecrets(scriptId) {
-    $("secretBox").hidden = !scriptId;
+    $("secretBox").hidden = true;
+    var tb = $("toggleSecretBtn");
+    if (tb) tb.hidden = !scriptId;
     if (!scriptId) return;
     return api("GET", "/api/bot/scripts/secrets").then(function (j) {
       secretsCache = { account: j.account || [], scripts: j.scripts || {} };
       drawSecrets(scriptId);
     }).catch(function (e) { toast(e.message, "err"); });
   }
+  if ($("toggleSecretBtn")) $("toggleSecretBtn").addEventListener("click", function () {
+    var box = $("secretBox");
+    box.hidden = !box.hidden;
+    if (!box.hidden) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  if ($("closeSecretBtn")) $("closeSecretBtn").addEventListener("click", function () {
+    $("secretBox").hidden = true;
+  });
   function drawSecrets(scriptId) {
     var own = (secretsCache.scripts[scriptId] || []);
     renderSecretList($("secretScript"), own, function (k) {
