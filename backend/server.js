@@ -626,14 +626,18 @@ class Bot {
         this.disconnectedAt = null;
         this.setState("online");
         this.log("Bot terhubung ke WhatsApp.", "ok");
-        // Kirim presence "available" berkala tiap 5 menit (natural & aman dari deteksi anti-spam WA).
+        // Watchdog WebSocket & presence berkala: deteksi socket setengah mati (status online tapi tidak respon) agar langsung reconnect.
         sock.sendPresenceUpdate("available").catch(() => {});
         this.clearPresenceTimer();
         this._presenceTimer = setInterval(() => {
-          if (this.sock === sock && this.state === "online") {
-            sock.sendPresenceUpdate("available").catch(() => {});
+          if (this.sock !== sock || this.state !== "online") return;
+          if (sock.ws && typeof sock.ws.readyState === "number" && sock.ws.readyState !== 1) {
+            this.log("Koneksi WebSocket macet (zombie), menyambung ulang otomatis…", "warn");
+            try { sock.end(new Error("WebSocket zombie")); } catch (_) {}
+            return;
           }
-        }, 5 * 60 * 1000);
+          sock.sendPresenceUpdate("available").catch(() => {});
+        }, 2 * 60 * 1000);
         sewa.startWatcher(this);
         groupextra.startScheduler(this);
       }
