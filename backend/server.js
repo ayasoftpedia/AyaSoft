@@ -399,8 +399,8 @@ const BROWSERS = {
   desktop: ["Mac OS", "Desktop", "14.4.1"],
 };
 function browserIdentity() {
-  const key = String(process.env.WA_BROWSER || "ubuntu").toLowerCase();
-  return BROWSERS[key] || BROWSERS.ubuntu;
+  const key = String(process.env.WA_BROWSER || "macos").toLowerCase();
+  return BROWSERS[key] || BROWSERS.macos;
 }
 
 // Versi Baileys terbaru, diambil sekali dan di-cache 6 jam (tidak perlu request di setiap sambungan ulang).
@@ -606,7 +606,7 @@ class Bot {
       if (this.sock && this.sock !== sock) return;
       const { connection, lastDisconnect, qr } = update;
 
-      if (qr) {
+      if (qr && !this.pairingCode) {
         this.qr = toMatrix(qr);
         this.setState("connecting");
         this.log("QR baru dibuat, silakan scan.", "warn");
