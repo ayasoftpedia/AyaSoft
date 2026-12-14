@@ -1913,23 +1913,25 @@ app.get("/api/public-bots", async (req, res) => {
     const key = isExtra ? `${item.userId}:${item.slot}` : String(item.userId || item.phone);
     const b = isExtra ? extraBots.get(key) : (item.userId ? bots.get(item.userId) : null);
     const online = !!(b && b.state === "online");
+    const ownerUser = item.userId ? auth.findUserById(item.userId) : null;
+    const isOfficial = !!(ownerUser && ownerUser.role === "admin");
     if (online) {
       if (!item.lastOnlineAt || now - item.lastOnlineAt > 60_000) {
         item.lastOnlineAt = now;
         changed = true;
       }
-      kept.push({ item, b, key, online });
+      kept.push({ item, b, key, online, isOfficial });
     } else {
       const lastSeen = item.lastOnlineAt || item.updatedAt || item.createdAt || now;
-      if (now - lastSeen >= PUBLIC_BOT_INACTIVE_TTL) {
-        changed = true; // Tidak aktif >= 15 hari: otomatis hapus dari daftar bot publik.
+      if (!isOfficial && now - lastSeen >= PUBLIC_BOT_INACTIVE_TTL) {
+        changed = true; // Bot publik non-resmi tidak aktif >= 15 hari: otomatis hapus.
         continue;
       }
-      kept.push({ item, b, key, online });
+      kept.push({ item, b, key, online, isOfficial });
     }
   }
   if (changed) savePublicBots(kept.map((x) => x.item));
-  const mapped = await Promise.all(kept.map(async ({ item, b, key, online }) => {
+  const mapped = await Promise.all(kept.map(async ({ item, b, key, online, isOfficial }) => {
     const [st, avatar] = await Promise.all([
       online ? getLiveGroupStats(b, key) : Promise.resolve({ groups: 0, members: 0 }),
       getLiveBotAvatar(b, key, item.userId, item.phone),
@@ -1941,8 +1943,6 @@ app.get("/api/public-bots", async (req, res) => {
       ? rawPref.filter(Boolean)
       : (typeof rawPref === "string" && rawPref.trim().length ? [...rawPref.trim()] : [item.prefix || "."]);
     const country = detectCountryOfPhone(item.phone);
-    const ownerUser = item.userId ? auth.findUserById(item.userId) : null;
-    const isOfficial = !!(ownerUser && ownerUser.role === "admin");
     return {
       id: item.id,
       name: item.name,

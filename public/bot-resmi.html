@@ -440,7 +440,7 @@
       var avatarHtml = b.avatar
         ? '<img class="avatar" src="' + esc(b.avatar) + '" alt="" onerror="this.outerHTML=\'<div class=avatar>' + esc(initials) + '</div>\'"/>'
         : '<div class="avatar">' + esc(initials) + '</div>';
-      var country = b.country ? (esc(b.country.flag || '') + ' ' + esc(b.country.name || '')) : '🌐 Global';
+      var country = b.country ? ('🌐 ' + esc(b.country.name || 'Internasional') + (b.country.code ? ' (' + esc(b.country.code) + ')' : '')) : '🌐 Internasional';
       var waUrl = 'https://wa.me/' + encodeURIComponent(String(b.phone || '').replace(/\D/g, ''));
 
       return '' +
@@ -464,12 +464,12 @@
           '</div>' +
           '<div class="stats-box">' +
             '<div class="stat-cell">' +
-              '<div class="stat-val">' + fmtNum(b.groupCount) + '</div>' +
+              '<div class="stat-val">' + fmtNum(b.groups) + '</div>' +
               '<div class="stat-lbl">Grup Aktif</div>' +
             '</div>' +
             '<div class="stat-div"></div>' +
             '<div class="stat-cell">' +
-              '<div class="stat-val">' + fmtNum(b.memberCount) + '</div>' +
+              '<div class="stat-val">' + fmtNum(b.members) + '</div>' +
               '<div class="stat-lbl">Total Pengguna</div>' +
             '</div>' +
           '</div>' +
