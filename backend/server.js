@@ -1936,7 +1936,10 @@ app.get("/api/public-bots", async (req, res) => {
     ]);
     const uSet = item.userId ? U.getSettings(item.userId) : {};
     const prefixMode = uSet.prefixMode || "multi";
-    const prefixChars = Array.isArray(uSet.prefixChars) && uSet.prefixChars.length ? uSet.prefixChars : [item.prefix || "."];
+    const rawPref = uSet.prefixChars;
+    const prefixChars = Array.isArray(rawPref)
+      ? rawPref.filter(Boolean)
+      : (typeof rawPref === "string" && rawPref.trim().length ? [...rawPref.trim()] : [item.prefix || "."]);
     const country = detectCountryOfPhone(item.phone);
     return {
       id: item.id,
