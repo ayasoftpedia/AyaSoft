@@ -84,7 +84,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}{command} setelah admin {prefix}mulaiabsen"
+      "example": "Kirim {prefix}{command} setelah admin {prefix}mulaiabsen",
+      "category": "GROUP"
     },
     {
       "name": "accadmininvitechannel",
@@ -104,7 +105,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "achievements",
@@ -145,7 +147,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "addalarm",
@@ -167,7 +170,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "addbadword",
@@ -188,7 +192,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "addbalance",
@@ -211,7 +216,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "addcommand",
@@ -256,7 +262,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "addlimit",
@@ -276,7 +283,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "addowner",
@@ -318,7 +326,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "addpremiumgroup",
@@ -342,7 +351,8 @@
         "premgroup",
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "addreminder",
@@ -363,7 +373,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "addrespon",
@@ -386,7 +397,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}addrespon halo | Halo juga!"
+      "example": "Kirim {prefix}addrespon halo | Halo juga!",
+      "category": "OWNER"
     },
     {
       "name": "addsewa",
@@ -406,7 +418,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command} 30"
+      "example": "Kirim {prefix}{command} 30",
+      "category": "OWNER"
     },
     {
       "name": "addwhitelist",
@@ -428,7 +441,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command} <@user | reply | nomor>"
+      "example": "Kirim {prefix}{command} <@user | reply | nomor>",
+      "category": "GROUP"
     },
     {
       "name": "addxp",
@@ -451,7 +465,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "adminlogs",
@@ -517,47 +532,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "ai",
-      "cat": "ai",
-      "aliases": [
-        "ai",
-        "gpt",
-        "ask",
-        "chat"
-      ],
-      "desc": "Tanya jawab dengan AI",
-      "limit": 1,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "aiedit",
-      "cat": "ai",
-      "aliases": [
-        "aiedit",
-        "editai"
-      ],
-      "desc": "Edit gambar dengan instruksi teks (AI)",
-      "limit": 2,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": true,
-      "nitro": true,
-      "cons": [
-        "premium"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "aiimage",
@@ -577,25 +553,8 @@
       "cons": [
         "premium"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "aivoice",
-      "cat": "ai",
-      "aliases": [
-        "aivoice",
-        "tts"
-      ],
-      "desc": "Mengubah teks jadi suara",
-      "limit": 1,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "AI"
     },
     {
       "name": "akinator",
@@ -633,7 +592,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "RANDOM"
     },
     {
       "name": "alkitab",
@@ -651,7 +611,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "SEARCH"
     },
     {
       "name": "allowlink",
@@ -693,25 +654,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "animequote",
-      "cat": "fun",
-      "aliases": [
-        "animequote",
-        "aq"
-      ],
-      "desc": "Quotes anime acak",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "SEARCH"
     },
     {
       "name": "antibadword",
@@ -732,7 +676,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "antibot",
@@ -753,7 +698,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "anticall",
@@ -773,7 +719,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "anticallnoblock",
@@ -793,7 +740,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "antidelete",
@@ -814,7 +762,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "antideletepc",
@@ -833,7 +782,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "antiflood",
@@ -900,7 +850,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}antigroupsw"
+      "example": "Kirim {prefix}antigroupsw",
+      "category": "GROUP"
     },
     {
       "name": "antikudeta",
@@ -922,7 +873,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command} enable|disable"
+      "example": "Kirim {prefix}{command} enable|disable",
+      "category": "GROUP"
     },
     {
       "name": "antilink",
@@ -943,27 +895,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "antilinkch",
-      "cat": "group",
-      "aliases": [
-        "antilinkch"
-      ],
-      "desc": "Hapus link channel WhatsApp",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": true,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "antilinkchannel",
@@ -983,7 +916,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}antilinkchannel"
+      "example": "Kirim {prefix}antilinkchannel",
+      "category": "GROUP"
     },
     {
       "name": "antilinknokick",
@@ -1003,7 +937,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}antilinknokick"
+      "example": "Kirim {prefix}antilinknokick",
+      "category": "GROUP"
     },
     {
       "name": "antilinkuniversal",
@@ -1023,7 +958,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}antilinkuniversal"
+      "example": "Kirim {prefix}antilinkuniversal",
+      "category": "GROUP"
     },
     {
       "name": "antiluar",
@@ -1043,7 +979,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}antiluar"
+      "example": "Kirim {prefix}antiluar",
+      "category": "GROUP"
     },
     {
       "name": "antimention",
@@ -1088,7 +1025,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "antiraid",
@@ -1154,51 +1092,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}antisticker"
-    },
-    {
-      "name": "antiswgroup",
-      "cat": "group",
-      "aliases": [
-        "antiswgroup",
-        "antiswgrup",
-        "antigroupsw",
-        "antigroupstatus",
-        "antistatusgroup"
-      ],
-      "desc": "Anti status group: kick, warn, atau hapus status yang men-tag grup",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "antitoxic",
-      "cat": "group",
-      "aliases": [
-        "antitoxic"
-      ],
-      "desc": "Filter kata toxic",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": true,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}antisticker",
+      "category": "GROUP"
     },
     {
       "name": "antiviewonce",
@@ -1219,7 +1114,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "antiwame",
@@ -1239,7 +1135,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}antiwame"
+      "example": "Kirim {prefix}antiwame",
+      "category": "GROUP"
     },
     {
       "name": "antiwamenokick",
@@ -1259,7 +1156,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}antiwamenokick"
+      "example": "Kirim {prefix}antiwamenokick",
+      "category": "GROUP"
     },
     {
       "name": "apakah",
@@ -1281,7 +1179,8 @@
       "platforms": [
         "whatsapp",
         "telegram"
-      ]
+      ],
+      "category": "RANDOM"
     },
     {
       "name": "artinama",
@@ -1299,7 +1198,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "SEARCH"
     },
     {
       "name": "asahotak",
@@ -1318,27 +1218,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}asahotak"
-    },
-    {
-      "name": "autoai",
-      "cat": "ai",
-      "aliases": [
-        "autoai",
-        "au"
-      ],
-      "desc": "Bot menjawab otomatis dengan AI di grup",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": true,
-      "nitro": true,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}asahotak",
+      "category": "GAME"
     },
     {
       "name": "automod",
@@ -1382,7 +1263,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "autoreact",
@@ -1426,7 +1308,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "autoresponse",
@@ -1453,26 +1336,6 @@
       ]
     },
     {
-      "name": "autosticker",
-      "cat": "group",
-      "aliases": [
-        "autosticker",
-        "autostiker"
-      ],
-      "desc": "Ubah gambar jadi stiker otomatis",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
       "name": "autotype",
       "cat": "owner",
       "aliases": [
@@ -1489,27 +1352,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "autotyping",
-      "cat": "owner",
-      "aliases": [
-        "autotyping",
-        "auto"
-      ],
-      "desc": "Status mengetik otomatis",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "owner"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "avatar",
@@ -1533,26 +1377,6 @@
       ]
     },
     {
-      "name": "backup",
-      "cat": "owner",
-      "aliases": [
-        "backup",
-        "bkp"
-      ],
-      "desc": "Backup database bot",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "owner"
-      ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
       "name": "balance",
       "cat": "general",
       "aliases": [
@@ -1569,7 +1393,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "INFO"
     },
     {
       "name": "ban",
@@ -1589,7 +1414,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "banlogs",
@@ -1670,7 +1496,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "batal",
@@ -1711,7 +1538,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "bcconfirm",
@@ -1731,7 +1559,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "bcgchidetag",
@@ -1752,7 +1581,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "bcgroup",
@@ -1773,7 +1603,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "bchidetag",
@@ -1794,7 +1625,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "bcpc",
@@ -1814,7 +1646,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "bcstat",
@@ -1834,7 +1667,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "belumabsen",
@@ -1854,7 +1688,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}belumabsen"
+      "example": "Kirim {prefix}belumabsen",
+      "category": "GROUP"
     },
     {
       "name": "binary",
@@ -1980,7 +1815,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "blocklink",
@@ -2022,7 +1858,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "blur",
@@ -2040,7 +1877,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "bom",
@@ -2058,7 +1896,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}bom"
+      "example": "Kirim {prefix}bom",
+      "category": "GAME"
     },
     {
       "name": "brainly",
@@ -2075,7 +1914,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "SEARCH"
     },
     {
       "name": "brat",
@@ -2093,25 +1933,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "bratgif",
-      "cat": "sticker",
-      "aliases": [
-        "bratgif",
-        "bra"
-      ],
-      "desc": "Stiker brat animasi",
-      "limit": 1,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "STICKER"
     },
     {
       "name": "broadcast",
@@ -2132,25 +1955,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "bug",
-      "cat": "general",
-      "aliases": [
-        "bug",
-        "reportbug"
-      ],
-      "desc": "Laporkan bug ke owner",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "buttonmode",
@@ -2169,7 +1975,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "buttontojson",
@@ -2188,25 +1995,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "buy",
-      "cat": "general",
-      "aliases": [
-        "buy",
-        "beli"
-      ],
-      "desc": "Beli produk di toko bot",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "buylimit",
@@ -2225,7 +2015,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GAME"
     },
     {
       "name": "caklontong",
@@ -2243,26 +2034,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}caklontong"
-    },
-    {
-      "name": "calc",
-      "cat": "tools",
-      "aliases": [
-        "calc",
-        "hitung",
-        "calculator"
-      ],
-      "desc": "Kalkulator",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}caklontong",
+      "category": "GAME"
     },
     {
       "name": "callloop",
@@ -2281,7 +2054,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "callplay",
@@ -2300,7 +2074,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "callqueue",
@@ -2319,7 +2094,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "callskip",
@@ -2338,7 +2114,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "callstop",
@@ -2357,7 +2134,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "captcha",
@@ -2383,42 +2161,6 @@
       ]
     },
     {
-      "name": "carbon",
-      "cat": "tools",
-      "aliases": [
-        "carbon",
-        "ca"
-      ],
-      "desc": "Gambar kode jadi carbon",
-      "limit": 1,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "catalog",
-      "cat": "general",
-      "aliases": [
-        "catalog",
-        "katalog"
-      ],
-      "desc": "Katalog produk toko",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
       "name": "cekabsen",
       "cat": "group",
       "aliases": [
@@ -2436,7 +2178,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}cekabsen"
+      "example": "Kirim {prefix}cekabsen",
+      "category": "GROUP"
     },
     {
       "name": "cekchannel",
@@ -2457,7 +2200,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}cekchannel <link_channel>"
+      "example": "Kirim {prefix}cekchannel <link_channel>",
+      "category": "INFO"
     },
     {
       "name": "cekgroupcron",
@@ -2476,7 +2220,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "cekgroupsewa",
@@ -2497,7 +2242,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "cekidgroup",
@@ -2517,7 +2263,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}cekidgroup"
+      "example": "Kirim {prefix}cekidgroup",
+      "category": "GROUP"
     },
     {
       "name": "cekkhodam",
@@ -2536,7 +2283,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "RANDOM"
     },
     {
       "name": "cekplatform",
@@ -2554,25 +2302,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "cekprem",
-      "cat": "general",
-      "aliases": [
-        "cekprem",
-        "checkprem"
-      ],
-      "desc": "Cek status premium",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "cekpremium",
@@ -2590,25 +2321,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "cekserver",
-      "cat": "general",
-      "aliases": [
-        "cekserver",
-        "sysinfo"
-      ],
-      "desc": "Informasi server bot",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "INFO"
     },
     {
       "name": "ceksewa",
@@ -2626,7 +2340,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "cekwarn",
@@ -2646,7 +2361,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}cekwarn"
+      "example": "Kirim {prefix}cekwarn",
+      "category": "GROUP"
     },
     {
       "name": "changelog",
@@ -2664,7 +2380,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}changelog"
+      "example": "Kirim {prefix}changelog",
+      "category": "GENERAL"
     },
     {
       "name": "chatgroup",
@@ -2683,7 +2400,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "claim",
@@ -2707,27 +2425,6 @@
       ]
     },
     {
-      "name": "claimayasoftredeem",
-      "cat": "owner",
-      "aliases": [
-        "claimayasoftredeem",
-        "claimayasoft",
-        "ayaredeem"
-      ],
-      "desc": "Klaim kode redeem AyaSoft",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "owner"
-      ],
-      "example": "Kirim {prefix}claimayasoftredeem"
-    },
-    {
       "name": "claimwibusoftredeem",
       "cat": "owner",
       "aliases": [
@@ -2744,7 +2441,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "cleangroupcron",
@@ -2763,7 +2461,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "cleangroupsewa",
@@ -2784,7 +2483,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "clear",
@@ -2828,49 +2528,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "close",
-      "cat": "group",
-      "aliases": [
-        "close",
-        "tutup"
-      ],
-      "desc": "Tutup grup (admin saja)",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "closetime",
-      "cat": "group",
-      "aliases": [
-        "closetime",
-        "clo"
-      ],
-      "desc": "Tutup grup otomatis dengan timer",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "code",
@@ -3051,7 +2710,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "countdown",
@@ -3111,7 +2771,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "createfullbutton",
@@ -3129,7 +2790,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "createlist",
@@ -3147,7 +2809,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "createredeem",
@@ -3167,7 +2830,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "createtemplate",
@@ -3184,7 +2848,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "createthumbnail",
@@ -3201,7 +2866,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "crime",
@@ -3224,24 +2890,6 @@
       ]
     },
     {
-      "name": "daily",
-      "cat": "game",
-      "aliases": [
-        "daily",
-        "harian"
-      ],
-      "desc": "Klaim hadiah harian",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
       "name": "dare",
       "cat": "game",
       "aliases": [
@@ -3257,7 +2905,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}dare"
+      "example": "Kirim {prefix}dare",
+      "category": "GAME"
     },
     {
       "name": "dbase64",
@@ -3276,7 +2925,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "debug",
@@ -3314,7 +2964,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "define",
@@ -3355,7 +3006,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "delete",
@@ -3376,7 +3028,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "deleteabsen",
@@ -3397,7 +3050,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}deleteabsen"
+      "example": "Kirim {prefix}deleteabsen",
+      "category": "GROUP"
     },
     {
       "name": "deletecommand",
@@ -3440,7 +3094,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "delfilter",
@@ -3483,7 +3138,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "dellimit",
@@ -3502,7 +3158,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "delpremium",
@@ -3522,7 +3179,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "delpremiumgroup",
@@ -3542,7 +3200,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "delrespon",
@@ -3565,7 +3224,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}delrespon halo"
+      "example": "Kirim {prefix}delrespon halo",
+      "category": "OWNER"
     },
     {
       "name": "delsewa",
@@ -3585,7 +3245,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "delwarn",
@@ -3606,7 +3267,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}delwarn"
+      "example": "Kirim {prefix}delwarn",
+      "category": "GROUP"
     },
     {
       "name": "delwhitelist",
@@ -3626,7 +3288,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}delwhitelist"
+      "example": "Kirim {prefix}delwhitelist",
+      "category": "GROUP"
     },
     {
       "name": "delxp",
@@ -3646,7 +3309,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "demote",
@@ -3667,28 +3331,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "demotedetect",
-      "cat": "group",
-      "aliases": [
-        "demotedetect",
-        "demo"
-      ],
-      "desc": "Beri tahu grup saat ada admin diturunkan",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}{command} [on|off]"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "demotedetector",
@@ -3708,7 +3352,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}demotedetector"
+      "example": "Kirim {prefix}demotedetector",
+      "category": "GROUP"
     },
     {
       "name": "deposit",
@@ -3748,7 +3393,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}descgc"
+      "example": "Kirim {prefix}descgc",
+      "category": "GROUP"
     },
     {
       "name": "describe",
@@ -3787,7 +3433,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "dice",
@@ -3831,60 +3478,6 @@
       ]
     },
     {
-      "name": "doc2pdf",
-      "cat": "tools",
-      "aliases": [
-        "doc2pdf",
-        "do"
-      ],
-      "desc": "Ubah dokumen jadi PDF",
-      "limit": 2,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "donasi",
-      "cat": "general",
-      "aliases": [
-        "donasi",
-        "donate"
-      ],
-      "desc": "Info donasi",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "download",
-      "cat": "downloader",
-      "aliases": [
-        "download",
-        "dl"
-      ],
-      "desc": "Unduh file dari URL",
-      "limit": 2,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
       "name": "duel",
       "cat": "game",
       "aliases": [
@@ -3924,7 +3517,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "ehex",
@@ -3943,25 +3537,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "emojimix",
-      "cat": "sticker",
-      "aliases": [
-        "emojimix",
-        "em"
-      ],
-      "desc": "Gabung dua emoji jadi stiker",
-      "limit": 1,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "enc",
@@ -3979,28 +3556,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "enhance",
-      "cat": "tools",
-      "aliases": [
-        "enhance",
-        "hd",
-        "remini"
-      ],
-      "desc": "Tingkatkan kualitas gambar",
-      "limit": 3,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": true,
-      "cons": [
-        "premium"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "errors",
@@ -4110,7 +3667,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}everyone"
+      "example": "Kirim {prefix}everyone",
+      "category": "GENERAL"
     },
     {
       "name": "explain",
@@ -4133,24 +3691,6 @@
       ]
     },
     {
-      "name": "fakeff",
-      "cat": "tools",
-      "aliases": [
-        "fakeff",
-        "f"
-      ],
-      "desc": "Generator fake Free Fire",
-      "limit": 1,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
       "name": "fakeml",
       "cat": "tools",
       "aliases": [
@@ -4166,7 +3706,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "fakereply",
@@ -4186,7 +3727,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "faktaunik",
@@ -4204,7 +3746,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "RANDOM"
     },
     {
       "name": "family100",
@@ -4225,26 +3768,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "fb",
-      "cat": "downloader",
-      "aliases": [
-        "fb",
-        "facebook",
-        "fbdl"
-      ],
-      "desc": "Unduh video Facebook",
-      "limit": 2,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GAME"
     },
     {
       "name": "feedback",
@@ -4302,7 +3827,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "friend",
@@ -4367,24 +3893,6 @@
       ]
     },
     {
-      "name": "gempa",
-      "cat": "info",
-      "aliases": [
-        "gempa",
-        "g"
-      ],
-      "desc": "Info gempa terbaru BMKG",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
       "name": "getfile",
       "cat": "media",
       "aliases": [
@@ -4406,44 +3914,6 @@
       ]
     },
     {
-      "name": "getpp",
-      "cat": "tools",
-      "aliases": [
-        "getpp",
-        "pp"
-      ],
-      "desc": "Ambil foto profil",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "ghibli",
-      "cat": "ai",
-      "aliases": [
-        "ghibli",
-        "gh"
-      ],
-      "desc": "Ubah foto jadi gaya Ghibli",
-      "limit": 3,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": true,
-      "cons": [
-        "premium"
-      ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
       "name": "github",
       "cat": "search",
       "aliases": [
@@ -4462,24 +3932,6 @@
       "platforms": [
         "telegram"
       ]
-    },
-    {
-      "name": "githubstalk",
-      "cat": "info",
-      "aliases": [
-        "githubstalk",
-        "ghstalk"
-      ],
-      "desc": "Stalk akun GitHub",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
     },
     {
       "name": "giveaway",
@@ -4566,7 +4018,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "golink",
@@ -4585,7 +4038,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "goodbye",
@@ -4611,44 +4065,6 @@
       ]
     },
     {
-      "name": "google",
-      "cat": "info",
-      "aliases": [
-        "google",
-        "gsearch"
-      ],
-      "desc": "Cari di Google",
-      "limit": 1,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "gpt4",
-      "cat": "ai",
-      "aliases": [
-        "gpt4",
-        "gp"
-      ],
-      "desc": "GPT-4 premium",
-      "limit": 2,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": true,
-      "nitro": true,
-      "cons": [
-        "premium"
-      ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
       "name": "grabcontact",
       "cat": "owner",
       "aliases": [
@@ -4665,7 +4081,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "greeting",
@@ -4684,7 +4101,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "greyscale",
@@ -4724,7 +4142,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}groupadmin"
+      "example": "Kirim {prefix}groupadmin",
+      "category": "GROUP"
     },
     {
       "name": "groupinfo",
@@ -4747,7 +4166,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}infogrup"
+      "example": "Kirim {prefix}infogrup",
+      "category": "GROUP"
     },
     {
       "name": "grouponlypremium",
@@ -4768,7 +4188,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "groupsetting",
@@ -4789,28 +4210,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}groupsetting"
-    },
-    {
-      "name": "grup",
-      "cat": "group",
-      "aliases": [
-        "grup",
-        "group",
-        "gc"
-      ],
-      "desc": "Buka/tutup grup",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}groupsetting",
+      "category": "GROUP"
     },
     {
       "name": "halah",
@@ -4827,7 +4228,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "hdsw",
@@ -4844,7 +4246,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "heleh",
@@ -4862,7 +4265,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "hexdecode",
@@ -4924,7 +4328,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "hilih",
@@ -4942,7 +4347,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "hint",
@@ -4960,25 +4366,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}hint"
-    },
-    {
-      "name": "hitung",
-      "cat": "tools",
-      "aliases": [
-        "hitung",
-        "hit"
-      ],
-      "desc": "Hitung ekspresi matematika",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}hint",
+      "category": "GAME"
     },
     {
       "name": "holoh",
@@ -4996,7 +4385,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "huluh",
@@ -5014,7 +4404,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "id",
@@ -5038,25 +4429,6 @@
       ]
     },
     {
-      "name": "ig",
-      "cat": "downloader",
-      "aliases": [
-        "ig",
-        "instagram",
-        "igdl"
-      ],
-      "desc": "Unduh konten Instagram",
-      "limit": 2,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
       "name": "igstalk",
       "cat": "info",
       "aliases": [
@@ -5075,7 +4447,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "SEARCH"
     },
     {
       "name": "info",
@@ -5095,7 +4468,6 @@
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "platforms": [
-        "whatsapp",
         "telegram"
       ]
     },
@@ -5116,7 +4488,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GENERAL"
     },
     {
       "name": "infocovid",
@@ -5135,7 +4508,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "INFO"
     },
     {
       "name": "infogempa",
@@ -5154,7 +4528,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "INFO"
     },
     {
       "name": "inforedeem",
@@ -5174,7 +4549,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "infounsur",
@@ -5193,7 +4569,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "INFO"
     },
     {
       "name": "inventory",
@@ -5276,7 +4653,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "ipchecker",
@@ -5296,7 +4674,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "SEARCH"
     },
     {
       "name": "ipinfo",
@@ -5336,7 +4715,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "RANDOM"
     },
     {
       "name": "jadwalshalat",
@@ -5356,7 +4736,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "SEARCH"
     },
     {
       "name": "join",
@@ -5376,7 +4757,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "joinlogs",
@@ -5400,24 +4782,6 @@
       "platforms": [
         "telegram"
       ]
-    },
-    {
-      "name": "joinmenfess",
-      "cat": "fun",
-      "aliases": [
-        "joinmenfess",
-        "joi"
-      ],
-      "desc": "Gabung sesi menfess",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
     },
     {
       "name": "joke",
@@ -5479,7 +4843,8 @@
       "platforms": [
         "whatsapp",
         "telegram"
-      ]
+      ],
+      "category": "RANDOM"
     },
     {
       "name": "katabijak",
@@ -5502,7 +4867,8 @@
       "platforms": [
         "whatsapp",
         "telegram"
-      ]
+      ],
+      "category": "RANDOM"
     },
     {
       "name": "kick",
@@ -5523,7 +4889,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "kickme",
@@ -5543,7 +4910,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}kickme"
+      "example": "Kirim {prefix}kickme",
+      "category": "GROUP"
     },
     {
       "name": "kirim",
@@ -5563,7 +4931,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "kodebahasa",
@@ -5581,67 +4950,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "kuis",
-      "cat": "game",
-      "aliases": [
-        "kuis",
-        "quiz",
-        "trivia"
-      ],
-      "desc": "Kuis pengetahuan",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "leaderboard",
-      "cat": "game",
-      "aliases": [
-        "leaderboard",
-        "lb",
-        "top"
-      ],
-      "desc": "Papan peringkat",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "leave",
-      "cat": "owner",
-      "aliases": [
-        "leave",
-        "keluar"
-      ],
-      "desc": "Bot keluar grup",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "owner"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "INFO"
     },
     {
       "name": "leaveall",
@@ -5660,7 +4970,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "leavegc",
@@ -5681,7 +4992,8 @@
         "group",
         "owner"
       ],
-      "example": "Kirim {prefix}leavegc"
+      "example": "Kirim {prefix}leavegc",
+      "category": "GROUP"
     },
     {
       "name": "leavegcbyid",
@@ -5701,7 +5013,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "leavelogs",
@@ -5744,7 +5057,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "left",
@@ -5765,7 +5079,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}left"
+      "example": "Kirim {prefix}left",
+      "category": "GROUP"
     },
     {
       "name": "level",
@@ -5785,7 +5100,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "INFO"
     },
     {
       "name": "levelconfig",
@@ -5830,7 +5146,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}levelling"
+      "example": "Kirim {prefix}levelling",
+      "category": "GROUP"
     },
     {
       "name": "levellingpc",
@@ -5849,7 +5166,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "levelrewards",
@@ -5888,7 +5206,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "INFO"
     },
     {
       "name": "linkgc",
@@ -5909,28 +5228,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}linkgc"
-    },
-    {
-      "name": "linkgroup",
-      "cat": "group",
-      "aliases": [
-        "linkgroup",
-        "linkgc"
-      ],
-      "desc": "Ambil link grup",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}linkgc",
+      "category": "GROUP"
     },
     {
       "name": "lirik",
@@ -5949,7 +5248,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "SEARCH"
     },
     {
       "name": "listban",
@@ -5968,7 +5268,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "INFO"
     },
     {
       "name": "listblock",
@@ -5986,7 +5287,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "INFO"
     },
     {
       "name": "listcommand",
@@ -6004,7 +5306,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "listcommands",
@@ -6045,7 +5348,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "INFO"
     },
     {
       "name": "listgroupnosewa",
@@ -6065,7 +5369,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "listonline",
@@ -6084,26 +5389,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}listonline"
-    },
-    {
-      "name": "listprem",
-      "cat": "owner",
-      "aliases": [
-        "listprem"
-      ],
-      "desc": "Daftar user premium",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "owner"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}listonline",
+      "category": "GROUP"
     },
     {
       "name": "listpremium",
@@ -6121,7 +5408,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "INFO"
     },
     {
       "name": "listpremiumgroup",
@@ -6141,7 +5429,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "listredeem",
@@ -6160,7 +5449,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "listrespon",
@@ -6183,7 +5473,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}listrespon"
+      "example": "Kirim {prefix}listrespon",
+      "category": "OWNER"
     },
     {
       "name": "listtotalpesan",
@@ -6203,7 +5494,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "listwarn",
@@ -6222,7 +5514,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}listwarn"
+      "example": "Kirim {prefix}listwarn",
+      "category": "GROUP"
     },
     {
       "name": "listwhitelist",
@@ -6241,7 +5534,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}listwhitelist"
+      "example": "Kirim {prefix}listwhitelist",
+      "category": "GROUP"
     },
     {
       "name": "lock",
@@ -6415,7 +5709,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}math"
+      "example": "Kirim {prefix}math",
+      "category": "GAME"
     },
     {
       "name": "mediafire",
@@ -6461,24 +5756,6 @@
       ]
     },
     {
-      "name": "meme",
-      "cat": "fun",
-      "aliases": [
-        "meme",
-        "mem"
-      ],
-      "desc": "Meme acak",
-      "limit": 1,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
       "name": "menfess",
       "cat": "fun",
       "aliases": [
@@ -6497,7 +5774,8 @@
       "cons": [
         "private"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "menu",
@@ -6515,7 +5793,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GENERAL"
     },
     {
       "name": "addlist",
@@ -6534,7 +5813,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}addlist diamond | Harga 100DM = Rp15.000"
+      "example": "Kirim {prefix}addlist diamond | Harga 100DM = Rp15.000",
+      "category": "GROUP"
     },
     {
       "name": "list",
@@ -6553,7 +5833,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}list"
+      "example": "Kirim {prefix}list",
+      "category": "GROUP"
     },
     {
       "name": "dellist",
@@ -6572,7 +5853,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}dellist diamond"
+      "example": "Kirim {prefix}dellist diamond",
+      "category": "GROUP"
     },
     {
       "name": "monthly",
@@ -6613,7 +5895,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "mute",
@@ -6634,7 +5917,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "mutebc",
@@ -6654,7 +5938,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "mutebyid",
@@ -6673,7 +5958,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "mycontacts",
@@ -6693,7 +5979,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "mytickets",
@@ -6716,26 +6003,6 @@
       ]
     },
     {
-      "name": "nsfwcheck",
-      "cat": "tools",
-      "aliases": [
-        "nsfwcheck",
-        "n"
-      ],
-      "desc": "Deteksi konten NSFW pada gambar",
-      "limit": 2,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": true,
-      "cons": [
-        "premgroup"
-      ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
       "name": "nyerah",
       "cat": "game",
       "aliases": [
@@ -6751,7 +6018,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}nyerah"
+      "example": "Kirim {prefix}nyerah",
+      "category": "GAME"
     },
     {
       "name": "onlygroup",
@@ -6772,7 +6040,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "onlyindo",
@@ -6792,7 +6061,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "onlyprem",
@@ -6813,49 +6083,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "open",
-      "cat": "group",
-      "aliases": [
-        "open",
-        "buka"
-      ],
-      "desc": "Buka grup",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "opentime",
-      "cat": "group",
-      "aliases": [
-        "opentime",
-        "op"
-      ],
-      "desc": "Buka grup otomatis dengan timer",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "order",
@@ -6894,27 +6123,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "pairing",
-      "cat": "owner",
-      "aliases": [
-        "pairing",
-        "p"
-      ],
-      "desc": "Pairing perangkat tambahan",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "owner"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GENERAL"
     },
     {
       "name": "pantun",
@@ -6936,7 +6146,8 @@
       "platforms": [
         "whatsapp",
         "telegram"
-      ]
+      ],
+      "category": "RANDOM"
     },
     {
       "name": "password",
@@ -6997,7 +6208,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "pesanan",
@@ -7078,7 +6290,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GENERAL"
     },
     {
       "name": "pinmsg",
@@ -7099,7 +6312,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}pinmsg"
+      "example": "Kirim {prefix}pinmsg",
+      "category": "GROUP"
     },
     {
       "name": "pinterest",
@@ -7117,7 +6331,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "SEARCH"
     },
     {
       "name": "play",
@@ -7137,27 +6352,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "playvid",
-      "cat": "downloader",
-      "aliases": [
-        "playvid",
-        "pla"
-      ],
-      "desc": "Putar video YouTube",
-      "limit": 3,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "premium"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "SEARCH"
     },
     {
       "name": "poll",
@@ -7179,28 +6375,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "premium",
-      "cat": "general",
-      "aliases": [
-        "premium",
-        "prem",
-        "premiuminfo",
-        "subscription",
-        "premiumfeatures"
-      ],
-      "desc": "Info paket premium",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "premiumgroup",
@@ -7220,7 +6396,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "premiumlist",
@@ -7259,7 +6436,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "INFO"
     },
     {
       "name": "promote",
@@ -7280,28 +6458,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "promotedetect",
-      "cat": "group",
-      "aliases": [
-        "promotedetect",
-        "pro"
-      ],
-      "desc": "Beri tahu grup saat ada anggota dijadikan admin",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}{command} [on|off]"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "promotedetector",
@@ -7322,7 +6480,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}promotedetector"
+      "example": "Kirim {prefix}promotedetector",
+      "category": "GROUP"
     },
     {
       "name": "promoteme",
@@ -7342,7 +6501,8 @@
         "group",
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "public",
@@ -7362,7 +6522,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "publicbyid",
@@ -7382,7 +6543,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "puisi",
@@ -7400,25 +6562,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "purchase",
-      "cat": "general",
-      "aliases": [
-        "purchase",
-        "pricelist"
-      ],
-      "desc": "Daftar harga bot dan sewa",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "RANDOM"
     },
     {
       "name": "qrcode",
@@ -7437,7 +6582,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "quest",
@@ -7477,24 +6623,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "quote",
-      "cat": "sticker",
-      "aliases": [
-        "quote"
-      ],
-      "desc": "Stiker kutipan chat",
-      "limit": 1,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "raidstatus",
@@ -7557,7 +6687,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "RANDOM"
     },
     {
       "name": "randomnumber",
@@ -7581,7 +6712,8 @@
       "platforms": [
         "whatsapp",
         "telegram"
-      ]
+      ],
+      "category": "RANDOM"
     },
     {
       "name": "randomtag",
@@ -7602,25 +6734,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "rank",
-      "cat": "game",
-      "aliases": [
-        "rank",
-        "ran"
-      ],
-      "desc": "Peringkat global",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "RANDOM"
     },
     {
       "name": "rate",
@@ -7642,7 +6757,8 @@
       "platforms": [
         "whatsapp",
         "telegram"
-      ]
+      ],
+      "category": "RANDOM"
     },
     {
       "name": "rawmessage",
@@ -7662,7 +6778,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "react",
@@ -7682,7 +6799,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "reactchannel",
@@ -7702,7 +6820,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "readmore",
@@ -7720,7 +6839,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "readviewonce",
@@ -7739,7 +6859,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "redeem",
@@ -7758,7 +6879,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}redeem"
+      "example": "Kirim {prefix}redeem",
+      "category": "GAME"
     },
     {
       "name": "refreshgroup",
@@ -7779,7 +6901,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}refreshgroup"
+      "example": "Kirim {prefix}refreshgroup",
+      "category": "GROUP"
     },
     {
       "name": "refreshgroupbyid",
@@ -7799,7 +6922,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "relationship",
@@ -7842,46 +6966,6 @@
       "platforms": [
         "telegram"
       ]
-    },
-    {
-      "name": "reminder",
-      "cat": "group",
-      "aliases": [
-        "reminder",
-        "rem"
-      ],
-      "desc": "Reminder terjadwal",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group"
-      ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "removebg",
-      "cat": "tools",
-      "aliases": [
-        "removebg",
-        "rbg"
-      ],
-      "desc": "Hapus background gambar",
-      "limit": 3,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": true,
-      "cons": [
-        "premium"
-      ],
-      "example": "Kirim {prefix}{command}"
     },
     {
       "name": "removeowner",
@@ -7928,24 +7012,6 @@
       ]
     },
     {
-      "name": "rentbot",
-      "cat": "general",
-      "aliases": [
-        "rentbot",
-        "sewa"
-      ],
-      "desc": "Cara sewa bot",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
       "name": "report",
       "cat": "general",
       "aliases": [
@@ -7963,7 +7029,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "INFO"
     },
     {
       "name": "reportlogs",
@@ -8007,7 +7074,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}reqjoin"
+      "example": "Kirim {prefix}reqjoin",
+      "category": "GROUP"
     },
     {
       "name": "resend",
@@ -8025,7 +7093,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}resend"
+      "example": "Kirim {prefix}resend",
+      "category": "GENERAL"
     },
     {
       "name": "resetanonymous",
@@ -8044,7 +7113,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "resetbalance",
@@ -8065,7 +7135,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "resetlevel",
@@ -8084,7 +7155,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "resetlimit",
@@ -8103,7 +7175,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "resetpremium",
@@ -8122,7 +7195,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "resetresponse",
@@ -8142,7 +7216,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "resetwarn",
@@ -8184,27 +7259,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "restart",
-      "cat": "owner",
-      "aliases": [
-        "restart",
-        "rest"
-      ],
-      "desc": "Restart bot",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "owner"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "restore",
@@ -8247,7 +7303,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}revokelink"
+      "example": "Kirim {prefix}revokelink",
+      "category": "GROUP"
     },
     {
       "name": "rewrite",
@@ -8349,25 +7406,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "sc",
-      "cat": "general",
-      "aliases": [
-        "sc",
-        "sourcecode"
-      ],
-      "desc": "Info script bot",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GENERAL"
     },
     {
       "name": "searchmessage",
@@ -8387,7 +7427,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "self",
@@ -8407,7 +7448,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "selfbyid",
@@ -8427,7 +7469,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "sell",
@@ -8465,7 +7508,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}sender"
+      "example": "Kirim {prefix}sender",
+      "category": "GENERAL"
     },
     {
       "name": "serverinfo",
@@ -8509,27 +7553,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "setbot",
-      "cat": "owner",
-      "aliases": [
-        "setbot",
-        "setb"
-      ],
-      "desc": "Atur pengaturan bot",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "owner"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "setcommand",
@@ -8550,7 +7575,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "setdefaultweltype",
@@ -8570,28 +7596,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "setdesc",
-      "cat": "group",
-      "aliases": [
-        "setdesc",
-        "setd"
-      ],
-      "desc": "Ubah deskripsi grup",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "setdescgc",
@@ -8611,7 +7617,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}setdescgc"
+      "example": "Kirim {prefix}setdescgc",
+      "category": "GROUP"
     },
     {
       "name": "setdescription",
@@ -8705,7 +7712,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "setnamegc",
@@ -8725,7 +7733,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}setnamegc"
+      "example": "Kirim {prefix}setnamegc",
+      "category": "GROUP"
     },
     {
       "name": "setopenaikey",
@@ -8745,7 +7754,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "setpp",
@@ -8765,26 +7775,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "setppbot",
-      "cat": "owner",
-      "aliases": [
-        "setppbot"
-      ],
-      "desc": "Ganti foto profil bot",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "owner"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "setppgc",
@@ -8804,7 +7796,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}setppgc"
+      "example": "Kirim {prefix}setppgc",
+      "category": "GROUP"
     },
     {
       "name": "setppgcpanjang",
@@ -8824,7 +7817,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}setppgcpanjang"
+      "example": "Kirim {prefix}setppgcpanjang",
+      "category": "GROUP"
     },
     {
       "name": "setpppanjang",
@@ -8844,7 +7838,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "setrules",
@@ -8934,7 +7929,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}setwarn"
+      "example": "Kirim {prefix}setwarn",
+      "category": "GROUP"
     },
     {
       "name": "setwelcome",
@@ -8954,7 +7950,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "setwrsuit",
@@ -8973,7 +7970,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "setwrttt",
@@ -8992,25 +7990,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "sewa",
-      "cat": "general",
-      "aliases": [
-        "sewa",
-        "sew"
-      ],
-      "desc": "Sewa bot untuk grup",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "ship",
@@ -9033,24 +8014,6 @@
       ]
     },
     {
-      "name": "shop",
-      "cat": "general",
-      "aliases": [
-        "shop",
-        "toko"
-      ],
-      "desc": "Toko item RPG",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
       "name": "shortlink",
       "cat": "tools",
       "aliases": [
@@ -9067,7 +8030,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "shutdown",
@@ -9109,7 +8073,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "RANDOM"
     },
     {
       "name": "siapakahaku",
@@ -9128,25 +8093,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}siapakahaku"
-    },
-    {
-      "name": "simi",
-      "cat": "fun",
-      "aliases": [
-        "simi",
-        "sim"
-      ],
-      "desc": "Ngobrol dengan Simi",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}siapakahaku",
+      "category": "GAME"
     },
     {
       "name": "slot",
@@ -9186,7 +8134,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}sloth"
+      "example": "Kirim {prefix}sloth",
+      "category": "GAME"
     },
     {
       "name": "slowmode",
@@ -9227,7 +8176,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Reply gambar lalu kirim {prefix}{command} halo|dunia"
+      "example": "Reply gambar lalu kirim {prefix}{command} halo|dunia",
+      "category": "STICKER"
     },
     {
       "name": "spotify",
@@ -9247,7 +8197,8 @@
       "cons": [
         "premium"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "DOWNLOAD"
     },
     {
       "name": "spr",
@@ -9266,7 +8217,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "sprx",
@@ -9285,25 +8237,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "stalkff",
-      "cat": "info",
-      "aliases": [
-        "stalkff",
-        "st"
-      ],
-      "desc": "Stalk akun Free Fire",
-      "limit": 1,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "start",
@@ -9326,25 +8261,6 @@
       ]
     },
     {
-      "name": "stats",
-      "cat": "general",
-      "aliases": [
-        "stats",
-        "statistik",
-        "botstats"
-      ],
-      "desc": "Statistik bot",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
       "name": "status",
       "cat": "info",
       "aliases": [
@@ -9361,7 +8277,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "INFO"
     },
     {
       "name": "sticker",
@@ -9382,7 +8299,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "STICKER"
     },
     {
       "name": "stickeraudio",
@@ -9407,7 +8325,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "STICKER"
     },
     {
       "name": "stickercircle",
@@ -9426,27 +8345,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "stickertele",
-      "cat": "sticker",
-      "aliases": [
-        "stickertele",
-        "sti"
-      ],
-      "desc": "Unduh stiker dari Telegram",
-      "limit": 3,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "premium"
-      ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "STICKER"
     },
     {
       "name": "stickerwm",
@@ -9464,7 +8364,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "STICKER"
     },
     {
       "name": "stopwatch",
@@ -9502,7 +8403,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}streak"
+      "example": "Kirim {prefix}streak",
+      "category": "GENERAL"
     },
     {
       "name": "streakgrup",
@@ -9522,7 +8424,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}streakgrup"
+      "example": "Kirim {prefix}streakgrup",
+      "category": "GROUP"
     },
     {
       "name": "suggest",
@@ -9564,7 +8467,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GAME"
     },
     {
       "name": "summarize",
@@ -9622,7 +8526,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}susunkalimat"
+      "example": "Kirim {prefix}susunkalimat",
+      "category": "GAME"
     },
     {
       "name": "susunkata",
@@ -9640,7 +8545,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}susunkata"
+      "example": "Kirim {prefix}susunkata",
+      "category": "GAME"
     },
     {
       "name": "susunlirik",
@@ -9657,7 +8563,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}susunlirik"
+      "example": "Kirim {prefix}susunlirik",
+      "category": "GAME"
     },
     {
       "name": "swhd",
@@ -9675,7 +8582,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "synccommands",
@@ -9720,7 +8628,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "takesticker",
@@ -9739,7 +8648,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "STICKER"
     },
     {
       "name": "tebakbendera",
@@ -9757,7 +8667,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}tebakbendera"
+      "example": "Kirim {prefix}tebakbendera",
+      "category": "GAME"
     },
     {
       "name": "tebakbom",
@@ -9775,7 +8686,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}tebakbom"
+      "example": "Kirim {prefix}tebakbom",
+      "category": "GAME"
     },
     {
       "name": "tebakemoji",
@@ -9793,7 +8705,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}tebakemoji"
+      "example": "Kirim {prefix}tebakemoji",
+      "category": "GAME"
     },
     {
       "name": "tebakgambar",
@@ -9813,7 +8726,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GAME"
     },
     {
       "name": "tebakkata",
@@ -9830,7 +8744,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}tebakkata"
+      "example": "Kirim {prefix}tebakkata",
+      "category": "GAME"
     },
     {
       "name": "tekateki",
@@ -9848,7 +8763,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}tekateki"
+      "example": "Kirim {prefix}tekateki",
+      "category": "GAME"
     },
     {
       "name": "terabox",
@@ -9886,7 +8802,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "tfbalance",
@@ -9904,7 +8821,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}tfbalance"
+      "example": "Kirim {prefix}tfbalance",
+      "category": "GAME"
     },
     {
       "name": "ticket",
@@ -9964,26 +8882,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}tictactoe"
-    },
-    {
-      "name": "tiktok",
-      "cat": "downloader",
-      "aliases": [
-        "tiktok",
-        "tt",
-        "ttdl"
-      ],
-      "desc": "Unduh TikTok tanpa watermark",
-      "limit": 2,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}tictactoe",
+      "category": "GAME"
     },
     {
       "name": "time",
@@ -10068,7 +8968,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "STICKER"
     },
     {
       "name": "tolive",
@@ -10087,7 +8988,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "topeng",
@@ -10106,7 +9008,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "topengx",
@@ -10125,7 +9028,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "topglobal",
@@ -10145,7 +9049,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "INFO"
     },
     {
       "name": "toplocal",
@@ -10164,7 +9069,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "INFO"
     },
     {
       "name": "toquickvideo",
@@ -10183,7 +9089,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "totag",
@@ -10204,7 +9111,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}totag"
+      "example": "Kirim {prefix}totag",
+      "category": "GROUP"
     },
     {
       "name": "totalpesan",
@@ -10224,7 +9132,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "tourl",
@@ -10242,7 +9151,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "toviewonce",
@@ -10262,25 +9172,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
-      "name": "transfer",
-      "cat": "game",
-      "aliases": [
-        "transfer",
-        "tf"
-      ],
-      "desc": "Transfer balance",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "translate",
@@ -10299,7 +9192,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "triggerlist",
@@ -10337,7 +9231,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}truth"
+      "example": "Kirim {prefix}truth",
+      "category": "GAME"
     },
     {
       "name": "tts",
@@ -10354,7 +9249,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "TOOLS"
     },
     {
       "name": "twitter",
@@ -10394,7 +9290,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "unblacklistuser",
@@ -10436,7 +9333,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "unlock",
@@ -10485,27 +9383,6 @@
       ]
     },
     {
-      "name": "unmute",
-      "cat": "group",
-      "aliases": [
-        "unmute",
-        "unm"
-      ],
-      "desc": "Aktifkan bot di grup",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
       "name": "unpin",
       "cat": "moderasi",
       "aliases": [
@@ -10547,7 +9424,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}unpinmsg"
+      "example": "Kirim {prefix}unpinmsg",
+      "category": "GROUP"
     },
     {
       "name": "unreact",
@@ -10565,7 +9443,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "unreactchannel",
@@ -10585,7 +9464,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "untimeout",
@@ -10636,24 +9516,6 @@
       ]
     },
     {
-      "name": "upgrade",
-      "cat": "general",
-      "aliases": [
-        "upgrade",
-        "up"
-      ],
-      "desc": "Upgrade ke premium",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": false,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}{command}"
-    },
-    {
       "name": "upres",
       "cat": "owner",
       "aliases": [
@@ -10671,7 +9533,8 @@
       "cons": [
         "owner"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "OWNER"
     },
     {
       "name": "use",
@@ -10729,25 +9592,8 @@
       "beta": false,
       "nitro": false,
       "cons": [],
-      "example": "Kirim {prefix}version"
-    },
-    {
-      "name": "videosuara",
-      "cat": "tools",
-      "aliases": [
-        "videosuara",
-        "videosound"
-      ],
-      "desc": "Ubah video menjadi MP4 dengan suara",
-      "limit": 1,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Reply video lalu kirim {prefix}{command}"
+      "example": "Kirim {prefix}version",
+      "category": "GENERAL"
     },
     {
       "name": "vote",
@@ -10767,7 +9613,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}vote"
+      "example": "Kirim {prefix}vote",
+      "category": "GROUP"
     },
     {
       "name": "warn",
@@ -10788,7 +9635,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "warns",
@@ -10874,7 +9722,8 @@
         "group",
         "admin"
       ],
-      "example": "Kirim {prefix}{command}"
+      "example": "Kirim {prefix}{command}",
+      "category": "GROUP"
     },
     {
       "name": "werewolf",
@@ -10916,7 +9765,8 @@
       "cons": [
         "group"
       ],
-      "example": "Kirim {prefix}werewolf2"
+      "example": "Kirim {prefix}werewolf2",
+      "category": "GAME"
     },
     {
       "name": "whitelist",
@@ -11020,27 +9870,6 @@
       "platforms": [
         "telegram"
       ]
-    },
-    {
-      "name": "youtube",
-      "cat": "downloader",
-      "aliases": [
-        "youtube",
-        "yt",
-        "ytdl"
-      ],
-      "desc": "Unduh video YouTube",
-      "limit": 3,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "premium"
-      ],
-      "example": "Kirim {prefix}{command}"
     },
     {
       "name": "help",
@@ -11684,146 +10513,3371 @@
       "limit": 0
     },
     {
-      "name": "tiktokstalk",
-      "cat": "info",
-      "aliases": [
-        "tiktokstalk",
-        "ttstalk",
-        "stalktt",
-        "stalktiktok"
-      ],
-      "desc": "Stalking profil TikTok: ttstalk <username>",
+      "name": "aiimg",
+      "category": "AI",
+      "desc": "Fitur aiimg (ai)",
+      "aliases": [],
       "limit": 1,
       "level": 0,
-      "cd": 5,
+      "cd": 3,
+      "cons": [],
       "active": true,
       "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}ttstalk"
+      "nitro": false
     },
     {
-      "name": "telestalk",
-      "cat": "info",
-      "aliases": [
-        "telestalk",
-        "tgstalk",
-        "stalktg",
-        "stalktele",
-        "stalktelegram"
-      ],
-      "desc": "Stalking profil/channel Telegram: tgstalk <username>",
+      "name": "byenexara",
+      "category": "AI",
+      "desc": "Fitur byenexara (ai)",
+      "aliases": [],
       "limit": 1,
       "level": 0,
-      "cd": 5,
+      "cd": 3,
+      "cons": [],
       "active": true,
       "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}tgstalk"
+      "nitro": false
     },
     {
-      "name": "dcstalk",
-      "cat": "info",
-      "aliases": [
-        "dcstalk",
-        "discordstalk",
-        "stalkdc",
-        "stalkdiscord"
-      ],
-      "desc": "Stalking akun Discord: dcstalk <UserID>",
+      "name": "byeopenai",
+      "category": "AI",
+      "desc": "Fitur byeopenai (ai)",
+      "aliases": [],
       "limit": 1,
       "level": 0,
-      "cd": 5,
+      "cd": 3,
+      "cons": [],
       "active": true,
       "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}discordstalk"
+      "nitro": false
     },
     {
-      "name": "mlstalk",
-      "cat": "info",
-      "aliases": [
-        "mlstalk",
-        "stalkml",
-        "cekml",
-        "cekidml"
-      ],
-      "desc": "Cek nickname Mobile Legends: mlstalk <UserID> <ZoneID>",
+      "name": "editimg",
+      "category": "AI",
+      "desc": "Fitur editimg (ai)",
+      "aliases": [],
       "limit": 1,
       "level": 0,
-      "cd": 5,
+      "cd": 3,
+      "cons": [],
       "active": true,
       "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}stalkml"
+      "nitro": false
     },
     {
-      "name": "ffstalk",
-      "cat": "info",
-      "aliases": [
-        "ffstalk",
-        "stalkff",
-        "cekff",
-        "cekidff"
-      ],
-      "desc": "Cek nickname Free Fire: ffstalk <UserID>",
+      "name": "hitamkan",
+      "category": "AI",
+      "desc": "Fitur hitamkan (ai)",
+      "aliases": [],
       "limit": 1,
       "level": 0,
-      "cd": 5,
+      "cd": 3,
+      "cons": [],
       "active": true,
       "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}stalkff"
+      "nitro": false
     },
     {
-      "name": "twitterstalk",
-      "cat": "info",
-      "aliases": [
-        "twitterstalk",
-        "xstalk",
-        "stalkx",
-        "stalktwitter",
-        "twtstalk"
-      ],
-      "desc": "Stalking profil X/Twitter: xstalk <username>",
+      "name": "jadianime",
+      "category": "AI",
+      "desc": "Fitur jadianime (ai)",
+      "aliases": [],
       "limit": 1,
       "level": 0,
-      "cd": 5,
+      "cd": 3,
+      "cons": [],
       "active": true,
       "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [],
-      "example": "Kirim {prefix}twitterstalk"
+      "nitro": false
     },
     {
-      "name": "qc",
-      "cat": "sticker",
-      "aliases": [
-        "qc",
-        "quotedchat",
-        "quotechat",
-        "qchat"
-      ],
-      "desc": "Buat stiker Quoted Chat (bubble chat + avatar): qc <teks> atau reply pesan",
+      "name": "nexara",
+      "category": "AI",
+      "desc": "Fitur nexara (ai)",
+      "aliases": [],
       "limit": 1,
       "level": 0,
-      "cd": 5,
+      "cd": 3,
+      "cons": [],
       "active": true,
       "maintenance": false,
-      "beta": false,
-      "nitro": false,
+      "nitro": false
+    },
+    {
+      "name": "openai",
+      "category": "AI",
+      "desc": "Fitur openai (ai)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
       "cons": [],
-      "example": "Kirim {prefix}qc Halo semua!"
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "toanime",
+      "category": "AI",
+      "desc": "Fitur toanime (ai)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "voicejapan",
+      "category": "AI",
+      "desc": "Fitur voicejapan (ai)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "douyin",
+      "category": "DOWNLOAD",
+      "desc": "Fitur douyin (download)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "facebook",
+      "category": "DOWNLOAD",
+      "desc": "Fitur facebook (download)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "igdl",
+      "category": "DOWNLOAD",
+      "desc": "Fitur igdl (download)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "igreel",
+      "category": "DOWNLOAD",
+      "desc": "Fitur igreel (download)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "igstory",
+      "category": "DOWNLOAD",
+      "desc": "Fitur igstory (download)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "igtv",
+      "category": "DOWNLOAD",
+      "desc": "Fitur igtv (download)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "mediafire",
+      "category": "DOWNLOAD",
+      "desc": "Fitur mediafire (download)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "otakudesudl",
+      "category": "DOWNLOAD",
+      "desc": "Fitur otakudesudl (download)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "pindl",
+      "category": "DOWNLOAD",
+      "desc": "Fitur pindl (download)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "threads",
+      "category": "DOWNLOAD",
+      "desc": "Fitur threads (download)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "tiktokmusic",
+      "category": "DOWNLOAD",
+      "desc": "Fitur tiktokmusic (download)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "tiktoknowm",
+      "category": "DOWNLOAD",
+      "desc": "Fitur tiktoknowm (download)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "tiktokslidevideo",
+      "category": "DOWNLOAD",
+      "desc": "Fitur tiktokslidevideo (download)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "tiktokwm",
+      "category": "DOWNLOAD",
+      "desc": "Fitur tiktokwm (download)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "twitterdl",
+      "category": "DOWNLOAD",
+      "desc": "Fitur twitterdl (download)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "ytmp3",
+      "category": "DOWNLOAD",
+      "desc": "Fitur ytmp3 (download)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "ytmp4",
+      "category": "DOWNLOAD",
+      "desc": "Fitur ytmp4 (download)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "akinator",
+      "category": "GAME",
+      "desc": "Fitur akinator (game)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "akinatorstart",
+      "category": "GAME",
+      "desc": "Fitur akinatorstart (game)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "akinatorstop",
+      "category": "GAME",
+      "desc": "Fitur akinatorstop (game)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "sambungkata",
+      "category": "GAME",
+      "desc": "Fitur sambungkata (game)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "tebakchara",
+      "category": "GAME",
+      "desc": "Fitur tebakchara (game)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "tebaklagu",
+      "category": "GAME",
+      "desc": "Fitur tebaklagu (game)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "tebaklaguanime",
+      "category": "GAME",
+      "desc": "Fitur tebaklaguanime (game)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "tebaklagukpop",
+      "category": "GAME",
+      "desc": "Fitur tebaklagukpop (game)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "ulartangga",
+      "category": "GAME",
+      "desc": "Fitur ulartangga (game)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "undercover",
+      "category": "GAME",
+      "desc": "Fitur undercover (game)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "uno",
+      "category": "GAME",
+      "desc": "Fitur uno (game)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "werewolf",
+      "category": "GAME",
+      "desc": "Fitur werewolf (game)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "addpoin",
+      "category": "GROUP",
+      "desc": "Fitur addpoin (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "antibadwordnokick",
+      "category": "GROUP",
+      "desc": "Fitur antibadwordnokick (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "antidesah",
+      "category": "GROUP",
+      "desc": "Fitur antidesah (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "banmember",
+      "category": "GROUP",
+      "desc": "Fitur banmember (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "blacklist",
+      "category": "GROUP",
+      "desc": "Fitur blacklist (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "cekpoint",
+      "category": "GROUP",
+      "desc": "Fitur cekpoint (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "createschedulecall",
+      "category": "GROUP",
+      "desc": "Fitur createschedulecall (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "delalarm",
+      "category": "GROUP",
+      "desc": "Fitur delalarm (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "delbadword",
+      "category": "GROUP",
+      "desc": "Fitur delbadword (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "delblacklist",
+      "category": "GROUP",
+      "desc": "Fitur delblacklist (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "deletepoin",
+      "category": "GROUP",
+      "desc": "Fitur deletepoin (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "deletetotalpesan",
+      "category": "GROUP",
+      "desc": "Fitur deletetotalpesan (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "delreminder",
+      "category": "GROUP",
+      "desc": "Fitur delreminder (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "delultahku",
+      "category": "GROUP",
+      "desc": "Fitur delultahku (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "disablealarm",
+      "category": "GROUP",
+      "desc": "Fitur disablealarm (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "done",
+      "category": "GROUP",
+      "desc": "Fitur done (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "enablealarm",
+      "category": "GROUP",
+      "desc": "Fitur enablealarm (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "gamemode",
+      "category": "GROUP",
+      "desc": "Fitur gamemode (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "getlist",
+      "category": "GROUP",
+      "desc": "Fitur getlist (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "groupschedule",
+      "category": "GROUP",
+      "desc": "Fitur groupschedule (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "grouptime",
+      "category": "GROUP",
+      "desc": "Fitur grouptime (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "listalarm",
+      "category": "GROUP",
+      "desc": "Fitur listalarm (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "listbadword",
+      "category": "GROUP",
+      "desc": "Fitur listbadword (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "listbanmember",
+      "category": "GROUP",
+      "desc": "Fitur listbanmember (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "listblacklist",
+      "category": "GROUP",
+      "desc": "Fitur listblacklist (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "listpoint",
+      "category": "GROUP",
+      "desc": "Fitur listpoint (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "listreminder",
+      "category": "GROUP",
+      "desc": "Fitur listreminder (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "listultah",
+      "category": "GROUP",
+      "desc": "Fitur listultah (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "proses",
+      "category": "GROUP",
+      "desc": "Fitur proses (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "resetalarm",
+      "category": "GROUP",
+      "desc": "Fitur resetalarm (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "resetbadword",
+      "category": "GROUP",
+      "desc": "Fitur resetbadword (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "resetblacklist",
+      "category": "GROUP",
+      "desc": "Fitur resetblacklist (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "resetlist",
+      "category": "GROUP",
+      "desc": "Fitur resetlist (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "resetpoint",
+      "category": "GROUP",
+      "desc": "Fitur resetpoint (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "resetreminder",
+      "category": "GROUP",
+      "desc": "Fitur resetreminder (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "resettotalpesan",
+      "category": "GROUP",
+      "desc": "Fitur resettotalpesan (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "resetultahku",
+      "category": "GROUP",
+      "desc": "Fitur resetultahku (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "resetwarn",
+      "category": "GROUP",
+      "desc": "Fitur resetwarn (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "setbubble",
+      "category": "GROUP",
+      "desc": "Fitur setbubble (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "setclose",
+      "category": "GROUP",
+      "desc": "Fitur setclose (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "setdone",
+      "category": "GROUP",
+      "desc": "Fitur setdone (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "setleft",
+      "category": "GROUP",
+      "desc": "Fitur setleft (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "setlefttype",
+      "category": "GROUP",
+      "desc": "Fitur setlefttype (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "setopen",
+      "category": "GROUP",
+      "desc": "Fitur setopen (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "setproses",
+      "category": "GROUP",
+      "desc": "Fitur setproses (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "settema",
+      "category": "GROUP",
+      "desc": "Fitur settema (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "setwelcometype",
+      "category": "GROUP",
+      "desc": "Fitur setwelcometype (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "tfpoint",
+      "category": "GROUP",
+      "desc": "Fitur tfpoint (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "ultahku",
+      "category": "GROUP",
+      "desc": "Fitur ultahku (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "unbanmember",
+      "category": "GROUP",
+      "desc": "Fitur unbanmember (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "updatelist",
+      "category": "GROUP",
+      "desc": "Fitur updatelist (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "uplist",
+      "category": "GROUP",
+      "desc": "Fitur uplist (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "upswgroupv2",
+      "category": "GROUP",
+      "desc": "Fitur upswgroupv2 (group)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "addsewathisgroup",
+      "category": "OWNER",
+      "desc": "Fitur addsewathisgroup (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "autoleavegcnosewa",
+      "category": "OWNER",
+      "desc": "Fitur autoleavegcnosewa (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "bcmember",
+      "category": "OWNER",
+      "desc": "Fitur bcmember (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "bcpremium",
+      "category": "OWNER",
+      "desc": "Fitur bcpremium (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "bcsewa",
+      "category": "OWNER",
+      "desc": "Fitur bcsewa (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "blacklistglobal",
+      "category": "OWNER",
+      "desc": "Fitur blacklistglobal (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "call",
+      "category": "OWNER",
+      "desc": "Fitur call (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "cekaccount",
+      "category": "OWNER",
+      "desc": "Fitur cekaccount (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "ceklimitakun",
+      "category": "OWNER",
+      "desc": "Fitur ceklimitakun (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "cekopenaikey",
+      "category": "OWNER",
+      "desc": "Fitur cekopenaikey (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "ceksewabyid",
+      "category": "OWNER",
+      "desc": "Fitur ceksewabyid (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "delblacklistglobal",
+      "category": "OWNER",
+      "desc": "Fitur delblacklistglobal (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "delfreeautores",
+      "category": "OWNER",
+      "desc": "Fitur delfreeautores (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "delfreecommand",
+      "category": "OWNER",
+      "desc": "Fitur delfreecommand (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "freeautores",
+      "category": "OWNER",
+      "desc": "Fitur freeautores (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "freecommand",
+      "category": "OWNER",
+      "desc": "Fitur freecommand (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "listblacklistglobal",
+      "category": "OWNER",
+      "desc": "Fitur listblacklistglobal (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "listfreeautores",
+      "category": "OWNER",
+      "desc": "Fitur listfreeautores (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "listfreecommand",
+      "category": "OWNER",
+      "desc": "Fitur listfreecommand (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "listsewa",
+      "category": "OWNER",
+      "desc": "Fitur listsewa (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "listsewapermanent",
+      "category": "OWNER",
+      "desc": "Fitur listsewapermanent (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "refreshpremiumlist",
+      "category": "OWNER",
+      "desc": "Fitur refreshpremiumlist (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "resetblacklistglobal",
+      "category": "OWNER",
+      "desc": "Fitur resetblacklistglobal (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "resetfreeautores",
+      "category": "OWNER",
+      "desc": "Fitur resetfreeautores (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "resetfreecommand",
+      "category": "OWNER",
+      "desc": "Fitur resetfreecommand (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "resetlimitreceivedgroup",
+      "category": "OWNER",
+      "desc": "Fitur resetlimitreceivedgroup (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "setlimitgroup",
+      "category": "OWNER",
+      "desc": "Fitur setlimitgroup (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "setlimitreceivedgroup",
+      "category": "OWNER",
+      "desc": "Fitur setlimitreceivedgroup (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "setscript",
+      "category": "OWNER",
+      "desc": "Fitur setscript (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "upchannel",
+      "category": "OWNER",
+      "desc": "Fitur upchannel (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "upsw",
+      "category": "OWNER",
+      "desc": "Fitur upsw (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "upswch",
+      "category": "OWNER",
+      "desc": "Fitur upswch (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "upswgroup",
+      "category": "OWNER",
+      "desc": "Fitur upswgroup (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "upswgroupv2byid",
+      "category": "OWNER",
+      "desc": "Fitur upswgroupv2byid (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "upswmentiongroup",
+      "category": "OWNER",
+      "desc": "Fitur upswmentiongroup (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "upswmentiongroupsilent",
+      "category": "OWNER",
+      "desc": "Fitur upswmentiongroupsilent (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "upswpremium",
+      "category": "OWNER",
+      "desc": "Fitur upswpremium (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "videocall",
+      "category": "OWNER",
+      "desc": "Fitur videocall (owner)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "husbu",
+      "category": "RANDOM",
+      "desc": "Fitur husbu (random)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "loli",
+      "category": "RANDOM",
+      "desc": "Fitur loli (random)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "neko",
+      "category": "RANDOM",
+      "desc": "Fitur neko (random)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "ppcouple",
+      "category": "RANDOM",
+      "desc": "Fitur ppcouple (random)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "quotesanime",
+      "category": "RANDOM",
+      "desc": "Fitur quotesanime (random)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "randommeme",
+      "category": "RANDOM",
+      "desc": "Fitur randommeme (random)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "waifu",
+      "category": "RANDOM",
+      "desc": "Fitur waifu (random)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "cekidff",
+      "category": "SEARCH",
+      "desc": "Fitur cekidff (search)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "cekidml",
+      "category": "SEARCH",
+      "desc": "Fitur cekidml (search)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "cuaca",
+      "category": "SEARCH",
+      "desc": "Fitur cuaca (search)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "googleimage",
+      "category": "SEARCH",
+      "desc": "Fitur googleimage (search)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "otakudesu",
+      "category": "SEARCH",
+      "desc": "Fitur otakudesu (search)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "otakudesuinfo",
+      "category": "SEARCH",
+      "desc": "Fitur otakudesuinfo (search)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "otakudesuongoing",
+      "category": "SEARCH",
+      "desc": "Fitur otakudesuongoing (search)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "wikipedia",
+      "category": "SEARCH",
+      "desc": "Fitur wikipedia (search)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "ytsearch",
+      "category": "SEARCH",
+      "desc": "Fitur ytsearch (search)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "attp",
+      "category": "STICKER",
+      "desc": "Fitur attp (sticker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "brat2",
+      "category": "STICKER",
+      "desc": "Fitur brat2 (sticker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "bratvideo",
+      "category": "STICKER",
+      "desc": "Fitur bratvideo (sticker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "createstickerpack",
+      "category": "STICKER",
+      "desc": "Fitur createstickerpack (sticker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "delsetwm",
+      "category": "STICKER",
+      "desc": "Fitur delsetwm (sticker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "emojisticker",
+      "category": "STICKER",
+      "desc": "Fitur emojisticker (sticker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "quickchat",
+      "category": "STICKER",
+      "desc": "Fitur quickchat (sticker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "semoji",
+      "category": "STICKER",
+      "desc": "Fitur semoji (sticker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "semojimix",
+      "category": "STICKER",
+      "desc": "Fitur semojimix (sticker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "setwm",
+      "category": "STICKER",
+      "desc": "Fitur setwm (sticker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "snobg",
+      "category": "STICKER",
+      "desc": "Fitur snobg (sticker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "stickerly",
+      "category": "STICKER",
+      "desc": "Fitur stickerly (sticker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "telestick",
+      "category": "STICKER",
+      "desc": "Fitur telestick (sticker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "trigger",
+      "category": "STICKER",
+      "desc": "Fitur trigger (sticker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "ttp",
+      "category": "STICKER",
+      "desc": "Fitur ttp (sticker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "ziptelestick",
+      "category": "STICKER",
+      "desc": "Fitur ziptelestick (sticker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "avangers",
+      "category": "TEXTMAKER",
+      "desc": "Fitur avangers (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "batman",
+      "category": "TEXTMAKER",
+      "desc": "Fitur batman (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "bear",
+      "category": "TEXTMAKER",
+      "desc": "Fitur bear (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "bisnissign",
+      "category": "TEXTMAKER",
+      "desc": "Fitur bisnissign (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "blackpink",
+      "category": "TEXTMAKER",
+      "desc": "Fitur blackpink (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "blankpink",
+      "category": "TEXTMAKER",
+      "desc": "Fitur blankpink (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "bokeh",
+      "category": "TEXTMAKER",
+      "desc": "Fitur bokeh (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "cartoon",
+      "category": "TEXTMAKER",
+      "desc": "Fitur cartoon (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "cloud",
+      "category": "TEXTMAKER",
+      "desc": "Fitur cloud (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "colorneon",
+      "category": "TEXTMAKER",
+      "desc": "Fitur colorneon (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "deadpool",
+      "category": "TEXTMAKER",
+      "desc": "Fitur deadpool (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "digitalglitch",
+      "category": "TEXTMAKER",
+      "desc": "Fitur digitalglitch (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "dropwater",
+      "category": "TEXTMAKER",
+      "desc": "Fitur dropwater (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "fflogo",
+      "category": "TEXTMAKER",
+      "desc": "Fitur fflogo (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "firework",
+      "category": "TEXTMAKER",
+      "desc": "Fitur firework (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "glitch",
+      "category": "TEXTMAKER",
+      "desc": "Fitur glitch (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "glow",
+      "category": "TEXTMAKER",
+      "desc": "Fitur glow (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "graffiti",
+      "category": "TEXTMAKER",
+      "desc": "Fitur graffiti (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "greenneon",
+      "category": "TEXTMAKER",
+      "desc": "Fitur greenneon (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "halloween",
+      "category": "TEXTMAKER",
+      "desc": "Fitur halloween (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "holo",
+      "category": "TEXTMAKER",
+      "desc": "Fitur holo (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "lightglow",
+      "category": "TEXTMAKER",
+      "desc": "Fitur lightglow (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "magma",
+      "category": "TEXTMAKER",
+      "desc": "Fitur magma (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "marvel",
+      "category": "TEXTMAKER",
+      "desc": "Fitur marvel (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "narutologo",
+      "category": "TEXTMAKER",
+      "desc": "Fitur narutologo (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "neon",
+      "category": "TEXTMAKER",
+      "desc": "Fitur neon (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "neonlight",
+      "category": "TEXTMAKER",
+      "desc": "Fitur neonlight (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "pencil",
+      "category": "TEXTMAKER",
+      "desc": "Fitur pencil (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "phlogo",
+      "category": "TEXTMAKER",
+      "desc": "Fitur phlogo (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "pubglogo",
+      "category": "TEXTMAKER",
+      "desc": "Fitur pubglogo (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "sand",
+      "category": "TEXTMAKER",
+      "desc": "Fitur sand (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "sky",
+      "category": "TEXTMAKER",
+      "desc": "Fitur sky (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "spacetext",
+      "category": "TEXTMAKER",
+      "desc": "Fitur spacetext (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "thor",
+      "category": "TEXTMAKER",
+      "desc": "Fitur thor (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "thunder",
+      "category": "TEXTMAKER",
+      "desc": "Fitur thunder (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "watercolor",
+      "category": "TEXTMAKER",
+      "desc": "Fitur watercolor (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "wetglass",
+      "category": "TEXTMAKER",
+      "desc": "Fitur wetglass (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "window",
+      "category": "TEXTMAKER",
+      "desc": "Fitur window (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "wolf",
+      "category": "TEXTMAKER",
+      "desc": "Fitur wolf (textmaker)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "blown",
+      "category": "TOOLS",
+      "desc": "Fitur blown (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "bratbahlil",
+      "category": "TOOLS",
+      "desc": "Fitur bratbahlil (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "bratspongebob",
+      "category": "TOOLS",
+      "desc": "Fitur bratspongebob (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "confess",
+      "category": "TOOLS",
+      "desc": "Fitur confess (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "deep",
+      "category": "TOOLS",
+      "desc": "Fitur deep (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "earrape",
+      "category": "TOOLS",
+      "desc": "Fitur earrape (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "fakebca",
+      "category": "TOOLS",
+      "desc": "Fitur fakebca (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "fakecall",
+      "category": "TOOLS",
+      "desc": "Fitur fakecall (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "fakechios",
+      "category": "TOOLS",
+      "desc": "Fitur fakechios (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "fakedana",
+      "category": "TOOLS",
+      "desc": "Fitur fakedana (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "fakegc",
+      "category": "TOOLS",
+      "desc": "Fitur fakegc (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "fakeovo",
+      "category": "TOOLS",
+      "desc": "Fitur fakeovo (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "fakestoryig",
+      "category": "TOOLS",
+      "desc": "Fitur fakestoryig (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "faketweet",
+      "category": "TOOLS",
+      "desc": "Fitur faketweet (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "fast",
+      "category": "TOOLS",
+      "desc": "Fitur fast (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "fat",
+      "category": "TOOLS",
+      "desc": "Fitur fat (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "folio",
+      "category": "TOOLS",
+      "desc": "Fitur folio (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "hartatahta",
+      "category": "TOOLS",
+      "desc": "Fitur hartatahta (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "hdvideo",
+      "category": "TOOLS",
+      "desc": "Fitur hdvideo (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "imagetopdf",
+      "category": "TOOLS",
+      "desc": "Fitur imagetopdf (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "iqc",
+      "category": "TOOLS",
+      "desc": "Fitur iqc (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "iqcdark",
+      "category": "TOOLS",
+      "desc": "Fitur iqcdark (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "iqcimage",
+      "category": "TOOLS",
+      "desc": "Fitur iqcimage (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "iqcpink",
+      "category": "TOOLS",
+      "desc": "Fitur iqcpink (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "kinetictext",
+      "category": "TOOLS",
+      "desc": "Fitur kinetictext (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "nightcore",
+      "category": "TOOLS",
+      "desc": "Fitur nightcore (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "nulis",
+      "category": "TOOLS",
+      "desc": "Fitur nulis (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "ocr",
+      "category": "TOOLS",
+      "desc": "Fitur ocr (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "ptvtovideo",
+      "category": "TOOLS",
+      "desc": "Fitur ptvtovideo (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "qrcodereader",
+      "category": "TOOLS",
+      "desc": "Fitur qrcodereader (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "removebackground",
+      "category": "TOOLS",
+      "desc": "Fitur removebackground (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "reverse",
+      "category": "TOOLS",
+      "desc": "Fitur reverse (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "robot",
+      "category": "TOOLS",
+      "desc": "Fitur robot (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "screenshot",
+      "category": "TOOLS",
+      "desc": "Fitur screenshot (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "slow",
+      "category": "TOOLS",
+      "desc": "Fitur slow (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "smooth",
+      "category": "TOOLS",
+      "desc": "Fitur smooth (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "spotifycard",
+      "category": "TOOLS",
+      "desc": "Fitur spotifycard (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "tiktokqc",
+      "category": "TOOLS",
+      "desc": "Fitur tiktokqc (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "tomp3",
+      "category": "TOOLS",
+      "desc": "Fitur tomp3 (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "tovn",
+      "category": "TOOLS",
+      "desc": "Fitur tovn (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "tts2",
+      "category": "TOOLS",
+      "desc": "Fitur tts2 (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "tupai",
+      "category": "TOOLS",
+      "desc": "Fitur tupai (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "upscale",
+      "category": "TOOLS",
+      "desc": "Fitur upscale (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
+    },
+    {
+      "name": "wait",
+      "category": "TOOLS",
+      "desc": "Fitur wait (tools)",
+      "aliases": [],
+      "limit": 1,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
     }
   ]
 }
