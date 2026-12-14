@@ -704,24 +704,43 @@ async function handleOne(bot, sock, m) {
     if (image) return await sock.sendMessage(jid, { image, caption: text, mentions: [targetJid] }, { quoted: m });
     return sock.sendMessage(jid, { text, mentions: [targetJid] }, { quoted: m });
   }
-  // Ping: respons cepat & bersih untuk user. Statistik teknis developer dipindahkan ke command "test".
+  // Ping: kembali seperti semula (📊 Runtime Stats) tanpa baris Mode : PUBLIC.
   if (cmd.name === "ping") {
-    const t0 = Date.now();
-    const pong = await sock.sendMessage(jid, { text: "🏓 Pong!" }, { quoted: m });
-    const ms = Math.max(1, Date.now() - t0);
-    const s = Math.max(0, Math.floor((Date.now() - (startedAt || Date.now())) / 1000));
-    const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), mn = Math.floor((s % 3600) / 60), sc = s % 60;
-    const p2 = (n) => String(n).padStart(2, "0");
-    const rt = d >= 1 ? `${d}d ${p2(h)}h ${p2(mn)}m` : `${p2(h)}h ${p2(mn)}m ${p2(sc)}s`;
-    const out = `🏓 *Pong!*\n• Respon  : *${ms} ms*\n• Runtime : *${rt}*`;
+    const pong = await sock.sendMessage(jid, { text: "pong" }, { quoted: m });
     try {
-      return await sock.sendMessage(jid, { text: out, edit: pong.key });
-    } catch (_) {
-      return sock.sendMessage(jid, { text: out }, { quoted: m });
+      return await sock.sendMessage(jid, { text: pingText(startedAt), edit: pong.key });
+    } catch (err) {
+      bot.log(`Edit pesan ping gagal, dikirim sebagai pesan baru: ${err.message}`, "warn");
+      return sock.sendMessage(jid, { text: pingText(startedAt) }, { quoted: m });
     }
   }
+  // Test: diagnostik lengkap untuk developer/owner (mode aktif, prefix, status command, & metrik).
   if (cmd.name === "test") {
-    return sock.sendMessage(jid, { text: pingText(startedAt) }, { quoted: m });
+    if (!isOwner && !isDev) return deny("tolak_aturan", reply("OnlyOwner"));
+    const flags = [];
+    if (settings?.mode === "self" || settings?.selfMode) flags.push("SELF");
+    else flags.push("PUBLIC");
+    if (settings?.onlyGroup) flags.push("ONLYGROUP");
+    if (settings?.onlyPrem) flags.push("ONLYPREM");
+    if (settings?.onlyIndo) flags.push("ONLYINDO");
+    const allCmds = U.getCommands(uid).filter((c) => !c.platforms || c.platforms.includes("whatsapp"));
+    const aktif = allCmds.filter((c) => c.active && !c.maintenance).length;
+    const nonaktif = allCmds.length - aktif;
+    const mtr = bot?.metrics || { msgIn: 0, cmd: 0, errors: 0, reconnects: 0 };
+    const testOut = [
+      "🧪 *DEVELOPER TEST*",
+      "-------------------------",
+      `• Mode       : ${flags.join(" · ")}`,
+      `• Prefix     : ${settings?.prefixMode || "multi"} (${(settings?.prefixChars || ["."]).join(" ")})`,
+      `• Command    : ${aktif} aktif / ${nonaktif} nonaktif (total ${allCmds.length})`,
+      `• Traffic    : ${mtr.msgIn} pesan · ${mtr.cmd} cmd · ${mtr.errors} err`,
+      `• Reconnect  : ${mtr.reconnects}x`,
+      `• Chat       : ${isGroup ? "Grup" : "Private"} (${jid})`,
+      `• Pengirim   : ${sender} (${isDev ? "Dev" : "Owner"})`,
+      "",
+      pingText(startedAt),
+    ].join("\n");
+    return sock.sendMessage(jid, { text: testOut }, { quoted: m });
   }
   // Command owner bot.
   // Game grup: kuis, family100, tebakgambar.
