@@ -1868,7 +1868,8 @@ const liveGroupStatsCache = new Map(); // key -> { at, groups, members }
 const liveAvatarCache = new Map(); // key -> { at, url }
 async function getLiveBotAvatar(botObj, key, userId, phone) {
   const cached = liveAvatarCache.get(key);
-  if (cached && Date.now() - cached.at < 10 * 60 * 1000) return cached.url;
+  const ttl = cached?.url ? 10 * 60 * 1000 : 15 * 1000;
+  if (cached && Date.now() - cached.at < ttl) return cached.url;
   let url = "";
   if (botObj && botObj.state === "online" && botObj.sock?.profilePictureUrl) {
     const jid = `${phone}@s.whatsapp.net`;
