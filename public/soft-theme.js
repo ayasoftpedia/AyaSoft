@@ -114,29 +114,57 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountPublicBotsLink);
   else mountPublicBotsLink();
 
-  // Sambungkan Dashboard Publik ke Panel Admin khusus untuk akun role admin (terpisah dari menu user biasa).
-  function mountAdminLink() {
+  // Sambungkan Dashboard Publik ke Panel Admin & tampilkan footer profil + tombol Keluar di dalam burger (.drawer).
+  function mountUserAndAdminDrawer() {
+    var drawer = document.querySelector(".drawer");
     var nav = document.querySelector(".drawer nav");
-    if (!nav || document.getElementById("ayaAdminNavGroup")) return;
+    if (!drawer && !nav) return;
     fetch("/api/auth/me", { credentials: "same-origin" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
-        if (!d || !d.user || d.user.role !== "admin") return;
-        if (document.getElementById("ayaAdminNavGroup")) return;
-        var grp = document.createElement("div");
-        grp.id = "ayaAdminNavGroup";
-        grp.className = "nav-group";
-        grp.innerHTML =
-          '<div class="nav-label">Administrator</div>' +
-          '<a class="nav-link" href="/admin" style="border:1px solid rgba(59,130,246,.28);background:rgba(59,130,246,.08)">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-          '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' +
-          '</svg>Panel Admin</a>';
-        nav.appendChild(grp);
+        if (!d || !d.user) return;
+        if (nav && d.user.role === "admin" && !document.getElementById("ayaAdminNavGroup")) {
+          var grp = document.createElement("div");
+          grp.id = "ayaAdminNavGroup";
+          grp.className = "nav-group";
+          grp.innerHTML =
+            '<div class="nav-label">Administrator</div>' +
+            '<a class="nav-link" href="/admin" style="border:1px solid rgba(59,130,246,.28);background:rgba(59,130,246,.08)">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' +
+            '</svg>Panel Admin</a>';
+          nav.appendChild(grp);
+        }
+        if (drawer && !drawer.querySelector(".drawer-foot")) {
+          var u = d.user;
+          var esc = function (s) {
+            return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+              return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+            });
+          };
+          var avHtml = u.avatar
+            ? '<img src="' + esc(u.avatar) + '" alt="" onerror="this.style.display=\'none\'"/>'
+            : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="padding:9px;color:var(--muted)"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+          var sub = u.role === "admin" ? "Administrator" : (u.plan === "nitro" ? "Nitro Plan" : "Free Plan");
+          var foot = document.createElement("div");
+          foot.className = "drawer-foot";
+          foot.innerHTML =
+            '<div class="drawer-av">' + avHtml + '</div>' +
+            '<div class="drawer-who"><b>' + esc(u.name || u.email || "User") + '</b><span>' + esc(sub) + '</span></div>' +
+            '<button type="button" class="drawer-out" title="Keluar" aria-label="Keluar">' +
+              '<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>' +
+            '</button>';
+          foot.querySelector(".drawer-out").addEventListener("click", function () {
+            fetch("/api/auth/logout", { method: "POST", keepalive: true }).finally(function () {
+              location.href = "/login";
+            });
+          });
+          drawer.appendChild(foot);
+        }
       })
       .catch(function () {});
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountAdminLink);
-  else mountAdminLink();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountUserAndAdminDrawer);
+  else mountUserAndAdminDrawer();
 })();
 
