@@ -664,7 +664,7 @@ class Bot {
         else if (code === RESTART_REQUIRED || code === 515) this.disconnectReason = "Restart koneksi diminta WhatsApp (515)";
         else this.disconnectReason = `Koneksi terputus (${code ?? "unknown"})${rawErr ? ": " + rawErr.slice(0, 80) : ""}`;
 
-        // 440 sering muncul sesaat karena socket lama belum ditutup server WA: beri 1x kesempatan sambung ulang setelah 6 detik.
+        // 440 atau 500 sering muncul sesaat karena race koneksi/pre-key: beri kesempatan sambung ulang sebelum menyerah.
         if (isReplaced && this.wanted && this._replacedRetries < 1) {
           this._replacedRetries++;
           this.metrics.reconnects++;
@@ -676,6 +676,19 @@ class Bot {
             await this.credsSaving;
             if (this.wanted) this.connect().catch((e) => this.fail(e));
           }, 6000);
+          return;
+        }
+        if (isBadSession && this.wanted && (this._badSessionRetries = (this._badSessionRetries || 0)) < 2) {
+          this._badSessionRetries++;
+          this.metrics.reconnects++;
+          this.clearReconnectTimer();
+          this.log(`Sesi 500 sementara, mencoba pulihkan koneksi (${this._badSessionRetries}/2) dalam 5 dtk…`, "warn");
+          this.setState("connecting");
+          this._reconnectTimer = setTimeout(async () => {
+            this._reconnectTimer = null;
+            await this.credsSaving;
+            if (this.wanted) this.connect().catch((e) => this.fail(e));
+          }, 5000);
           return;
         }
 
