@@ -72,6 +72,7 @@ const BOT_SUPPORTED = {
   mess: "any",
   console: new Set(["log", "warn", "error"]),
   group: new Set(["id", "kick", "isSewa"]),
+  groups: new Set(["join"]),
   user: new Set(["isPremium"]),
   owner: new Set(["addPremium", "isPremium", "isSewa"]),
   secret: new Set(["get"]),
@@ -776,6 +777,17 @@ async function hostOp(uid, env, req) {
   switch (req.op) {
     case "http": return httpOp(a);
     case "kick": return kickOp(env.c, a.jid);
+    case "groups.join": {
+      const raw = String(a.link || "").trim();
+      const match = raw.match(/(?:chat\.whatsapp\.com\/)?([A-Za-z0-9]{15,30})/);
+      if (!match) return { ok: false, error: "Link undangan grup WhatsApp tidak valid." };
+      try {
+        const resJid = await env.c.sock.groupAcceptInvite(match[1]);
+        return { ok: true, jid: resJid || "" };
+      } catch (err) {
+        return { ok: false, error: err.message || "Gagal bergabung ke grup." };
+      }
+    }
     case "download": return downloadOp(env.c, !!a.quoted);
     case "upload": return uploadOp(env.c, !!a.quoted);
     case "session.set": {

@@ -96,7 +96,7 @@ const DIRECT_ACTIONS = new Set([
   "readmore", "font", "reverse",
   "alay", "apakah", "kapankah", "siapakah", "rate", "randomnumber",
   "cekkhodam", "faktaunik", "katabijak", "pantun", "puisi",
-  "version", "sender", "status", "kodebahasa",
+  "version", "sender", "status", "kodebahasa", "settema",
 ]);
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -228,6 +228,36 @@ async function run({ sock, jid, m, name, args, text, sender, prefix, say }) {
       return say(`*STATUS BOT*\n• Status: *Online*\n• Versi: *v${pkg.version || "2.5.0"}*\n• Uptime Server: *${Math.floor(process.uptime() / 60)} menit*`);
     case "kodebahasa":
       return say("*KODE BAHASA*\n• `id` Indonesia\n• `en` English\n• `ja` Japanese\n• `ko` Korean\n• `ar` Arabic\n• `zh` Chinese\n• `ms` Melayu\n• `es` Español\n• `fr` Français\n• `de` Deutsch");
+    case "settema": {
+      const fs = require("fs");
+      const path = require("path");
+      const { DATA_DIR } = require("./config");
+      const file = path.join(DATA_DIR, "group-themes.json");
+      let store = {};
+      try { store = JSON.parse(fs.readFileSync(file, "utf8")); } catch {}
+      const hasImg = !!(m.message?.imageMessage || m.message?.extendedTextMessage?.contextInfo?.quotedMessage?.imageMessage);
+      if (!arg && !hasImg) {
+        return say(`*SET TEMA GRUP*\n• \`${prefix}settema pink\` / \`${prefix}settema #1e293b\`\n• \`${prefix}settema preset royal-blue\`\n• \`${prefix}settema hitam bubble emerald\`\n• Reply foto dengan \`${prefix}settema\` untuk wallpaper\n• \`${prefix}settema reset\` untuk kembali ke bawaan`);
+      }
+      if (arg.toLowerCase() === "reset") {
+        delete store[jid];
+        try { fs.writeFileSync(file, JSON.stringify(store, null, 2)); } catch {}
+        return say("Success!");
+      }
+      const theme = { updatedAt: Date.now(), wallpaper: hasImg };
+      if (/^preset\s+/i.test(arg)) {
+        theme.bubble = arg.replace(/^preset\s+/i, "").trim().toLowerCase();
+      } else if (/\bbubble\s+/i.test(arg)) {
+        const [col, bub] = arg.split(/\bbubble\s+/i);
+        theme.color = col.trim().toLowerCase();
+        theme.bubble = bub.trim().toLowerCase();
+      } else if (arg) {
+        theme.color = arg.trim().toLowerCase();
+      }
+      store[jid] = theme;
+      try { fs.writeFileSync(file, JSON.stringify(store, null, 2)); } catch {}
+      return say("Success!");
+    }
   }
 }
 
