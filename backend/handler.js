@@ -43,6 +43,7 @@ const funlocal = require("./funlocal");
 const mediatools = require("./mediatools");
 const toolsext = require("./toolsext");
 const aichat = require("./aichat");
+const commandpack = require("./commandpack");
 const videosound = require("./videosound");
 const smeme = require("./smeme");
 const brat = require("./brat");
@@ -494,7 +495,7 @@ async function handleOne(bot, sock, m) {
   if (!body) { logic.hit(uid, "bukan_command", { sender, group: isGroup }); return; }
   const word = body.split(/\s+/)[0].toLowerCase();
   // Command khusus Telegram/Discord (field "platforms") tidak dijalankan di WhatsApp.
-  const cmd = U.getCommands(uid).filter((c) => !c.platforms || c.platforms.includes("whatsapp")).find((c) =>
+  let cmd = U.getCommands(uid).filter((c) => !c.platforms || c.platforms.includes("whatsapp")).find((c) =>
     c.name === word || (c.aliases || []).some((a) => String(a).toLowerCase() === word));
   if (!cmd) {
     // Bukan command bawaan: coba script kustom (aktif dan sudah disetujui admin).
@@ -602,6 +603,15 @@ async function handleOne(bot, sock, m) {
     }
   }
   cooldowns.set(key, now);
+  // Command baru yang dipetakan ke handler inti atau dijalankan langsung oleh commandpack.
+  if (commandpack.DIRECT_ACTIONS.has(cmd.name)) {
+    const args = body.split(/\s+/).slice(1);
+    const say = (t) => sock.sendMessage(jid, { text: t }, { quoted: m });
+    return commandpack.run({ sock, jid, m, name: cmd.name, args, text: args.join(" "), sender, prefix: ctx.prefix, say });
+  }
+  if (commandpack.ALIAS_TO_CORE[cmd.name]) {
+    cmd = { ...cmd, name: commandpack.ALIAS_TO_CORE[cmd.name] };
+  }
   logic.hit(uid, "dijalankan", { cmd: cmd.name, sender, group: isGroup });
 
   if (bot.metrics) bot.metrics.cmd++;
