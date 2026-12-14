@@ -5,216 +5,277 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#111423" />
 <link rel="icon" href="/assets/logo-ayasoft.png" />
-<title>Bot Publik | AyaSoft</title>
+<title>Bot Publik Gratis | AyaSoft</title>
 <link rel="stylesheet" href="/soft-ui.css" />
 <script src="/soft-theme.js?v=12" defer></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; min-height: 100vh; }
   body {
-    background: var(--bg, #111423); color: var(--text, #eef0fa);
-    font: 14px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg, #111423);
+    color: var(--text, #eef0fa);
+    font: 14px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 18px 72px; }
-  .nav {
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 72px; }
+
+  /* Minimal Topbar */
+  .topbar-min {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 12px 16px; border-radius: 18px; margin-bottom: 22px;
+    padding: 10px 14px; border-radius: 18px; margin-bottom: 24px;
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
   }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 16px; }
-  .brand img { width: 32px; height: 32px; object-fit: contain; border-radius: 9px; }
-  .nav-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--text); font-weight: 800; font-size: 15.5px; letter-spacing: -.015em;
+  }
+  .brand img { width: 30px; height: 30px; object-fit: contain; border-radius: 8px; }
+  .top-acts { display: flex; align-items: center; gap: 8px; }
+
+  /* Buttons */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    height: 38px; padding: 0 14px; border-radius: 13px; border: 1px solid var(--border);
+    height: 38px; padding: 0 15px; border-radius: 13px; border: 1px solid var(--border);
     background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 600;
     cursor: pointer; text-decoration: none; box-shadow: var(--su-raise-sm);
-    transition: transform .15s, box-shadow .15s;
+    transition: transform .15s ease, box-shadow .15s ease;
+    white-space: nowrap;
   }
   .btn:hover { transform: translateY(-1px); }
   .btn:active { transform: none; box-shadow: var(--su-inset); }
   .btn.pri {
     background: linear-gradient(135deg, #648BFF, #4a6fe8); color: #fff;
-    border-color: rgba(255,255,255,.15); box-shadow: 0 8px 18px -8px rgba(100,139,255,.8);
+    border-color: rgba(255,255,255,.16);
+    box-shadow: 0 8px 18px -8px rgba(100,139,255,.8), inset 0 1px 0 rgba(255,255,255,.22);
   }
-  .btn.sm { height: 32px; padding: 0 11px; font-size: 12.5px; border-radius: 10px; }
-  .btn.err { color: #f87171; }
-  .hero {
-    padding: 26px 24px; border-radius: 22px; margin-bottom: 20px;
-    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
-    display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  .btn.icon { width: 38px; padding: 0; }
+  .btn.sm { height: 34px; padding: 0 12px; font-size: 12.5px; border-radius: 11px; }
+  .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* Clean Header Section */
+  .head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 18px; padding: 0 4px;
   }
-  .hero h1 { margin: 0 0 6px; font-size: clamp(22px, 4vw, 28px); font-weight: 800; letter-spacing: -.02em; }
-  .hero p { margin: 0; color: var(--muted); max-width: 560px; font-size: 13.5px; }
-  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+  .head h1 { margin: 0 0 4px; font-size: clamp(22px, 4vw, 27px); font-weight: 800; letter-spacing: -.025em; }
+  .head p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 520px; }
+
+  /* Search Row */
+  .search-row {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+  }
+  .search-box {
+    flex: 1; position: relative;
+  }
+  .search-box svg {
+    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    width: 16px; height: 16px; fill: none; stroke: var(--muted); stroke-width: 2; pointer-events: none;
+  }
   .search {
-    flex: 1; min-width: 220px; height: 40px; padding: 0 14px; border-radius: 13px;
+    width: 100%; height: 42px; padding: 0 14px 0 38px; border-radius: 14px;
     border: 1px solid var(--border); background: var(--field); color: var(--text);
-    font: inherit; box-shadow: var(--su-inset);
+    font: inherit; font-size: 13.5px; box-shadow: var(--su-inset);
   }
   .search:focus { outline: none; border-color: #648BFF; }
-  .chips { display: flex; gap: 7px; flex-wrap: wrap; }
-  .chip {
-    height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 600;
-    cursor: pointer; box-shadow: var(--su-raise-sm);
+  .count-pill {
+    height: 42px; padding: 0 14px; border-radius: 14px; display: inline-flex; align-items: center;
+    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise-sm);
+    font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
-  .chip.on { color: #648BFF; background: var(--field); box-shadow: var(--su-inset); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 16px; }
+
+  /* Grid & Cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 295px), 1fr)); gap: 16px; }
   .bot-card {
     padding: 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border);
-    box-shadow: var(--su-raise); display: flex; flex-direction: column; gap: 10px;
+    box-shadow: var(--su-raise); display: flex; flex-direction: column; gap: 12px;
   }
-  .bc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-  .bc-name { font-size: 16px; font-weight: 800; letter-spacing: -.01em; margin: 0; }
-  .bc-owner { font-size: 12px; color: var(--muted); }
-  .badges { display: flex; gap: 6px; flex-wrap: wrap; }
-  .badge {
+  .bc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .bc-title { min-width: 0; }
+  .bc-name {
+    margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .bc-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .status {
     display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px;
-    border-radius: 999px; font-size: 11px; font-weight: 700;
+    border-radius: 999px; font-size: 11px; font-weight: 700; flex: none;
     background: var(--field); color: var(--muted); border: 1px solid var(--border);
   }
-  .badge.ok { color: #35C98A; border-color: rgba(53,201,138,.35); background: rgba(53,201,138,.1); }
-  .badge.pri { color: #93b4ff; border-color: rgba(100,139,255,.35); background: rgba(100,139,255,.12); }
-  .bc-desc { font-size: 13px; color: var(--text-2); margin: 0; min-height: 36px; }
-  .bc-num {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px;
-    padding: 8px 11px; border-radius: 11px; background: var(--field); border: 1px solid var(--border);
-    box-shadow: var(--su-inset); display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  .status.on { color: #35C98A; border-color: rgba(53,201,138,.32); background: rgba(53,201,138,.1); }
+  .bc-desc {
+    margin: 0; font-size: 13px; color: var(--text-2); line-height: 1.5;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    min-height: 39px;
   }
-  .bc-acts { display: flex; gap: 8px; margin-top: auto; }
-  .bc-acts .btn { flex: 1; }
-  .empty { text-align: center; padding: 48px 16px; color: var(--muted); grid-column: 1 / -1; }
+  .bc-phone {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 12px; border-radius: 13px; background: var(--field); border: 1px solid var(--border);
+    box-shadow: var(--su-inset);
+  }
+  .bc-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px; font-weight: 600; color: var(--text); letter-spacing: .01em;
+  }
+  .bc-meta { display: flex; align-items: center; gap: 6px; }
+  .pref {
+    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 7px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+  }
+  .copy-ic {
+    width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); display: grid; place-items: center;
+    cursor: pointer; transition: color .15s;
+  }
+  .copy-ic:hover { color: var(--text); }
+  .copy-ic svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .bc-foot { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+  .bc-foot .btn.pri { flex: 1; }
+  .del-btn {
+    height: 34px; padding: 0 11px; border-radius: 11px; border: 1px solid rgba(240,107,117,.3);
+    background: rgba(240,107,117,.08); color: #f87171; font: inherit; font-size: 12px; font-weight: 600;
+    cursor: pointer;
+  }
+  .empty {
+    grid-column: 1 / -1; text-align: center; padding: 52px 16px; border-radius: 20px;
+    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
+    color: var(--muted); font-size: 13.5px;
+  }
+
+  /* Modal */
   .ov {
     position: fixed; inset: 0; background: rgba(6,8,18,.72); backdrop-filter: blur(5px);
     display: none; align-items: center; justify-content: center; padding: 16px; z-index: 90;
   }
   .ov.open { display: flex; }
   .dlg {
-    width: 100%; max-width: 440px; padding: 22px; border-radius: 22px;
+    width: 100%; max-width: 420px; padding: 22px; border-radius: 22px;
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
   }
-  .dlg h2 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
-  .fld { display: grid; gap: 6px; margin: 12px 0; }
+  .dlg h2 { margin: 0 0 4px; font-size: 17px; font-weight: 800; }
+  .dlg p { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .fld { display: grid; gap: 6px; margin-bottom: 12px; }
   .fld label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
-  .fld input, .fld select, .fld textarea {
+  .fld input, .fld textarea {
     width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
-    background: var(--field); color: var(--text); font: inherit; box-shadow: var(--su-inset);
+    background: var(--field); color: var(--text); font: inherit; font-size: 13.5px; box-shadow: var(--su-inset);
   }
-  .msg { display: none; padding: 9px 12px; border-radius: 11px; font-size: 12.5px; margin-bottom: 10px; background: rgba(240,107,117,.14); color: #ff9ba3; border: 1px solid rgba(240,107,117,.35); }
+  .fld input:focus, .fld textarea:focus { outline: none; border-color: #648BFF; }
+  .msg {
+    display: none; padding: 9px 12px; border-radius: 11px; font-size: 12.5px; margin-bottom: 12px;
+    background: rgba(240,107,117,.12); color: #ff9ba3; border: 1px solid rgba(240,107,117,.35);
+  }
   .msg.show { display: block; }
+  .dlg-acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+
+  @media (max-width: 540px) {
+    .head { align-items: flex-start; }
+    .head .btn.pri { width: 100%; }
+    .count-pill { display: none; }
+  }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <nav class="nav">
-      <a class="brand" href="/"><img src="/assets/logo-ayasoft.png" alt="AyaSoft" /><span>AyaSoft · Bot Publik</span></a>
-      <div class="nav-acts">
+    <header class="topbar-min">
+      <a class="brand" href="/">
+        <img src="/assets/logo-ayasoft.png" alt="AyaSoft" />
+        <span>AyaSoft</span>
+      </a>
+      <div class="top-acts">
         <a class="btn sm" href="/dashboard">Dashboard</a>
-        <a class="btn sm" href="/landing">Landing</a>
-        <button class="btn sm" id="themeBtn" type="button" aria-label="Ganti tema">Tema</button>
+        <button class="btn icon" id="themeBtn" type="button" aria-label="Ganti tema">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
       </div>
-    </nav>
+    </header>
 
-    <section class="hero">
+    <section class="head">
       <div>
-        <h1>Direktori Nomor Bot Publik</h1>
-        <p>Publikasikan nomor bot WhatsApp kamu agar pengguna lain bisa langsung mencoba dan menghubungi bot kamu secara publik.</p>
+        <h1>Bot WhatsApp Publik</h1>
+        <p>Daftar nomor bot WhatsApp publik yang gratis dan siap dipakai langsung.</p>
       </div>
-      <button class="btn pri" id="openPub" type="button">+ Publikasikan Bot</button>
+      <button class="btn pri" id="openPub" type="button">+ Daftarkan Bot</button>
     </section>
 
-    <div class="toolbar">
-      <input class="search" id="q" type="search" placeholder="Cari nama bot, nomor, atau deskripsi…" />
-      <div class="chips" id="cats">
-        <button class="chip on" data-c="">Semua</button>
-        <button class="chip" data-c="Umum">Umum</button>
-        <button class="chip" data-c="Grup & Moderasi">Grup</button>
-        <button class="chip" data-c="Game & Fun">Game</button>
-        <button class="chip" data-c="Downloader & Media">Downloader</button>
-        <button class="chip" data-c="AI & Tools">AI & Tools</button>
-        <button class="chip" data-c="Store / Jualan">Store</button>
+    <div class="search-row">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="search" id="q" type="search" placeholder="Cari nama bot atau nomor WhatsApp…" />
       </div>
+      <span class="count-pill" id="cnt">0 Bot</span>
     </div>
 
-    <div class="grid" id="grid"><div class="empty">Memuat daftar bot publik…</div></div>
+    <main class="grid" id="grid">
+      <div class="empty">Memuat daftar nomor bot publik…</div>
+    </main>
   </div>
 
   <div class="ov" id="modal">
     <form class="dlg" id="form">
-      <h2>Publikasikan Nomor Bot</h2>
-      <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted)">Nomor bot yang kamu daftarkan akan tampil di direktori publik AyaSoft.</p>
+      <h2>Daftarkan Bot Publik</h2>
+      <p>Publikasikan nomor bot WhatsApp kamu agar bisa digunakan secara gratis oleh pengguna lain.</p>
       <div class="msg" id="fmsg"></div>
       <div class="fld">
-        <label>Nama Bot</label>
-        <input id="fName" required maxlength="40" placeholder="Contoh: AyaSoft Assistant" />
+        <label for="fName">Nama Bot</label>
+        <input id="fName" required maxlength="40" placeholder="Contoh: AyaSoft Bot" />
       </div>
-      <div class="fld">
-        <label>Nomor WhatsApp Bot</label>
-        <input id="fPhone" required placeholder="Contoh: 6281234567890" />
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 100px;gap:10px">
+      <div style="display:grid;grid-template-columns:1fr 92px;gap:10px">
         <div class="fld" style="margin:0">
-          <label>Kategori</label>
-          <select id="fCat">
-            <option value="Umum">Umum</option>
-            <option value="Grup & Moderasi">Grup & Moderasi</option>
-            <option value="Game & Fun">Game & Fun</option>
-            <option value="Downloader & Media">Downloader & Media</option>
-            <option value="AI & Tools">AI & Tools</option>
-            <option value="Store / Jualan">Store / Jualan</option>
-          </select>
+          <label for="fPhone">Nomor WhatsApp</label>
+          <input id="fPhone" required placeholder="6281234567890" />
         </div>
         <div class="fld" style="margin:0">
-          <label>Prefix</label>
+          <label for="fPrefix">Prefix</label>
           <input id="fPrefix" value="." maxlength="6" />
         </div>
       </div>
-      <div class="fld">
-        <label>Deskripsi Singkat</label>
-        <textarea id="fDesc" rows="3" maxlength="220" placeholder="Jelaskan keunggulan bot kamu (downloader, game, stiker, dll.)"></textarea>
+      <div class="fld" style="margin-top:12px">
+        <label for="fDesc">Deskripsi Singkat</label>
+        <textarea id="fDesc" rows="3" maxlength="180" placeholder="Contoh: Bot gratis untuk downloader, stiker, dan grup."></textarea>
       </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
-        <button class="btn" type="button" id="closePub">Batal</button>
-        <button class="btn pri" type="submit" id="savePub">Publikasikan</button>
+      <div class="dlg-acts">
+        <button class="btn sm" type="button" id="closePub">Batal</button>
+        <button class="btn pri sm" type="submit" id="savePub">Publikasikan</button>
       </div>
     </form>
   </div>
 
 <script>
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-let ALL = [], cat = "", loggedIn = false;
+let ALL = [], loggedIn = false;
 
 function render() {
   const q = document.getElementById("q").value.trim().toLowerCase();
-  const rows = ALL.filter((b) => (!cat || b.category === cat) && (!q || (b.name + " " + b.phone + " " + b.desc + " " + b.ownerName).toLowerCase().includes(q)));
+  const rows = ALL.filter((b) => !q || (b.name + " " + b.phone + " " + b.desc + " " + b.ownerName).toLowerCase().includes(q));
+  document.getElementById("cnt").textContent = rows.length + " Bot";
   const g = document.getElementById("grid");
   if (!rows.length) {
-    g.innerHTML = '<div class="empty">Belum ada bot publik yang cocok. Jadilah yang pertama mempublikasikan bot kamu!</div>';
+    g.innerHTML = '<div class="empty">Belum ada nomor bot publik yang terdaftar.</div>';
     return;
   }
   g.innerHTML = rows.map((b) => `
     <article class="bot-card">
-      <div class="bc-top">
-        <div>
+      <div class="bc-head">
+        <div class="bc-title">
           <h3 class="bc-name">${esc(b.name)}</h3>
-          <div class="bc-owner">oleh ${esc(b.ownerName)}</div>
+          <div class="bc-sub">${esc(b.ownerName)}</div>
         </div>
-        <div class="badges">
-          ${b.online ? '<span class="badge ok">● Online</span>' : ''}
-          <span class="badge pri">${esc(b.category)}</span>
+        <span class="status ${b.online ? "on" : ""}">${b.online ? "● Online" : "Gratis"}</span>
+      </div>
+      <p class="bc-desc">${esc(b.desc || "Bot WhatsApp publik gratis siap digunakan.")}</p>
+      <div class="bc-phone">
+        <span class="bc-num">+${esc(b.phone)}</span>
+        <div class="bc-meta">
+          <span class="pref">${esc(b.prefix || ".")}</span>
+          <button class="copy-ic" type="button" title="Salin nomor" data-copy="${esc(b.phone)}">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
         </div>
       </div>
-      <p class="bc-desc">${esc(b.desc || "Bot WhatsApp multi-fitur siap digunakan.")}</p>
-      <div class="bc-num">
-        <span>+${esc(b.phone)}</span>
-        <span class="badge">Prefix: ${esc(b.prefix)}</span>
-      </div>
-      <div class="bc-acts">
-        <a class="btn pri sm" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(b.phone)}?text=${encodeURIComponent((b.prefix || ".") + "menu")}">Chat Bot</a>
-        <button class="btn sm" type="button" data-copy="${esc(b.phone)}">Salin</button>
-        ${b.canDelete ? `<button class="btn sm err" type="button" data-del="${esc(b.id)}">Hapus</button>` : ""}
+      <div class="bc-foot">
+        <a class="btn pri sm" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(b.phone)}?text=${encodeURIComponent((b.prefix || ".") + "menu")}">Chat di WhatsApp</a>
+        ${b.canDelete ? `<button class="del-btn" type="button" data-del="${esc(b.id)}">Hapus</button>` : ""}
       </div>
     </article>
   `).join("");
@@ -229,24 +290,16 @@ async function load() {
 }
 
 document.getElementById("q").oninput = render;
-document.getElementById("cats").onclick = (e) => {
-  const b = e.target.closest("[data-c]");
-  if (!b) return;
-  cat = b.dataset.c;
-  document.querySelectorAll("#cats .chip").forEach((c) => c.classList.toggle("on", c === b));
-  render();
-};
-
 document.getElementById("grid").onclick = async (e) => {
   const cp = e.target.closest("[data-copy]");
   if (cp) {
     navigator.clipboard?.writeText(cp.dataset.copy);
-    cp.textContent = "Tersalin!";
-    setTimeout(() => { cp.textContent = "Salin"; }, 1200);
+    cp.style.color = "#35C98A";
+    setTimeout(() => { cp.style.color = ""; }, 1000);
     return;
   }
   const dl = e.target.closest("[data-del]");
-  if (dl && confirm("Hapus publikasi bot ini?")) {
+  if (dl && confirm("Hapus nomor bot ini dari daftar publik?")) {
     const r = await fetch("/api/public-bots/" + encodeURIComponent(dl.dataset.del), { method: "DELETE" });
     if (r.ok) load();
   }
@@ -274,7 +327,7 @@ document.getElementById("form").onsubmit = async (e) => {
       body: JSON.stringify({
         name: document.getElementById("fName").value.trim(),
         phone: document.getElementById("fPhone").value.trim(),
-        category: document.getElementById("fCat").value,
+        category: "Umum",
         prefix: document.getElementById("fPrefix").value.trim() || ".",
         desc: document.getElementById("fDesc").value.trim(),
       }),
