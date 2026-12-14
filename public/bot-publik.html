@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#111423" />
 <link rel="icon" href="/assets/logo-ayasoft.png" />
-<title>Bot Publik Gratis | AyaSoft</title>
+<title>Bot Publik | AyaSoft</title>
 <link rel="stylesheet" href="/soft-ui.css" />
 <script src="/soft-theme.js?v=12" defer></script>
 <style>
@@ -17,142 +17,169 @@
     font: 14px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 72px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 18px 80px; }
 
+  /* Topbar */
   .topbar-min {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 10px 14px; border-radius: 18px; margin-bottom: 22px;
+    padding: 10px 16px; border-radius: 18px; margin-bottom: 24px;
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
   }
   .brand {
     display: inline-flex; align-items: center; gap: 10px;
-    text-decoration: none; color: var(--text); font-weight: 800; font-size: 15.5px; letter-spacing: -.015em;
+    text-decoration: none; color: var(--text); font-weight: 800; font-size: 15px; letter-spacing: -.015em;
   }
   .brand img { width: 30px; height: 30px; object-fit: contain; border-radius: 8px; }
+  .brand-sep { color: var(--muted); opacity: .45; font-weight: 400; }
+  .brand-sub { color: var(--muted); font-weight: 600; font-size: 13.5px; }
   .top-acts { display: flex; align-items: center; gap: 8px; }
 
+  /* Buttons */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
     height: 38px; padding: 0 15px; border-radius: 13px; border: 1px solid var(--border);
     background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 600;
     cursor: pointer; text-decoration: none; box-shadow: var(--su-raise-sm);
-    transition: transform .15s ease, box-shadow .15s ease;
-    white-space: nowrap;
+    transition: transform .15s ease, box-shadow .15s ease; white-space: nowrap;
   }
   .btn:hover { transform: translateY(-1px); }
   .btn:active { transform: none; box-shadow: var(--su-inset); }
   .btn.pri {
     background: linear-gradient(135deg, #648BFF, #4a6fe8); color: #fff;
     border-color: rgba(255,255,255,.16);
-    box-shadow: 0 8px 18px -8px rgba(100,139,255,.8), inset 0 1px 0 rgba(255,255,255,.22);
+    box-shadow: 0 10px 22px -10px rgba(100,139,255,.85), inset 0 1px 0 rgba(255,255,255,.22);
   }
   .btn.icon { width: 38px; padding: 0; }
-  .btn.sm { height: 34px; padding: 0 12px; font-size: 12.5px; border-radius: 11px; }
-  .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .btn.sm { height: 34px; padding: 0 13px; font-size: 12.5px; border-radius: 11px; }
+  .btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-  .head {
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    margin-bottom: 16px; padding: 0 4px;
+  /* Hero Card */
+  .hero {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    padding: 26px 26px 24px; border-radius: 22px; margin-bottom: 16px;
+    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
   }
-  .head h1 { margin: 0 0 4px; font-size: clamp(22px, 4vw, 27px); font-weight: 800; letter-spacing: -.025em; }
-  .head p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 540px; }
+  .hero-main { flex: 1; min-width: 260px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    color: #93b4ff; background: rgba(100,139,255,.12); border: 1px solid rgba(100,139,255,.28);
+    margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: clamp(22px, 3.6vw, 28px); font-weight: 800; letter-spacing: -.025em; line-height: 1.2; }
+  .hero p { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; max-width: 540px; }
+  .hero-kpis {
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    padding-top: 14px; border-top: 1px solid var(--border);
+  }
+  .kpi { display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
+  .kpi b { font-size: 16px; font-weight: 800; color: var(--text); }
+  .kpi span { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .hero-cta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .hero-cta small { font-size: 11.5px; color: var(--muted); }
 
-  /* Security Disclaimer Notice */
+  /* Security Disclaimer */
   .notice {
     display: flex; align-items: flex-start; gap: 12px;
-    padding: 14px 16px; border-radius: 16px; margin-bottom: 18px;
-    background: rgba(242, 184, 75, .08);
-    border: 1px solid rgba(242, 184, 75, .28);
-    color: var(--text-2); font-size: 12.8px; line-height: 1.55;
+    padding: 13px 16px; border-radius: 15px; margin-bottom: 20px;
+    background: var(--surface); border: 1px solid var(--border); border-left: 3px solid #F2B84B;
+    box-shadow: var(--su-raise-sm); font-size: 12.6px; color: var(--text-2); line-height: 1.55;
   }
-  .notice svg { width: 18px; height: 18px; flex: none; margin-top: 2px; fill: none; stroke: #F2B84B; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .notice b { color: var(--text); font-weight: 700; display: block; margin-bottom: 2px; font-size: 13px; }
+  .notice svg { width: 17px; height: 17px; flex: none; margin-top: 2px; fill: none; stroke: #F2B84B; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .notice strong { color: var(--text); font-weight: 700; }
 
-  .search-row { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  /* Toolbar */
+  .toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
   .search-box { flex: 1; position: relative; }
   .search-box svg {
-    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
     width: 16px; height: 16px; fill: none; stroke: var(--muted); stroke-width: 2; pointer-events: none;
   }
   .search {
-    width: 100%; height: 42px; padding: 0 14px 0 38px; border-radius: 14px;
+    width: 100%; height: 42px; padding: 0 14px 0 40px; border-radius: 14px;
     border: 1px solid var(--border); background: var(--field); color: var(--text);
     font: inherit; font-size: 13.5px; box-shadow: var(--su-inset);
   }
   .search:focus { outline: none; border-color: #648BFF; }
-  .count-pill {
-    height: 42px; padding: 0 14px; border-radius: 14px; display: inline-flex; align-items: center;
+  .live-pill {
+    height: 42px; padding: 0 14px; border-radius: 14px; display: inline-flex; align-items: center; gap: 7px;
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise-sm);
-    font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap;
-    font-variant-numeric: tabular-nums;
+    font-size: 12px; font-weight: 700; color: #35C98A; white-space: nowrap;
   }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #35C98A; box-shadow: 0 0 8px #35C98A; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 295px), 1fr)); gap: 16px; }
+  /* Bot Grid & Cards */
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .bot-card {
-    padding: 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border);
-    box-shadow: var(--su-raise); display: flex; flex-direction: column; gap: 12px;
+    padding: 20px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border);
+    box-shadow: var(--su-raise); display: flex; flex-direction: column; gap: 14px; min-width: 0;
   }
-  .bc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .bc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .bc-id { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .bc-ava {
+    width: 42px; height: 42px; border-radius: 13px; flex: none;
+    display: grid; place-items: center; font-weight: 800; font-size: 14px; letter-spacing: .02em;
+    color: #fff; background: linear-gradient(135deg, #648BFF, #4a6fe8);
+    box-shadow: 0 6px 14px -6px rgba(100,139,255,.7);
+  }
   .bc-title { min-width: 0; }
   .bc-name {
-    margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em;
+    margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.015em;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .bc-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
-  .status {
-    display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px;
-    border-radius: 999px; font-size: 11px; font-weight: 700; flex: none;
+  .bc-owner { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bc-badges { display: flex; align-items: center; gap: 6px; flex: none; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px; height: 23px; padding: 0 9px;
+    border-radius: 999px; font-size: 11px; font-weight: 700;
     background: var(--field); color: var(--muted); border: 1px solid var(--border);
   }
-  .status.on { color: #35C98A; border-color: rgba(53,201,138,.32); background: rgba(53,201,138,.1); }
+  .pill.on { color: #35C98A; border-color: rgba(53,201,138,.32); background: rgba(53,201,138,.1); }
+  .pill.pop { color: #F2B84B; border-color: rgba(242,184,75,.35); background: rgba(242,184,75,.12); }
 
-  .bc-phone {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 9px 12px; border-radius: 13px; background: var(--field); border: 1px solid var(--border);
+  /* Sunken Metrics Strip */
+  .bc-metrics {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    padding: 11px 14px; border-radius: 14px; background: var(--field); border: 1px solid var(--border);
     box-shadow: var(--su-inset);
+  }
+  .m-cell { display: flex; flex-direction: column; gap: 1px; font-variant-numeric: tabular-nums; }
+  .m-cell + .m-cell { padding-left: 12px; border-left: 1px solid var(--border); }
+  .m-cell span { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .m-cell b { font-size: 17px; font-weight: 800; color: var(--text); line-height: 1.25; }
+
+  /* Phone Row */
+  .bc-phone {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 0 2px;
   }
   .bc-num {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13px; font-weight: 600; color: var(--text);
+    font-size: 13px; font-weight: 600; color: var(--text-2);
   }
-  .bc-meta { display: flex; align-items: center; gap: 6px; }
-  .pref {
-    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 7px;
-    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-  }
+  .bc-right { display: flex; align-items: center; gap: 6px; }
   .copy-ic {
-    width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--muted); display: grid; place-items: center; cursor: pointer;
+    width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); display: grid; place-items: center;
+    cursor: pointer; box-shadow: var(--su-raise-sm); transition: color .15s;
   }
   .copy-ic:hover { color: var(--text); }
   .copy-ic svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
 
-  .bc-stats {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
-  }
-  .stat-item { display: inline-flex; align-items: center; gap: 5px; }
-  .stat-item svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
-
   .bc-foot { display: flex; align-items: center; gap: 8px; margin-top: auto; }
-  .bc-foot .btn.pri { flex: 1; }
-  .tag-pop {
-    display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 9px;
-    border-radius: 999px; font-size: 11px; font-weight: 700;
-    color: #F2B84B; background: rgba(242,184,75,.12); border: 1px solid rgba(242,184,75,.35);
-  }
+  .bc-foot .btn.pri { flex: 1; height: 38px; }
   .del-btn {
-    height: 34px; padding: 0 10px; border-radius: 11px; border: 1px solid rgba(240,107,117,.3);
-    background: rgba(240,107,117,.08); color: #f87171; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+    height: 38px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(240,107,117,.3);
+    background: rgba(240,107,117,.08); color: #f87171; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
   }
 
   .empty {
-    grid-column: 1 / -1; text-align: center; padding: 52px 16px; border-radius: 20px;
+    grid-column: 1 / -1; text-align: center; padding: 56px 20px; border-radius: 20px;
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
     color: var(--muted); font-size: 13.5px;
   }
 
-  /* Picker Modal */
+  /* Modal */
   .ov {
     position: fixed; inset: 0; background: rgba(6,8,18,.72); backdrop-filter: blur(5px);
     display: none; align-items: center; justify-content: center; padding: 16px; z-index: 90;
@@ -179,10 +206,12 @@
   .msg.show { display: block; }
   .dlg-acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
 
-  @media (max-width: 540px) {
-    .head { align-items: flex-start; }
-    .head .btn.pri { width: 100%; }
-    .count-pill { display: none; }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    .hero { padding: 20px 18px; }
+    .hero-cta { width: 100%; align-items: stretch; }
+    .hero-cta small { text-align: center; }
+    .live-pill { display: none; }
   }
 </style>
 </head>
@@ -192,6 +221,8 @@
       <a class="brand" href="/">
         <img src="/assets/logo-ayasoft.png" alt="AyaSoft" />
         <span>AyaSoft</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Bot Publik</span>
       </a>
       <div class="top-acts">
         <a class="btn sm" href="/dashboard">Dashboard</a>
@@ -201,39 +232,47 @@
       </div>
     </header>
 
-    <section class="head">
-      <div>
+    <section class="hero">
+      <div class="hero-main">
+        <span class="eyebrow">Direktori Publik · Real-time</span>
         <h1>Bot WhatsApp Publik</h1>
-        <p>Daftar nomor bot WhatsApp publik gratis yang terhubung di ekosistem AyaSoft dan siap dipakai bersama.</p>
+        <p>Gunakan bot WhatsApp gratis yang dipublikasikan langsung oleh komunitas AyaSoft. Statistik grup dan pengguna diperbarui otomatis secara real-time.</p>
+        <div class="hero-kpis">
+          <div class="kpi"><b id="kTotal">0</b><span>Bot Terdaftar</span></div>
+          <div class="kpi"><b id="kOnline">0</b><span>Sedang Online</span></div>
+          <div class="kpi"><b id="kGroups">0</b><span>Grup Aktif</span></div>
+        </div>
       </div>
-      <button class="btn pri" id="openPub" type="button">+ Daftarkan Bot Saya</button>
+      <div class="hero-cta">
+        <button class="btn pri" id="openPub" type="button">+ Publikasikan Bot Saya</button>
+        <small>Ambil otomatis dari Bot Utama / Bot Tambahan</small>
+      </div>
     </section>
 
     <div class="notice" role="note">
       <svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       <div>
-        <b>Perhatian Keamanan Bot Publik</b>
-        Seluruh bot di halaman ini dikelola secara mandiri oleh masing-masing pemilik akun, bukan oleh tim AyaSoft. Harap berhati-hati sebelum memberikan hak <b>Admin Grup</b> kepada bot publik—AyaSoft tidak bertanggung jawab atas penyalahgunaan akses admin, perubahan pengaturan, maupun kehilangan kendali grup.
+        <strong>Pemberitahuan Keamanan:</strong> Seluruh bot publik dikelola secara mandiri oleh pemilik akun masing-masing. Harap bijak sebelum memberikan hak <strong>Admin Grup</strong> kepada bot publik—AyaSoft tidak bertanggung jawab atas penyalahgunaan akses maupun perubahan kendali grup. Bot yang tidak aktif selama 15 hari akan terhapus otomatis.
       </div>
     </div>
 
-    <div class="search-row">
+    <div class="toolbar">
       <div class="search-box">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input class="search" id="q" type="search" placeholder="Cari nama bot atau nomor WhatsApp…" />
+        <input class="search" id="q" type="search" placeholder="Cari nama bot, pemilik, atau nomor WhatsApp…" />
       </div>
-      <span class="count-pill" id="cnt">0 Bot</span>
+      <span class="live-pill"><span class="live-dot"></span>Live · 15d</span>
     </div>
 
     <main class="grid" id="grid">
-      <div class="empty">Memuat daftar nomor bot publik…</div>
+      <div class="empty">Memuat daftar bot publik…</div>
     </main>
   </div>
 
   <div class="ov" id="modal">
     <div class="dlg">
-      <h2>Pilih Bot untuk Dipublikasikan</h2>
-      <p>Pilih langsung dari nomor Bot Utama atau Bot Tambahan yang sudah tertaut di akun kamu.</p>
+      <h2>Publikasikan Bot Kamu</h2>
+      <p>Pilih langsung nomor Bot Utama atau Bot Tambahan yang sudah tertaut di akun AyaSoft kamu.</p>
       <div class="msg" id="fmsg"></div>
       <div class="pick-list" id="pickList"></div>
       <div class="dlg-acts">
@@ -244,44 +283,63 @@
 
 <script>
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ini = (s) => (String(s || "AS").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 2) || "AS").toUpperCase();
 let ALL = [], MY_BOTS = [], loggedIn = false;
 
 function render() {
   const q = document.getElementById("q").value.trim().toLowerCase();
   const rows = ALL.filter((b) => !q || (b.name + " " + b.phone + " " + b.ownerName).toLowerCase().includes(q));
-  document.getElementById("cnt").textContent = rows.length + " Bot";
+  document.getElementById("kTotal").textContent = ALL.length.toLocaleString("id-ID");
+  document.getElementById("kOnline").textContent = ALL.filter((b) => b.online).length.toLocaleString("id-ID");
+  document.getElementById("kGroups").textContent = ALL.reduce((s, b) => s + Number(b.groups || 0), 0).toLocaleString("id-ID");
+
   const g = document.getElementById("grid");
   if (!rows.length) {
-    g.innerHTML = '<div class="empty">Belum ada nomor bot publik yang terdaftar.</div>';
+    g.innerHTML = '<div class="empty">Belum ada bot publik yang sesuai. Publikasikan bot kamu agar muncul di direktori ini.</div>';
     return;
   }
   g.innerHTML = rows.map((b) => `
     <article class="bot-card">
       <div class="bc-head">
-        <div class="bc-title">
-          <h3 class="bc-name">${esc(b.name)}</h3>
-          <div class="bc-sub">${esc(b.ownerName)}</div>
+        <div class="bc-id">
+          <div class="bc-ava">${esc(ini(b.name))}</div>
+          <div class="bc-title">
+            <h3 class="bc-name">${esc(b.name)}</h3>
+            <div class="bc-owner">Pemilik · ${esc(b.ownerName)}</div>
+          </div>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;flex:none">
-          ${b.tag ? `<span class="tag-pop">★ ${esc(b.tag)}</span>` : ""}
-          <span class="status ${b.online ? "on" : ""}">${b.online ? "● Online" : "Offline"}</span>
+        <div class="bc-badges">
+          ${b.tag ? `<span class="pill pop">★ ${esc(b.tag)}</span>` : ""}
+          <span class="pill ${b.online ? "on" : ""}">${b.online ? "● Online" : "Offline"}</span>
         </div>
       </div>
+
+      <div class="bc-metrics">
+        <div class="m-cell">
+          <span>Grup Aktif</span>
+          <b>${Number(b.groups || 0).toLocaleString("id-ID")}</b>
+        </div>
+        <div class="m-cell">
+          <span>Total Pengguna</span>
+          <b>${Number(b.members || 0).toLocaleString("id-ID")}</b>
+        </div>
+      </div>
+
       <div class="bc-phone">
         <span class="bc-num">+${esc(b.phone)}</span>
-        <div class="bc-meta">
-          <span class="pref">${esc(b.prefix || ".")}</span>
+        <div class="bc-right">
+          <span class="pill">Prefix ${esc(b.prefix || ".")}</span>
           <button class="copy-ic" type="button" title="Salin nomor" data-copy="${esc(b.phone)}">
             <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </button>
         </div>
       </div>
-      <div class="bc-stats">
-        <span class="stat-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>${Number(b.groups || 0).toLocaleString("id-ID")} grup aktif</span>
-        <span class="stat-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>${Number(b.members || 0).toLocaleString("id-ID")} pengguna</span>
-      </div>
+
       <div class="bc-foot">
-        <a class="btn pri sm" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(b.phone)}?text=${encodeURIComponent((b.prefix || ".") + "menu")}">Chat di WhatsApp</a>
+        <a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(b.phone)}?text=${encodeURIComponent((b.prefix || ".") + "menu")}">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Hubungi di WhatsApp
+        </a>
         ${b.canDelete ? `<button class="del-btn" type="button" data-del="${esc(b.id)}">Hapus</button>` : ""}
       </div>
     </article>
@@ -323,24 +381,10 @@ document.getElementById("grid").onclick = async (e) => {
     setTimeout(() => { cp.style.color = ""; }, 1000);
     return;
   }
-  const us = e.target.closest("[data-use]");
-  if (us) {
-    fetch("/api/public-bots/" + encodeURIComponent(us.dataset.use) + "/use", { method: "POST" }).then(() => load()).catch(() => {});
-    return;
-  }
-  const lk = e.target.closest("[data-like]");
-  if (lk) {
-    if (!loggedIn) { location.href = "/login"; return; }
-    const r = await fetch("/api/public-bots/" + encodeURIComponent(lk.dataset.like) + "/like", { method: "POST" });
-    if (r.ok) load();
-setInterval(() => { if (!document.hidden) load(); }, 15000);
-    return;
-  }
   const dl = e.target.closest("[data-del]");
   if (dl && confirm("Hapus nomor bot ini dari daftar publik?")) {
     const r = await fetch("/api/public-bots/" + encodeURIComponent(dl.dataset.del), { method: "DELETE" });
     if (r.ok) load();
-setInterval(() => { if (!document.hidden) load(); }, 15000);
   }
 };
 
@@ -370,7 +414,6 @@ document.getElementById("pickList").onclick = async (e) => {
     if (!r.ok) throw new Error(d.error || "Gagal mempublikasikan bot.");
     modal.classList.remove("open");
     load();
-setInterval(() => { if (!document.hidden) load(); }, 15000);
   } catch (err) {
     msg.textContent = err.message;
     msg.classList.add("show");
