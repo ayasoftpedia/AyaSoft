@@ -1894,6 +1894,12 @@ async function getLiveGroupStats(botObj, key) {
   }
 }
 const PUBLIC_BOT_INACTIVE_TTL = 15 * 24 * 60 * 60 * 1000; // 15 hari (setengah bulan)
+function detectCountryOfPhone(phone) {
+  const p = String(phone || "").replace(/\D/g, "");
+  const sorted = [...COUNTRIES].sort((a, b) => String(b.dial).length - String(a.dial).length);
+  const hit = sorted.find((c) => p.startsWith(String(c.dial)));
+  return hit ? { name: hit.name, code: hit.code, dial: hit.dial } : { name: "Internasional", code: "INT", dial: "" };
+}
 app.get("/api/public-bots", async (req, res) => {
   const me = auth.userIdFromRequest(req);
   const meUser = me ? auth.findUserById(me) : null;
@@ -1928,12 +1934,19 @@ app.get("/api/public-bots", async (req, res) => {
       online ? getLiveGroupStats(b, key) : Promise.resolve({ groups: 0, members: 0 }),
       getLiveBotAvatar(b, key, item.userId, item.phone),
     ]);
+    const uSet = item.userId ? U.getSettings(item.userId) : {};
+    const prefixMode = uSet.prefixMode || "multi";
+    const prefixChars = Array.isArray(uSet.prefixChars) && uSet.prefixChars.length ? uSet.prefixChars : [item.prefix || "."];
+    const country = detectCountryOfPhone(item.phone);
     return {
       id: item.id,
       name: item.name,
       phone: item.phone,
       slot: item.slot || "main",
-      prefix: item.prefix || ".",
+      prefix: prefixChars[0] || ".",
+      prefixMode,
+      prefixChars,
+      country,
       ownerName: item.ownerName || "User AyaSoft",
       avatar,
       online,
@@ -1955,6 +1968,27 @@ app.get("/api/public-bots", async (req, res) => {
     published: activeRaw.some((x) => x.phone === mb.phone),
   })) : [];
   res.json({ bots: mapped, myBots, loggedIn: !!me, ts: now });
+});
+app.post("/api/public-bots/:id/join-group", async (req, res) => {
+  const list = readPublicBots();
+  const item = list.find((x) => x.id === req.params.id);
+  if (!item) return res.status(404).json({ error: "Bot publik tidak ditemukan." });
+  const isExtra = item.slot && item.slot !== "main";
+  const key = isExtra ? `${item.userId}:${item.slot}` : String(item.userId || item.phone);
+  const b = isExtra ? extraBots.get(key) : (item.userId ? bots.get(item.userId) : null);
+  if (!b || b.state !== "online" || !b.sock?.groupAcceptInvite) {
+    return res.status(503).json({ error: "Bot sedang offline. Coba lagi saat bot online." });
+  }
+  const raw = String(req.body?.link || "").trim();
+  const m = raw.match(/(?:chat\.whatsapp\.com\/)?([A-Za-z0-9]{15,30})/);
+  if (!m) return res.status(400).json({ error: "Link undangan grup WhatsApp tidak valid." });
+  try {
+    const jid = await b.sock.groupAcceptInvite(m[1]);
+    liveGroupStatsCache.delete(key); // Segarkan statistik grup langsung
+    res.json({ ok: true, jid: jid || "" });
+  } catch (err) {
+    res.status(400).json({ error: err.message || "Gagal memasukkan bot ke grup. Pastikan link masih aktif." });
+  }
 });
 app.post("/api/public-bots", auth.requireAuth, (req, res) => {
   const user = auth.findUserById(req.userId);

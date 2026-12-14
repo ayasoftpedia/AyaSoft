@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#111423" />
 <link rel="icon" href="/assets/logo-ayasoft.png" />
-<title>Direktori Bot Publik | AyaSoft</title>
+<title>Bot Publik | AyaSoft</title>
 <link rel="stylesheet" href="/soft-ui.css" />
 <script src="/soft-theme.js?v=12" defer></script>
 <style>
@@ -17,12 +17,12 @@
     font: 14px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1060px; margin: 0 auto; padding: 20px 18px 84px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 18px 18px 84px; }
 
   /* Topbar */
   .topbar-min {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 11px 16px; border-radius: 18px; margin-bottom: 24px;
+    padding: 10px 14px; border-radius: 18px; margin-bottom: 26px;
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
   }
   .brand {
@@ -30,117 +30,71 @@
     text-decoration: none; color: var(--text); font-weight: 800; font-size: 15px; letter-spacing: -.015em;
   }
   .brand img { width: 30px; height: 30px; object-fit: contain; border-radius: 8px; }
-  .brand-sep { color: var(--muted); opacity: .45; font-weight: 400; }
+  .brand-sep { color: var(--muted); opacity: .4; font-weight: 400; }
   .brand-sub { color: var(--muted); font-weight: 600; font-size: 13.5px; }
   .top-acts { display: flex; align-items: center; gap: 8px; }
 
   /* Buttons */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    height: 38px; padding: 0 15px; border-radius: 13px; border: 1px solid var(--border);
+    height: 38px; padding: 0 14px; border-radius: 13px; border: 1px solid var(--border);
     background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 600;
     cursor: pointer; text-decoration: none; box-shadow: var(--su-raise-sm);
     transition: transform .15s ease, box-shadow .15s ease; white-space: nowrap;
   }
   .btn:hover { transform: translateY(-1px); }
   .btn:active { transform: none; box-shadow: var(--su-inset); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
   .btn.pri {
     background: linear-gradient(135deg, #648BFF, #4a6fe8); color: #fff;
     border-color: rgba(255,255,255,.16);
     box-shadow: 0 10px 22px -10px rgba(100,139,255,.85), inset 0 1px 0 rgba(255,255,255,.22);
   }
   .btn.icon { width: 38px; padding: 0; }
-  .btn.sm { height: 34px; padding: 0 13px; font-size: 12.5px; border-radius: 11px; }
+  .btn.sm { height: 34px; padding: 0 12px; font-size: 12.5px; border-radius: 11px; }
   .btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-  /* Hero */
-  .hero {
-    display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
-    padding: 28px 28px 26px; border-radius: 22px; margin-bottom: 18px;
+  /* Clean Editorial Page Header */
+  .page-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    margin-bottom: 20px; padding: 0 2px;
+  }
+  .page-head h1 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 30px); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+  .page-head p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 560px; }
+  .head-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  /* Summary & Search Strip */
+  .ctrl-bar {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 10px; border-radius: 18px; margin-bottom: 22px;
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
   }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
-    font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-    color: #93b4ff; background: rgba(100,139,255,.12); border: 1px solid rgba(100,139,255,.28);
-    margin-bottom: 10px;
-  }
-  .hero h1 { margin: 0 0 6px; font-size: clamp(23px, 3.6vw, 29px); font-weight: 800; letter-spacing: -.025em; line-height: 1.2; }
-  .hero p { margin: 0 0 18px; color: var(--muted); font-size: 13.5px; max-width: 560px; }
-  .hero-kpis {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 140px)); gap: 12px;
-    padding-top: 16px; border-top: 1px solid var(--border);
-  }
-  .kpi {
-    padding: 10px 12px; border-radius: 13px; background: var(--field); border: 1px solid var(--border);
-    box-shadow: var(--su-inset); font-variant-numeric: tabular-nums;
-  }
-  .kpi b { display: block; font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.2; }
-  .kpi span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-  .hero-cta { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-  .hero-cta .btn.pri { height: 42px; padding: 0 18px; font-size: 13.5px; }
-  .hero-cta small { font-size: 11.5px; color: var(--muted); text-align: right; max-width: 210px; }
-
-  /* Detailed Security Notice & Warning */
-  .sec-box {
-    padding: 18px 20px; border-radius: 18px; margin-bottom: 22px;
-    background: var(--surface); border: 1px solid rgba(242,184,75,.28); border-left: 4px solid #F2B84B;
-    box-shadow: var(--su-raise-sm);
-  }
-  .sec-head {
-    display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
-  }
-  .sec-ic {
-    width: 30px; height: 30px; border-radius: 9px; flex: none;
-    display: grid; place-items: center;
-    background: rgba(242,184,75,.14); border: 1px solid rgba(242,184,75,.32); color: #F2B84B;
-  }
-  .sec-ic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .sec-head h2 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -.01em; color: var(--text); }
-  .sec-list {
-    margin: 0; padding: 0; list-style: none;
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px;
-  }
-  .sec-list li {
-    font-size: 12.6px; color: var(--text-2); line-height: 1.55;
-    padding-left: 14px; position: relative;
-  }
-  .sec-list li::before {
-    content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px;
-    border-radius: 50%; background: #F2B84B;
-  }
-  .sec-list strong { color: var(--text); font-weight: 700; }
-
-  /* Directory Section Header & Toolbar */
-  .dir-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    margin-bottom: 14px; padding: 0 2px;
-  }
-  .dir-head h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.015em; }
-  .toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
-  .search-box { flex: 1; position: relative; }
+  .search-box { flex: 1; min-width: 210px; position: relative; }
   .search-box svg {
-    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
-    width: 16px; height: 16px; fill: none; stroke: var(--muted); stroke-width: 2; pointer-events: none;
+    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    width: 15px; height: 15px; fill: none; stroke: var(--muted); stroke-width: 2; pointer-events: none;
   }
   .search {
-    width: 100%; height: 42px; padding: 0 14px 0 40px; border-radius: 14px;
+    width: 100%; height: 40px; padding: 0 13px 0 38px; border-radius: 12px;
     border: 1px solid var(--border); background: var(--field); color: var(--text);
     font: inherit; font-size: 13.5px; box-shadow: var(--su-inset);
   }
   .search:focus { outline: none; border-color: #648BFF; }
-  .live-pill {
-    height: 42px; padding: 0 14px; border-radius: 14px; display: inline-flex; align-items: center; gap: 7px;
-    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise-sm);
-    font-size: 12px; font-weight: 700; color: #35C98A; white-space: nowrap;
+  .stat-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sp {
+    height: 40px; padding: 0 13px; border-radius: 12px; display: inline-flex; align-items: center; gap: 6px;
+    background: var(--field); border: 1px solid var(--border); box-shadow: var(--su-inset);
+    font-size: 12.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums;
   }
+  .sp b { color: var(--text); font-weight: 800; }
+  .sp.live { color: #35C98A; }
   .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #35C98A; box-shadow: 0 0 8px #35C98A; }
 
-  /* Bot Grid & Professional Cards */
+  /* Bot Grid & Cards */
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .bot-card {
     padding: 20px; border-radius: 22px; background: var(--surface); border: 1px solid var(--border);
-    box-shadow: var(--su-raise); display: flex; flex-direction: column; gap: 15px; min-width: 0;
+    box-shadow: var(--su-raise); display: flex; flex-direction: column; gap: 14px; min-width: 0;
     transition: transform .16s ease, border-color .16s ease;
   }
   .bot-card:hover { transform: translateY(-2px); border-color: rgba(100,139,255,.32); }
@@ -149,7 +103,7 @@
   .bc-ava-wrap { position: relative; width: 54px; height: 54px; flex: none; }
   .bc-ava {
     width: 54px; height: 54px; border-radius: 16px; overflow: hidden;
-    display: grid; place-items: center; font-weight: 800; font-size: 16px; letter-spacing: .02em;
+    display: grid; place-items: center; font-weight: 800; font-size: 16px;
     color: #fff; background: linear-gradient(135deg, #648BFF, #4a6fe8);
     border: 1px solid var(--border); box-shadow: var(--su-raise-sm);
   }
@@ -161,12 +115,12 @@
   .ava-dot.on { background: #35C98A; box-shadow: 0 0 8px rgba(53,201,138,.7); }
 
   .bc-info { flex: 1; min-width: 0; }
-  .bc-name-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .bc-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .bc-name {
     margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.015em;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
   }
-  .bc-owner { font-size: 12.2px; color: var(--muted); margin-top: 2px; }
+  .bc-meta-line { font-size: 12px; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .pill {
     display: inline-flex; align-items: center; gap: 4px; height: 21px; padding: 0 8px;
     border-radius: 999px; font-size: 10.8px; font-weight: 700;
@@ -175,38 +129,39 @@
   .pill.on { color: #35C98A; border-color: rgba(53,201,138,.32); background: rgba(53,201,138,.1); }
   .pill.pop { color: #F2B84B; border-color: rgba(242,184,75,.38); background: rgba(242,184,75,.12); }
 
-  .bc-metrics {
+  /* Info Details Grid */
+  .bc-details {
     display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
     padding: 12px 14px; border-radius: 15px; background: var(--field); border: 1px solid var(--border);
     box-shadow: var(--su-inset);
   }
-  .m-cell { display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums; }
-  .m-cell + .m-cell { padding-left: 14px; border-left: 1px solid var(--border); }
-  .m-cell span { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-  .m-cell b { font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.2; }
+  .d-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-variant-numeric: tabular-nums; }
+  .d-cell span { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .d-cell b { font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .d-cell b.big { font-size: 17px; font-weight: 800; }
 
   .bc-phone {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 9px 12px; border-radius: 13px; background: var(--field); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 12px; border-radius: 12px; background: var(--field); border: 1px solid var(--border);
   }
   .bc-num {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 13px; font-weight: 600; color: var(--text);
   }
-  .bc-right { display: flex; align-items: center; gap: 6px; }
   .copy-ic {
-    width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border);
+    width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
     background: var(--surface); color: var(--muted); display: grid; place-items: center;
-    cursor: pointer; box-shadow: var(--su-raise-sm); transition: color .15s;
+    cursor: pointer; box-shadow: var(--su-raise-sm);
   }
   .copy-ic:hover { color: var(--text); }
   .copy-ic svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
 
   .bc-foot { display: flex; align-items: center; gap: 8px; margin-top: auto; }
-  .bc-foot .btn.pri { flex: 1; height: 40px; border-radius: 13px; }
+  .bc-foot .btn { flex: 1; height: 38px; border-radius: 12px; }
   .del-btn {
-    height: 40px; padding: 0 13px; border-radius: 13px; border: 1px solid rgba(240,107,117,.3);
-    background: rgba(240,107,117,.08); color: #f87171; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    flex: none !important; width: auto !important; height: 38px; padding: 0 12px; border-radius: 12px;
+    border: 1px solid rgba(240,107,117,.3); background: rgba(240,107,117,.08);
+    color: #f87171; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
   }
 
   .empty {
@@ -215,18 +170,32 @@
     color: var(--muted); font-size: 13.5px;
   }
 
-  /* Modal */
+  /* Modals (Security Popup, Publish Picker, Join Group) */
   .ov {
-    position: fixed; inset: 0; background: rgba(6,8,18,.72); backdrop-filter: blur(5px);
-    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 90;
+    position: fixed; inset: 0; background: rgba(6,8,18,.76); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 95;
   }
   .ov.open { display: flex; }
   .dlg {
-    width: 100%; max-width: 440px; padding: 22px; border-radius: 22px;
+    width: 100%; max-width: 460px; padding: 24px; border-radius: 22px;
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
+    max-height: 90vh; overflow-y: auto;
   }
-  .dlg h2 { margin: 0 0 4px; font-size: 17px; font-weight: 800; }
-  .dlg > p { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .dlg-head { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; }
+  .dlg-ic {
+    width: 38px; height: 38px; border-radius: 12px; flex: none; display: grid; place-items: center;
+    background: rgba(242,184,75,.14); border: 1px solid rgba(242,184,75,.35); color: #F2B84B;
+  }
+  .dlg-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .dlg h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.015em; }
+  .dlg > p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+  .sec-ul { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .sec-ul li {
+    padding: 11px 13px; border-radius: 13px; background: var(--field); border: 1px solid var(--border);
+    font-size: 12.6px; color: var(--text-2); line-height: 1.55;
+  }
+  .sec-ul strong { color: var(--text); display: block; margin-bottom: 2px; font-size: 12.8px; }
+
   .pick-list { display: grid; gap: 10px; max-height: 55vh; overflow-y: auto; }
   .pick-item {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -235,21 +204,26 @@
   }
   .pick-info b { display: block; font-size: 13.5px; }
   .pick-info span { font-size: 12px; color: var(--muted); font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .fld { display: grid; gap: 6px; margin-bottom: 14px; }
+  .fld label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .fld input {
+    width: 100%; height: 42px; padding: 0 13px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--field); color: var(--text); font: inherit; font-size: 13.5px; box-shadow: var(--su-inset);
+  }
+  .fld input:focus { outline: none; border-color: #648BFF; }
   .msg {
     display: none; padding: 9px 12px; border-radius: 11px; font-size: 12.5px; margin-bottom: 12px;
     background: rgba(240,107,117,.12); color: #ff9ba3; border: 1px solid rgba(240,107,117,.35);
   }
+  .msg.ok { background: rgba(53,201,138,.12); color: #6ee7b7; border-color: rgba(53,201,138,.35); }
   .msg.show { display: block; }
   .dlg-acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
 
   @media (max-width: 780px) {
-    .hero { grid-template-columns: 1fr; padding: 22px 18px; }
-    .hero-kpis { grid-template-columns: repeat(3, 1fr); }
-    .hero-cta { align-items: stretch; }
-    .hero-cta small { text-align: center; max-width: none; }
-    .sec-list { grid-template-columns: 1fr; }
     .grid { grid-template-columns: 1fr; }
-    .live-pill { display: none; }
+    .head-right { width: 100%; }
+    .head-right .btn.pri { width: 100%; }
+    .sp.live { display: none; }
   }
 </style>
 </head>
@@ -263,6 +237,9 @@
         <span class="brand-sub">Bot Publik</span>
       </a>
       <div class="top-acts">
+        <button class="btn icon" id="openSec" type="button" title="Pemberitahuan Keamanan" aria-label="Pemberitahuan Keamanan">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </button>
         <a class="btn sm" href="/dashboard">Dashboard</a>
         <button class="btn icon" id="themeBtn" type="button" aria-label="Ganti tema">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -270,46 +247,27 @@
       </div>
     </header>
 
-    <section class="hero">
+    <section class="page-head">
       <div>
-        <span class="eyebrow">Direktori Komunitas · Real-time</span>
-        <h1>Direktori Bot WhatsApp Publik</h1>
-        <p>Temukan dan gunakan nomor bot WhatsApp publik gratis yang dijalankan oleh pengguna AyaSoft. Jumlah grup aktif dan total pengguna diperbarui otomatis secara real-time.</p>
-        <div class="hero-kpis">
-          <div class="kpi"><b id="kTotal">0</b><span>Bot Terdaftar</span></div>
-          <div class="kpi"><b id="kOnline">0</b><span>Sedang Online</span></div>
-          <div class="kpi"><b id="kGroups">0</b><span>Grup Aktif</span></div>
-        </div>
+        <h1>Bot WhatsApp Publik</h1>
+        <p>Direktori bot WhatsApp publik gratis yang siap digunakan atau dimasukkan langsung ke grup melalui tautan undangan.</p>
       </div>
-      <div class="hero-cta">
+      <div class="head-right">
         <button class="btn pri" id="openPub" type="button">+ Publikasikan Bot Saya</button>
-        <small>Pilih langsung dari Bot Utama atau Bot Tambahan yang sudah tertaut.</small>
       </div>
     </section>
 
-    <section class="sec-box" role="note" aria-label="Pemberitahuan Keamanan">
-      <div class="sec-head">
-        <span class="sec-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
-        <h2>Pemberitahuan Keamanan &amp; Peringatan Penggunaan Bot Publik</h2>
-      </div>
-      <ul class="sec-list">
-        <li><strong>Pengelolaan Independen:</strong> Seluruh nomor bot di direktori ini dioperasikan secara mandiri oleh masing-masing pemilik akun, bukan oleh tim resmi AyaSoft.</li>
-        <li><strong>Risiko Hak Admin Grup:</strong> Harap berhati-hati sebelum menjadikan bot publik sebagai <strong>Admin Grup</strong>. Akses admin memungkinkan perubahan pengaturan, pengeluaran anggota, hingga pengambilalihan kendali grup.</li>
-        <li><strong>Privasi Pesan &amp; Data:</strong> Jangan mengirimkan informasi sensitif (kata sandi, kode OTP, data perbankan, atau dokumen pribadi) pada chat maupun grup yang terhubung dengan bot publik.</li>
-        <li><strong>Batas Tanggung Jawab &amp; Kebijakan Aktif:</strong> AyaSoft tidak bertanggung jawab atas penyalahgunaan oleh pihak pemilik bot. Bot yang offline selama <strong>15 hari berturut-turut</strong> akan dihapus otomatis dari direktori.</li>
-      </ul>
-    </section>
-
-    <div class="dir-head">
-      <h2>Daftar Bot Publik Tersedia</h2>
-    </div>
-
-    <div class="toolbar">
+    <div class="ctrl-bar">
       <div class="search-box">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input class="search" id="q" type="search" placeholder="Cari nama bot, pemilik, atau nomor WhatsApp…" />
+        <input class="search" id="q" type="search" placeholder="Cari nama bot, negara, pemilik, atau nomor WhatsApp…" />
       </div>
-      <span class="live-pill"><span class="live-dot"></span>Live · 15d</span>
+      <div class="stat-pills">
+        <span class="sp"><b id="kTotal">0</b> Bot</span>
+        <span class="sp"><b id="kOnline">0</b> Online</span>
+        <span class="sp"><b id="kGroups">0</b> Grup</span>
+        <span class="sp live"><span class="live-dot"></span>Live</span>
+      </div>
     </div>
 
     <main class="grid" id="grid">
@@ -317,10 +275,29 @@
     </main>
   </div>
 
-  <div class="ov" id="modal">
+  <!-- Pop-up Pemberitahuan Keamanan -->
+  <div class="ov open" id="secModal" role="dialog" aria-modal="true" aria-labelledby="secTitle">
+    <div class="dlg">
+      <div class="dlg-head">
+        <span class="dlg-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+        <h2 id="secTitle">Pemberitahuan Keamanan Bot Publik</h2>
+      </div>
+      <p>Harap baca peringatan berikut sebelum menggunakan atau memasukkan bot publik ke dalam grup WhatsApp Anda:</p>
+      <ul class="sec-ul">
+        <li><strong>Pengelolaan Independen</strong>Seluruh bot di halaman ini dikelola langsung oleh masing-masing pemilik akun, bukan oleh tim resmi AyaSoft.</li>
+        <li><strong>Risiko Hak Admin Grup</strong>Berhati-hatilah sebelum memberikan hak <b>Admin Grup</b> kepada bot publik karena dapat membuka risiko perubahan pengaturan, pengeluaran anggota, hingga pengambilalihan grup.</li>
+        <li><strong>Privasi Data &amp; Pesan</strong>Jangan mengirimkan data sensitif (kata sandi, OTP, informasi finansial, atau dokumen pribadi) di chat/grup yang terhubung dengan bot publik.</li>
+        <li><strong>Batas Tanggung Jawab &amp; Kebijakan Aktif</strong>AyaSoft tidak bertanggung jawab atas penyalahgunaan oleh pemilik bot pihak ketiga. Bot yang tidak aktif selama <b>15 hari</b> akan dihapus otomatis dari direktori.</li>
+      </ul>
+      <button class="btn pri" id="ackSec" type="button" style="width:100%;height:42px">Saya Mengerti &amp; Lanjutkan</button>
+    </div>
+  </div>
+
+  <!-- Pop-up Pilih Bot Saya -->
+  <div class="ov" id="pubModal">
     <div class="dlg">
       <h2>Publikasikan Bot Kamu</h2>
-      <p>Pilih langsung nomor Bot Utama atau Bot Tambahan yang sudah tertaut di akun AyaSoft kamu.</p>
+      <p>Pilih langsung dari Bot Utama atau Bot Tambahan yang sudah tertaut di akun AyaSoft kamu.</p>
       <div class="msg" id="fmsg"></div>
       <div class="pick-list" id="pickList"></div>
       <div class="dlg-acts">
@@ -329,14 +306,43 @@
     </div>
   </div>
 
+  <!-- Pop-up Masukkan Bot ke Grup lewat Link -->
+  <div class="ov" id="joinModal">
+    <form class="dlg" id="joinForm">
+      <h2 id="joinTitle">Masukkan Bot ke Grup</h2>
+      <p>Tempel link undangan grup WhatsApp Anda. Bot akan langsung bergabung melalui server meskipun privasi grup bot disetel khusus kontak.</p>
+      <div class="msg" id="jmsg"></div>
+      <div class="fld">
+        <label for="joinLink">Link Undangan Grup WhatsApp</label>
+        <input id="joinLink" required placeholder="https://chat.whatsapp.com/..." />
+      </div>
+      <div class="dlg-acts">
+        <button class="btn sm" type="button" id="closeJoin">Batal</button>
+        <button class="btn pri sm" type="submit" id="submitJoin">Masukkan Bot</button>
+      </div>
+    </form>
+  </div>
+
 <script>
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ini = (s) => (String(s || "AS").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 2) || "AS").toUpperCase();
-let ALL = [], MY_BOTS = [], loggedIn = false;
+const flagOf = (code) => {
+  if (!code || code.length !== 2) return "🌐";
+  return [...code.toUpperCase()].map((c) => String.fromCodePoint(127397 + c.charCodeAt(0))).join("");
+};
+function formatPrefix(b) {
+  const mode = b.prefixMode || "multi";
+  const chars = Array.isArray(b.prefixChars) && b.prefixChars.length ? b.prefixChars : [b.prefix || "."];
+  if (mode === "none") return "Tanpa Prefix";
+  if (mode === "single") return `Single (${chars[0]})`;
+  return `Multi (${chars.join(" ")})`;
+}
+
+let ALL = [], MY_BOTS = [], loggedIn = false, joinBotId = "";
 
 function render() {
   const q = document.getElementById("q").value.trim().toLowerCase();
-  const rows = ALL.filter((b) => !q || (b.name + " " + b.phone + " " + b.ownerName).toLowerCase().includes(q));
+  const rows = ALL.filter((b) => !q || (b.name + " " + b.phone + " " + b.ownerName + " " + (b.country?.name || "")).toLowerCase().includes(q));
   document.getElementById("kTotal").textContent = ALL.length.toLocaleString("id-ID");
   document.getElementById("kOnline").textContent = ALL.filter((b) => b.online).length.toLocaleString("id-ID");
   document.getElementById("kGroups").textContent = ALL.reduce((s, b) => s + Number(b.groups || 0), 0).toLocaleString("id-ID");
@@ -350,6 +356,9 @@ function render() {
     const avaHtml = b.avatar
       ? `<img src="${esc(b.avatar)}" alt="${esc(b.name)}" onerror="this.remove();this.parentNode.textContent='${esc(ini(b.name))}'" />`
       : esc(ini(b.name));
+    const cFlag = flagOf(b.country?.code);
+    const cName = b.country?.name || "Internasional";
+    const prefText = formatPrefix(b);
     return `
     <article class="bot-card">
       <div class="bc-top">
@@ -363,36 +372,42 @@ function render() {
             ${b.tag ? `<span class="pill pop">★ ${esc(b.tag)}</span>` : ""}
             <span class="pill ${b.online ? "on" : ""}">${b.online ? "Online" : "Offline"}</span>
           </div>
-          <div class="bc-owner">Dikelola oleh ${esc(b.ownerName)}</div>
+          <div class="bc-meta-line">
+            <span>${cFlag} ${esc(cName)}</span>
+            <span>·</span>
+            <span>Oleh ${esc(b.ownerName)}</span>
+          </div>
         </div>
       </div>
 
-      <div class="bc-metrics">
-        <div class="m-cell">
+      <div class="bc-details">
+        <div class="d-cell">
           <span>Grup Aktif</span>
-          <b>${Number(b.groups || 0).toLocaleString("id-ID")}</b>
+          <b class="big">${Number(b.groups || 0).toLocaleString("id-ID")}</b>
         </div>
-        <div class="m-cell">
+        <div class="d-cell">
           <span>Total Pengguna</span>
-          <b>${Number(b.members || 0).toLocaleString("id-ID")}</b>
+          <b class="big">${Number(b.members || 0).toLocaleString("id-ID")}</b>
+        </div>
+        <div class="d-cell" style="grid-column:1 / -1;padding-top:8px;border-top:1px solid var(--border)">
+          <span>Mode &amp; Prefix</span>
+          <b>${esc(prefText)}</b>
         </div>
       </div>
 
       <div class="bc-phone">
         <span class="bc-num">+${esc(b.phone)}</span>
-        <div class="bc-right">
-          <span class="pill">Prefix ${esc(b.prefix || ".")}</span>
-          <button class="copy-ic" type="button" title="Salin nomor" data-copy="${esc(b.phone)}">
-            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          </button>
-        </div>
+        <button class="copy-ic" type="button" title="Salin nomor" data-copy="${esc(b.phone)}">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
       </div>
 
       <div class="bc-foot">
-        <a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(b.phone)}?text=${encodeURIComponent((b.prefix || ".") + "menu")}">
-          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          Chat di WhatsApp
-        </a>
+        <button class="btn pri" type="button" data-join="${esc(b.id)}" data-jname="${esc(b.name)}" ${b.online ? "" : "disabled"}>
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          Masukkan ke Grup
+        </button>
+        <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(b.phone)}?text=${encodeURIComponent((b.prefixMode === "none" ? "" : (b.prefix || ".")) + "menu")}">Chat WA</a>
         ${b.canDelete ? `<button class="del-btn" type="button" data-del="${esc(b.id)}">Hapus</button>` : ""}
       </div>
     </article>`;
@@ -425,6 +440,24 @@ async function load() {
   render();
 }
 
+const secModal = document.getElementById("secModal");
+document.getElementById("ackSec").onclick = () => secModal.classList.remove("open");
+document.getElementById("openSec").onclick = () => secModal.classList.add("open");
+
+const pubModal = document.getElementById("pubModal");
+document.getElementById("openPub").onclick = () => {
+  if (!loggedIn) { location.href = "/login"; return; }
+  document.getElementById("fmsg").classList.remove("show");
+  renderPicker();
+  pubModal.classList.add("open");
+};
+document.getElementById("closePub").onclick = () => pubModal.classList.remove("open");
+pubModal.onclick = (e) => { if (e.target === pubModal) pubModal.classList.remove("open"); };
+
+const joinModal = document.getElementById("joinModal");
+document.getElementById("closeJoin").onclick = () => joinModal.classList.remove("open");
+joinModal.onclick = (e) => { if (e.target === joinModal) joinModal.classList.remove("open"); };
+
 document.getElementById("q").oninput = render;
 document.getElementById("grid").onclick = async (e) => {
   const cp = e.target.closest("[data-copy]");
@@ -434,6 +467,16 @@ document.getElementById("grid").onclick = async (e) => {
     setTimeout(() => { cp.style.color = ""; }, 1000);
     return;
   }
+  const jn = e.target.closest("[data-join]");
+  if (jn) {
+    joinBotId = jn.dataset.join;
+    document.getElementById("joinTitle").textContent = "Masukkan " + (jn.dataset.jname || "Bot") + " ke Grup";
+    document.getElementById("joinLink").value = "";
+    const jm = document.getElementById("jmsg");
+    jm.className = "msg";
+    joinModal.classList.add("open");
+    return;
+  }
   const dl = e.target.closest("[data-del]");
   if (dl && confirm("Hapus nomor bot ini dari daftar publik?")) {
     const r = await fetch("/api/public-bots/" + encodeURIComponent(dl.dataset.del), { method: "DELETE" });
@@ -441,15 +484,33 @@ document.getElementById("grid").onclick = async (e) => {
   }
 };
 
-const modal = document.getElementById("modal");
-document.getElementById("openPub").onclick = () => {
-  if (!loggedIn) { location.href = "/login"; return; }
-  document.getElementById("fmsg").classList.remove("show");
-  renderPicker();
-  modal.classList.add("open");
+document.getElementById("joinForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const jm = document.getElementById("jmsg");
+  const btn = document.getElementById("submitJoin");
+  jm.className = "msg";
+  btn.disabled = true;
+  btn.textContent = "Memproses…";
+  try {
+    const r = await fetch("/api/public-bots/" + encodeURIComponent(joinBotId) + "/join-group", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ link: document.getElementById("joinLink").value.trim() }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "Gagal memasukkan bot ke grup.");
+    jm.textContent = "Berhasil! Bot sudah bergabung ke grup WhatsApp Anda.";
+    jm.className = "msg ok show";
+    load();
+    setTimeout(() => joinModal.classList.remove("open"), 1400);
+  } catch (err) {
+    jm.textContent = err.message;
+    jm.className = "msg show";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Masukkan Bot";
+  }
 };
-document.getElementById("closePub").onclick = () => modal.classList.remove("open");
-modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
 
 document.getElementById("pickList").onclick = async (e) => {
   const b = e.target.closest("[data-pub]");
@@ -465,7 +526,7 @@ document.getElementById("pickList").onclick = async (e) => {
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(d.error || "Gagal mempublikasikan bot.");
-    modal.classList.remove("open");
+    pubModal.classList.remove("open");
     load();
   } catch (err) {
     msg.textContent = err.message;
