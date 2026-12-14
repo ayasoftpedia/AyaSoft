@@ -29,21 +29,28 @@
   /* Topbar */
   .topbar-min {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 10px 14px; border-radius: 18px; margin-bottom: 22px;
+    min-height: 60px; padding: 10px 14px; border-radius: 18px; margin-bottom: 24px;
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
   }
   .brand {
-    display: inline-flex; align-items: center; gap: 10px;
+    display: inline-flex; align-items: center; gap: 9px; min-width: 0;
     text-decoration: none; color: var(--text); font-weight: 800; font-size: 15px; letter-spacing: -.015em;
   }
-  .brand img { width: 30px; height: 30px; object-fit: contain; border-radius: 8px; }
-  .brand-sep { color: var(--muted); opacity: .4; font-weight: 400; }
+  .brand img { width: 32px; height: 32px; object-fit: contain; border-radius: 9px; flex: none; }
+  .brand-sep { color: var(--muted); opacity: .4; font-weight: 400; flex: none; }
   .brand-tag {
-    display: inline-flex; align-items: center; gap: 4px;
+    display: inline-flex; align-items: center; gap: 4px; flex: none;
     font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
     background: rgba(59,130,246,.14); color: #60a5fa; border: 1px solid rgba(59,130,246,.3);
   }
-  .top-acts { display: flex; align-items: center; gap: 8px; }
+  .top-acts { display: flex; align-items: center; gap: 8px; flex: none; }
+  @media (max-width: 480px) {
+    .topbar-min { padding: 8px 10px; gap: 8px; }
+    .brand { gap: 7px; font-size: 14px; }
+    .brand-sep, .brand-tag { display: none; }
+    .top-acts { gap: 6px; }
+    .top-acts .btn { padding: 0 11px; font-size: 12.2px; }
+  }
 
   /* Unified Soft UI Buttons — Ukuran Seragam */
   .btn {
@@ -224,7 +231,10 @@
     </a>
     <div class="top-acts">
       <a href="/bot-publik" class="btn">Bot Publik</a>
-      <a href="/dashboard" class="btn">Dashboard</a>
+      <a href="/dashboard" class="btn">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Dashboard
+      </a>
       <button class="btn icon" id="themeBtn" type="button" aria-label="Ganti tema">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       </button>

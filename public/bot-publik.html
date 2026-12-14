@@ -22,17 +22,24 @@
   /* Topbar */
   .topbar-min {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 10px 14px; border-radius: 18px; margin-bottom: 26px;
+    min-height: 60px; padding: 10px 14px; border-radius: 18px; margin-bottom: 24px;
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
   }
   .brand {
-    display: inline-flex; align-items: center; gap: 10px;
+    display: inline-flex; align-items: center; gap: 9px; min-width: 0;
     text-decoration: none; color: var(--text); font-weight: 800; font-size: 15px; letter-spacing: -.015em;
   }
-  .brand img { width: 30px; height: 30px; object-fit: contain; border-radius: 8px; }
-  .brand-sep { color: var(--muted); opacity: .4; font-weight: 400; }
-  .brand-sub { color: var(--muted); font-weight: 600; font-size: 13.5px; }
-  .top-acts { display: flex; align-items: center; gap: 8px; }
+  .brand img { width: 32px; height: 32px; object-fit: contain; border-radius: 9px; flex: none; }
+  .brand-sep { color: var(--muted); opacity: .4; font-weight: 400; flex: none; }
+  .brand-sub { color: var(--muted); font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-acts { display: flex; align-items: center; gap: 8px; flex: none; }
+  @media (max-width: 440px) {
+    .topbar-min { padding: 8px 10px; gap: 8px; }
+    .brand { gap: 7px; font-size: 14px; }
+    .brand-sep, .brand-sub { display: none; }
+    .top-acts { gap: 6px; }
+    .top-acts .btn { padding: 0 12px; font-size: 12.5px; }
+  }
 
   /* Soft UI Buttons — Ukuran Seragam */
   .btn {
@@ -293,7 +300,10 @@
         <button class="btn icon" id="openSec" type="button" title="Pemberitahuan Keamanan" aria-label="Pemberitahuan Keamanan">
           <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         </button>
-        <a class="btn sm" href="/dashboard">Dashboard</a>
+        <a class="btn" href="/dashboard">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          Dashboard
+        </a>
         <button class="btn icon" id="themeBtn" type="button" aria-label="Ganti tema">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
