@@ -1950,9 +1950,10 @@ app.get("/api/public-bots", async (req, res) => {
     const country = detectCountryOfPhone(item.phone);
     const uptimeMs = online && b && (b.connectedAt || b.startedAt) ? Math.max(0, now - (b.connectedAt || b.startedAt)) : 0;
     const offlineHits = Number(item.offlineHits || 0);
-    let stabilityScore = (online ? 84 : 30) + (isOfficial ? 12 : 0) + Math.min(12, Math.floor(uptimeMs / 3_600_000)) - Math.min(35, offlineHits * 5);
-    if (online && offlineHits === 0) stabilityScore = Math.max(stabilityScore, isOfficial ? 99 : 95);
-    stabilityScore = Math.max(10, Math.min(99, stabilityScore));
+    const isRestricted = !!(b && (b.disconnectCode === 403 || /ban|blocked|restricted|forbidden/i.test(String(b.disconnectReason || ""))));
+    // Kestabilan murni dihitung dari kondisi error/offline/banned bot (bukan dari jumlah user/grup).
+    let stabilityScore = isRestricted ? 15 : (online ? 100 - Math.min(40, offlineHits * 5) : Math.max(20, 65 - Math.min(45, offlineHits * 5)));
+    stabilityScore = Math.max(10, Math.min(100, stabilityScore));
     return {
       id: item.id,
       name: item.name,

@@ -442,7 +442,6 @@
               '<div class="pill-row">' +
                 '<span class="pill ' + (b.online ? 'on' : 'off') + '">' + (b.online ? '● Online' : '● Offline') + '</span>' +
                 '<span class="pill official">Resmi AyaSoft</span>' +
-                '<span class="pill rate" title="Rating real-time berdasarkan jumlah pengguna & stabilitas">★ ' + Number(b.rating || 0).toFixed(1) + '</span>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -452,9 +451,10 @@
               '<div class="d-cell"><span>Total Pengguna</span><b class="big">' + fmtNum(b.members) + '</b></div>' +
               '<div class="d-cell"><span>Negara</span><b>' + country + '</b></div>' +
             '</div>' +
-            '<div class="d-row-2">' +
+            '<div class="d-row-3" style="padding-top:10px;border-top:1px solid var(--border)">' +
               '<div class="d-cell"><span>Mode &amp; Prefix</span><b>' + esc(formatPrefix(b)) + '</b></div>' +
-              '<div class="d-cell"><span>Stabilitas</span><div>' + (b.online ? '<span class="pill stab">Stabil ' + stab + '%</span>' : '<span class="pill off">Offline</span>') + '</div></div>' +
+              '<div class="d-cell"><span>Stabilitas</span><b>' + (b.online ? stab + '%' : 'Offline') + '</b></div>' +
+              '<div class="d-cell"><span>Rating</span><b>★ ' + Number(b.rating || 0).toFixed(1) + '</b></div>' +
             '</div>' +
           '</div>' +
           '<div class="bc-foot">' +

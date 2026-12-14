@@ -527,7 +527,6 @@ function render() {
             <h3 class="bc-name">${esc(b.name)}</h3>
             ${b.tag ? `<span class="pill pop">★ ${esc(b.tag)}</span>` : ""}
             <span class="pill ${b.online ? "on" : ""}">${b.online ? "Online" : "Offline"}</span>
-            <span class="pill rate" title="Rating real-time berdasarkan jumlah pengguna & stabilitas">★ ${Number(b.rating || 0).toFixed(1)}</span>
           </div>
           <div class="bc-meta-line">
             <span class="bc-num-top">+${esc(b.phone)}</span>
@@ -552,14 +551,18 @@ function render() {
             <b>${cFlag} ${esc(cName)}</b>
           </div>
         </div>
-        <div class="d-row-2">
+        <div class="d-row-3" style="padding-top:10px;border-top:1px solid var(--border)">
           <div class="d-cell">
             <span>Mode &amp; Prefix</span>
             <b>${esc(prefText)}</b>
           </div>
           <div class="d-cell">
             <span>Stabilitas</span>
-            <div>${b.online && b.stabilityScore ? `<span class="pill stab" title="Skor stabilitas & anti-logout">Stabil ${Number(b.stabilityScore)}%</span>` : `<span class="pill">Offline</span>`}</div>
+            <b>${b.online ? `${Number(b.stabilityScore || 100)}%` : "Offline"}</b>
+          </div>
+          <div class="d-cell">
+            <span>Rating</span>
+            <b>★ ${Number(b.rating || 0).toFixed(1)}</b>
           </div>
         </div>
       </div>
