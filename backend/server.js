@@ -1877,16 +1877,37 @@ async function getLiveGroupStats(botObj, key) {
     return cached || { at: Date.now(), groups: 0, members: 0 };
   }
 }
+const PUBLIC_BOT_INACTIVE_TTL = 15 * 24 * 60 * 60 * 1000; // 15 hari (setengah bulan)
 app.get("/api/public-bots", async (req, res) => {
   const me = auth.userIdFromRequest(req);
   const meUser = me ? auth.findUserById(me) : null;
   const isAdm = !!meUser && meUser.role === "admin";
+  const now = Date.now();
   const raw = readPublicBots();
-  const mapped = await Promise.all(raw.map(async (item) => {
+  const kept = [];
+  let changed = false;
+  for (const item of raw) {
     const isExtra = item.slot && item.slot !== "main";
     const key = isExtra ? `${item.userId}:${item.slot}` : String(item.userId || item.phone);
     const b = isExtra ? extraBots.get(key) : (item.userId ? bots.get(item.userId) : null);
     const online = !!(b && b.state === "online");
+    if (online) {
+      if (!item.lastOnlineAt || now - item.lastOnlineAt > 60_000) {
+        item.lastOnlineAt = now;
+        changed = true;
+      }
+      kept.push({ item, b, key, online });
+    } else {
+      const lastSeen = item.lastOnlineAt || item.updatedAt || item.createdAt || now;
+      if (now - lastSeen >= PUBLIC_BOT_INACTIVE_TTL) {
+        changed = true; // Tidak aktif >= 15 hari: otomatis hapus dari daftar bot publik.
+        continue;
+      }
+      kept.push({ item, b, key, online });
+    }
+  }
+  if (changed) savePublicBots(kept.map((x) => x.item));
+  const mapped = await Promise.all(kept.map(async ({ item, b, key, online }) => {
     const st = online ? await getLiveGroupStats(b, key) : { groups: 0, members: 0 };
     return {
       id: item.id,
@@ -1898,7 +1919,7 @@ app.get("/api/public-bots", async (req, res) => {
       online,
       groups: st.groups,
       members: st.members,
-      createdAt: item.createdAt || Date.now(),
+      createdAt: item.createdAt || now,
       canDelete: !!(isAdm || (me && item.userId === me)),
     };
   }));
@@ -1908,11 +1929,12 @@ app.get("/api/public-bots", async (req, res) => {
     else if (item.groups >= 5) item.tag = "Aktif";
     else item.tag = "";
   });
+  const activeRaw = kept.map((x) => x.item);
   const myBots = me ? linkedBotsOf(me).map((mb) => ({
     ...mb,
-    published: raw.some((x) => x.phone === mb.phone),
+    published: activeRaw.some((x) => x.phone === mb.phone),
   })) : [];
-  res.json({ bots: mapped, myBots, loggedIn: !!me, ts: Date.now() });
+  res.json({ bots: mapped, myBots, loggedIn: !!me, ts: now });
 });
 app.post("/api/public-bots", auth.requireAuth, (req, res) => {
   const user = auth.findUserById(req.userId);
