@@ -205,6 +205,7 @@
   .pill.on { color: #35C98A; border-color: rgba(53,201,138,.32); background: rgba(53,201,138,.1); }
   .pill.pop { color: #F2B84B; border-color: rgba(242,184,75,.38); background: rgba(242,184,75,.12); }
   .pill.stab { color: #34d399; border-color: rgba(52,211,153,.3); background: rgba(52,211,153,.1); }
+  .pill.rate { color: #fbbf24; border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.12); font-variant-numeric: tabular-nums; }
 
   /* Info Details Grid */
   .bc-details {
@@ -526,6 +527,7 @@ function render() {
             <h3 class="bc-name">${esc(b.name)}</h3>
             ${b.tag ? `<span class="pill pop">★ ${esc(b.tag)}</span>` : ""}
             <span class="pill ${b.online ? "on" : ""}">${b.online ? "Online" : "Offline"}</span>
+            <span class="pill rate" title="Rating real-time berdasarkan jumlah pengguna & stabilitas">★ ${Number(b.rating || 0).toFixed(1)}</span>
           </div>
           <div class="bc-meta-line">
             <span class="bc-num-top">+${esc(b.phone)}</span>

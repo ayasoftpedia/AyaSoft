@@ -143,6 +143,7 @@
   .pill.off { color: #94a3b8; border-color: rgba(148,163,184,.25); background: rgba(148,163,184,.08); }
   .pill.official { color: #60a5fa; border-color: rgba(59,130,246,.35); background: rgba(59,130,246,.12); }
   .pill.stab { color: #34d399; border-color: rgba(52,211,153,.3); background: rgba(52,211,153,.1); }
+  .pill.rate { color: #fbbf24; border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.12); font-variant-numeric: tabular-nums; }
 
   /* Stats & Details */
   .bc-details {
@@ -441,7 +442,7 @@
               '<div class="pill-row">' +
                 '<span class="pill ' + (b.online ? 'on' : 'off') + '">' + (b.online ? '● Online' : '● Offline') + '</span>' +
                 '<span class="pill official">Resmi AyaSoft</span>' +
-                (b.online ? '<span class="pill stab">Stabil ' + stab + '%</span>' : '') +
+                '<span class="pill rate" title="Rating real-time berdasarkan jumlah pengguna & stabilitas">★ ' + Number(b.rating || 0).toFixed(1) + '</span>' +
               '</div>' +
             '</div>' +
           '</div>' +

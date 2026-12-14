@@ -1975,7 +1975,15 @@ app.get("/api/public-bots", async (req, res) => {
       canDelete: !!(isAdm || (me && item.userId === me)),
     };
   }));
-  mapped.sort((a, b) => (b.online - a.online) || (b.stabilityScore - a.stabilityScore) || (b.groups - a.groups) || (b.members - a.members) || (b.createdAt - a.createdAt));
+  const maxMembers = Math.max(1, ...mapped.map((x) => Number(x.members || 0)));
+  const maxGroups = Math.max(1, ...mapped.map((x) => Number(x.groups || 0)));
+  mapped.forEach((item) => {
+    const usageRatio = 0.6 * (Number(item.members || 0) / maxMembers) + 0.4 * (Number(item.groups || 0) / maxGroups);
+    const stabRatio = Number(item.stabilityScore || 0) / 100;
+    const rawRating = 1.5 + usageRatio * 2.1 + stabRatio * 1.4;
+    item.rating = Number(Math.max(1.0, Math.min(5.0, rawRating)).toFixed(1));
+  });
+  mapped.sort((a, b) => (b.online - a.online) || (b.rating - a.rating) || (b.stabilityScore - a.stabilityScore) || (b.groups - a.groups) || (b.members - a.members) || (b.createdAt - a.createdAt));
   mapped.forEach((item, idx) => {
     if (idx === 0 && (item.groups > 0 || item.online)) item.tag = "Terpopuler";
     else if (item.groups >= 5) item.tag = "Aktif";
