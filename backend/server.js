@@ -1857,38 +1857,62 @@ function linkedBotsOf(uid) {
   }
   return out;
 }
-app.get("/api/public-bots", (req, res) => {
+// Cache statistik grup & anggota real-time per bot (30 detik) agar akurat naik/turun saat bot masuk/keluar grup tanpa spam WA.
+const liveGroupStatsCache = new Map(); // key -> { at, groups, members }
+async function getLiveGroupStats(botObj, key) {
+  const cached = liveGroupStatsCache.get(key);
+  if (cached && Date.now() - cached.at < 30_000) return cached;
+  if (!botObj || botObj.state !== "online" || !botObj.sock?.groupFetchAllParticipating) {
+    return cached || { at: Date.now(), groups: 0, members: 0 };
+  }
+  try {
+    const all = await botObj.sock.groupFetchAllParticipating();
+    const vals = Object.values(all || {});
+    let members = 0;
+    for (const g of vals) members += Array.isArray(g?.participants) ? g.participants.length : Number(g?.size || 0);
+    const res = { at: Date.now(), groups: vals.length, members };
+    liveGroupStatsCache.set(key, res);
+    return res;
+  } catch {
+    return cached || { at: Date.now(), groups: 0, members: 0 };
+  }
+}
+app.get("/api/public-bots", async (req, res) => {
   const me = auth.userIdFromRequest(req);
   const meUser = me ? auth.findUserById(me) : null;
   const isAdm = !!meUser && meUser.role === "admin";
   const raw = readPublicBots();
-  const list = raw
-    .sort((a, b) => (b.likes || 0) - (a.likes || 0) || (b.uses || 0) - (a.uses || 0) || (b.updatedAt || 0) - (a.updatedAt || 0))
-    .map((item) => {
-      const b = item.slot && item.slot !== "main"
-        ? extraBots.get(`${item.userId}:${item.slot}`)
-        : (item.userId ? bots.get(item.userId) : null);
-      const likedBy = Array.isArray(item.likedBy) ? item.likedBy : [];
-      return {
-        id: item.id,
-        name: item.name,
-        phone: item.phone,
-        slot: item.slot || "main",
-        prefix: item.prefix || ".",
-        ownerName: item.ownerName || "User AyaSoft",
-        online: !!(b && b.state === "online"),
-        uses: Number(item.uses || 0),
-        likes: likedBy.length || Number(item.likes || 0),
-        liked: !!(me && likedBy.includes(me)),
-        createdAt: item.createdAt || Date.now(),
-        canDelete: !!(isAdm || (me && item.userId === me)),
-      };
-    });
+  const mapped = await Promise.all(raw.map(async (item) => {
+    const isExtra = item.slot && item.slot !== "main";
+    const key = isExtra ? `${item.userId}:${item.slot}` : String(item.userId || item.phone);
+    const b = isExtra ? extraBots.get(key) : (item.userId ? bots.get(item.userId) : null);
+    const online = !!(b && b.state === "online");
+    const st = online ? await getLiveGroupStats(b, key) : { groups: 0, members: 0 };
+    return {
+      id: item.id,
+      name: item.name,
+      phone: item.phone,
+      slot: item.slot || "main",
+      prefix: item.prefix || ".",
+      ownerName: item.ownerName || "User AyaSoft",
+      online,
+      groups: st.groups,
+      members: st.members,
+      createdAt: item.createdAt || Date.now(),
+      canDelete: !!(isAdm || (me && item.userId === me)),
+    };
+  }));
+  mapped.sort((a, b) => (b.online - a.online) || (b.groups - a.groups) || (b.members - a.members) || (b.createdAt - a.createdAt));
+  mapped.forEach((item, idx) => {
+    if (idx === 0 && (item.groups > 0 || item.online)) item.tag = "Terpopuler";
+    else if (item.groups >= 5) item.tag = "Aktif";
+    else item.tag = "";
+  });
   const myBots = me ? linkedBotsOf(me).map((mb) => ({
     ...mb,
     published: raw.some((x) => x.phone === mb.phone),
   })) : [];
-  res.json({ bots: list, myBots, loggedIn: !!me });
+  res.json({ bots: mapped, myBots, loggedIn: !!me, ts: Date.now() });
 });
 app.post("/api/public-bots", auth.requireAuth, (req, res) => {
   const user = auth.findUserById(req.userId);
