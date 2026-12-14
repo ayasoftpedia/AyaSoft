@@ -774,6 +774,7 @@ class Bot {
     let code = null;
     let lastErr = null;
     for (let i = 0; i < 3 && !code; i++) {
+      if (!this.sock) break;
       try {
         code = await this.sock.requestPairingCode(cleanPhone);
       } catch (err) {
