@@ -329,7 +329,7 @@ async function sendMenu(sock, jid, quoted, menu, ctx, bot) {
 }
 
 // ---------- Ping: statistik runtime ----------
-function pingText(startedAt) {
+function pingText(respMs) {
   const mu = process.memoryUsage();
   const mb = (b) => `${Math.round(b / 1024 / 1024)} MB`;
   const handles = typeof process._getActiveHandles === "function" ? process._getActiveHandles().length : 0;
@@ -349,7 +349,7 @@ function pingText(startedAt) {
     dashes,
     ...rows.map(([k, v]) => line(k, v)),
     dashes,
-    line("Response", `${Date.now() - startedAt} ms`),
+    line("Response", `${Math.max(1, Math.round(respMs))} ms`),
   ].join("\n");
 }
 
@@ -704,15 +704,10 @@ async function handleOne(bot, sock, m) {
     if (image) return await sock.sendMessage(jid, { image, caption: text, mentions: [targetJid] }, { quoted: m });
     return sock.sendMessage(jid, { text, mentions: [targetJid] }, { quoted: m });
   }
-  // Ping: kembali seperti semula (📊 Runtime Stats) tanpa baris Mode : PUBLIC.
+  // Ping: ukur waktu proses server sebenarnya (tanpa menunggu double round-trip edit pesan WA) agar respon cepat & akurat.
   if (cmd.name === "ping") {
-    const pong = await sock.sendMessage(jid, { text: "pong" }, { quoted: m });
-    try {
-      return await sock.sendMessage(jid, { text: pingText(startedAt), edit: pong.key });
-    } catch (err) {
-      bot.log(`Edit pesan ping gagal, dikirim sebagai pesan baru: ${err.message}`, "warn");
-      return sock.sendMessage(jid, { text: pingText(startedAt) }, { quoted: m });
-    }
+    const respMs = Math.max(1, Date.now() - startedAt);
+    return sock.sendMessage(jid, { text: pingText(respMs) }, { quoted: m });
   }
   // Test: diagnostik lengkap untuk developer/owner (mode aktif, prefix, status command, & metrik).
   if (cmd.name === "test") {
@@ -738,7 +733,7 @@ async function handleOne(bot, sock, m) {
       `• Chat       : ${isGroup ? "Grup" : "Private"} (${jid})`,
       `• Pengirim   : ${sender} (${isDev ? "Dev" : "Owner"})`,
       "",
-      pingText(startedAt),
+      pingText(Math.max(1, Date.now() - startedAt)),
     ].join("\n");
     return sock.sendMessage(jid, { text: testOut }, { quoted: m });
   }
