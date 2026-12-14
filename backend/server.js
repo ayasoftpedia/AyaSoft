@@ -1824,62 +1824,124 @@ function readPublicBots() {
 function savePublicBots(arr) {
   fs.writeFileSync(PUBLIC_BOTS_FILE, JSON.stringify(arr, null, 2));
 }
+function linkedBotsOf(uid) {
+  const out = [];
+  const s = U.getSettings(uid);
+  const mainPhone = String(s.linkedPhone || "").replace(/\D/g, "");
+  if (mainPhone) {
+    const b = bots.get(uid);
+    out.push({
+      slot: "main",
+      label: "Bot Utama",
+      name: s.botName || "AyaSoft Bot",
+      phone: mainPhone,
+      prefix: (s.prefixChars && s.prefixChars[0]) || ".",
+      online: !!(b && b.state === "online"),
+    });
+  }
+  const extraDir = path.join(SESSIONS_ROOT, uid, "extra");
+  if (fs.existsSync(extraDir)) {
+    for (const ph of fs.readdirSync(extraDir)) {
+      const clean = String(ph).replace(/\D/g, "");
+      if (!clean || !fs.existsSync(path.join(extraDir, ph, "creds.json"))) continue;
+      const eb = extraBots.get(`${uid}:${ph}`);
+      out.push({
+        slot: ph,
+        label: "Bot Tambahan",
+        name: (s.botName || "AyaSoft Bot") + " (" + clean.slice(-4) + ")",
+        phone: clean,
+        prefix: (s.prefixChars && s.prefixChars[0]) || ".",
+        online: !!(eb && eb.state === "online"),
+      });
+    }
+  }
+  return out;
+}
 app.get("/api/public-bots", (req, res) => {
   const me = auth.userIdFromRequest(req);
   const meUser = me ? auth.findUserById(me) : null;
   const isAdm = !!meUser && meUser.role === "admin";
-  const list = readPublicBots()
-    .sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0))
+  const raw = readPublicBots();
+  const list = raw
+    .sort((a, b) => (b.likes || 0) - (a.likes || 0) || (b.uses || 0) - (a.uses || 0) || (b.updatedAt || 0) - (a.updatedAt || 0))
     .map((item) => {
-      const b = item.userId ? bots.get(item.userId) : null;
+      const b = item.slot && item.slot !== "main"
+        ? extraBots.get(`${item.userId}:${item.slot}`)
+        : (item.userId ? bots.get(item.userId) : null);
+      const likedBy = Array.isArray(item.likedBy) ? item.likedBy : [];
       return {
         id: item.id,
         name: item.name,
         phone: item.phone,
-        category: item.category || "Umum",
+        slot: item.slot || "main",
         prefix: item.prefix || ".",
-        desc: item.desc || "",
         ownerName: item.ownerName || "User AyaSoft",
         online: !!(b && b.state === "online"),
+        uses: Number(item.uses || 0),
+        likes: likedBy.length || Number(item.likes || 0),
+        liked: !!(me && likedBy.includes(me)),
         createdAt: item.createdAt || Date.now(),
         canDelete: !!(isAdm || (me && item.userId === me)),
       };
     });
-  res.json({ bots: list, loggedIn: !!me });
+  const myBots = me ? linkedBotsOf(me).map((mb) => ({
+    ...mb,
+    published: raw.some((x) => x.phone === mb.phone),
+  })) : [];
+  res.json({ bots: list, myBots, loggedIn: !!me });
 });
 app.post("/api/public-bots", auth.requireAuth, (req, res) => {
   const user = auth.findUserById(req.userId);
   if (!user) return res.status(401).json({ error: "Silakan login terlebih dahulu." });
-  const name = String(req.body?.name || "").trim().slice(0, 40);
-  let phone = String(req.body?.phone || "").replace(/\D/g, "");
-  if (phone.startsWith("08")) phone = "62" + phone.slice(1);
-  const category = String(req.body?.category || "Umum").trim().slice(0, 32) || "Umum";
-  const prefix = String(req.body?.prefix || ".").trim().slice(0, 6) || ".";
-  const desc = String(req.body?.desc || "").trim().slice(0, 220);
-  if (name.length < 2) return res.status(400).json({ error: "Nama bot minimal 2 karakter." });
-  if (phone.length < 9 || phone.length > 16) return res.status(400).json({ error: "Nomor WhatsApp bot tidak valid (9–16 digit)." });
+  const slot = String(req.body?.slot || "main");
+  const mine = linkedBotsOf(user.id).find((x) => x.slot === slot || x.phone === String(req.body?.phone || "").replace(/\D/g, ""));
+  if (!mine) return res.status(400).json({ error: "Bot belum tertaut. Tautkan nomor WhatsApp di Dashboard atau Bot Tambahan terlebih dahulu." });
   const list = readPublicBots();
   const now = Date.now();
-  const idx = list.findIndex((x) => x.phone === phone || (x.userId === user.id && x.id === req.body?.id));
+  const idx = list.findIndex((x) => x.phone === mine.phone);
   if (idx >= 0 && list[idx].userId !== user.id && user.role !== "admin") {
     return res.status(409).json({ error: "Nomor bot ini sudah dipublikasikan oleh pengguna lain." });
   }
+  const prev = idx >= 0 ? list[idx] : {};
   const entry = {
-    id: idx >= 0 ? list[idx].id : "pb_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    id: prev.id || "pb_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
     userId: user.id,
     ownerName: user.name || "User AyaSoft",
-    name,
-    phone,
-    category,
-    prefix,
-    desc,
-    createdAt: idx >= 0 ? list[idx].createdAt : now,
+    slot: mine.slot,
+    name: mine.name,
+    phone: mine.phone,
+    prefix: mine.prefix,
+    uses: Number(prev.uses || 0),
+    likes: Number(prev.likes || 0),
+    likedBy: Array.isArray(prev.likedBy) ? prev.likedBy : [],
+    createdAt: prev.createdAt || now,
     updatedAt: now,
   };
   if (idx >= 0) list[idx] = entry;
   else list.unshift(entry);
   savePublicBots(list);
   res.json({ ok: true, bot: entry });
+});
+app.post("/api/public-bots/:id/use", (req, res) => {
+  const list = readPublicBots();
+  const item = list.find((x) => x.id === req.params.id);
+  if (!item) return res.status(404).json({ error: "Bot tidak ditemukan." });
+  item.uses = Number(item.uses || 0) + 1;
+  savePublicBots(list);
+  res.json({ ok: true, uses: item.uses });
+});
+app.post("/api/public-bots/:id/like", auth.requireAuth, (req, res) => {
+  const list = readPublicBots();
+  const item = list.find((x) => x.id === req.params.id);
+  if (!item) return res.status(404).json({ error: "Bot tidak ditemukan." });
+  if (!Array.isArray(item.likedBy)) item.likedBy = [];
+  const i = item.likedBy.indexOf(req.userId);
+  let liked = false;
+  if (i >= 0) item.likedBy.splice(i, 1);
+  else { item.likedBy.push(req.userId); liked = true; }
+  item.likes = item.likedBy.length;
+  savePublicBots(list);
+  res.json({ ok: true, likes: item.likes, liked });
 });
 app.delete("/api/public-bots/:id", auth.requireAuth, (req, res) => {
   const user = auth.findUserById(req.userId);

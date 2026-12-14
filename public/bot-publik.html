@@ -19,10 +19,9 @@
   }
   .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 72px; }
 
-  /* Minimal Topbar */
   .topbar-min {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 10px 14px; border-radius: 18px; margin-bottom: 24px;
+    padding: 10px 14px; border-radius: 18px; margin-bottom: 22px;
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
   }
   .brand {
@@ -32,7 +31,6 @@
   .brand img { width: 30px; height: 30px; object-fit: contain; border-radius: 8px; }
   .top-acts { display: flex; align-items: center; gap: 8px; }
 
-  /* Buttons */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
     height: 38px; padding: 0 15px; border-radius: 13px; border: 1px solid var(--border);
@@ -52,21 +50,26 @@
   .btn.sm { height: 34px; padding: 0 12px; font-size: 12.5px; border-radius: 11px; }
   .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-  /* Clean Header Section */
   .head {
     display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    margin-bottom: 18px; padding: 0 4px;
+    margin-bottom: 16px; padding: 0 4px;
   }
   .head h1 { margin: 0 0 4px; font-size: clamp(22px, 4vw, 27px); font-weight: 800; letter-spacing: -.025em; }
-  .head p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 520px; }
+  .head p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 540px; }
 
-  /* Search Row */
-  .search-row {
-    display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+  /* Security Disclaimer Notice */
+  .notice {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px 16px; border-radius: 16px; margin-bottom: 18px;
+    background: rgba(242, 184, 75, .08);
+    border: 1px solid rgba(242, 184, 75, .28);
+    color: var(--text-2); font-size: 12.8px; line-height: 1.55;
   }
-  .search-box {
-    flex: 1; position: relative;
-  }
+  .notice svg { width: 18px; height: 18px; flex: none; margin-top: 2px; fill: none; stroke: #F2B84B; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .notice b { color: var(--text); font-weight: 700; display: block; margin-bottom: 2px; font-size: 13px; }
+
+  .search-row { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .search-box { flex: 1; position: relative; }
   .search-box svg {
     position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
     width: 16px; height: 16px; fill: none; stroke: var(--muted); stroke-width: 2; pointer-events: none;
@@ -84,7 +87,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Grid & Cards */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 295px), 1fr)); gap: 16px; }
   .bot-card {
     padding: 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border);
@@ -103,11 +105,7 @@
     background: var(--field); color: var(--muted); border: 1px solid var(--border);
   }
   .status.on { color: #35C98A; border-color: rgba(53,201,138,.32); background: rgba(53,201,138,.1); }
-  .bc-desc {
-    margin: 0; font-size: 13px; color: var(--text-2); line-height: 1.5;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    min-height: 39px;
-  }
+
   .bc-phone {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     padding: 9px 12px; border-radius: 13px; background: var(--field); border: 1px solid var(--border);
@@ -115,7 +113,7 @@
   }
   .bc-num {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13px; font-weight: 600; color: var(--text); letter-spacing: .01em;
+    font-size: 13px; font-weight: 600; color: var(--text);
   }
   .bc-meta { display: flex; align-items: center; gap: 6px; }
   .pref {
@@ -124,43 +122,60 @@
   }
   .copy-ic {
     width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--muted); display: grid; place-items: center;
-    cursor: pointer; transition: color .15s;
+    background: var(--surface); color: var(--muted); display: grid; place-items: center; cursor: pointer;
   }
   .copy-ic:hover { color: var(--text); }
   .copy-ic svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+  .bc-stats {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .stat-item { display: inline-flex; align-items: center; gap: 5px; }
+  .stat-item svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+
   .bc-foot { display: flex; align-items: center; gap: 8px; margin-top: auto; }
   .bc-foot .btn.pri { flex: 1; }
-  .del-btn {
-    height: 34px; padding: 0 11px; border-radius: 11px; border: 1px solid rgba(240,107,117,.3);
-    background: rgba(240,107,117,.08); color: #f87171; font: inherit; font-size: 12px; font-weight: 600;
-    cursor: pointer;
+  .like-btn {
+    height: 34px; padding: 0 11px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer; box-shadow: var(--su-raise-sm);
+    font-variant-numeric: tabular-nums;
   }
+  .like-btn.liked { color: #f43f5e; border-color: rgba(244,63,94,.38); background: rgba(244,63,94,.1); box-shadow: var(--su-inset); }
+  .like-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .like-btn.liked svg { fill: currentColor; }
+  .del-btn {
+    height: 34px; padding: 0 10px; border-radius: 11px; border: 1px solid rgba(240,107,117,.3);
+    background: rgba(240,107,117,.08); color: #f87171; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+
   .empty {
     grid-column: 1 / -1; text-align: center; padding: 52px 16px; border-radius: 20px;
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
     color: var(--muted); font-size: 13.5px;
   }
 
-  /* Modal */
+  /* Picker Modal */
   .ov {
     position: fixed; inset: 0; background: rgba(6,8,18,.72); backdrop-filter: blur(5px);
     display: none; align-items: center; justify-content: center; padding: 16px; z-index: 90;
   }
   .ov.open { display: flex; }
   .dlg {
-    width: 100%; max-width: 420px; padding: 22px; border-radius: 22px;
+    width: 100%; max-width: 440px; padding: 22px; border-radius: 22px;
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
   }
   .dlg h2 { margin: 0 0 4px; font-size: 17px; font-weight: 800; }
-  .dlg p { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
-  .fld { display: grid; gap: 6px; margin-bottom: 12px; }
-  .fld label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
-  .fld input, .fld textarea {
-    width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
-    background: var(--field); color: var(--text); font: inherit; font-size: 13.5px; box-shadow: var(--su-inset);
+  .dlg > p { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .pick-list { display: grid; gap: 10px; max-height: 55vh; overflow-y: auto; }
+  .pick-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 14px; border-radius: 14px; background: var(--field); border: 1px solid var(--border);
+    box-shadow: var(--su-inset);
   }
-  .fld input:focus, .fld textarea:focus { outline: none; border-color: #648BFF; }
+  .pick-info b { display: block; font-size: 13.5px; }
+  .pick-info span { font-size: 12px; color: var(--muted); font-family: ui-monospace, Menlo, Consolas, monospace; }
   .msg {
     display: none; padding: 9px 12px; border-radius: 11px; font-size: 12.5px; margin-bottom: 12px;
     background: rgba(240,107,117,.12); color: #ff9ba3; border: 1px solid rgba(240,107,117,.35);
@@ -193,10 +208,18 @@
     <section class="head">
       <div>
         <h1>Bot WhatsApp Publik</h1>
-        <p>Daftar nomor bot WhatsApp publik yang gratis dan siap dipakai langsung.</p>
+        <p>Daftar nomor bot WhatsApp publik gratis yang terhubung di ekosistem AyaSoft dan siap dipakai bersama.</p>
       </div>
-      <button class="btn pri" id="openPub" type="button">+ Daftarkan Bot</button>
+      <button class="btn pri" id="openPub" type="button">+ Daftarkan Bot Saya</button>
     </section>
+
+    <div class="notice" role="note">
+      <svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div>
+        <b>Perhatian Keamanan Bot Publik</b>
+        Seluruh bot di halaman ini dikelola secara mandiri oleh masing-masing pemilik akun, bukan oleh tim AyaSoft. Harap berhati-hati sebelum memberikan hak <b>Admin Grup</b> kepada bot publik—AyaSoft tidak bertanggung jawab atas penyalahgunaan akses admin, perubahan pengaturan, maupun kehilangan kendali grup.
+      </div>
+    </div>
 
     <div class="search-row">
       <div class="search-box">
@@ -212,42 +235,24 @@
   </div>
 
   <div class="ov" id="modal">
-    <form class="dlg" id="form">
-      <h2>Daftarkan Bot Publik</h2>
-      <p>Publikasikan nomor bot WhatsApp kamu agar bisa digunakan secara gratis oleh pengguna lain.</p>
+    <div class="dlg">
+      <h2>Pilih Bot untuk Dipublikasikan</h2>
+      <p>Pilih langsung dari nomor Bot Utama atau Bot Tambahan yang sudah tertaut di akun kamu.</p>
       <div class="msg" id="fmsg"></div>
-      <div class="fld">
-        <label for="fName">Nama Bot</label>
-        <input id="fName" required maxlength="40" placeholder="Contoh: AyaSoft Bot" />
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 92px;gap:10px">
-        <div class="fld" style="margin:0">
-          <label for="fPhone">Nomor WhatsApp</label>
-          <input id="fPhone" required placeholder="6281234567890" />
-        </div>
-        <div class="fld" style="margin:0">
-          <label for="fPrefix">Prefix</label>
-          <input id="fPrefix" value="." maxlength="6" />
-        </div>
-      </div>
-      <div class="fld" style="margin-top:12px">
-        <label for="fDesc">Deskripsi Singkat</label>
-        <textarea id="fDesc" rows="3" maxlength="180" placeholder="Contoh: Bot gratis untuk downloader, stiker, dan grup."></textarea>
-      </div>
+      <div class="pick-list" id="pickList"></div>
       <div class="dlg-acts">
-        <button class="btn sm" type="button" id="closePub">Batal</button>
-        <button class="btn pri sm" type="submit" id="savePub">Publikasikan</button>
+        <button class="btn sm" type="button" id="closePub">Tutup</button>
       </div>
-    </form>
+    </div>
   </div>
 
 <script>
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-let ALL = [], loggedIn = false;
+let ALL = [], MY_BOTS = [], loggedIn = false;
 
 function render() {
   const q = document.getElementById("q").value.trim().toLowerCase();
-  const rows = ALL.filter((b) => !q || (b.name + " " + b.phone + " " + b.desc + " " + b.ownerName).toLowerCase().includes(q));
+  const rows = ALL.filter((b) => !q || (b.name + " " + b.phone + " " + b.ownerName).toLowerCase().includes(q));
   document.getElementById("cnt").textContent = rows.length + " Bot";
   const g = document.getElementById("grid");
   if (!rows.length) {
@@ -261,9 +266,8 @@ function render() {
           <h3 class="bc-name">${esc(b.name)}</h3>
           <div class="bc-sub">${esc(b.ownerName)}</div>
         </div>
-        <span class="status ${b.online ? "on" : ""}">${b.online ? "● Online" : "Gratis"}</span>
+        <span class="status ${b.online ? "on" : ""}">${b.online ? "● Online" : "Offline"}</span>
       </div>
-      <p class="bc-desc">${esc(b.desc || "Bot WhatsApp publik gratis siap digunakan.")}</p>
       <div class="bc-phone">
         <span class="bc-num">+${esc(b.phone)}</span>
         <div class="bc-meta">
@@ -273,18 +277,44 @@ function render() {
           </button>
         </div>
       </div>
+      <div class="bc-stats">
+        <span class="stat-item"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>${Number(b.uses || 0).toLocaleString("id-ID")} pengguna</span>
+        <span class="stat-item"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>${Number(b.likes || 0).toLocaleString("id-ID")} disukai</span>
+      </div>
       <div class="bc-foot">
-        <a class="btn pri sm" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(b.phone)}?text=${encodeURIComponent((b.prefix || ".") + "menu")}">Chat di WhatsApp</a>
+        <a class="btn pri sm" data-use="${esc(b.id)}" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(b.phone)}?text=${encodeURIComponent((b.prefix || ".") + "menu")}">Gunakan Bot</a>
+        <button class="like-btn ${b.liked ? "liked" : ""}" type="button" data-like="${esc(b.id)}" title="Sukai bot ini">
+          <svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span>${Number(b.likes || 0)}</span>
+        </button>
         ${b.canDelete ? `<button class="del-btn" type="button" data-del="${esc(b.id)}">Hapus</button>` : ""}
       </div>
     </article>
   `).join("");
 }
 
+function renderPicker() {
+  const el = document.getElementById("pickList");
+  if (!MY_BOTS.length) {
+    el.innerHTML = '<div style="text-align:center;padding:18px 8px;color:var(--muted);font-size:13px">Belum ada nomor WhatsApp yang tertaut di akun kamu.<br><br><a class="btn pri sm" href="/dashboard">Tautkan Bot di Dashboard</a></div>';
+    return;
+  }
+  el.innerHTML = MY_BOTS.map((mb) => `
+    <div class="pick-item">
+      <div class="pick-info">
+        <b>${esc(mb.name)} · ${esc(mb.label)}</b>
+        <span>+${esc(mb.phone)} · ${mb.online ? "Online" : "Offline"}</span>
+      </div>
+      <button class="btn ${mb.published ? "" : "pri"} sm" type="button" data-pub="${esc(mb.slot)}">${mb.published ? "Perbarui" : "Publikasikan"}</button>
+    </div>
+  `).join("");
+}
+
 async function load() {
   const r = await fetch("/api/public-bots");
-  const d = await r.json().catch(() => ({ bots: [] }));
+  const d = await r.json().catch(() => ({ bots: [], myBots: [] }));
   ALL = d.bots || [];
+  MY_BOTS = d.myBots || [];
   loggedIn = !!d.loggedIn;
   render();
 }
@@ -298,6 +328,18 @@ document.getElementById("grid").onclick = async (e) => {
     setTimeout(() => { cp.style.color = ""; }, 1000);
     return;
   }
+  const us = e.target.closest("[data-use]");
+  if (us) {
+    fetch("/api/public-bots/" + encodeURIComponent(us.dataset.use) + "/use", { method: "POST" }).then(() => load()).catch(() => {});
+    return;
+  }
+  const lk = e.target.closest("[data-like]");
+  if (lk) {
+    if (!loggedIn) { location.href = "/login"; return; }
+    const r = await fetch("/api/public-bots/" + encodeURIComponent(lk.dataset.like) + "/like", { method: "POST" });
+    if (r.ok) load();
+    return;
+  }
   const dl = e.target.closest("[data-del]");
   if (dl && confirm("Hapus nomor bot ini dari daftar publik?")) {
     const r = await fetch("/api/public-bots/" + encodeURIComponent(dl.dataset.del), { method: "DELETE" });
@@ -309,39 +351,33 @@ const modal = document.getElementById("modal");
 document.getElementById("openPub").onclick = () => {
   if (!loggedIn) { location.href = "/login"; return; }
   document.getElementById("fmsg").classList.remove("show");
+  renderPicker();
   modal.classList.add("open");
 };
 document.getElementById("closePub").onclick = () => modal.classList.remove("open");
 modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
 
-document.getElementById("form").onsubmit = async (e) => {
-  e.preventDefault();
+document.getElementById("pickList").onclick = async (e) => {
+  const b = e.target.closest("[data-pub]");
+  if (!b) return;
   const msg = document.getElementById("fmsg");
-  const btn = document.getElementById("savePub");
   msg.classList.remove("show");
-  btn.disabled = true;
+  b.disabled = true;
   try {
     const r = await fetch("/api/public-bots", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: document.getElementById("fName").value.trim(),
-        phone: document.getElementById("fPhone").value.trim(),
-        category: "Umum",
-        prefix: document.getElementById("fPrefix").value.trim() || ".",
-        desc: document.getElementById("fDesc").value.trim(),
-      }),
+      body: JSON.stringify({ slot: b.dataset.pub }),
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(d.error || "Gagal mempublikasikan bot.");
     modal.classList.remove("open");
-    document.getElementById("form").reset();
     load();
   } catch (err) {
     msg.textContent = err.message;
     msg.classList.add("show");
   } finally {
-    btn.disabled = false;
+    b.disabled = false;
   }
 };
 
