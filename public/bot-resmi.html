@@ -29,23 +29,25 @@
   /* Topbar */
   .topbar-min {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    min-height: 60px; padding: 10px 14px; border-radius: 18px; margin-bottom: 24px;
+    height: 60px; padding: 0 16px; border-radius: 18px; margin-bottom: 24px;
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
   }
   .brand {
-    display: inline-flex; align-items: center; gap: 9px; min-width: 0;
+    display: inline-flex; align-items: center; gap: 10px; min-width: 0; height: 38px;
     text-decoration: none; color: var(--text); font-weight: 800; font-size: 15px; letter-spacing: -.015em;
   }
-  .brand img { width: 32px; height: 32px; object-fit: contain; border-radius: 9px; flex: none; }
+  .brand img { width: 30px; height: 30px; object-fit: contain; border-radius: 8px; flex: none; }
   .brand-sep { color: var(--muted); opacity: .4; font-weight: 400; flex: none; }
   .brand-tag {
     display: inline-flex; align-items: center; gap: 4px; flex: none;
     font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
     background: rgba(59,130,246,.14); color: #60a5fa; border: 1px solid rgba(59,130,246,.3);
   }
-  .top-acts { display: flex; align-items: center; gap: 8px; flex: none; }
+  .top-acts { display: flex; align-items: center; gap: 8px; flex: none; height: 38px; }
+  .top-acts .btn { height: 38px; min-height: 38px; }
+  .top-acts .btn.icon { width: 38px; min-width: 38px; padding: 0; }
   @media (max-width: 480px) {
-    .topbar-min { padding: 8px 10px; gap: 8px; }
+    .topbar-min { padding: 0 12px; gap: 8px; height: 56px; }
     .brand { gap: 7px; font-size: 14px; }
     .brand-sep, .brand-tag { display: none; }
     .top-acts { gap: 6px; }
@@ -144,15 +146,18 @@
 
   /* Stats & Details */
   .bc-details {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    display: flex; flex-direction: column; gap: 10px;
     padding: 12px 14px; border-radius: 15px; background: var(--field); border: 1px solid var(--border);
     box-shadow: var(--su-inset);
   }
-  .d-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-variant-numeric: tabular-nums; }
-  .d-cell:nth-child(2) { padding-left: 14px; border-left: 1px solid var(--border); }
+  .d-row-3 { display: grid; grid-template-columns: 1fr 1fr 1.15fr; align-items: stretch; }
+  .d-row-2 { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; padding-top: 10px; border-top: 1px solid var(--border); }
+  .d-cell { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; font-variant-numeric: tabular-nums; padding-right: 10px; }
+  .d-cell + .d-cell { padding-left: 12px; border-left: 1px solid var(--border); padding-right: 0; }
+  .d-row-3 .d-cell:nth-child(2) { padding-right: 10px; }
   .d-cell span { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-  .d-cell b { font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .d-cell b.big { font-size: 17px; font-weight: 800; }
+  .d-cell b { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .d-cell b.big { font-size: 16.5px; font-weight: 800; }
 
   .bc-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
   .bc-foot .btn { width: 100%; height: 40px; border-radius: 13px; font-size: 13px; }
@@ -436,15 +441,19 @@
               '<div class="pill-row">' +
                 '<span class="pill ' + (b.online ? 'on' : 'off') + '">' + (b.online ? '● Online' : '● Offline') + '</span>' +
                 '<span class="pill official">Resmi AyaSoft</span>' +
-                (b.online ? '<span class="pill stab">Stabil ' + stab + '%</span>' : '') +
               '</div>' +
             '</div>' +
           '</div>' +
           '<div class="bc-details">' +
-            '<div class="d-cell"><span>Grup Aktif</span><b class="big">' + fmtNum(b.groups) + '</b></div>' +
-            '<div class="d-cell"><span>Total Pengguna</span><b class="big">' + fmtNum(b.members) + '</b></div>' +
-            '<div class="d-cell"><span>Mode &amp; Prefix</span><b>' + esc(formatPrefix(b)) + '</b></div>' +
-            '<div class="d-cell"><span>Negara</span><b>' + country + '</b></div>' +
+            '<div class="d-row-3">' +
+              '<div class="d-cell"><span>Grup Aktif</span><b class="big">' + fmtNum(b.groups) + '</b></div>' +
+              '<div class="d-cell"><span>Total Pengguna</span><b class="big">' + fmtNum(b.members) + '</b></div>' +
+              '<div class="d-cell"><span>Negara</span><b>' + country + '</b></div>' +
+            '</div>' +
+            '<div class="d-row-2">' +
+              '<div class="d-cell"><span>Mode &amp; Prefix</span><b>' + esc(formatPrefix(b)) + '</b></div>' +
+              '<div class="d-cell"><span>Stabilitas</span><div>' + (b.online ? '<span class="pill stab">Stabil ' + stab + '%</span>' : '<span class="pill off">Offline</span>') + '</div></div>' +
+            '</div>' +
           '</div>' +
           '<div class="bc-foot">' +
             '<button type="button" class="btn pri" data-join="' + esc(b.id) + '" ' + (b.online ? '' : 'disabled') + '>' +
