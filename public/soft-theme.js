@@ -111,8 +111,32 @@
     if (firstGroup) firstGroup.appendChild(a);
     else nav.appendChild(a);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountPublicBotsLink);
-  else mountPublicBotsLink();
+  function initNavGroups() {
+    var nav = document.querySelector(".drawer nav");
+    if (!nav || nav.dataset.ayaGrpInit) return;
+    nav.dataset.ayaGrpInit = "1";
+    nav.querySelectorAll(".nav-group").forEach(function (grp) {
+      var btn = grp.querySelector(".nav-toggle");
+      var hasActive = !!grp.querySelector(".nav-link.active");
+      if (hasActive) grp.classList.add("open");
+      if (btn) btn.setAttribute("aria-expanded", grp.classList.contains("open") ? "true" : "false");
+    });
+    nav.addEventListener("click", function (e) {
+      var btn = e.target.closest(".nav-toggle");
+      if (!btn) return;
+      var grp = btn.closest(".nav-group");
+      if (!grp) return;
+      var open = grp.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountPublicBotsLink);
+    document.addEventListener("DOMContentLoaded", initNavGroups);
+  } else {
+    mountPublicBotsLink();
+    initNavGroups();
+  }
 
   // Sambungkan Dashboard Publik ke Panel Admin & tampilkan footer profil + tombol Keluar di dalam burger (.drawer).
   function mountUserAndAdminDrawer() {
