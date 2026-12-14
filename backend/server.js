@@ -468,8 +468,17 @@ class Bot {
     this.emit("log", entry);
   }
   fail(err) {
-    this.log(`Error: ${err.message}`, "err");
-    this.wanted = false;
+    this.log(`Error koneksi: ${err.message}`, "err");
+    if (this.wanted) {
+      // Jangan matikan bot permanen karena error jaringan sesaat; coba sambung ulang otomatis.
+      this.clearReconnectTimer();
+      this.setState("connecting");
+      this._reconnectTimer = setTimeout(() => {
+        this._reconnectTimer = null;
+        if (this.wanted) this.connect().catch((e) => this.fail(e));
+      }, 10_000);
+      return;
+    }
     this.setState("offline");
   }
 
@@ -857,8 +866,9 @@ function requireBotNotBanned(req, res, next) {
 
 app.post("/api/bot/start", auth.requireAuth, requireBotNotBanned, requireActive, async (req, res) => {
   const b = bot(req);
-  if (b.state !== "offline") return res.status(409).json({ error: "Bot sudah berjalan." });
+  if (b.state === "online" && b.sock) return res.json({ ok: true, alreadyOnline: true });
   try {
+    // Stop -> Start langsung menyambung ulang memakai sesi yang sudah tersimpan tanpa perlu hapus sesi.
     await b.start();
     res.json({ ok: true });
   } catch (err) {
