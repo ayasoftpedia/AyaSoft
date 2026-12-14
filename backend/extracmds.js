@@ -22,7 +22,7 @@ const ACTIONS = new Set([
   // Game
   "akinator", "blackjack", "coinflip", "connect4", "dice", "duel", "werewolf", "wordle",
   // Group & Keamanan
-  "antispam", "groupadmin", "allowlink", "antiflood", "antiforward", "antimention", "antiraid", "blocklink", "captcha", "lockdown", "raidstatus", "unlockdown", "verify",
+  "groupadmin", "allowlink", "antiflood", "antiforward", "antimention", "antiraid", "blocklink", "captcha", "lockdown", "raidstatus", "unlockdown", "verify",
   // Leveling
   "levelconfig", "levelrewards",
   // Logging
@@ -507,7 +507,7 @@ async function run({ sock, jid, m, uid, bot, name, args, text, sender, isGroup, 
     return say(`╭──「 *${(title || "Pengumuman").trim()}* 」\n│ ${(desc.join("|") || "-").trim()}\n╰──────────────`);
   }
 
-  const toggleCmds = new Set(["antispam", "groupadmin", "allowlink", "antiflood", "antiforward", "antimention", "antiraid", "blocklink", "captcha", "lockdown", "raidstatus", "unlockdown", "verify", "levelconfig", "levelrewards", "adminlogs", "automod", "autoreact", "banlogs", "joinlogs", "leavelogs", "logsetup", "reportlogs", "slowmode", "unpin", "untimeout", "unwarn", "patroli", "setup", "autorole", "setverif", "verif", "setlevel"]);
+  const toggleCmds = new Set(["groupadmin", "allowlink", "antiflood", "antiforward", "antimention", "antiraid", "blocklink", "captcha", "lockdown", "raidstatus", "unlockdown", "verify", "levelconfig", "levelrewards", "adminlogs", "automod", "autoreact", "banlogs", "joinlogs", "leavelogs", "logsetup", "reportlogs", "slowmode", "unpin", "untimeout", "unwarn", "patroli", "setup", "autorole", "setverif", "verif", "setlevel"]);
   if (toggleCmds.has(name)) {
     const mode = (args[0] || "").toLowerCase();
     const cur = !!grp.toggles[name];

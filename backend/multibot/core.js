@@ -372,7 +372,7 @@ const toggle = (field, label) => async (c) => {
   return c.say(`${label} ${chat[field] ? "diaktifkan" : "dimatikan"}.`);
 };
 def("antilink", "Grup", "admin", "Hapus pesan berisi link (on/off)", toggle("antilink", "Anti-link"));
-def("antispam", "Grup", "admin", "Tindak spam pesan beruntun (on/off)", toggle("antispam", "Anti-spam"));
+// antispam dihapus sesuai permintaan owner
 def("welcome", "Grup", "admin", "Sambutan anggota baru (on/off)", toggle("welcome", "Welcome"));
 def("setwelcome", "Grup", "admin", "Atur teks welcome. Variabel: {name} {group}", async (c) => {
   if (!c.rest) return c.say(`Contoh: ${c.prefix}setwelcome Halo {name}, selamat datang di {group}!`);
@@ -552,7 +552,7 @@ const LINK_RE = /(https?:\/\/|www\.|t\.me\/|telegram\.me\/|discord\.gg\/|discord
 const spamLog = new Map();
 async function enforce(uid, msg, ctxBase) {
   const chat = S.chat(uid, msg.chatId);
-  if (!chat.antilink && !chat.antispam) return false;
+  if (!chat.antilink) return false;
   let reason = null;
   if (chat.antilink && LINK_RE.test(msg.text)) {
     const allowed = Array.isArray(chat.allowedLinks) && chat.allowedLinks.some((d) => String(msg.text || "").toLowerCase().includes(d));

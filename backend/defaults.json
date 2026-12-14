@@ -1052,29 +1052,6 @@
       ]
     },
     {
-      "name": "antispam",
-      "cat": "group",
-      "aliases": [
-        "antispam"
-      ],
-      "desc": "Tindak spam pesan beruntun (on/off)",
-      "limit": 0,
-      "level": 0,
-      "cd": 5,
-      "active": true,
-      "maintenance": false,
-      "beta": false,
-      "nitro": false,
-      "cons": [
-        "group",
-        "admin"
-      ],
-      "example": "Kirim {prefix}{command}",
-      "platforms": [
-        "telegram"
-      ]
-    },
-    {
       "name": "antisticker",
       "cat": "group",
       "aliases": [

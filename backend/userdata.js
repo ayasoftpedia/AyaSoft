@@ -247,7 +247,6 @@ const TELEGRAM_MENU_DEFAULT = `╭─❖ {namebot} ❖
 └──────────────
 
 ┌──────⌈ SECURITY & ANTI-SPAM ⌋
-|➤ {prefix}antispam
 |➤ {prefix}antilink
 |➤ {prefix}antiflood
 |➤ {prefix}antiforward
@@ -589,7 +588,6 @@ const DISCORD_MENU_DEFAULT = `╭─❖ {namebot} ❖
 |➤ {prefix}antiraid
 |➤ {prefix}antilink
 |➤ {prefix}antiinvite
-|➤ {prefix}antispam
 |➤ {prefix}anticaps
 |➤ {prefix}antimention
 |➤ {prefix}antiwebhook
