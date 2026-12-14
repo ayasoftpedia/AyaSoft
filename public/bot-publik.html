@@ -90,7 +90,15 @@
     display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap;
     margin-bottom: 20px; padding: 0 2px;
   }
-  .page-head h1 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 30px); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+  .page-title-row { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .globe-ic {
+    width: 42px; height: 42px; border-radius: 14px; flex: none;
+    display: grid; place-items: center;
+    background: var(--surface); border: 1px solid rgba(100,139,255,.32);
+    color: #648BFF; box-shadow: var(--su-raise-sm);
+  }
+  .globe-ic svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .page-head h1 { margin: 0; font-size: clamp(22px, 3.8vw, 28px); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
   .page-head p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 560px; }
   .head-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
@@ -167,10 +175,11 @@
     padding: 12px 14px; border-radius: 15px; background: var(--field); border: 1px solid var(--border);
     box-shadow: var(--su-inset);
   }
-  .d-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-variant-numeric: tabular-nums; }
-  .d-cell:nth-child(2) { padding-left: 14px; border-left: 1px solid var(--border); }
+  .d-cell { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-variant-numeric: tabular-nums; }
+  .d-cell:nth-child(2n) { padding-left: 14px; border-left: 1px solid var(--border); }
+  .d-cell.row2 { padding-top: 10px; border-top: 1px solid var(--border); }
   .d-cell span { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-  .d-cell b { font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .d-cell b { font-size: 13.2px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .d-cell b.big { font-size: 17px; font-weight: 800; }
 
   .bc-phone, .copy-ic { display: none; }
@@ -292,7 +301,12 @@
 
     <section class="page-head">
       <div>
-        <h1>Bot WhatsApp Publik</h1>
+        <div class="page-title-row">
+          <span class="globe-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </span>
+          <h1>Bot WhatsApp Publik</h1>
+        </div>
         <p>Direktori bot WhatsApp publik gratis yang siap digunakan atau dimasukkan langsung ke grup melalui tautan undangan.</p>
       </div>
       <div class="head-right">
@@ -457,7 +471,6 @@ function render() {
             <h3 class="bc-name">${esc(b.name)}</h3>
             ${b.tag ? `<span class="pill pop">★ ${esc(b.tag)}</span>` : ""}
             <span class="pill ${b.online ? "on" : ""}">${b.online ? "Online" : "Offline"}</span>
-            ${b.online && b.stabilityScore ? `<span class="pill stab" title="Skor stabilitas & anti-logout">Stabil ${Number(b.stabilityScore)}%</span>` : ""}
           </div>
           <div class="bc-meta-line">
             <span class="bc-num-top">+${esc(b.phone)}</span>
@@ -478,9 +491,13 @@ function render() {
           <span>Total Pengguna</span>
           <b class="big">${Number(b.members || 0).toLocaleString("id-ID")}</b>
         </div>
-        <div class="d-cell" style="grid-column:1 / -1;padding-top:8px;border-top:1px solid var(--border)">
+        <div class="d-cell row2">
           <span>Mode &amp; Prefix</span>
           <b>${esc(prefText)}</b>
+        </div>
+        <div class="d-cell row2">
+          <span>Stabilitas</span>
+          <div>${b.online && b.stabilityScore ? `<span class="pill stab" title="Skor stabilitas & anti-logout">Stabil ${Number(b.stabilityScore)}%</span>` : `<span class="pill">Offline</span>`}</div>
         </div>
       </div>
 
