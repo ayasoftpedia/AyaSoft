@@ -664,35 +664,23 @@ class Bot {
         else if (code === RESTART_REQUIRED || code === 515) this.disconnectReason = "Restart koneksi diminta WhatsApp (515)";
         else this.disconnectReason = `Koneksi terputus (${code ?? "unknown"})${rawErr ? ": " + rawErr.slice(0, 80) : ""}`;
 
-        // 440 atau 500 sering muncul sesaat karena race koneksi/pre-key: beri kesempatan sambung ulang sebelum menyerah.
-        if (isReplaced && this.wanted && this._replacedRetries < 1) {
-          this._replacedRetries++;
+        // Selama user belum menekan Stop / Hapus Sesi (this.wanted === true), jangan pernah hentikan bot atau hapus sesi pada error sementara (440 / 500).
+        if ((isReplaced || isBadSession) && this.wanted) {
           this.metrics.reconnects++;
           this.clearReconnectTimer();
-          this.log(`${this.disconnectReason}, mencoba pulihkan koneksi dalam 6 dtk…`, "warn");
+          const retryCount = isReplaced ? ++this._replacedRetries : (this._badSessionRetries = (this._badSessionRetries || 0) + 1);
+          const delayMs = Math.min(30000, 5000 * retryCount);
+          this.log(`${this.disconnectReason}, menyambung ulang otomatis (${retryCount}) dalam ${Math.round(delayMs / 1000)} dtk…`, "warn");
           this.setState("connecting");
           this._reconnectTimer = setTimeout(async () => {
             this._reconnectTimer = null;
             await this.credsSaving;
             if (this.wanted) this.connect().catch((e) => this.fail(e));
-          }, 6000);
-          return;
-        }
-        if (isBadSession && this.wanted && (this._badSessionRetries = (this._badSessionRetries || 0)) < 2) {
-          this._badSessionRetries++;
-          this.metrics.reconnects++;
-          this.clearReconnectTimer();
-          this.log(`Sesi 500 sementara, mencoba pulihkan koneksi (${this._badSessionRetries}/2) dalam 5 dtk…`, "warn");
-          this.setState("connecting");
-          this._reconnectTimer = setTimeout(async () => {
-            this._reconnectTimer = null;
-            await this.credsSaving;
-            if (this.wanted) this.connect().catch((e) => this.fail(e));
-          }, 5000);
+          }, delayMs);
           return;
         }
 
-        if (isLoggedOut || isBanned || isReplaced || isBadSession) {
+        if (isLoggedOut || isBanned) {
           this.clearReconnectTimer();
           this.log(this.disconnectReason, "err");
           this.wanted = false;
@@ -700,7 +688,7 @@ class Bot {
           if (this.slot) {
             extraBots.delete(`${this.userId}:${this.slot}`);
             fs.rmSync(this.sessionDir, { recursive: true, force: true });
-          } else if (isLoggedOut || isBadSession) {
+          } else if (isLoggedOut) {
             // Hapus creds.json yang sudah mati/401 (pertahankan folder extra/) agar tidak nyangkut "sudah tertaut".
             try {
               if (fs.existsSync(this.sessionDir)) {
