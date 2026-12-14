@@ -685,6 +685,15 @@ class Bot {
           if (this.slot) {
             extraBots.delete(`${this.userId}:${this.slot}`);
             fs.rmSync(this.sessionDir, { recursive: true, force: true });
+          } else if (isLoggedOut || isBadSession) {
+            // Hapus creds.json yang sudah mati/401 (pertahankan folder extra/) agar tidak nyangkut "sudah tertaut".
+            try {
+              if (fs.existsSync(this.sessionDir)) {
+                for (const f of fs.readdirSync(this.sessionDir)) {
+                  if (f !== "extra") fs.rmSync(path.join(this.sessionDir, f), { recursive: true, force: true });
+                }
+              }
+            } catch (_) {}
           }
           this.setState("offline");
           return;
