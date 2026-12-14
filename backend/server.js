@@ -403,14 +403,14 @@ function browserIdentity() {
   return BROWSERS[key] || BROWSERS.desktop;
 }
 
-// Versi Baileys terbaru, diambil sekali dan di-cache 6 jam (tidak perlu request di setiap sambungan ulang).
+// Versi Baileys terbaru, diambil sekali dan di-cache 1 jam.
 let versionCache = { at: 0, version: undefined };
 async function waVersion() {
-  if (versionCache.version && Date.now() - versionCache.at < 6 * 60 * 60 * 1000) return versionCache.version;
+  if (versionCache.version && Date.now() - versionCache.at < 60 * 60 * 1000) return versionCache.version;
   let version;
   if (typeof fetchLatestWaWebVersion === "function") {
     const r = await fetchLatestWaWebVersion({}).catch(() => ({}));
-    if (Array.isArray(r?.version)) version = r.version;
+    if (r?.isLatest !== false && Array.isArray(r?.version)) version = r.version;
   }
   if (!version) {
     const r = await fetchLatestBaileysVersion().catch(() => ({}));
@@ -764,13 +764,16 @@ class Bot {
   async pair(phone) {
     if (!this.sock) throw new Error("Jalankan bot (Start) terlebih dahulu.");
     if (this.sock.authState?.creds?.registered) throw new Error("Bot ini sudah tertaut. Logout dulu untuk login ulang dengan kode.");
+    let cleanPhone = String(phone || "").replace(/\D/g, "");
+    if (cleanPhone.startsWith("0")) cleanPhone = "62" + cleanPhone.slice(1);
+    if (cleanPhone.length < 9) throw new Error("Nomor WhatsApp tidak valid. Gunakan format 628xxx.");
     // Beri waktu socket terhubung ke server WhatsApp sebelum meminta kode (sesuai contoh Baileys).
     await new Promise((r) => setTimeout(r, 3000));
     let code = null;
     let lastErr = null;
     for (let i = 0; i < 3 && !code; i++) {
       try {
-        code = await this.sock.requestPairingCode(phone);
+        code = await this.sock.requestPairingCode(cleanPhone);
       } catch (err) {
         lastErr = err;
         await new Promise((r) => setTimeout(r, 2000));
@@ -779,7 +782,7 @@ class Bot {
     if (!code) throw new Error(`Gagal membuat kode pairing${lastErr ? `: ${lastErr.message}` : ""}. Coba lagi beberapa detik lagi.`);
     this.pairingCode = code;
     this.emit("state", this.snapshot());
-    this.log(`Kode pairing dibuat untuk ${phone}.`, "warn");
+    this.log(`Kode pairing dibuat untuk ${cleanPhone}.`, "warn");
     return code;
   }
 
