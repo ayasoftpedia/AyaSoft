@@ -44,7 +44,6 @@ const ALIAS_TO_CORE = {
   antigroupsw: "antiswgroup",
   antilinkchannel: "antilinkch",
   autotype: "autotyping",
-  claimwibusoftredeem: "claimayasoftredeem",
 };
 
 const TEXTMAKER_STYLES = {
