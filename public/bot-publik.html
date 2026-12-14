@@ -34,63 +34,53 @@
   .brand-sub { color: var(--muted); font-weight: 600; font-size: 13.5px; }
   .top-acts { display: flex; align-items: center; gap: 8px; }
 
-  /* Soft UI Buttons (Neumorphic Raised / Inset) */
+  /* Soft UI Buttons */
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    height: 40px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    height: 40px; padding: 0 15px; border-radius: 14px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 600;
     letter-spacing: -.01em; cursor: pointer; text-decoration: none;
-    box-shadow: var(--su-raise);
-    transition: transform .16s ease, box-shadow .16s ease, color .16s ease, filter .16s ease;
+    box-shadow: var(--su-raise-sm);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, color .15s ease;
     white-space: nowrap;
   }
-  .btn:hover { transform: translateY(-1.5px); color: var(--text); }
-  .btn:active { transform: translateY(0); box-shadow: var(--su-inset); }
-  .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: var(--su-raise-sm); }
+  .btn:hover { transform: translateY(-1px); border-color: rgba(100,139,255,.35); }
+  .btn:active { transform: none; box-shadow: var(--su-inset); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
   .btn.pri {
-    background: linear-gradient(145deg, #6d92ff, #456be8); color: #fff;
-    border-color: rgba(255,255,255,.18);
-    box-shadow: 0 10px 24px -8px rgba(69,107,232,.78), 4px 4px 12px rgba(4,6,16,.42),
-      inset 0 1px 1px rgba(255,255,255,.32), inset 0 -2px 5px rgba(20,38,120,.32);
+    background: linear-gradient(145deg, #648BFF, #4a6fe8); color: #fff;
+    border-color: rgba(255,255,255,.16);
+    box-shadow: 0 6px 16px -6px rgba(74,111,232,.75), inset 0 1px 0 rgba(255,255,255,.25);
   }
-  .btn.pri:hover { filter: brightness(1.06); color: #fff; }
-  .btn.pri:active {
-    box-shadow: inset 3px 3px 8px rgba(15,30,100,.55), inset -1px -1px 4px rgba(255,255,255,.2);
-  }
+  .btn.pri:hover { filter: brightness(1.05); border-color: rgba(255,255,255,.24); color: #fff; }
+  .btn.pri:active { box-shadow: inset 2px 2px 6px rgba(15,30,100,.5); }
   .btn.official {
-    background: var(--surface); color: #60a5fa;
-    border-color: rgba(96,165,250,.28);
-    box-shadow: var(--su-raise);
+    background: var(--surface); color: #60a5fa; border-color: rgba(96,165,250,.28);
   }
   .btn.official:hover { border-color: rgba(96,165,250,.55); color: #93c5fd; }
-  .btn.official:active { box-shadow: var(--su-inset); }
-  .btn.wa {
-    background: var(--surface); color: var(--text);
-    box-shadow: var(--su-raise);
-  }
   .btn.wa svg { stroke: #35C98A; }
   .btn.wa:hover { color: #35C98A; border-color: rgba(53,201,138,.4); }
-  .btn.wa:active { box-shadow: var(--su-inset); }
-  .btn.icon { width: 40px; padding: 0; border-radius: 14px; }
-  .btn.sm { height: 36px; padding: 0 14px; font-size: 12.5px; border-radius: 12px; }
-  .btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .btn.icon { width: 40px; padding: 0; }
+  .btn.sm { height: 36px; padding: 0 13px; font-size: 12.5px; border-radius: 12px; }
+  .btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
   /* Quick-Join Auto-Bot Panel */
   .quick-join {
     padding: 16px 18px; border-radius: 20px; margin-bottom: 16px;
-    background: var(--surface); border: 1px solid rgba(100,139,255,.28); box-shadow: var(--su-raise);
+    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
   }
-  .qj-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-  .qj-title { font-size: 13.8px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+  .qj-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .qj-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
   .qj-sub { font-size: 12px; color: var(--muted); }
-  .qj-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .qj-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
   .qj-inp {
-    flex: 1; min-width: 220px; height: 40px; padding: 0 13px; border-radius: 12px;
+    width: 100%; height: 42px; padding: 0 14px; border-radius: 13px;
     border: 1px solid var(--border); background: var(--field); color: var(--text);
     font: inherit; font-size: 13px; box-shadow: var(--su-inset); outline: none;
   }
   .qj-inp:focus { border-color: #648BFF; }
-  .qj-msg { margin-top: 8px; font-size: 12.2px; font-weight: 600; display: none; }
+  .qj-row .btn.pri { height: 42px; padding: 0 18px; }
+  .qj-msg { margin-top: 10px; font-size: 12.2px; font-weight: 600; display: none; }
   .qj-msg.show { display: block; }
   .qj-msg.ok { color: #35C98A; }
   .qj-msg.err { color: #f87171; }
@@ -189,18 +179,20 @@
     font-size: 12.5px; font-weight: 700; color: #93b4ff;
   }
 
-  .bc-foot { display: flex; align-items: center; gap: 10px; margin-top: auto; flex-wrap: nowrap; }
-  .bc-foot .btn.pri { flex: 1 1 auto; height: 42px; padding: 0 14px; border-radius: 14px; font-size: 12.8px; }
-  .bc-foot .btn.sec { flex: 0 0 auto; height: 42px; padding: 0 14px; border-radius: 14px; font-size: 12.8px; }
+  .bc-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: auto; }
+  .bc-foot .btn.pri { grid-column: 1 / -1; width: 100%; height: 41px; border-radius: 13px; font-size: 13px; }
+  .bc-foot .btn.sec { width: 100%; height: 39px; border-radius: 13px; font-size: 12.6px; }
+  .bc-foot .btn.sec:only-of-type { grid-column: 1 / -1; }
+  .bc-foot.has-del .btn.sec { grid-column: auto; }
   .del-btn {
-    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    height: 42px; padding: 0 14px; border-radius: 14px;
-    border: 1px solid rgba(248,113,113,.28); background: var(--surface);
-    color: #f87171; font: inherit; font-size: 12.6px; font-weight: 700; cursor: pointer;
-    box-shadow: var(--su-raise); transition: transform .16s, box-shadow .16s, border-color .16s;
+    width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 39px; padding: 0 12px; border-radius: 13px;
+    border: 1px solid rgba(248,113,113,.26); background: var(--surface);
+    color: #f87171; font: inherit; font-size: 12.6px; font-weight: 600; cursor: pointer;
+    box-shadow: var(--su-raise-sm); transition: transform .15s, box-shadow .15s, border-color .15s;
   }
-  .del-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
-  .del-btn:hover { transform: translateY(-1.5px); border-color: rgba(248,113,113,.55); }
+  .del-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .del-btn:hover { transform: translateY(-1px); border-color: rgba(248,113,113,.52); }
   .del-btn:active { transform: none; box-shadow: var(--su-inset); }
 
   .empty {
@@ -267,9 +259,14 @@
 
   @media (max-width: 780px) {
     .grid { grid-template-columns: 1fr; }
-    .head-right { width: 100%; }
-    .head-right .btn.pri { width: 100%; }
+    .head-right { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .head-right .btn { width: 100%; }
+    .qj-row { grid-template-columns: 1fr; }
+    .qj-row .btn.pri { width: 100%; }
     .sp.live { display: none; }
+  }
+  @media (max-width: 440px) {
+    .head-right { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -487,7 +484,7 @@ function render() {
         </div>
       </div>
 
-      <div class="bc-foot">
+      <div class="bc-foot ${b.canDelete ? "has-del" : ""}">
         <button class="btn pri" type="button" data-join="${esc(b.id)}" data-jname="${esc(b.name)}" ${b.online ? "" : "disabled"}>
           <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
           Masukkan ke Grup

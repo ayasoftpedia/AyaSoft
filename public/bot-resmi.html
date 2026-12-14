@@ -45,33 +45,30 @@
   }
   .top-acts { display: flex; align-items: center; gap: 8px; }
 
-  /* Unified Soft UI Buttons (Neumorphic Raised / Inset) */
+  /* Unified Soft UI Buttons */
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    height: 40px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    height: 40px; padding: 0 15px; border-radius: 14px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 600;
     letter-spacing: -.01em; cursor: pointer; text-decoration: none;
-    box-shadow: var(--su-raise);
-    transition: transform .16s ease, box-shadow .16s ease, color .16s ease, filter .16s ease;
+    box-shadow: var(--su-raise-sm);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, color .15s ease;
     white-space: nowrap;
   }
-  .btn:hover { transform: translateY(-1.5px); }
+  .btn:hover { transform: translateY(-1px); border-color: rgba(100,139,255,.35); }
   .btn:active { transform: none; box-shadow: var(--su-inset); }
-  .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: var(--su-raise-sm); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
   .btn.pri {
-    background: linear-gradient(145deg, #6d92ff, #456be8); color: #fff;
-    border-color: rgba(255,255,255,.18);
-    box-shadow: 0 10px 24px -8px rgba(69,107,232,.78), 4px 4px 12px rgba(4,6,16,.42),
-      inset 0 1px 1px rgba(255,255,255,.32), inset 0 -2px 5px rgba(20,38,120,.32);
+    background: linear-gradient(145deg, #648BFF, #4a6fe8); color: #fff;
+    border-color: rgba(255,255,255,.16);
+    box-shadow: 0 6px 16px -6px rgba(74,111,232,.75), inset 0 1px 0 rgba(255,255,255,.25);
   }
-  .btn.pri:hover { filter: brightness(1.06); color: #fff; }
-  .btn.pri:active {
-    box-shadow: inset 3px 3px 8px rgba(15,30,100,.55), inset -1px -1px 4px rgba(255,255,255,.2);
-  }
+  .btn.pri:hover { filter: brightness(1.05); color: #fff; }
+  .btn.pri:active { box-shadow: inset 2px 2px 6px rgba(15,30,100,.5); }
   .btn.wa svg { stroke: #35C98A; }
-  .btn.wa:hover { border-color: rgba(53,201,138,.45); color: #35C98A; }
-  .btn.icon { width: 40px; padding: 0; border-radius: 14px; }
-  .btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .btn.wa:hover { border-color: rgba(53,201,138,.4); color: #35C98A; }
+  .btn.icon { width: 40px; padding: 0; }
+  .btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
   /* Compact Official Header (bots appear immediately below) */
   .page-head {
@@ -150,8 +147,8 @@
   .d-cell b { font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .d-cell b.big { font-size: 17px; font-weight: 800; }
 
-  .bc-foot { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: auto; }
-  .bc-foot .btn { height: 42px; border-radius: 14px; font-size: 12.8px; }
+  .bc-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: auto; }
+  .bc-foot .btn { width: 100%; height: 40px; border-radius: 13px; font-size: 12.8px; }
 
   .empty {
     grid-column: 1 / -1; text-align: center; padding: 48px 20px; border-radius: 20px;
