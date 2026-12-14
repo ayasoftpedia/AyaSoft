@@ -255,6 +255,10 @@
         <p>Direktori bot WhatsApp publik gratis yang siap digunakan atau dimasukkan langsung ke grup melalui tautan undangan.</p>
       </div>
       <div class="head-right">
+        <a class="btn" href="/bot-resmi">
+          <svg viewBox="0 0 24 24" style="stroke:#60a5fa"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          Bot Resmi AyaSoft
+        </a>
         <button class="btn pri" id="openPub" type="button">+ Publikasikan Bot Saya</button>
       </div>
     </section>
@@ -325,6 +329,23 @@
     </form>
   </div>
 
+  <!-- Pop-up Konfirmasi Hapus Custom Soft UI -->
+  <div class="ov" id="delModal" role="dialog" aria-modal="true">
+    <div class="dlg" style="max-width:400px">
+      <div class="dlg-head">
+        <span class="dlg-ic" style="background:rgba(240,107,117,.14);border-color:rgba(240,107,117,.36);color:#f87171">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </span>
+        <h2>Hapus Bot dari Direktori?</h2>
+      </div>
+      <p id="delDesc">Nomor bot ini akan dihapus dari daftar bot publik. Kamu bisa mempublikasikannya kembali kapan saja.</p>
+      <div class="dlg-acts">
+        <button class="btn" type="button" id="cancelDel">Batal</button>
+        <button class="del-btn" type="button" id="confirmDel">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
 <script>
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ini = (s) => (String(s || "AS").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 2) || "AS").toUpperCase();
@@ -340,7 +361,7 @@ function formatPrefix(b) {
   return `Multi (${chars.join(" ")})`;
 }
 
-let ALL = [], MY_BOTS = [], loggedIn = false, joinBotId = "";
+let ALL = [], MY_BOTS = [], loggedIn = false, joinBotId = "", delBotId = "";
 
 function render() {
   const q = document.getElementById("q").value.trim().toLowerCase();
@@ -475,10 +496,21 @@ document.getElementById("grid").onclick = async (e) => {
     return;
   }
   const dl = e.target.closest("[data-del]");
-  if (dl && confirm("Hapus nomor bot ini dari daftar publik?")) {
-    const r = await fetch("/api/public-bots/" + encodeURIComponent(dl.dataset.del), { method: "DELETE" });
-    if (r.ok) load();
+  if (dl) {
+    delBotId = dl.dataset.del;
+    document.getElementById("delModal").classList.add("open");
   }
+};
+const delModal = document.getElementById("delModal");
+document.getElementById("cancelDel").onclick = () => delModal.classList.remove("open");
+delModal.onclick = (e) => { if (e.target === delModal) delModal.classList.remove("open"); };
+document.getElementById("confirmDel").onclick = async () => {
+  const b = document.getElementById("confirmDel");
+  b.disabled = true;
+  try {
+    const r = await fetch("/api/public-bots/" + encodeURIComponent(delBotId), { method: "DELETE" });
+    if (r.ok) { delModal.classList.remove("open"); load(); }
+  } finally { b.disabled = false; }
 };
 
 document.getElementById("joinForm").onsubmit = async (e) => {

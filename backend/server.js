@@ -285,7 +285,7 @@ app.get("/robots.txt", (_req, res) => {
   res.type("text/plain").send(`User-agent: *\nAllow: /\n${hidden.map((h) => `Disallow: ${h}`).join("\n")}\n\nSitemap: ${PUBLIC_URL}/sitemap.xml\n`);
 });
 // Sitemap hanya berisi URL bersih (tanpa .html) yang benar-benar menjawab 200, bukan redirect.
-const PUBLIC_PAGES = { "/": "landing", "/pricing": "pricing", "/faq": "faq", "/changelog": "changelog", "/dokumentasi": "dokumentasi", "/developer": "developer", "/bot-publik": "bot-publik", "/login": "login", "/register": "register" };
+const PUBLIC_PAGES = { "/": "landing", "/pricing": "pricing", "/faq": "faq", "/changelog": "changelog", "/dokumentasi": "dokumentasi", "/developer": "developer", "/bot-publik": "bot-publik", "/bot-resmi": "bot-resmi", "/login": "login", "/register": "register" };
 app.get("/sitemap.xml", (_req, res) => {
   const body = Object.keys(PUBLIC_PAGES).map((u) => {
     let lm = new Date();
@@ -1941,6 +1941,8 @@ app.get("/api/public-bots", async (req, res) => {
       ? rawPref.filter(Boolean)
       : (typeof rawPref === "string" && rawPref.trim().length ? [...rawPref.trim()] : [item.prefix || "."]);
     const country = detectCountryOfPhone(item.phone);
+    const ownerUser = item.userId ? auth.findUserById(item.userId) : null;
+    const isOfficial = !!(ownerUser && ownerUser.role === "admin");
     return {
       id: item.id,
       name: item.name,
@@ -1950,7 +1952,8 @@ app.get("/api/public-bots", async (req, res) => {
       prefixMode,
       prefixChars,
       country,
-      ownerName: item.ownerName || "User AyaSoft",
+      ownerName: isOfficial ? "Tim Resmi AyaSoft" : (item.ownerName || "User AyaSoft"),
+      isOfficial,
       avatar,
       online,
       groups: st.groups,
