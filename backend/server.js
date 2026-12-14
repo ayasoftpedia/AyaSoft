@@ -285,7 +285,7 @@ app.get("/robots.txt", (_req, res) => {
   res.type("text/plain").send(`User-agent: *\nAllow: /\n${hidden.map((h) => `Disallow: ${h}`).join("\n")}\n\nSitemap: ${PUBLIC_URL}/sitemap.xml\n`);
 });
 // Sitemap hanya berisi URL bersih (tanpa .html) yang benar-benar menjawab 200, bukan redirect.
-const PUBLIC_PAGES = { "/": "landing", "/pricing": "pricing", "/faq": "faq", "/changelog": "changelog", "/dokumentasi": "dokumentasi", "/developer": "developer", "/login": "login", "/register": "register" };
+const PUBLIC_PAGES = { "/": "landing", "/pricing": "pricing", "/faq": "faq", "/changelog": "changelog", "/dokumentasi": "dokumentasi", "/developer": "developer", "/bot-publik": "bot-publik", "/login": "login", "/register": "register" };
 app.get("/sitemap.xml", (_req, res) => {
   const body = Object.keys(PUBLIC_PAGES).map((u) => {
     let lm = new Date();
@@ -1798,6 +1798,88 @@ admin.post("/sessions/revoke", (req, res) => {
   if (mine && auth.sid(mine) === id) return res.status(400).json({ error: "Tidak bisa mencabut sesi yang sedang dipakai." });
   if (!auth.revokeSessionById(id)) return res.status(404).json({ error: "Sesi tidak ditemukan." });
   audit(req, "cabut-sesi", id);
+  res.json({ ok: true });
+});
+
+// ---------- Direktori Publikasi Nomor Bot (/bot-publik) ----------
+const PUBLIC_BOTS_FILE = path.join(DATA_DIR, "public-bots.json");
+function readPublicBots() {
+  try {
+    const arr = JSON.parse(fs.readFileSync(PUBLIC_BOTS_FILE, "utf8"));
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
+function savePublicBots(arr) {
+  fs.writeFileSync(PUBLIC_BOTS_FILE, JSON.stringify(arr, null, 2));
+}
+app.get("/api/public-bots", (req, res) => {
+  const me = auth.userIdFromRequest(req);
+  const meUser = me ? auth.findUserById(me) : null;
+  const isAdm = !!meUser && meUser.role === "admin";
+  const list = readPublicBots()
+    .sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0))
+    .map((item) => {
+      const b = item.userId ? bots.get(item.userId) : null;
+      return {
+        id: item.id,
+        name: item.name,
+        phone: item.phone,
+        category: item.category || "Umum",
+        prefix: item.prefix || ".",
+        desc: item.desc || "",
+        ownerName: item.ownerName || "User AyaSoft",
+        online: !!(b && b.state === "online"),
+        createdAt: item.createdAt || Date.now(),
+        canDelete: !!(isAdm || (me && item.userId === me)),
+      };
+    });
+  res.json({ bots: list, loggedIn: !!me });
+});
+app.post("/api/public-bots", auth.requireAuth, (req, res) => {
+  const user = auth.findUserById(req.userId);
+  if (!user) return res.status(401).json({ error: "Silakan login terlebih dahulu." });
+  const name = String(req.body?.name || "").trim().slice(0, 40);
+  let phone = String(req.body?.phone || "").replace(/\D/g, "");
+  if (phone.startsWith("08")) phone = "62" + phone.slice(1);
+  const category = String(req.body?.category || "Umum").trim().slice(0, 32) || "Umum";
+  const prefix = String(req.body?.prefix || ".").trim().slice(0, 6) || ".";
+  const desc = String(req.body?.desc || "").trim().slice(0, 220);
+  if (name.length < 2) return res.status(400).json({ error: "Nama bot minimal 2 karakter." });
+  if (phone.length < 9 || phone.length > 16) return res.status(400).json({ error: "Nomor WhatsApp bot tidak valid (9–16 digit)." });
+  const list = readPublicBots();
+  const now = Date.now();
+  const idx = list.findIndex((x) => x.phone === phone || (x.userId === user.id && x.id === req.body?.id));
+  if (idx >= 0 && list[idx].userId !== user.id && user.role !== "admin") {
+    return res.status(409).json({ error: "Nomor bot ini sudah dipublikasikan oleh pengguna lain." });
+  }
+  const entry = {
+    id: idx >= 0 ? list[idx].id : "pb_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    userId: user.id,
+    ownerName: user.name || "User AyaSoft",
+    name,
+    phone,
+    category,
+    prefix,
+    desc,
+    createdAt: idx >= 0 ? list[idx].createdAt : now,
+    updatedAt: now,
+  };
+  if (idx >= 0) list[idx] = entry;
+  else list.unshift(entry);
+  savePublicBots(list);
+  res.json({ ok: true, bot: entry });
+});
+app.delete("/api/public-bots/:id", auth.requireAuth, (req, res) => {
+  const user = auth.findUserById(req.userId);
+  if (!user) return res.status(401).json({ error: "Silakan login terlebih dahulu." });
+  const list = readPublicBots();
+  const idx = list.findIndex((x) => x.id === req.params.id);
+  if (idx < 0) return res.status(404).json({ error: "Data bot tidak ditemukan." });
+  if (list[idx].userId !== user.id && user.role !== "admin") {
+    return res.status(403).json({ error: "Kamu tidak berhak menghapus publikasi ini." });
+  }
+  list.splice(idx, 1);
+  savePublicBots(list);
   res.json({ ok: true });
 });
 

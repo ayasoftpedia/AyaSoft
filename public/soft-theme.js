@@ -95,6 +95,25 @@
     document.head.appendChild(i18n);
   }
 
+  // Tambahkan menu Bot Publik (/bot-publik) ke menu grup burger pada semua halaman dashboard.
+  function mountPublicBotsLink() {
+    var nav = document.querySelector(".drawer nav");
+    if (!nav || document.getElementById("ayaPublicBotsLink")) return;
+    var firstGroup = nav.querySelector(".nav-group");
+    var a = document.createElement("a");
+    a.id = "ayaPublicBotsLink";
+    a.className = "nav-link";
+    a.href = "/bot-publik";
+    a.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>' +
+      '</svg>Bot Publik';
+    if (firstGroup) firstGroup.appendChild(a);
+    else nav.appendChild(a);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountPublicBotsLink);
+  else mountPublicBotsLink();
+
   // Sambungkan Dashboard Publik ke Panel Admin khusus untuk akun role admin (terpisah dari menu user biasa).
   function mountAdminLink() {
     var nav = document.querySelector(".drawer nav");
