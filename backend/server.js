@@ -519,8 +519,6 @@ class Bot {
         printQRInTerminal: false,
         syncFullHistory: false,
         markOnlineOnConnect: true,
-        keepAliveIntervalMs: 30_000,
-        connectTimeoutMs: 60_000,
         browser: browserIdentity(),
       });
       this.sock = sock;
@@ -626,18 +624,7 @@ class Bot {
         this.disconnectedAt = null;
         this.setState("online");
         this.log("Bot terhubung ke WhatsApp.", "ok");
-        // Watchdog WebSocket & presence berkala: deteksi socket setengah mati (status online tapi tidak respon) agar langsung reconnect.
-        sock.sendPresenceUpdate("available").catch(() => {});
         this.clearPresenceTimer();
-        this._presenceTimer = setInterval(() => {
-          if (this.sock !== sock || this.state !== "online") return;
-          if (sock.ws && typeof sock.ws.readyState === "number" && sock.ws.readyState !== 1) {
-            this.log("Koneksi WebSocket macet (zombie), menyambung ulang otomatis…", "warn");
-            try { sock.end(new Error("WebSocket zombie")); } catch (_) {}
-            return;
-          }
-          sock.sendPresenceUpdate("available").catch(() => {});
-        }, 2 * 60 * 1000);
         sewa.startWatcher(this);
         groupextra.startScheduler(this);
       }
@@ -697,7 +684,7 @@ class Bot {
           // Setelah pairing WhatsApp meminta restart (515): beri jeda 2 detik agar creds.json & sesi di server WA benar-benar tersimpan.
           const restartRequired = code === RESTART_REQUIRED || code === 515;
           const delays = [3000, 5000, 10000, 15000, 30000];
-          const delay = restartRequired ? 2000 : delays[Math.min(this._retryCount, delays.length - 1)];
+          const delay = restartRequired ? 100 : delays[Math.min(this._retryCount, delays.length - 1)];
           if (!restartRequired) this._retryCount++;
           this.log(`${this.disconnectReason}, menyambung ulang dalam ${Math.round(delay / 1000)} dtk…`, "warn");
           this.setState("connecting");
