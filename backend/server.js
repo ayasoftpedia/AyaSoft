@@ -527,6 +527,8 @@ class Bot {
         printQRInTerminal: false,
         syncFullHistory: false,
         markOnlineOnConnect: true,
+        connectTimeoutMs: 60_000,
+        qrTimeout: 120_000,
         browser: browserIdentity(),
       });
       this.sock = sock;
