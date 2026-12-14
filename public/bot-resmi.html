@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#111423"/>
 <title>Bot Resmi AyaSoft — Verified Official Bots</title>
 <link rel="icon" type="image/png" href="/assets/logo-ayasoft.png"/>
 <link rel="stylesheet" href="/soft-ui.css"/>
@@ -15,303 +16,278 @@
 })();
 </script>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); min-height: 100vh; }
-
-  .topbar {
-    position: sticky; top: 0; z-index: 40;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 14px 20px; background: var(--bg); border-bottom: 1px solid var(--border);
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; min-height: 100vh; }
+  body {
+    background: var(--bg, #111423);
+    color: var(--text, #eef0fa);
+    font: 14px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); font-weight: 800; font-size: 16px; letter-spacing: -.01em; }
-  .brand img { width: 32px; height: 32px; border-radius: 10px; object-fit: cover; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 18px 18px 72px; }
+
+  /* Topbar */
+  .topbar-min {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 14px; border-radius: 18px; margin-bottom: 22px;
+    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--text); font-weight: 800; font-size: 15px; letter-spacing: -.015em;
+  }
+  .brand img { width: 30px; height: 30px; object-fit: contain; border-radius: 8px; }
+  .brand-sep { color: var(--muted); opacity: .4; font-weight: 400; }
   .brand-tag {
     display: inline-flex; align-items: center; gap: 4px;
-    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-    background: rgba(59,130,246,.14); color: #3b82f6; border: 1px solid rgba(59,130,246,.28);
+    font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: rgba(59,130,246,.14); color: #60a5fa; border: 1px solid rgba(59,130,246,.3);
   }
-  .top-right { display: flex; align-items: center; gap: 8px; }
-  .btn-top {
-    display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 10px;
-    border: 1px solid var(--border); background: var(--card); color: var(--fg);
-    font-size: 12.5px; font-weight: 600; text-decoration: none; cursor: pointer; transition: .15s;
-  }
-  .btn-top:hover { border-color: #3b82f6; color: #3b82f6; }
+  .top-acts { display: flex; align-items: center; gap: 8px; }
 
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+  /* Unified Soft UI Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    height: 36px; padding: 0 13px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font: inherit; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; text-decoration: none; box-shadow: var(--su-raise-sm);
+    transition: transform .15s ease, border-color .15s ease, background .15s ease; white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: rgba(100,139,255,.45); }
+  .btn:active { transform: none; box-shadow: var(--su-inset); }
+  .btn:disabled { opacity: .48; cursor: not-allowed; transform: none; }
+  .btn.pri {
+    background: linear-gradient(135deg, #5b82ff, #3b66f5); color: #fff;
+    border-color: rgba(255,255,255,.15);
+    box-shadow: 0 8px 20px -8px rgba(59,102,245,.85), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .btn.pri:hover { filter: brightness(1.06); }
+  .btn.icon { width: 36px; padding: 0; }
+  .btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-  /* Official Hero */
-  .hero {
-    position: relative; overflow: hidden;
-    background: var(--card); border: 1px solid rgba(59,130,246,.28); border-radius: 20px;
-    padding: 28px 26px; margin-bottom: 22px;
-    box-shadow: 0 12px 32px rgba(0,0,0,.18);
+  /* Compact Official Header (bots appear immediately below) */
+  .page-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 18px; padding: 0 2px;
   }
-  .hero::before {
-    content: ""; position: absolute; top: -80px; right: -80px; width: 260px; height: 260px;
-    background: radial-gradient(circle, rgba(59,130,246,.16) 0%, transparent 70%); pointer-events: none;
+  .head-left h1 {
+    margin: 0 0 5px; font-size: clamp(22px, 3.6vw, 28px); font-weight: 800; letter-spacing: -.025em;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; line-height: 1.15;
   }
-  .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-    background: rgba(59,130,246,.14); color: #3b82f6; border: 1px solid rgba(59,130,246,.3);
-    margin-bottom: 12px;
+  .head-left p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 580px; }
+  .v-badge { display: inline-flex; align-items: center; justify-content: center; color: #3b82f6; flex-shrink: 0; }
+  .head-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .live-pill {
+    display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 13px;
+    border-radius: 11px; background: var(--field); border: 1px solid var(--border);
+    box-shadow: var(--su-inset); font-size: 12px; font-weight: 700; color: var(--muted);
   }
-  .hero h1 {
-    margin: 0 0 8px; font-size: 26px; font-weight: 800; letter-spacing: -.02em;
-    display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
-  }
-  .hero p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.65; max-width: 680px; }
-  .hero-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #35C98A; box-shadow: 0 0 8px #35C98A; }
 
-  .v-badge { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: #3b82f6; }
+  /* Bot Cards Grid (PRIMARY CONTENT AT TOP) */
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 32px; }
+  .bot-card {
+    padding: 20px; border-radius: 22px; background: var(--surface);
+    border: 1px solid rgba(59,130,246,.28); box-shadow: var(--su-raise);
+    display: flex; flex-direction: column; gap: 14px; min-width: 0;
+    transition: transform .16s ease, border-color .16s ease;
+  }
+  .bot-card:hover { transform: translateY(-2px); border-color: rgba(59,130,246,.55); }
 
-  /* Assurance Grid */
-  .assurance-grid {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px;
+  .bc-top { display: flex; align-items: center; gap: 14px; }
+  .bc-ava-wrap { position: relative; width: 56px; height: 56px; flex: none; }
+  .bc-ava {
+    width: 56px; height: 56px; border-radius: 16px; overflow: hidden;
+    display: grid; place-items: center; font-weight: 800; font-size: 17px;
+    color: #fff; background: linear-gradient(135deg, #5b82ff, #3b66f5);
+    border: 2px solid rgba(59,130,246,.38); box-shadow: var(--su-raise-sm);
   }
-  .assurance-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-    padding: 15px 16px; display: flex; flex-direction: column; gap: 6px;
+  .bc-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ava-dot {
+    position: absolute; right: -2px; bottom: -2px; width: 14px; height: 14px; border-radius: 50%;
+    border: 2.5px solid var(--surface); background: #64748b;
   }
-  .assurance-ic {
-    width: 34px; height: 34px; border-radius: 10px;
-    background: rgba(59,130,246,.12); color: #3b82f6;
-    display: flex; align-items: center; justify-content: center; margin-bottom: 2px;
-  }
-  .assurance-title { font-size: 13px; font-weight: 700; color: var(--fg); }
-  .assurance-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .ava-dot.on { background: #35C98A; box-shadow: 0 0 8px rgba(53,201,138,.7); }
 
-  /* Section Header */
-  .sec-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    margin-bottom: 16px;
+  .bc-info { flex: 1; min-width: 0; }
+  .bc-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .bc-name {
+    margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.015em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
   }
-  .sec-title { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; margin: 0; }
-  .sec-meta { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.2); display: inline-block; }
-
-  /* Cards Grid */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
-  .card {
-    background: var(--card); border: 1px solid rgba(59,130,246,.24); border-radius: 18px;
-    padding: 18px; display: flex; flex-direction: column; gap: 14px;
-    transition: transform .15s, border-color .15s, box-shadow .15s;
-    position: relative;
-  }
-  .card:hover { transform: translateY(-2px); border-color: rgba(59,130,246,.55); box-shadow: 0 12px 28px rgba(0,0,0,.18); }
-
-  .card-top { display: flex; align-items: center; gap: 13px; }
-  .avatar-wrap { position: relative; width: 56px; height: 56px; flex-shrink: 0; }
-  .avatar {
-    width: 56px; height: 56px; border-radius: 16px; object-fit: cover;
-    background: rgba(59,130,246,.14); color: #3b82f6;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 18px; border: 2px solid rgba(59,130,246,.32);
-  }
-  .status-dot {
-    position: absolute; bottom: -2px; right: -2px; width: 14px; height: 14px;
-    border-radius: 50%; border: 2.5px solid var(--card); background: #64748b;
-  }
-  .status-dot.on { background: #22c55e; }
-
-  .card-info { min-width: 0; flex: 1; }
-  .card-name-row { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
-  .card-name {
-    font-size: 15.5px; font-weight: 800; color: var(--fg);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .card-num {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12.5px; font-weight: 700; color: var(--muted);
-    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  .bc-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; font-weight: 700; color: #93b4ff; margin-top: 2px;
   }
   .pill-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
   .pill {
-    display: inline-flex; align-items: center; gap: 4px;
-    padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
-    border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+    display: inline-flex; align-items: center; gap: 4px; height: 21px; padding: 0 8px;
+    border-radius: 999px; font-size: 10.8px; font-weight: 700;
+    background: var(--field); color: var(--muted); border: 1px solid var(--border);
   }
-  .pill.on { background: rgba(34,197,94,.12); color: #22c55e; border-color: rgba(34,197,94,.28); }
-  .pill.off { background: rgba(100,116,139,.12); color: #94a3b8; border-color: rgba(100,116,139,.25); }
-  .pill.official { background: rgba(59,130,246,.12); color: #3b82f6; border-color: rgba(59,130,246,.3); }
+  .pill.on { color: #35C98A; border-color: rgba(53,201,138,.32); background: rgba(53,201,138,.1); }
+  .pill.off { color: #94a3b8; border-color: rgba(148,163,184,.25); background: rgba(148,163,184,.08); }
+  .pill.official { color: #60a5fa; border-color: rgba(59,130,246,.35); background: rgba(59,130,246,.12); }
+  .pill.stab { color: #34d399; border-color: rgba(52,211,153,.3); background: rgba(52,211,153,.1); }
 
-  /* Stats with vertical divider */
-  .stats-box {
-    display: grid; grid-template-columns: 1fr 1px 1fr; align-items: center;
-    background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 11px 8px;
+  /* Stats & Details */
+  .bc-details {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    padding: 12px 14px; border-radius: 15px; background: var(--field); border: 1px solid var(--border);
+    box-shadow: var(--su-inset);
   }
-  .stat-cell { text-align: center; padding: 0 8px; }
-  .stat-val { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--fg); line-height: 1.2; }
-  .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
-  .stat-div { width: 1px; height: 28px; background: var(--border); }
+  .d-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-variant-numeric: tabular-nums; }
+  .d-cell:nth-child(2) { padding-left: 14px; border-left: 1px solid var(--border); }
+  .d-cell span { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .d-cell b { font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .d-cell b.big { font-size: 17px; font-weight: 800; }
 
-  /* Prefix & Country Box */
-  .meta-box {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    padding: 9px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border);
-    font-size: 12px;
-  }
-  .pref-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .pref-lbl { color: var(--muted); font-weight: 600; font-size: 11.5px; }
-  .pref-chip {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px;
-    background: rgba(59,130,246,.14); color: #3b82f6; border: 1px solid rgba(59,130,246,.28);
-  }
-  .country-tag { font-size: 11.5px; font-weight: 600; color: var(--muted); }
-
-  /* Card Actions */
-  .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
-  .btn-act {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    height: 38px; padding: 0 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
-    cursor: pointer; text-decoration: none; border: 1px solid transparent; transition: .15s;
-  }
-  .btn-join { background: #3b82f6; color: #fff; }
-  .btn-join:hover { background: #2563eb; }
-  .btn-join:disabled { opacity: .45; cursor: not-allowed; }
-  .btn-wa { background: var(--bg); color: var(--fg); border-color: var(--border); }
-  .btn-wa:hover { border-color: #22c55e; color: #22c55e; }
+  .bc-foot { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: auto; }
+  .bc-foot .btn { height: 39px; border-radius: 12px; font-size: 12.8px; }
+  .btn.wa:hover { border-color: rgba(53,201,138,.55); color: #35C98A; }
 
   .empty {
-    grid-column: 1 / -1; text-align: center; padding: 48px 20px;
-    background: var(--card); border: 1px dashed var(--border); border-radius: 18px;
+    grid-column: 1 / -1; text-align: center; padding: 48px 20px; border-radius: 20px;
+    background: var(--surface); border: 1px dashed var(--border); box-shadow: var(--su-raise);
+    color: var(--muted); font-size: 13.5px;
   }
-  .empty h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
-  .empty p { margin: 0; font-size: 13px; color: var(--muted); }
+  .empty h3 { margin: 0 0 6px; color: var(--text); font-size: 16px; }
+
+  /* Official Assurance Section (BELOW BOTS) */
+  .sec-label {
+    font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--muted); margin: 0 0 12px 2px; display: flex; align-items: center; gap: 7px;
+  }
+  .assurance-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+  }
+  .assurance-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px; box-shadow: var(--su-raise); display: flex; flex-direction: column; gap: 6px;
+  }
+  .assurance-ic {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: rgba(59,130,246,.12); color: #60a5fa; border: 1px solid rgba(59,130,246,.25);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 2px;
+  }
+  .assurance-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .assurance-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
 
   /* Join Modal */
-  .modal-bg {
-    position: fixed; inset: 0; z-index: 100; background: rgba(6,9,18,.68); backdrop-filter: blur(4px);
-    display: none; align-items: center; justify-content: center; padding: 18px;
+  .ov {
+    position: fixed; inset: 0; background: rgba(6,8,18,.78); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 95;
   }
-  .modal-bg.open { display: flex; }
-  .modal {
-    width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--border);
-    border-radius: 18px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,.4);
+  .ov.open { display: flex; }
+  .dlg {
+    width: 100%; max-width: 440px; padding: 24px; border-radius: 22px;
+    background: var(--surface); border: 1px solid var(--border);
+    box-shadow: 0 24px 60px rgba(0,0,0,.65), var(--su-raise);
   }
-  .modal h3 { margin: 0 0 6px; font-size: 16.5px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
-  .modal p { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .dlg h3 { margin: 0 0 6px; font-size: 16.5px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+  .dlg p { margin: 0 0 14px; font-size: 12.8px; color: var(--muted); line-height: 1.55; }
   .inp {
-    width: 100%; height: 42px; padding: 0 13px; border-radius: 10px;
-    border: 1px solid var(--border); background: var(--bg); color: var(--fg);
-    font-size: 13px; outline: none; margin-bottom: 12px;
+    width: 100%; height: 42px; padding: 0 13px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--field); color: var(--text);
+    font: inherit; font-size: 13px; box-shadow: var(--su-inset); outline: none; margin-bottom: 12px;
   }
-  .inp:focus { border-color: #3b82f6; }
-  .modal-msg { font-size: 12px; margin-bottom: 12px; min-height: 18px; font-weight: 600; }
-  .modal-msg.ok { color: #22c55e; }
-  .modal-msg.err { color: #ef4444; }
+  .inp:focus { border-color: #648BFF; }
+  .modal-msg { font-size: 12.5px; margin-bottom: 12px; min-height: 18px; font-weight: 600; }
+  .modal-msg.ok { color: #35C98A; }
+  .modal-msg.err { color: #f87171; }
   .modal-foot { display: flex; justify-content: flex-end; gap: 8px; }
-  .btn-m {
-    height: 38px; padding: 0 16px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
-    cursor: pointer; border: 1px solid var(--border); background: var(--bg); color: var(--fg);
-  }
-  .btn-m.pri { background: #3b82f6; color: #fff; border-color: #3b82f6; }
-  .btn-m.pri:hover { background: #2563eb; }
-  .btn-m:disabled { opacity: .55; cursor: not-allowed; }
 
-  @media (max-width: 900px) {
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
     .assurance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 560px) {
-    .topbar { padding: 12px 14px; }
-    .wrap { padding: 18px 14px 48px; }
-    .hero { padding: 20px 18px; }
-    .hero h1 { font-size: 21px; }
+  @media (max-width: 520px) {
     .assurance-grid { grid-template-columns: 1fr; }
-    .grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
+<div class="wrap">
+  <header class="topbar-min">
+    <a href="/" class="brand">
+      <img src="/assets/logo-ayasoft.png" alt="AyaSoft"/>
+      <span>AyaSoft</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-tag">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>
+        Bot Resmi
+      </span>
+    </a>
+    <div class="top-acts">
+      <a href="/bot-publik" class="btn">Bot Publik</a>
+      <a href="/dashboard" class="btn">Dashboard</a>
+      <button class="btn icon" id="themeBtn" type="button" aria-label="Ganti tema">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </header>
 
-<header class="topbar">
-  <a href="/" class="brand">
-    <img src="/assets/logo-ayasoft.png" alt="AyaSoft"/>
-    <span>AyaSoft</span>
-    <span class="brand-tag">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>
-      Resmi
-    </span>
-  </a>
-  <div class="top-right">
-    <a href="/bot-publik" class="btn-top">Bot Publik</a>
-    <a href="/dashboard" class="btn-top">Dashboard</a>
-    <button class="btn-top" id="themeBtn" type="button" aria-label="Ganti Tema"></button>
-  </div>
-</header>
-
-<main class="wrap">
-  <section class="hero">
-    <div class="hero-top">
-      <div>
-        <div class="hero-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>
-          VERIFIED BY AYASOFT TEAM
-        </div>
-        <h1>
-          Bot Resmi AyaSoft
-          <span class="v-badge" title="Terverifikasi Resmi AyaSoft">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>
-          </span>
-        </h1>
-        <p>Daftar nomor bot WhatsApp resmi yang dikelola langsung oleh Tim AyaSoft. Terjamin aman untuk dijadikan admin grup, aktif 24/7, dan dilengkapi fitur lengkap tanpa risiko penyalahgunaan pihak ketiga.</p>
+  <section class="page-head">
+    <div class="head-left">
+      <h1>
+        Bot Resmi AyaSoft
+        <span class="v-badge" title="Terverifikasi Resmi AyaSoft">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>
+        </span>
+      </h1>
+      <p>Nomor bot WhatsApp resmi yang dikelola langsung oleh Tim AyaSoft. Terjamin aman dijadikan admin grup dan stabil tanpa batas waktu.</p>
+    </div>
+    <div class="head-right">
+      <div class="live-pill">
+        <span class="live-dot"></span>
+        <span id="liveInfo">Memuat...</span>
       </div>
-      <div class="hero-actions">
-        <a href="/bot-publik" class="btn-top">Lihat Direktori Komunitas →</a>
-      </div>
+      <a href="/bot-publik" class="btn">Direktori Komunitas →</a>
     </div>
   </section>
 
+  <!-- DAFTAR BOT RESMI LANGSUNG DI ATAS -->
+  <main class="grid" id="grid">
+    <div class="empty">Memuat daftar bot resmi AyaSoft…</div>
+  </main>
+
+  <!-- JAMINAN RESMI DI BAWAH -->
+  <div class="sec-label">Jaminan Keamanan &amp; Kualitas Resmi</div>
   <section class="assurance-grid">
     <div class="assurance-card">
       <div class="assurance-ic">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
       </div>
       <div class="assurance-title">Aman Jadi Admin Grup</div>
-      <div class="assurance-desc">Dikelola langsung oleh Tim AyaSoft. Bebas risiko kudeta grup atau spam sepihak.</div>
+      <div class="assurance-desc">Dikelola langsung oleh Tim AyaSoft. Bebas risiko kudeta grup atau penyalahgunaan pihak ketiga.</div>
     </div>
     <div class="assurance-card">
       <div class="assurance-ic">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       </div>
-      <div class="assurance-title">Stabil &amp; Online 24/7</div>
-      <div class="assurance-desc">Dipantau secara real-time dengan server dedicated agar respon bot tetap cepat.</div>
+      <div class="assurance-title">Stabil &amp; Tanpa Batas Waktu</div>
+      <div class="assurance-desc">Server dedicated dengan status real-time Online/Offline dan pemantauan stabilitas berkelanjutan.</div>
     </div>
     <div class="assurance-card">
       <div class="assurance-ic">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
       </div>
       <div class="assurance-title">550+ Fitur Aktif</div>
-      <div class="assurance-desc">AI, Downloader, Game, Proteksi Grup, Stiker Bersuara, dan Tools lengkap siap pakai.</div>
+      <div class="assurance-desc">AI, Downloader, Game, Proteksi Grup, Stiker Bersuara, dan Tools lengkap siap dipakai gratis.</div>
     </div>
     <div class="assurance-card">
       <div class="assurance-ic">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
       </div>
       <div class="assurance-title">Masuk Grup via Link</div>
-      <div class="assurance-desc">Cukup tempel link undangan grup, bot resmi akan langsung bergabung otomatis.</div>
+      <div class="assurance-desc">Cukup tempel link undangan grup, bot resmi akan langsung bergabung otomatis lewat server.</div>
     </div>
   </section>
-
-  <div class="sec-head">
-    <h2 class="sec-title">
-      Daftar Bot Resmi Aktif
-    </h2>
-    <div class="sec-meta">
-      <span class="live-dot"></span>
-      <span id="liveInfo">Memuat data real-time...</span>
-    </div>
-  </div>
-
-  <div class="grid" id="grid"></div>
-</main>
+</div>
 
 <!-- Join Group Modal -->
-<div class="modal-bg" id="joinModal">
-  <div class="modal">
+<div class="ov" id="joinModal">
+  <div class="dlg">
     <h3>
       <span class="v-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg></span>
       Masukkan Bot Resmi ke Grup
@@ -320,8 +296,8 @@
     <input type="text" class="inp" id="joinLink" placeholder="https://chat.whatsapp.com/..." autocomplete="off"/>
     <div class="modal-msg" id="joinMsg"></div>
     <div class="modal-foot">
-      <button type="button" class="btn-m" id="joinCancel">Batal</button>
-      <button type="button" class="btn-m pri" id="joinSubmit">Masukkan Sekarang</button>
+      <button type="button" class="btn" id="joinCancel">Batal</button>
+      <button type="button" class="btn pri" id="joinSubmit">Masukkan Sekarang</button>
     </div>
   </div>
 </div>
@@ -346,27 +322,18 @@
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
   }
-
-  function fmtNum(n) {
-    var v = Number(n) || 0;
-    return v.toLocaleString('id-ID');
+  function fmtNum(n) { return (Number(n) || 0).toLocaleString('id-ID'); }
+  function fmtPhone(p) { var d = String(p || '').replace(/\D/g, ''); return d ? '+' + d : '-'; }
+  function flagOf(code) {
+    if (!code || code.length !== 2) return '🌐';
+    return [...code.toUpperCase()].map(function (c) { return String.fromCodePoint(127397 + c.charCodeAt(0)); }).join('');
   }
-
-  function fmtPhone(p) {
-    var d = String(p || '').replace(/\D/g, '');
-    if (!d) return '-';
-    return '+' + d;
-  }
-
-  function renderPrefix(b) {
+  function formatPrefix(b) {
     var mode = b.prefixMode || 'multi';
     var chars = Array.isArray(b.prefixChars) && b.prefixChars.length ? b.prefixChars : [b.prefix || '.'];
-    if (mode === 'none') {
-      return '<span class="pref-lbl">Prefix:</span><span class="pref-chip">Tanpa Prefix</span>';
-    }
-    var lbl = mode === 'single' ? 'Prefix (1):' : 'Prefix:';
-    var chips = chars.map(function (c) { return '<span class="pref-chip">' + esc(c) + '</span>'; }).join('');
-    return '<span class="pref-lbl">' + lbl + '</span>' + chips;
+    if (mode === 'none') return 'Tanpa Prefix';
+    if (mode === 'single') return 'Single (' + chars[0] + ')';
+    return 'Multi (' + chars.join(' ') + ')';
   }
 
   function openJoin(bot) {
@@ -380,12 +347,7 @@
     joinModal.classList.add('open');
     setTimeout(function () { joinLink.focus(); }, 60);
   }
-
-  function closeJoin() {
-    joinModal.classList.remove('open');
-    activeBotId = null;
-  }
-
+  function closeJoin() { joinModal.classList.remove('open'); activeBotId = null; }
   joinCancel.addEventListener('click', closeJoin);
   joinModal.addEventListener('click', function (e) { if (e.target === joinModal) closeJoin(); });
 
@@ -431,55 +393,54 @@
     liveInfo.textContent = list.length + ' bot resmi · ' + onlineCount + ' online';
 
     if (!list.length) {
-      grid.innerHTML = '<div class="empty"><h3>Belum Ada Bot Resmi Terdaftar</h3><p>Tim AyaSoft sedang menyiapkan nomor bot resmi. Silakan cek kembali sebentar lagi atau kunjungi <a href="/bot-publik" style="color:#3b82f6;font-weight:700">Direktori Bot Publik</a>.</p></div>';
+      grid.innerHTML = '<div class="empty"><h3>Belum Ada Bot Resmi Terdaftar</h3><p>Tim AyaSoft sedang menyiapkan nomor bot resmi. Silakan cek kembali sebentar lagi atau kunjungi <a href="/bot-publik" style="color:#60a5fa;font-weight:700">Direktori Bot Publik</a>.</p></div>';
       return;
     }
 
     grid.innerHTML = list.map(function (b) {
       var initials = (b.name || 'AS').slice(0, 2).toUpperCase();
       var avatarHtml = b.avatar
-        ? '<img class="avatar" src="' + esc(b.avatar) + '" alt="" onerror="this.outerHTML=\'<div class=avatar>' + esc(initials) + '</div>\'"/>'
-        : '<div class="avatar">' + esc(initials) + '</div>';
-      var country = b.country ? ('🌐 ' + esc(b.country.name || 'Internasional') + (b.country.code ? ' (' + esc(b.country.code) + ')' : '')) : '🌐 Internasional';
+        ? '<img src="' + esc(b.avatar) + '" alt="" onerror="this.remove();this.parentNode.textContent=\'' + esc(initials) + '\'"/>'
+        : esc(initials);
+      var country = b.country ? (flagOf(b.country.code) + ' ' + esc(b.country.name || 'Internasional')) : '🌐 Internasional';
       var waUrl = 'https://wa.me/' + encodeURIComponent(String(b.phone || '').replace(/\D/g, ''));
+      var stab = Number(b.stabilityScore || (b.online ? 99 : 50));
 
       return '' +
-        '<article class="card">' +
-          '<div class="card-top">' +
-            '<div class="avatar-wrap">' +
-              avatarHtml +
-              '<span class="status-dot ' + (b.online ? 'on' : '') + '"></span>' +
+        '<article class="bot-card">' +
+          '<div class="bc-top">' +
+            '<div class="bc-ava-wrap">' +
+              '<div class="bc-ava">' + avatarHtml + '</div>' +
+              '<span class="ava-dot ' + (b.online ? 'on' : '') + '"></span>' +
             '</div>' +
-            '<div class="card-info">' +
-              '<div class="card-name-row">' +
-                '<span class="card-name">' + esc(b.name || 'AyaSoft Official') + '</span>' +
+            '<div class="bc-info">' +
+              '<div class="bc-name-row">' +
+                '<h3 class="bc-name">' + esc(b.name || 'AyaSoft Official') + '</h3>' +
                 '<span class="v-badge" title="Bot Resmi AyaSoft">' + V_SVG + '</span>' +
               '</div>' +
-              '<div class="card-num">' + esc(fmtPhone(b.phone)) + '</div>' +
+              '<div class="bc-num">' + esc(fmtPhone(b.phone)) + '</div>' +
               '<div class="pill-row">' +
                 '<span class="pill ' + (b.online ? 'on' : 'off') + '">' + (b.online ? '● Online' : '● Offline') + '</span>' +
                 '<span class="pill official">Resmi AyaSoft</span>' +
+                (b.online ? '<span class="pill stab">Stabil ' + stab + '%</span>' : '') +
               '</div>' +
             '</div>' +
           '</div>' +
-          '<div class="stats-box">' +
-            '<div class="stat-cell">' +
-              '<div class="stat-val">' + fmtNum(b.groups) + '</div>' +
-              '<div class="stat-lbl">Grup Aktif</div>' +
-            '</div>' +
-            '<div class="stat-div"></div>' +
-            '<div class="stat-cell">' +
-              '<div class="stat-val">' + fmtNum(b.members) + '</div>' +
-              '<div class="stat-lbl">Total Pengguna</div>' +
-            '</div>' +
+          '<div class="bc-details">' +
+            '<div class="d-cell"><span>Grup Aktif</span><b class="big">' + fmtNum(b.groups) + '</b></div>' +
+            '<div class="d-cell"><span>Total Pengguna</span><b class="big">' + fmtNum(b.members) + '</b></div>' +
+            '<div class="d-cell"><span>Mode &amp; Prefix</span><b>' + esc(formatPrefix(b)) + '</b></div>' +
+            '<div class="d-cell"><span>Negara</span><b>' + country + '</b></div>' +
           '</div>' +
-          '<div class="meta-box">' +
-            '<div class="pref-wrap">' + renderPrefix(b) + '</div>' +
-            '<span class="country-tag">' + country + '</span>' +
-          '</div>' +
-          '<div class="card-actions">' +
-            '<button type="button" class="btn-act btn-join" data-join="' + esc(b.id) + '" ' + (b.online ? '' : 'disabled') + '>Masukkan ke Grup</button>' +
-            '<a class="btn-act btn-wa" href="' + waUrl + '" target="_blank" rel="noopener">Chat WA</a>' +
+          '<div class="bc-foot">' +
+            '<button type="button" class="btn pri" data-join="' + esc(b.id) + '" ' + (b.online ? '' : 'disabled') + '>' +
+              '<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>' +
+              'Masukkan ke Grup' +
+            '</button>' +
+            '<a class="btn wa" href="' + waUrl + '" target="_blank" rel="noopener">' +
+              '<svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>' +
+              'Chat WA' +
+            '</a>' +
           '</div>' +
         '</article>';
     }).join('');

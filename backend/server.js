@@ -1916,12 +1916,18 @@ app.get("/api/public-bots", async (req, res) => {
     const ownerUser = item.userId ? auth.findUserById(item.userId) : null;
     const isOfficial = !!(ownerUser && ownerUser.role === "admin");
     if (online) {
-      if (!item.lastOnlineAt || now - item.lastOnlineAt > 60_000) {
+      if (!item.lastOnlineAt || now - item.lastOnlineAt > 60_000 || item.wasOnline !== true) {
         item.lastOnlineAt = now;
+        item.wasOnline = true;
         changed = true;
       }
       kept.push({ item, b, key, online, isOfficial });
     } else {
+      if (item.wasOnline === true) {
+        item.offlineHits = Number(item.offlineHits || 0) + 1;
+        item.wasOnline = false;
+        changed = true;
+      }
       const lastSeen = item.lastOnlineAt || item.updatedAt || item.createdAt || now;
       if (!isOfficial && now - lastSeen >= PUBLIC_BOT_INACTIVE_TTL) {
         changed = true; // Bot publik non-resmi tidak aktif >= 15 hari: otomatis hapus.
@@ -1943,6 +1949,11 @@ app.get("/api/public-bots", async (req, res) => {
       ? rawPref.filter(Boolean)
       : (typeof rawPref === "string" && rawPref.trim().length ? [...rawPref.trim()] : [item.prefix || "."]);
     const country = detectCountryOfPhone(item.phone);
+    const uptimeMs = online && b && (b.connectedAt || b.startedAt) ? Math.max(0, now - (b.connectedAt || b.startedAt)) : 0;
+    const offlineHits = Number(item.offlineHits || 0);
+    let stabilityScore = (online ? 84 : 30) + (isOfficial ? 12 : 0) + Math.min(12, Math.floor(uptimeMs / 3_600_000)) - Math.min(35, offlineHits * 5);
+    if (online && offlineHits === 0) stabilityScore = Math.max(stabilityScore, isOfficial ? 99 : 95);
+    stabilityScore = Math.max(10, Math.min(99, stabilityScore));
     return {
       id: item.id,
       name: item.name,
@@ -1958,11 +1969,14 @@ app.get("/api/public-bots", async (req, res) => {
       online,
       groups: st.groups,
       members: st.members,
+      uptimeMs,
+      offlineHits,
+      stabilityScore,
       createdAt: item.createdAt || now,
       canDelete: !!(isAdm || (me && item.userId === me)),
     };
   }));
-  mapped.sort((a, b) => (b.online - a.online) || (b.groups - a.groups) || (b.members - a.members) || (b.createdAt - a.createdAt));
+  mapped.sort((a, b) => (b.online - a.online) || (b.stabilityScore - a.stabilityScore) || (b.groups - a.groups) || (b.members - a.members) || (b.createdAt - a.createdAt));
   mapped.forEach((item, idx) => {
     if (idx === 0 && (item.groups > 0 || item.online)) item.tag = "Terpopuler";
     else if (item.groups >= 5) item.tag = "Aktif";
@@ -1974,6 +1988,62 @@ app.get("/api/public-bots", async (req, res) => {
     published: activeRaw.some((x) => x.phone === mb.phone),
   })) : [];
   res.json({ bots: mapped, myBots, loggedIn: !!me, ts: now });
+});
+app.post("/api/public-bots/join-random", async (req, res) => {
+  const raw = String(req.body?.link || "").trim();
+  const m = raw.match(/(?:chat\.whatsapp\.com\/)?([A-Za-z0-9]{15,30})/);
+  if (!m) return res.status(400).json({ error: "Link undangan grup WhatsApp tidak valid." });
+  const now = Date.now();
+  const list = readPublicBots();
+  const candidates = [];
+  for (const item of list) {
+    const isExtra = item.slot && item.slot !== "main";
+    const key = isExtra ? `${item.userId}:${item.slot}` : String(item.userId || item.phone);
+    const b = isExtra ? extraBots.get(key) : (item.userId ? bots.get(item.userId) : null);
+    if (!b || b.state !== "online" || !b.sock?.groupAcceptInvite) continue;
+    const ownerUser = item.userId ? auth.findUserById(item.userId) : null;
+    const isOfficial = !!(ownerUser && ownerUser.role === "admin");
+    const uptimeMs = (b.connectedAt || b.startedAt) ? Math.max(0, now - (b.connectedAt || b.startedAt)) : 0;
+    const offlineHits = Number(item.offlineHits || 0);
+    let stabilityScore = 84 + (isOfficial ? 12 : 0) + Math.min(12, Math.floor(uptimeMs / 3_600_000)) - Math.min(35, offlineHits * 5);
+    if (offlineHits === 0) stabilityScore = Math.max(stabilityScore, isOfficial ? 99 : 95);
+    stabilityScore = Math.max(10, Math.min(99, stabilityScore));
+    const cached = liveGroupStatsCache.get(key);
+    const groups = cached ? cached.groups : 0;
+    const members = cached ? cached.members : 0;
+    // Skor prioritas: resmi + stabilitas tinggi (jarang logout) + populer
+    const rankScore = (isOfficial ? 40 : 0) + stabilityScore + Math.min(30, groups * 2) + Math.min(20, Math.floor(members / 50));
+    candidates.push({ item, b, key, isOfficial, stabilityScore, rankScore });
+  }
+  if (!candidates.length) {
+    return res.status(503).json({ error: "Belum ada bot yang sedang online saat ini. Coba lagi sebentar." });
+  }
+  candidates.sort((a, b) => b.rankScore - a.rankScore);
+  // Pilih salah satu dari top 3 terbaik (kalau ada banyak) agar beban merata, namun tetap aman & stabil
+  const topPool = candidates.slice(0, Math.min(3, candidates.length));
+  const firstIdx = Math.floor(Math.random() * topPool.length);
+  const ordered = [topPool[firstIdx], ...candidates.filter((c) => c !== topPool[firstIdx])];
+  let lastErr = null;
+  for (const c of ordered.slice(0, 4)) {
+    try {
+      const jid = await c.b.sock.groupAcceptInvite(m[1]);
+      liveGroupStatsCache.delete(c.key);
+      return res.json({
+        ok: true,
+        jid: jid || "",
+        bot: {
+          id: c.item.id,
+          name: c.item.name,
+          phone: c.item.phone,
+          isOfficial: c.isOfficial,
+          stabilityScore: c.stabilityScore,
+        },
+      });
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  res.status(400).json({ error: lastErr?.message || "Gagal memasukkan bot ke grup. Pastikan link masih aktif." });
 });
 app.post("/api/public-bots/:id/join-group", async (req, res) => {
   const list = readPublicBots();

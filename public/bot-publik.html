@@ -37,22 +37,49 @@
   /* Buttons */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    height: 38px; padding: 0 14px; border-radius: 13px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 600;
+    height: 36px; padding: 0 13px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font: inherit; font-size: 12.6px; font-weight: 600;
     cursor: pointer; text-decoration: none; box-shadow: var(--su-raise-sm);
-    transition: transform .15s ease, box-shadow .15s ease; white-space: nowrap;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease, filter .15s ease; white-space: nowrap;
   }
-  .btn:hover { transform: translateY(-1px); }
+  .btn:hover { transform: translateY(-1px); border-color: rgba(100,139,255,.45); }
   .btn:active { transform: none; box-shadow: var(--su-inset); }
-  .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+  .btn:disabled { opacity: .48; cursor: not-allowed; transform: none; }
   .btn.pri {
-    background: linear-gradient(135deg, #648BFF, #4a6fe8); color: #fff;
-    border-color: rgba(255,255,255,.16);
-    box-shadow: 0 10px 22px -10px rgba(100,139,255,.85), inset 0 1px 0 rgba(255,255,255,.22);
+    background: linear-gradient(135deg, #5b82ff, #3b66f5); color: #fff;
+    border-color: rgba(255,255,255,.15);
+    box-shadow: 0 8px 20px -8px rgba(59,102,245,.85), inset 0 1px 0 rgba(255,255,255,.22);
   }
-  .btn.icon { width: 38px; padding: 0; }
-  .btn.sm { height: 34px; padding: 0 12px; font-size: 12.5px; border-radius: 11px; }
+  .btn.pri:hover { filter: brightness(1.06); }
+  .btn.official {
+    background: rgba(59,130,246,.12); color: #60a5fa;
+    border-color: rgba(59,130,246,.32);
+  }
+  .btn.official:hover { background: rgba(59,130,246,.2); border-color: rgba(59,130,246,.55); }
+  .btn.wa:hover { border-color: rgba(53,201,138,.55); color: #35C98A; }
+  .btn.icon { width: 36px; padding: 0; }
+  .btn.sm { height: 34px; padding: 0 12px; font-size: 12.2px; border-radius: 10px; }
   .btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* Quick-Join Auto-Bot Panel */
+  .quick-join {
+    padding: 16px 18px; border-radius: 20px; margin-bottom: 16px;
+    background: var(--surface); border: 1px solid rgba(100,139,255,.28); box-shadow: var(--su-raise);
+  }
+  .qj-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .qj-title { font-size: 13.8px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+  .qj-sub { font-size: 12px; color: var(--muted); }
+  .qj-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .qj-inp {
+    flex: 1; min-width: 220px; height: 40px; padding: 0 13px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--field); color: var(--text);
+    font: inherit; font-size: 13px; box-shadow: var(--su-inset); outline: none;
+  }
+  .qj-inp:focus { border-color: #648BFF; }
+  .qj-msg { margin-top: 8px; font-size: 12.2px; font-weight: 600; display: none; }
+  .qj-msg.show { display: block; }
+  .qj-msg.ok { color: #35C98A; }
+  .qj-msg.err { color: #f87171; }
 
   /* Clean Editorial Page Header */
   .page-head {
@@ -128,6 +155,7 @@
   }
   .pill.on { color: #35C98A; border-color: rgba(53,201,138,.32); background: rgba(53,201,138,.1); }
   .pill.pop { color: #F2B84B; border-color: rgba(242,184,75,.38); background: rgba(242,184,75,.12); }
+  .pill.stab { color: #34d399; border-color: rgba(52,211,153,.3); background: rgba(52,211,153,.1); }
 
   /* Info Details Grid */
   .bc-details {
@@ -148,15 +176,17 @@
   }
 
   .bc-foot { display: flex; align-items: center; gap: 8px; margin-top: auto; flex-wrap: nowrap; }
-  .bc-foot .btn.pri { flex: 1 1 auto; height: 40px; padding: 0 14px; border-radius: 12px; font-size: 13px; }
-  .bc-foot .btn.sec { flex: 0 0 auto; height: 40px; padding: 0 14px; border-radius: 12px; font-size: 13px; }
+  .bc-foot .btn.pri { flex: 1 1 auto; height: 38px; padding: 0 13px; border-radius: 11px; font-size: 12.6px; }
+  .bc-foot .btn.sec { flex: 0 0 auto; height: 38px; padding: 0 12px; border-radius: 11px; font-size: 12.5px; }
   .del-btn {
-    flex: 0 0 auto; height: 40px; padding: 0 13px; border-radius: 12px;
-    border: 1px solid rgba(240,107,117,.32); background: rgba(240,107,117,.1);
-    color: #f87171; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
-    box-shadow: var(--su-raise-sm); transition: transform .15s, background .15s;
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    height: 38px; padding: 0 11px; border-radius: 11px;
+    border: 1px solid rgba(240,107,117,.28); background: rgba(240,107,117,.08);
+    color: #f87171; font: inherit; font-size: 12.2px; font-weight: 600; cursor: pointer;
+    box-shadow: var(--su-raise-sm); transition: transform .15s, background .15s, border-color .15s;
   }
-  .del-btn:hover { transform: translateY(-1px); background: rgba(240,107,117,.18); }
+  .del-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .del-btn:hover { transform: translateY(-1px); background: rgba(240,107,117,.16); border-color: rgba(240,107,117,.45); }
   .del-btn:active { transform: none; box-shadow: var(--su-inset); }
 
   .empty {
@@ -255,13 +285,35 @@
         <p>Direktori bot WhatsApp publik gratis yang siap digunakan atau dimasukkan langsung ke grup melalui tautan undangan.</p>
       </div>
       <div class="head-right">
-        <a class="btn" href="/bot-resmi">
-          <svg viewBox="0 0 24 24" style="stroke:#60a5fa"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <a class="btn official" href="/bot-resmi">
+          <svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>
           Bot Resmi AyaSoft
         </a>
-        <button class="btn pri" id="openPub" type="button">+ Publikasikan Bot Saya</button>
+        <button class="btn pri" id="openPub" type="button">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Publikasikan Bot Saya
+        </button>
       </div>
     </section>
+
+    <!-- Quick-Join Bot Otomatis (Pilih Bot Terbaik & Stabil) -->
+    <form class="quick-join" id="quickJoinForm">
+      <div class="qj-head">
+        <div class="qj-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Pasang Bot Otomatis ke Grup
+        </div>
+        <div class="qj-sub">Otomatis memilih bot paling stabil, aman (anti-logout), resmi, atau terpopuler</div>
+      </div>
+      <div class="qj-row">
+        <input class="qj-inp" id="qjLink" type="url" required placeholder="Tempel link undangan grup WhatsApp (https://chat.whatsapp.com/...)" autocomplete="off" />
+        <button class="btn pri" id="qjBtn" type="submit" style="height:40px;padding:0 16px">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          Pasang Bot Terbaik
+        </button>
+      </div>
+      <div class="qj-msg" id="qjMsg"></div>
+    </form>
 
     <div class="ctrl-bar">
       <div class="search-box">
@@ -394,6 +446,7 @@ function render() {
             <h3 class="bc-name">${esc(b.name)}</h3>
             ${b.tag ? `<span class="pill pop">★ ${esc(b.tag)}</span>` : ""}
             <span class="pill ${b.online ? "on" : ""}">${b.online ? "Online" : "Offline"}</span>
+            ${b.online && b.stabilityScore ? `<span class="pill stab" title="Skor stabilitas & anti-logout">Stabil ${Number(b.stabilityScore)}%</span>` : ""}
           </div>
           <div class="bc-meta-line">
             <span class="bc-num-top">+${esc(b.phone)}</span>
@@ -425,8 +478,11 @@ function render() {
           <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
           Masukkan ke Grup
         </button>
-        <a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(b.phone)}?text=${encodeURIComponent((b.prefixMode === "none" ? "" : (b.prefix || ".")) + "menu")}">Chat WA</a>
-        ${b.canDelete ? `<button class="del-btn" type="button" data-del="${esc(b.id)}">Hapus</button>` : ""}
+        <a class="btn sec wa" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(b.phone)}?text=${encodeURIComponent((b.prefixMode === "none" ? "" : (b.prefix || ".")) + "menu")}">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Chat WA
+        </a>
+        ${b.canDelete ? `<button class="del-btn" type="button" data-del="${esc(b.id)}" title="Hapus bot"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Hapus</button>` : ""}
       </div>
     </article>`;
   }).join("");
@@ -511,6 +567,37 @@ document.getElementById("confirmDel").onclick = async () => {
     const r = await fetch("/api/public-bots/" + encodeURIComponent(delBotId), { method: "DELETE" });
     if (r.ok) { delModal.classList.remove("open"); load(); }
   } finally { b.disabled = false; }
+};
+
+document.getElementById("quickJoinForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const inp = document.getElementById("qjLink");
+  const btn = document.getElementById("qjBtn");
+  const msg = document.getElementById("qjMsg");
+  msg.className = "qj-msg";
+  btn.disabled = true;
+  const origHtml = btn.innerHTML;
+  btn.textContent = "Memilih bot terbaik…";
+  try {
+    const r = await fetch("/api/public-bots/join-random", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ link: inp.value.trim() }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "Gagal memasukkan bot ke grup.");
+    const picked = d.bot ? `${d.bot.name} (+${d.bot.phone}, Stabil ${d.bot.stabilityScore}%)` : "Bot terbaik";
+    msg.textContent = `Berhasil! ${picked} sudah bergabung ke grup WhatsApp Anda.`;
+    msg.className = "qj-msg ok show";
+    inp.value = "";
+    load();
+  } catch (err) {
+    msg.textContent = err.message;
+    msg.className = "qj-msg err show";
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = origHtml;
+  }
 };
 
 document.getElementById("joinForm").onsubmit = async (e) => {
