@@ -516,10 +516,12 @@ class Bot {
         shouldSyncHistoryMessage: () => false,
         generateHighQualityLinkPreview: false,
         markOnlineOnConnect: true,
-        keepAliveIntervalMs: 25_000,
+        keepAliveIntervalMs: 30_000,
         connectTimeoutMs: 60_000,
         defaultQueryTimeoutMs: 60_000,
         retryRequestDelayMs: 500,
+        emitOwnEvents: true,
+        fireInitQueries: true,
         getMessage: async () => ({ conversation: "" }),
         browser: browserIdentity(),
       });
@@ -626,14 +628,14 @@ class Bot {
         this.disconnectedAt = null;
         this.setState("online");
         this.log("Bot terhubung ke WhatsApp.", "ok");
-        // Kirim presence "available" berkala agar di Perangkat Tertaut HP tetap tampil "Aktif / Terhubung" (bukan "Terakhir aktif").
+        // Kirim presence "available" berkala tiap 5 menit (natural & aman dari deteksi anti-spam WA).
         sock.sendPresenceUpdate("available").catch(() => {});
         this.clearPresenceTimer();
         this._presenceTimer = setInterval(() => {
           if (this.sock === sock && this.state === "online") {
             sock.sendPresenceUpdate("available").catch(() => {});
           }
-        }, 45_000);
+        }, 5 * 60 * 1000);
         sewa.startWatcher(this);
         groupextra.startScheduler(this);
       }
