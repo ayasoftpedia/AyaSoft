@@ -9,7 +9,7 @@ const pino = require("pino");
 const {
   default: makeWASocket,
   useMultiFileAuthState,
-  makeCacheableSignalKeyStore,
+  fetchLatestWaWebVersion,
   DisconnectReason,
   fetchLatestBaileysVersion,
 } = require("@whiskeysockets/baileys");
@@ -407,7 +407,15 @@ function browserIdentity() {
 let versionCache = { at: 0, version: undefined };
 async function waVersion() {
   if (versionCache.version && Date.now() - versionCache.at < 6 * 60 * 60 * 1000) return versionCache.version;
-  const { version } = await fetchLatestBaileysVersion().catch(() => ({ version: undefined }));
+  let version;
+  if (typeof fetchLatestWaWebVersion === "function") {
+    const r = await fetchLatestWaWebVersion({}).catch(() => ({}));
+    if (Array.isArray(r?.version)) version = r.version;
+  }
+  if (!version) {
+    const r = await fetchLatestBaileysVersion().catch(() => ({}));
+    if (Array.isArray(r?.version)) version = r.version;
+  }
   if (version) versionCache = { at: Date.now(), version };
   return version;
 }
@@ -604,7 +612,7 @@ class Bot {
       if (this.sock && this.sock !== sock) return;
       const { connection, lastDisconnect, qr } = update;
 
-      if (qr && !this.pairingCode) {
+      if (qr) {
         this.qr = toMatrix(qr);
         this.setState("connecting");
         this.log("QR baru dibuat, silakan scan.", "warn");
