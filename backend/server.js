@@ -399,8 +399,8 @@ const BROWSERS = {
   desktop: ["Mac OS", "Desktop", "14.4.1"],
 };
 function browserIdentity() {
-  const key = String(process.env.WA_BROWSER || "desktop").toLowerCase();
-  return BROWSERS[key] || BROWSERS.desktop;
+  const key = String(process.env.WA_BROWSER || "ubuntu").toLowerCase();
+  return BROWSERS[key] || BROWSERS.ubuntu;
 }
 
 // Versi Baileys terbaru, diambil sekali dan di-cache 1 jam.
