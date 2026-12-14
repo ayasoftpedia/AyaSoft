@@ -1857,8 +1857,24 @@ function linkedBotsOf(uid) {
   }
   return out;
 }
-// Cache statistik grup & anggota real-time per bot (30 detik) agar akurat naik/turun saat bot masuk/keluar grup tanpa spam WA.
+// Cache statistik grup & anggota real-time per bot (30 detik) + cache foto profil WA (10 menit).
 const liveGroupStatsCache = new Map(); // key -> { at, groups, members }
+const liveAvatarCache = new Map(); // key -> { at, url }
+async function getLiveBotAvatar(botObj, key, userId, phone) {
+  const cached = liveAvatarCache.get(key);
+  if (cached && Date.now() - cached.at < 10 * 60 * 1000) return cached.url;
+  let url = "";
+  if (botObj && botObj.state === "online" && botObj.sock?.profilePictureUrl) {
+    const jid = `${phone}@s.whatsapp.net`;
+    url = await botObj.sock.profilePictureUrl(jid, "image").catch(() => "") || "";
+  }
+  if (!url && userId) {
+    const u = auth.findUserById(userId);
+    if (u?.avatarExt) url = `/avatars/${u.id}.${u.avatarExt}`;
+  }
+  liveAvatarCache.set(key, { at: Date.now(), url });
+  return url;
+}
 async function getLiveGroupStats(botObj, key) {
   const cached = liveGroupStatsCache.get(key);
   if (cached && Date.now() - cached.at < 30_000) return cached;
@@ -1908,7 +1924,10 @@ app.get("/api/public-bots", async (req, res) => {
   }
   if (changed) savePublicBots(kept.map((x) => x.item));
   const mapped = await Promise.all(kept.map(async ({ item, b, key, online }) => {
-    const st = online ? await getLiveGroupStats(b, key) : { groups: 0, members: 0 };
+    const [st, avatar] = await Promise.all([
+      online ? getLiveGroupStats(b, key) : Promise.resolve({ groups: 0, members: 0 }),
+      getLiveBotAvatar(b, key, item.userId, item.phone),
+    ]);
     return {
       id: item.id,
       name: item.name,
@@ -1916,6 +1935,7 @@ app.get("/api/public-bots", async (req, res) => {
       slot: item.slot || "main",
       prefix: item.prefix || ".",
       ownerName: item.ownerName || "User AyaSoft",
+      avatar,
       online,
       groups: st.groups,
       members: st.members,

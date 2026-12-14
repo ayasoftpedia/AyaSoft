@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#111423" />
 <link rel="icon" href="/assets/logo-ayasoft.png" />
-<title>Bot Publik | AyaSoft</title>
+<title>Direktori Bot Publik | AyaSoft</title>
 <link rel="stylesheet" href="/soft-ui.css" />
 <script src="/soft-theme.js?v=12" defer></script>
 <style>
@@ -17,12 +17,12 @@
     font: 14px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 18px 80px; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 20px 18px 84px; }
 
   /* Topbar */
   .topbar-min {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 10px 16px; border-radius: 18px; margin-bottom: 24px;
+    padding: 11px 16px; border-radius: 18px; margin-bottom: 24px;
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
   }
   .brand {
@@ -53,42 +53,70 @@
   .btn.sm { height: 34px; padding: 0 13px; font-size: 12.5px; border-radius: 11px; }
   .btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-  /* Hero Card */
+  /* Hero */
   .hero {
-    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-    padding: 26px 26px 24px; border-radius: 22px; margin-bottom: 16px;
+    display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+    padding: 28px 28px 26px; border-radius: 22px; margin-bottom: 18px;
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--su-raise);
   }
-  .hero-main { flex: 1; min-width: 260px; }
   .eyebrow {
-    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
     font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
     color: #93b4ff; background: rgba(100,139,255,.12); border: 1px solid rgba(100,139,255,.28);
     margin-bottom: 10px;
   }
-  .hero h1 { margin: 0 0 6px; font-size: clamp(22px, 3.6vw, 28px); font-weight: 800; letter-spacing: -.025em; line-height: 1.2; }
-  .hero p { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; max-width: 540px; }
+  .hero h1 { margin: 0 0 6px; font-size: clamp(23px, 3.6vw, 29px); font-weight: 800; letter-spacing: -.025em; line-height: 1.2; }
+  .hero p { margin: 0 0 18px; color: var(--muted); font-size: 13.5px; max-width: 560px; }
   .hero-kpis {
-    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
-    padding-top: 14px; border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(3, minmax(0, 140px)); gap: 12px;
+    padding-top: 16px; border-top: 1px solid var(--border);
   }
-  .kpi { display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
-  .kpi b { font-size: 16px; font-weight: 800; color: var(--text); }
-  .kpi span { font-size: 12px; color: var(--muted); font-weight: 500; }
-  .hero-cta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-  .hero-cta small { font-size: 11.5px; color: var(--muted); }
-
-  /* Security Disclaimer */
-  .notice {
-    display: flex; align-items: flex-start; gap: 12px;
-    padding: 13px 16px; border-radius: 15px; margin-bottom: 20px;
-    background: var(--surface); border: 1px solid var(--border); border-left: 3px solid #F2B84B;
-    box-shadow: var(--su-raise-sm); font-size: 12.6px; color: var(--text-2); line-height: 1.55;
+  .kpi {
+    padding: 10px 12px; border-radius: 13px; background: var(--field); border: 1px solid var(--border);
+    box-shadow: var(--su-inset); font-variant-numeric: tabular-nums;
   }
-  .notice svg { width: 17px; height: 17px; flex: none; margin-top: 2px; fill: none; stroke: #F2B84B; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .notice strong { color: var(--text); font-weight: 700; }
+  .kpi b { display: block; font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.2; }
+  .kpi span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .hero-cta { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .hero-cta .btn.pri { height: 42px; padding: 0 18px; font-size: 13.5px; }
+  .hero-cta small { font-size: 11.5px; color: var(--muted); text-align: right; max-width: 210px; }
 
-  /* Toolbar */
+  /* Detailed Security Notice & Warning */
+  .sec-box {
+    padding: 18px 20px; border-radius: 18px; margin-bottom: 22px;
+    background: var(--surface); border: 1px solid rgba(242,184,75,.28); border-left: 4px solid #F2B84B;
+    box-shadow: var(--su-raise-sm);
+  }
+  .sec-head {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+  }
+  .sec-ic {
+    width: 30px; height: 30px; border-radius: 9px; flex: none;
+    display: grid; place-items: center;
+    background: rgba(242,184,75,.14); border: 1px solid rgba(242,184,75,.32); color: #F2B84B;
+  }
+  .sec-ic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .sec-head h2 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -.01em; color: var(--text); }
+  .sec-list {
+    margin: 0; padding: 0; list-style: none;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px;
+  }
+  .sec-list li {
+    font-size: 12.6px; color: var(--text-2); line-height: 1.55;
+    padding-left: 14px; position: relative;
+  }
+  .sec-list li::before {
+    content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px;
+    border-radius: 50%; background: #F2B84B;
+  }
+  .sec-list strong { color: var(--text); font-weight: 700; }
+
+  /* Directory Section Header & Toolbar */
+  .dir-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 14px; padding: 0 2px;
+  }
+  .dir-head h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.015em; }
   .toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
   .search-box { flex: 1; position: relative; }
   .search-box svg {
@@ -108,54 +136,62 @@
   }
   .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #35C98A; box-shadow: 0 0 8px #35C98A; }
 
-  /* Bot Grid & Cards */
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  /* Bot Grid & Professional Cards */
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .bot-card {
-    padding: 20px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border);
-    box-shadow: var(--su-raise); display: flex; flex-direction: column; gap: 14px; min-width: 0;
+    padding: 20px; border-radius: 22px; background: var(--surface); border: 1px solid var(--border);
+    box-shadow: var(--su-raise); display: flex; flex-direction: column; gap: 15px; min-width: 0;
+    transition: transform .16s ease, border-color .16s ease;
   }
-  .bc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .bc-id { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .bot-card:hover { transform: translateY(-2px); border-color: rgba(100,139,255,.32); }
+
+  .bc-top { display: flex; align-items: center; gap: 14px; }
+  .bc-ava-wrap { position: relative; width: 54px; height: 54px; flex: none; }
   .bc-ava {
-    width: 42px; height: 42px; border-radius: 13px; flex: none;
-    display: grid; place-items: center; font-weight: 800; font-size: 14px; letter-spacing: .02em;
+    width: 54px; height: 54px; border-radius: 16px; overflow: hidden;
+    display: grid; place-items: center; font-weight: 800; font-size: 16px; letter-spacing: .02em;
     color: #fff; background: linear-gradient(135deg, #648BFF, #4a6fe8);
-    box-shadow: 0 6px 14px -6px rgba(100,139,255,.7);
+    border: 1px solid var(--border); box-shadow: var(--su-raise-sm);
   }
-  .bc-title { min-width: 0; }
+  .bc-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ava-dot {
+    position: absolute; right: -2px; bottom: -2px; width: 14px; height: 14px; border-radius: 50%;
+    border: 2.5px solid var(--surface); background: #64748b;
+  }
+  .ava-dot.on { background: #35C98A; box-shadow: 0 0 8px rgba(53,201,138,.7); }
+
+  .bc-info { flex: 1; min-width: 0; }
+  .bc-name-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .bc-name {
-    margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.015em;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.015em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
   }
-  .bc-owner { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bc-badges { display: flex; align-items: center; gap: 6px; flex: none; }
+  .bc-owner { font-size: 12.2px; color: var(--muted); margin-top: 2px; }
   .pill {
-    display: inline-flex; align-items: center; gap: 5px; height: 23px; padding: 0 9px;
-    border-radius: 999px; font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 4px; height: 21px; padding: 0 8px;
+    border-radius: 999px; font-size: 10.8px; font-weight: 700;
     background: var(--field); color: var(--muted); border: 1px solid var(--border);
   }
   .pill.on { color: #35C98A; border-color: rgba(53,201,138,.32); background: rgba(53,201,138,.1); }
-  .pill.pop { color: #F2B84B; border-color: rgba(242,184,75,.35); background: rgba(242,184,75,.12); }
+  .pill.pop { color: #F2B84B; border-color: rgba(242,184,75,.38); background: rgba(242,184,75,.12); }
 
-  /* Sunken Metrics Strip */
   .bc-metrics {
     display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-    padding: 11px 14px; border-radius: 14px; background: var(--field); border: 1px solid var(--border);
+    padding: 12px 14px; border-radius: 15px; background: var(--field); border: 1px solid var(--border);
     box-shadow: var(--su-inset);
   }
-  .m-cell { display: flex; flex-direction: column; gap: 1px; font-variant-numeric: tabular-nums; }
-  .m-cell + .m-cell { padding-left: 12px; border-left: 1px solid var(--border); }
+  .m-cell { display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums; }
+  .m-cell + .m-cell { padding-left: 14px; border-left: 1px solid var(--border); }
   .m-cell span { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-  .m-cell b { font-size: 17px; font-weight: 800; color: var(--text); line-height: 1.25; }
+  .m-cell b { font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.2; }
 
-  /* Phone Row */
   .bc-phone {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 0 2px;
+    padding: 9px 12px; border-radius: 13px; background: var(--field); border: 1px solid var(--border);
   }
   .bc-num {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13px; font-weight: 600; color: var(--text-2);
+    font-size: 13px; font-weight: 600; color: var(--text);
   }
   .bc-right { display: flex; align-items: center; gap: 6px; }
   .copy-ic {
@@ -167,9 +203,9 @@
   .copy-ic svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
 
   .bc-foot { display: flex; align-items: center; gap: 8px; margin-top: auto; }
-  .bc-foot .btn.pri { flex: 1; height: 38px; }
+  .bc-foot .btn.pri { flex: 1; height: 40px; border-radius: 13px; }
   .del-btn {
-    height: 38px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(240,107,117,.3);
+    height: 40px; padding: 0 13px; border-radius: 13px; border: 1px solid rgba(240,107,117,.3);
     background: rgba(240,107,117,.08); color: #f87171; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
   }
 
@@ -206,11 +242,13 @@
   .msg.show { display: block; }
   .dlg-acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
 
-  @media (max-width: 720px) {
+  @media (max-width: 780px) {
+    .hero { grid-template-columns: 1fr; padding: 22px 18px; }
+    .hero-kpis { grid-template-columns: repeat(3, 1fr); }
+    .hero-cta { align-items: stretch; }
+    .hero-cta small { text-align: center; max-width: none; }
+    .sec-list { grid-template-columns: 1fr; }
     .grid { grid-template-columns: 1fr; }
-    .hero { padding: 20px 18px; }
-    .hero-cta { width: 100%; align-items: stretch; }
-    .hero-cta small { text-align: center; }
     .live-pill { display: none; }
   }
 </style>
@@ -233,10 +271,10 @@
     </header>
 
     <section class="hero">
-      <div class="hero-main">
-        <span class="eyebrow">Direktori Publik · Real-time</span>
-        <h1>Bot WhatsApp Publik</h1>
-        <p>Gunakan bot WhatsApp gratis yang dipublikasikan langsung oleh komunitas AyaSoft. Statistik grup dan pengguna diperbarui otomatis secara real-time.</p>
+      <div>
+        <span class="eyebrow">Direktori Komunitas · Real-time</span>
+        <h1>Direktori Bot WhatsApp Publik</h1>
+        <p>Temukan dan gunakan nomor bot WhatsApp publik gratis yang dijalankan oleh pengguna AyaSoft. Jumlah grup aktif dan total pengguna diperbarui otomatis secara real-time.</p>
         <div class="hero-kpis">
           <div class="kpi"><b id="kTotal">0</b><span>Bot Terdaftar</span></div>
           <div class="kpi"><b id="kOnline">0</b><span>Sedang Online</span></div>
@@ -245,15 +283,25 @@
       </div>
       <div class="hero-cta">
         <button class="btn pri" id="openPub" type="button">+ Publikasikan Bot Saya</button>
-        <small>Ambil otomatis dari Bot Utama / Bot Tambahan</small>
+        <small>Pilih langsung dari Bot Utama atau Bot Tambahan yang sudah tertaut.</small>
       </div>
     </section>
 
-    <div class="notice" role="note">
-      <svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-      <div>
-        <strong>Pemberitahuan Keamanan:</strong> Seluruh bot publik dikelola secara mandiri oleh pemilik akun masing-masing. Harap bijak sebelum memberikan hak <strong>Admin Grup</strong> kepada bot publik—AyaSoft tidak bertanggung jawab atas penyalahgunaan akses maupun perubahan kendali grup. Bot yang tidak aktif selama 15 hari akan terhapus otomatis.
+    <section class="sec-box" role="note" aria-label="Pemberitahuan Keamanan">
+      <div class="sec-head">
+        <span class="sec-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+        <h2>Pemberitahuan Keamanan &amp; Peringatan Penggunaan Bot Publik</h2>
       </div>
+      <ul class="sec-list">
+        <li><strong>Pengelolaan Independen:</strong> Seluruh nomor bot di direktori ini dioperasikan secara mandiri oleh masing-masing pemilik akun, bukan oleh tim resmi AyaSoft.</li>
+        <li><strong>Risiko Hak Admin Grup:</strong> Harap berhati-hati sebelum menjadikan bot publik sebagai <strong>Admin Grup</strong>. Akses admin memungkinkan perubahan pengaturan, pengeluaran anggota, hingga pengambilalihan kendali grup.</li>
+        <li><strong>Privasi Pesan &amp; Data:</strong> Jangan mengirimkan informasi sensitif (kata sandi, kode OTP, data perbankan, atau dokumen pribadi) pada chat maupun grup yang terhubung dengan bot publik.</li>
+        <li><strong>Batas Tanggung Jawab &amp; Kebijakan Aktif:</strong> AyaSoft tidak bertanggung jawab atas penyalahgunaan oleh pihak pemilik bot. Bot yang offline selama <strong>15 hari berturut-turut</strong> akan dihapus otomatis dari direktori.</li>
+      </ul>
+    </section>
+
+    <div class="dir-head">
+      <h2>Daftar Bot Publik Tersedia</h2>
     </div>
 
     <div class="toolbar">
@@ -298,19 +346,24 @@ function render() {
     g.innerHTML = '<div class="empty">Belum ada bot publik yang sesuai. Publikasikan bot kamu agar muncul di direktori ini.</div>';
     return;
   }
-  g.innerHTML = rows.map((b) => `
+  g.innerHTML = rows.map((b) => {
+    const avaHtml = b.avatar
+      ? `<img src="${esc(b.avatar)}" alt="${esc(b.name)}" onerror="this.remove();this.parentNode.textContent='${esc(ini(b.name))}'" />`
+      : esc(ini(b.name));
+    return `
     <article class="bot-card">
-      <div class="bc-head">
-        <div class="bc-id">
-          <div class="bc-ava">${esc(ini(b.name))}</div>
-          <div class="bc-title">
-            <h3 class="bc-name">${esc(b.name)}</h3>
-            <div class="bc-owner">Pemilik · ${esc(b.ownerName)}</div>
-          </div>
+      <div class="bc-top">
+        <div class="bc-ava-wrap">
+          <div class="bc-ava">${avaHtml}</div>
+          <span class="ava-dot ${b.online ? "on" : ""}" title="${b.online ? "Online" : "Offline"}"></span>
         </div>
-        <div class="bc-badges">
-          ${b.tag ? `<span class="pill pop">★ ${esc(b.tag)}</span>` : ""}
-          <span class="pill ${b.online ? "on" : ""}">${b.online ? "● Online" : "Offline"}</span>
+        <div class="bc-info">
+          <div class="bc-name-row">
+            <h3 class="bc-name">${esc(b.name)}</h3>
+            ${b.tag ? `<span class="pill pop">★ ${esc(b.tag)}</span>` : ""}
+            <span class="pill ${b.online ? "on" : ""}">${b.online ? "Online" : "Offline"}</span>
+          </div>
+          <div class="bc-owner">Dikelola oleh ${esc(b.ownerName)}</div>
         </div>
       </div>
 
@@ -338,12 +391,12 @@ function render() {
       <div class="bc-foot">
         <a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(b.phone)}?text=${encodeURIComponent((b.prefix || ".") + "menu")}">
           <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          Hubungi di WhatsApp
+          Chat di WhatsApp
         </a>
         ${b.canDelete ? `<button class="del-btn" type="button" data-del="${esc(b.id)}">Hapus</button>` : ""}
       </div>
-    </article>
-  `).join("");
+    </article>`;
+  }).join("");
 }
 
 function renderPicker() {
