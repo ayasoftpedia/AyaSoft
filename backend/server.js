@@ -645,15 +645,18 @@ class Bot {
         this.disconnectCode = code ?? null;
         this.disconnectedAt = Date.now();
 
-        const isBanned = code === 403 || code === 405 || /ban|blocked|restricted|forbidden/i.test(rawErr);
+        const isBanned = code === 403 || /ban|blocked|restricted|forbidden/i.test(rawErr);
         const isReplaced = code === DisconnectReason.connectionReplaced || code === 440;
         const isBadSession = code === DisconnectReason.badSession || code === 500;
         const isLoggedOut = code === DisconnectReason.loggedOut || code === 401;
+        // 405 (Connection Failure) sering terjadi karena cache versi WA Web lama: kosongkan cache versi agar retry memakai versi terbaru.
+        if (code === 405) versionCache = { at: 0, version: undefined };
 
         if (isBanned) this.disconnectReason = "Akun WhatsApp dibatasi / terkena ban (" + (code || "403") + ")";
         else if (isLoggedOut) this.disconnectReason = "Keluar dari perangkat tertaut (Logout 401)";
         else if (isReplaced) this.disconnectReason = "Sesi digantikan oleh koneksi lain (440)";
         else if (isBadSession) this.disconnectReason = "Sesi rusak, perlu reset sesi & tautkan ulang (500)";
+        else if (code === 405) this.disconnectReason = "Handshake WhatsApp ditolak sementara (405)";
         else if (code === DisconnectReason.timedOut || code === 408) this.disconnectReason = "Koneksi timeout (408)";
         else if (code === DisconnectReason.connectionClosed || code === 428) this.disconnectReason = "Koneksi ditutup server WhatsApp (428)";
         else if (code === RESTART_REQUIRED || code === 515) this.disconnectReason = "Restart koneksi diminta WhatsApp (515)";
