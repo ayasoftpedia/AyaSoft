@@ -109,6 +109,12 @@
   .bot-card:hover { transform: translateY(-2px); border-color: rgba(59,130,246,.55); }
 
   .bc-top { display: flex; align-items: center; gap: 14px; }
+  .bc-rating-top {
+    flex: none; margin-left: auto; text-align: right;
+    font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums;
+    color: #fbbf24; letter-spacing: -.02em; line-height: 1;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
   .bc-ava-wrap { position: relative; width: 56px; height: 56px; flex: none; }
   .bc-ava {
     width: 56px; height: 56px; border-radius: 16px; overflow: hidden;
@@ -444,6 +450,7 @@
                 '<span class="pill official">Resmi AyaSoft</span>' +
               '</div>' +
             '</div>' +
+            '<div class="bc-rating-top" title="Rating real-time">★ ' + Number(b.rating || 0).toFixed(1) + '</div>' +
           '</div>' +
           '<div class="bc-details">' +
             '<div class="d-row-3">' +
@@ -451,10 +458,9 @@
               '<div class="d-cell"><span>Total Pengguna</span><b class="big">' + fmtNum(b.members) + '</b></div>' +
               '<div class="d-cell"><span>Negara</span><b>' + country + '</b></div>' +
             '</div>' +
-            '<div class="d-row-3" style="padding-top:10px;border-top:1px solid var(--border)">' +
+            '<div class="d-row-2">' +
               '<div class="d-cell"><span>Mode &amp; Prefix</span><b>' + esc(formatPrefix(b)) + '</b></div>' +
               '<div class="d-cell"><span>Stabilitas</span><b>' + (b.online ? stab + '%' : 'Offline') + '</b></div>' +
-              '<div class="d-cell"><span>Rating</span><b>★ ' + Number(b.rating || 0).toFixed(1) + '</b></div>' +
             '</div>' +
           '</div>' +
           '<div class="bc-foot">' +
