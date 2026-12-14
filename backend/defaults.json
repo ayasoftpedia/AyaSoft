@@ -13878,6 +13878,19 @@
       "active": true,
       "maintenance": false,
       "nitro": false
+    },
+    {
+      "name": "test",
+      "category": "GENERAL",
+      "desc": "Statistik runtime teknis developer (Alloc, RSS, Heap, GC, Handles)",
+      "aliases": [],
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false
     }
   ]
 }

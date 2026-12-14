@@ -329,18 +329,11 @@ async function sendMenu(sock, jid, quoted, menu, ctx, bot) {
 }
 
 // ---------- Ping: statistik runtime ----------
-function pingText(startedAt, settings) {
+function pingText(startedAt) {
   const mu = process.memoryUsage();
   const mb = (b) => `${Math.round(b / 1024 / 1024)} MB`;
   const handles = typeof process._getActiveHandles === "function" ? process._getActiveHandles().length : 0;
-  const flags = [];
-  if (settings?.mode === "self" || settings?.selfMode) flags.push("SELF");
-  else flags.push("PUBLIC");
-  if (settings?.onlyGroup) flags.push("ONLYGROUP");
-  if (settings?.onlyPrem) flags.push("ONLYPREM");
-  if (settings?.onlyIndo) flags.push("ONLYINDO");
   const rows = [
-    ["Mode", flags.join(" · ")],
     ["Alloc", mb(mu.heapUsed)],
     ["RSS", mb(mu.rss)],
     ["Sys", mb(mu.heapTotal + mu.external)],
@@ -711,16 +704,24 @@ async function handleOne(bot, sock, m) {
     if (image) return await sock.sendMessage(jid, { image, caption: text, mentions: [targetJid] }, { quoted: m });
     return sock.sendMessage(jid, { text, mentions: [targetJid] }, { quoted: m });
   }
-  // Ping: kirim statistik runtime. Menu dikirim sesuai pengaturan tipe menu.
+  // Ping: respons cepat & bersih untuk user. Statistik teknis developer dipindahkan ke command "test".
   if (cmd.name === "ping") {
-    // Kirim "pong", lalu ubah pesan itu menjadi statistik runtime.
-    const pong = await sock.sendMessage(jid, { text: "pong" }, { quoted: m });
+    const t0 = Date.now();
+    const pong = await sock.sendMessage(jid, { text: "🏓 Pong!" }, { quoted: m });
+    const ms = Math.max(1, Date.now() - t0);
+    const s = Math.max(0, Math.floor((Date.now() - (startedAt || Date.now())) / 1000));
+    const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), mn = Math.floor((s % 3600) / 60), sc = s % 60;
+    const p2 = (n) => String(n).padStart(2, "0");
+    const rt = d >= 1 ? `${d}d ${p2(h)}h ${p2(mn)}m` : `${p2(h)}h ${p2(mn)}m ${p2(sc)}s`;
+    const out = `🏓 *Pong!*\n• Respon  : *${ms} ms*\n• Runtime : *${rt}*`;
     try {
-      return await sock.sendMessage(jid, { text: pingText(startedAt, settings), edit: pong.key });
-    } catch (err) {
-      bot.log(`Edit pesan ping gagal, dikirim sebagai pesan baru: ${err.message}`, "warn");
-      return sock.sendMessage(jid, { text: pingText(startedAt, settings) }, { quoted: m });
+      return await sock.sendMessage(jid, { text: out, edit: pong.key });
+    } catch (_) {
+      return sock.sendMessage(jid, { text: out }, { quoted: m });
     }
+  }
+  if (cmd.name === "test") {
+    return sock.sendMessage(jid, { text: pingText(startedAt) }, { quoted: m });
   }
   // Command owner bot.
   // Game grup: kuis, family100, tebakgambar.
