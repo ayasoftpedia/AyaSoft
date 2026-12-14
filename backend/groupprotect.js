@@ -103,7 +103,7 @@ async function run({ sock, jid, uid, name, args, say, prefix }) {
     const info = await adminsOf(sock, jid).catch(() => null);
     if (info && !info.botAdmin) note = "\nJadikan bot admin grup supaya bisa menghapus atau mengeluarkan anggota.";
   }
-  return say(`${LABEL[name]} ${g[name] ? "diaktifkan" : "dimatikan"}.${note}`);
+  return say("Success!");
 }
 
 // ---------- helper pesan ----------
@@ -321,7 +321,7 @@ async function runSw({ sock, jid, uid, feat, args, say, prefix }) {
   let note = "";
   const info = await adminsOf(sock, jid).catch(() => null);
   if (info && !info.botAdmin) note = "\nJadikan bot admin grup supaya bisa menghapus atau mengeluarkan anggota.";
-  return say(`${f.label} diaktifkan.\nMode: ${SW_MODES[g[`${feat}Mode`]]}\nType: ${SW_TYPES[g[`${feat}Type`]]}${note}`);
+  return say("Success!");
 }
 
 // Menerapkan satu fitur (antiswgroup atau antimentionsw) pada pesan status yang men-tag grup.

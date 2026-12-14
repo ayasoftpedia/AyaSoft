@@ -103,7 +103,7 @@ async function run({ sock, jid, m, uid, name, args, sender, owner, say, prefix }
     if (!["on", "off"].includes(v)) return say(`Welcome grup ini: ${g.welcome ? "AKTIF" : "mati"}.\nPakai: ${cmd("on")} atau ${cmd("off")}`);
     g.welcome = v === "on";
     save(uid);
-    return say(`Pesan welcome dan goodbye ${g.welcome ? "diaktifkan" : "dimatikan"}.`);
+    return say("Success!");
   }
   if (name === "setwelcome") {
     const text = args.join(" ").trim();
@@ -123,7 +123,7 @@ async function run({ sock, jid, m, uid, name, args, sender, owner, say, prefix }
     g.antilink = v === "on";
     save(uid);
     const info = await adminsOf(sock, jid).catch(() => null);
-    return say(`Antilink ${g.antilink ? "diaktifkan" : "dimatikan"}.${g.antilink && info && !info.botAdmin ? "\nJadikan bot admin grup supaya bisa menghapus pesan." : ""}`);
+    return say("Success!");
   }
 
   // ---------- warn ----------

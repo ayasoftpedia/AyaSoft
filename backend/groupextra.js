@@ -146,7 +146,7 @@ async function run({ sock, jid, m, uid, name, args, sender, owner, say, prefix }
     if (!["on", "off"].includes(v)) return say(`${TOGGLE_LABEL[name]} grup ini: ${g[name] ? "AKTIF" : "mati"}.\nPakai: ${p}${name} on atau ${p}${name} off`);
     g[name] = v === "on";
     save(uid);
-    return say(`${TOGGLE_LABEL[name]} ${g[name] ? "diaktifkan" : "dimatikan"}.${g[name] && info && !info.botAdmin ? "\nJadikan bot admin grup supaya bisa menghapus pesan." : ""}`);
+    return say("Success!");
   }
 
   switch (name) {
@@ -194,7 +194,7 @@ async function run({ sock, jid, m, uid, name, args, sender, owner, say, prefix }
       if (!info?.botAdmin) return needBotAdmin();
       await sock.groupSettingUpdate(jid, open ? "not_announcement" : "announcement");
       metaCache.delete(jid);
-      return say(open ? "Grup dibuka. Semua anggota bisa mengirim pesan." : "Grup ditutup. Hanya admin yang bisa mengirim pesan.");
+      return say("Success!");
     }
 
     case "delete": {

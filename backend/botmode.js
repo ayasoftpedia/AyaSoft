@@ -33,7 +33,7 @@ async function run({ uid, jid, name, args, say }) {
 
   if (name === "public" || name === "self") {
     U.setSettings(uid, { mode: name });
-    return say(`Mode bot diatur ke *${name.toUpperCase()}*.${name === "self" ? " Hanya owner yang bisa memakai command sekarang." : " Semua orang bisa memakai command seperti biasa."}`);
+    return say("Success!");
   }
 
   if (name === "publicbyid" || name === "selfbyid") {
@@ -43,7 +43,7 @@ async function run({ uid, jid, name, args, say }) {
     const gm = { ...(settings.groupModes || {}) };
     gm[id] = mode;
     U.setSettings(uid, { groupModes: gm });
-    return say(`Grup ${id} diatur ke mode *${mode.toUpperCase()}*, terlepas dari mode global bot.\nHapus override ini dengan mengatur ulang ke mode satunya, atau mode global diubah lewat ${name === "publicbyid" ? "self" : "public"}byid.`);
+    return say("Success!");
   }
 
   const FIELD = { onlygroup: "onlyGroup", onlyindo: "onlyIndo", onlyprem: "onlyPrem", pconlyprem: "pcOnlyPrem" };
@@ -57,7 +57,7 @@ async function run({ uid, jid, name, args, say }) {
     const field = FIELD[name];
     if (!["on", "off"].includes(v)) return say(`${LABEL[name]}: ${onoff(settings[field])}.\nPakai: ${name} on  atau  ${name} off`);
     U.setSettings(uid, { [field]: v === "on" });
-    return say(`${LABEL[name]} sekarang: *${onoff(v === "on")}*.`);
+    return say("Success!");
   }
 }
 

@@ -113,14 +113,14 @@ async function run({ bot, sock, jid, m, name, args, uid, owner, reply, phoneOfSe
       const targets = safeTargets(targetsOf(m, args));
       if (!targets.length) return say(`Tag, reply, atau tulis nomor yang mau di-${name}.\nContoh: !${name} @user`);
       await sock.groupParticipantsUpdate(jid, targets, name);
-      return say(`${targets.length} anggota berhasil di-${name}.`);
+      return say("Success!");
     }
     case "open":
       await sock.groupSettingUpdate(jid, "not_announcement");
-      return say("Grup dibuka. Semua anggota bisa mengirim pesan.");
+      return say("Success!");
     case "close":
       await sock.groupSettingUpdate(jid, "announcement");
-      return say("Grup ditutup. Hanya admin yang bisa mengirim pesan.");
+      return say("Success!");
     case "hidetag": {
       const quoted = m.message?.extendedTextMessage?.contextInfo?.quotedMessage;
       const quotedText = quoted?.conversation
