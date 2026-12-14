@@ -512,26 +512,15 @@ class Bot {
       const { state: authState, saveCreds } = await useMultiFileAuthState(this.sessionDir);
       const version = await waVersion();
 
-      const authConfig = typeof makeCacheableSignalKeyStore === "function"
-        ? { creds: authState.creds, keys: makeCacheableSignalKeyStore(authState.keys, logger) }
-        : authState;
-
       const sock = makeWASocket({
         version,
-        auth: authConfig,
+        auth: authState,
         logger,
         printQRInTerminal: false,
         syncFullHistory: false,
-        shouldSyncHistoryMessage: () => false,
-        generateHighQualityLinkPreview: false,
         markOnlineOnConnect: true,
         keepAliveIntervalMs: 30_000,
         connectTimeoutMs: 60_000,
-        defaultQueryTimeoutMs: 60_000,
-        retryRequestDelayMs: 500,
-        emitOwnEvents: true,
-        fireInitQueries: true,
-        getMessage: async () => ({ conversation: "" }),
         browser: browserIdentity(),
       });
       this.sock = sock;
