@@ -258,7 +258,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -322,7 +322,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": true,
+      "nitro": false,
       "cons": [
         "owner"
       ],
@@ -346,7 +346,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "premgroup",
         "owner"
@@ -369,7 +369,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group"
       ],
@@ -436,7 +436,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -461,7 +461,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -609,7 +609,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "SEARCH"
@@ -652,7 +652,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "SEARCH"
@@ -671,7 +671,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -693,7 +693,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -736,7 +736,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -757,7 +757,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -778,7 +778,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -845,7 +845,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -868,7 +868,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -911,7 +911,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -932,7 +932,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -953,7 +953,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -974,7 +974,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -1020,7 +1020,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -1087,7 +1087,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -1109,7 +1109,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -1130,7 +1130,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -1151,7 +1151,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -1259,7 +1259,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -1494,7 +1494,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "TOOLS"
@@ -1534,7 +1534,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -1555,7 +1555,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -1577,7 +1577,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -1599,7 +1599,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -1621,7 +1621,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -1642,7 +1642,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -1663,7 +1663,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -1854,7 +1854,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -1875,7 +1875,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "TOOLS"
@@ -1894,7 +1894,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}bom",
       "category": "GAME"
@@ -1912,7 +1912,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "SEARCH"
@@ -1951,7 +1951,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -1971,7 +1971,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -1991,7 +1991,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -2050,7 +2050,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -2070,7 +2070,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -2090,7 +2090,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -2110,7 +2110,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -2130,7 +2130,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -2198,7 +2198,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}cekchannel <link_channel>",
       "category": "INFO"
@@ -2216,7 +2216,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -2238,7 +2238,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -2259,7 +2259,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group"
       ],
@@ -2300,7 +2300,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "TOOLS"
@@ -2338,7 +2338,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "GROUP"
@@ -2396,7 +2396,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -2437,7 +2437,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -2457,7 +2457,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -2479,7 +2479,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -2524,7 +2524,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -2708,7 +2708,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "OWNER"
@@ -2769,7 +2769,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "OWNER"
@@ -2788,7 +2788,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "OWNER"
@@ -2807,7 +2807,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "OWNER"
@@ -2826,7 +2826,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -2846,7 +2846,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "OWNER"
@@ -2864,7 +2864,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "OWNER"
@@ -3002,7 +3002,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -3090,7 +3090,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -3134,7 +3134,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -3154,7 +3154,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -3196,7 +3196,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -3283,7 +3283,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -3305,7 +3305,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -3347,7 +3347,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -3663,7 +3663,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group"
       ],
@@ -3704,7 +3704,7 @@
       "active": false,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "TOOLS"
@@ -3725,7 +3725,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "TOOLS"
@@ -4014,7 +4014,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -4034,7 +4034,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -4077,7 +4077,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -4097,7 +4097,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -4138,7 +4138,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group"
       ],
@@ -4184,7 +4184,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group"
       ],
@@ -4244,7 +4244,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "TOOLS"
@@ -4445,7 +4445,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "SEARCH"
@@ -4545,7 +4545,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -4649,7 +4649,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group"
       ],
@@ -4672,7 +4672,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "SEARCH"
@@ -4927,7 +4927,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -4966,7 +4966,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -5009,7 +5009,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -5053,7 +5053,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -5141,7 +5141,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -5162,7 +5162,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -5266,7 +5266,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "INFO"
@@ -5285,7 +5285,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "INFO"
@@ -5304,7 +5304,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "OWNER"
@@ -5344,7 +5344,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -5365,7 +5365,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -5385,7 +5385,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group"
       ],
@@ -5406,7 +5406,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "INFO"
@@ -5425,7 +5425,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -5445,7 +5445,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -5490,7 +5490,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -5530,7 +5530,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group"
       ],
@@ -5770,7 +5770,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "private"
       ],
@@ -5934,7 +5934,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -5954,7 +5954,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -5975,7 +5975,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -6036,7 +6036,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -6057,7 +6057,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -6079,7 +6079,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -6204,7 +6204,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -6307,7 +6307,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -6392,7 +6392,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -6475,7 +6475,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -6496,7 +6496,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "owner"
@@ -6539,7 +6539,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -6619,7 +6619,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -6685,7 +6685,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "RANDOM"
@@ -6730,7 +6730,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group"
       ],
@@ -6774,7 +6774,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -6795,7 +6795,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -6816,7 +6816,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -6857,7 +6857,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "TOOLS"
@@ -6896,7 +6896,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -6918,7 +6918,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -7069,7 +7069,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -7109,7 +7109,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -7131,7 +7131,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -7151,7 +7151,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -7171,7 +7171,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -7191,7 +7191,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -7255,7 +7255,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -7298,7 +7298,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -7423,7 +7423,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -7465,7 +7465,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -7571,7 +7571,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -7592,7 +7592,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -7750,7 +7750,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -7791,7 +7791,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -7812,7 +7812,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -7834,7 +7834,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -7924,7 +7924,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -7945,7 +7945,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -7966,7 +7966,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -7986,7 +7986,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -8132,7 +8132,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}sloth",
       "category": "GAME"
@@ -8193,7 +8193,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "premium"
       ],
@@ -8213,7 +8213,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -8233,7 +8233,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -8323,7 +8323,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "STICKER"
@@ -8343,7 +8343,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "STICKER"
@@ -8362,7 +8362,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "STICKER"
@@ -8420,7 +8420,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group"
       ],
@@ -8524,7 +8524,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}susunkalimat",
       "category": "GAME"
@@ -8561,7 +8561,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}susunlirik",
       "category": "GAME"
@@ -8580,7 +8580,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "TOOLS"
@@ -8646,7 +8646,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "STICKER"
@@ -8684,7 +8684,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}tebakbom",
       "category": "GAME"
@@ -8800,7 +8800,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "OWNER"
@@ -8986,7 +8986,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "TOOLS"
@@ -9004,7 +9004,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -9024,7 +9024,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -9087,7 +9087,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "TOOLS"
@@ -9106,7 +9106,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -9128,7 +9128,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -9170,7 +9170,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "TOOLS"
@@ -9419,7 +9419,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group",
         "admin"
@@ -9441,7 +9441,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [],
       "example": "Kirim {prefix}{command}",
       "category": "OWNER"
@@ -9460,7 +9460,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -9529,7 +9529,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "owner"
       ],
@@ -9761,7 +9761,7 @@
       "active": true,
       "maintenance": false,
       "beta": false,
-      "nitro": false,
+      "nitro": true,
       "cons": [
         "group"
       ],
@@ -10523,7 +10523,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "byenexara",
@@ -10562,7 +10562,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "hitamkan",
@@ -10575,7 +10575,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "jadianime",
@@ -10588,7 +10588,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "nexara",
@@ -10627,7 +10627,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "voicejapan",
@@ -10640,7 +10640,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "douyin",
@@ -10653,7 +10653,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "facebook",
@@ -10692,7 +10692,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "igstory",
@@ -10705,7 +10705,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "igtv",
@@ -10718,7 +10718,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "mediafire",
@@ -10731,7 +10731,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "otakudesudl",
@@ -10744,7 +10744,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "pindl",
@@ -10770,7 +10770,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "tiktokmusic",
@@ -10783,7 +10783,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "tiktoknowm",
@@ -10809,7 +10809,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "tiktokwm",
@@ -10822,7 +10822,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "twitterdl",
@@ -10835,7 +10835,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "ytmp3",
@@ -10874,7 +10874,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "akinatorstart",
@@ -10887,7 +10887,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "akinatorstop",
@@ -10900,7 +10900,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "sambungkata",
@@ -10913,7 +10913,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "tebakchara",
@@ -10926,7 +10926,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "tebaklagu",
@@ -10939,7 +10939,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "tebaklaguanime",
@@ -10952,7 +10952,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "tebaklagukpop",
@@ -10965,7 +10965,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "ulartangga",
@@ -10978,7 +10978,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "undercover",
@@ -10991,7 +10991,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "uno",
@@ -11004,7 +11004,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "werewolf",
@@ -11017,7 +11017,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "addpoin",
@@ -11032,7 +11032,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "antibadwordnokick",
@@ -11047,7 +11047,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "antidesah",
@@ -11062,7 +11062,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "banmember",
@@ -11077,7 +11077,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "blacklist",
@@ -11092,7 +11092,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "cekpoint",
@@ -11107,7 +11107,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "createschedulecall",
@@ -11122,7 +11122,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "delalarm",
@@ -11137,7 +11137,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "delbadword",
@@ -11152,7 +11152,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "delblacklist",
@@ -11167,7 +11167,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "deletepoin",
@@ -11182,7 +11182,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "deletetotalpesan",
@@ -11197,7 +11197,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "delreminder",
@@ -11212,7 +11212,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "delultahku",
@@ -11227,7 +11227,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "disablealarm",
@@ -11242,7 +11242,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "done",
@@ -11257,7 +11257,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "enablealarm",
@@ -11272,7 +11272,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "gamemode",
@@ -11287,7 +11287,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "getlist",
@@ -11317,7 +11317,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "grouptime",
@@ -11332,7 +11332,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "listalarm",
@@ -11347,7 +11347,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "listbadword",
@@ -11362,7 +11362,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "listbanmember",
@@ -11377,7 +11377,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "listblacklist",
@@ -11392,7 +11392,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "listpoint",
@@ -11407,7 +11407,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "listreminder",
@@ -11422,7 +11422,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "listultah",
@@ -11437,7 +11437,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "proses",
@@ -11452,7 +11452,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "resetalarm",
@@ -11467,7 +11467,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "resetbadword",
@@ -11482,7 +11482,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "resetblacklist",
@@ -11497,7 +11497,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "resetlist",
@@ -11512,7 +11512,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "resetpoint",
@@ -11527,7 +11527,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "resetreminder",
@@ -11542,7 +11542,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "resettotalpesan",
@@ -11557,7 +11557,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "resetultahku",
@@ -11572,7 +11572,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "resetwarn",
@@ -11602,7 +11602,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "setclose",
@@ -11617,7 +11617,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "setdone",
@@ -11632,7 +11632,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "setleft",
@@ -11647,7 +11647,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "setlefttype",
@@ -11662,7 +11662,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "setopen",
@@ -11677,7 +11677,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "setproses",
@@ -11692,7 +11692,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "settema",
@@ -11707,7 +11707,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "setwelcometype",
@@ -11722,7 +11722,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "tfpoint",
@@ -11737,7 +11737,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "ultahku",
@@ -11752,7 +11752,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "unbanmember",
@@ -11767,7 +11767,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "updatelist",
@@ -11782,7 +11782,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "uplist",
@@ -11797,7 +11797,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "upswgroupv2",
@@ -11812,7 +11812,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "addsewathisgroup",
@@ -11827,7 +11827,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "autoleavegcnosewa",
@@ -11842,7 +11842,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "bcmember",
@@ -11857,7 +11857,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "bcpremium",
@@ -11872,7 +11872,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "bcsewa",
@@ -11887,7 +11887,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "blacklistglobal",
@@ -11902,7 +11902,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "call",
@@ -11917,7 +11917,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "cekaccount",
@@ -11932,7 +11932,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "ceklimitakun",
@@ -11947,7 +11947,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "cekopenaikey",
@@ -11962,7 +11962,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "ceksewabyid",
@@ -11977,7 +11977,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "delblacklistglobal",
@@ -11992,7 +11992,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "delfreeautores",
@@ -12007,7 +12007,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "delfreecommand",
@@ -12022,7 +12022,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "freeautores",
@@ -12037,7 +12037,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "freecommand",
@@ -12052,7 +12052,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "listblacklistglobal",
@@ -12067,7 +12067,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "listfreeautores",
@@ -12082,7 +12082,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "listfreecommand",
@@ -12097,7 +12097,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "listsewa",
@@ -12127,7 +12127,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "refreshpremiumlist",
@@ -12142,7 +12142,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "resetblacklistglobal",
@@ -12157,7 +12157,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "resetfreeautores",
@@ -12172,7 +12172,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "resetfreecommand",
@@ -12187,7 +12187,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "resetlimitreceivedgroup",
@@ -12202,7 +12202,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "setlimitgroup",
@@ -12217,7 +12217,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "setlimitreceivedgroup",
@@ -12232,7 +12232,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "setscript",
@@ -12247,7 +12247,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "upchannel",
@@ -12262,7 +12262,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "upsw",
@@ -12277,7 +12277,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "upswch",
@@ -12292,7 +12292,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "upswgroup",
@@ -12307,7 +12307,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "upswgroupv2byid",
@@ -12322,7 +12322,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "upswmentiongroup",
@@ -12337,7 +12337,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "upswmentiongroupsilent",
@@ -12352,7 +12352,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "upswpremium",
@@ -12367,7 +12367,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "videocall",
@@ -12382,7 +12382,7 @@
       ],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "husbu",
@@ -12395,7 +12395,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "loli",
@@ -12408,7 +12408,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "neko",
@@ -12421,7 +12421,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "ppcouple",
@@ -12434,7 +12434,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "quotesanime",
@@ -12447,7 +12447,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "randommeme",
@@ -12460,7 +12460,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "waifu",
@@ -12473,7 +12473,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "cekidff",
@@ -12486,7 +12486,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "cekidml",
@@ -12499,7 +12499,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "cuaca",
@@ -12525,7 +12525,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "otakudesu",
@@ -12538,7 +12538,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "otakudesuinfo",
@@ -12551,7 +12551,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "otakudesuongoing",
@@ -12564,7 +12564,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "wikipedia",
@@ -12616,7 +12616,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "bratvideo",
@@ -12629,7 +12629,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "createstickerpack",
@@ -12642,7 +12642,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "delsetwm",
@@ -12668,7 +12668,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "quickchat",
@@ -12694,7 +12694,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "semojimix",
@@ -12707,7 +12707,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "setwm",
@@ -12733,7 +12733,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "stickerly",
@@ -12746,7 +12746,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "telestick",
@@ -12759,7 +12759,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "trigger",
@@ -12772,7 +12772,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "ttp",
@@ -12798,7 +12798,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "avangers",
@@ -12811,7 +12811,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "batman",
@@ -12824,7 +12824,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "bear",
@@ -12837,7 +12837,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "bisnissign",
@@ -12850,7 +12850,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "blackpink",
@@ -12876,7 +12876,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "bokeh",
@@ -12889,7 +12889,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "cartoon",
@@ -12902,7 +12902,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "cloud",
@@ -12915,7 +12915,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "colorneon",
@@ -12928,7 +12928,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "deadpool",
@@ -12941,7 +12941,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "digitalglitch",
@@ -12954,7 +12954,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "dropwater",
@@ -12967,7 +12967,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "fflogo",
@@ -12980,7 +12980,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "firework",
@@ -13045,7 +13045,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "halloween",
@@ -13058,7 +13058,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "holo",
@@ -13071,7 +13071,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "lightglow",
@@ -13084,7 +13084,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "magma",
@@ -13097,7 +13097,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "marvel",
@@ -13123,7 +13123,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "neon",
@@ -13149,7 +13149,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "pencil",
@@ -13162,7 +13162,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "phlogo",
@@ -13175,7 +13175,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "pubglogo",
@@ -13188,7 +13188,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "sand",
@@ -13201,7 +13201,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "sky",
@@ -13214,7 +13214,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "spacetext",
@@ -13227,7 +13227,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "thor",
@@ -13240,7 +13240,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "thunder",
@@ -13266,7 +13266,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "wetglass",
@@ -13279,7 +13279,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "window",
@@ -13292,7 +13292,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "wolf",
@@ -13305,7 +13305,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "blown",
@@ -13318,7 +13318,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "bratbahlil",
@@ -13331,7 +13331,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "bratspongebob",
@@ -13344,7 +13344,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "confess",
@@ -13357,7 +13357,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "deep",
@@ -13370,7 +13370,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "earrape",
@@ -13383,7 +13383,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "fakebca",
@@ -13396,7 +13396,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "fakecall",
@@ -13409,7 +13409,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "fakechios",
@@ -13422,7 +13422,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "fakedana",
@@ -13435,7 +13435,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "fakegc",
@@ -13448,7 +13448,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "fakeovo",
@@ -13461,7 +13461,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "fakestoryig",
@@ -13474,7 +13474,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "faketweet",
@@ -13487,7 +13487,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "fast",
@@ -13500,7 +13500,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "fat",
@@ -13513,7 +13513,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "folio",
@@ -13526,7 +13526,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "hartatahta",
@@ -13539,7 +13539,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "hdvideo",
@@ -13552,7 +13552,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "imagetopdf",
@@ -13565,7 +13565,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "iqc",
@@ -13578,7 +13578,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "iqcdark",
@@ -13591,7 +13591,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "iqcimage",
@@ -13604,7 +13604,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "iqcpink",
@@ -13617,7 +13617,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "kinetictext",
@@ -13630,7 +13630,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "nightcore",
@@ -13643,7 +13643,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "nulis",
@@ -13656,7 +13656,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "ocr",
@@ -13669,7 +13669,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "ptvtovideo",
@@ -13682,7 +13682,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "qrcodereader",
@@ -13708,7 +13708,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "reverse",
@@ -13734,7 +13734,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "screenshot",
@@ -13747,7 +13747,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "slow",
@@ -13760,7 +13760,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "smooth",
@@ -13773,7 +13773,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "spotifycard",
@@ -13786,7 +13786,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "tiktokqc",
@@ -13799,7 +13799,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "tomp3",
@@ -13838,7 +13838,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "tupai",
@@ -13851,7 +13851,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "upscale",
@@ -13864,7 +13864,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "wait",
@@ -13877,7 +13877,7 @@
       "cons": [],
       "active": true,
       "maintenance": false,
-      "nitro": false
+      "nitro": true
     },
     {
       "name": "test",
