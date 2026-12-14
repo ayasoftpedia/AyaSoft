@@ -129,7 +129,14 @@ const BOT_API = `
     sleep: function () { return Promise.resolve(); },
     config: { prefix: ctx.prefix, name: ctx.botName },
     group: ctx.isGroup ? { id: ctx.groupId, isSewa: function () { return !!ctx.groupSewa; }, kick: function (jid) { return call("kick", { jid: String(jid) }); } } : null,
-    groups: { join: function (link) { return call("groups.join", { link: String(link || "") }); } },
+    groups: {
+      join: function (link) { return call("groups.join", { link: String(link || "") }); },
+      fromLink: function (link) { return call("groups.fromLink", { link: String(link || "") }); }
+    },
+    users: {
+      get: function (phone) { return call("users.get", { phone: String(phone || "") }); },
+      update: function (phone, patch) { return call("users.update", { phone: String(phone || ""), patch: patch || {} }); }
+    },
     user: { isPremium: !!ctx.isPremium },
     store: store,
     http: { get: function (u, o) { return httpCall("GET", u, o); }, post: function (u, o) { return httpCall("POST", u, o); } }

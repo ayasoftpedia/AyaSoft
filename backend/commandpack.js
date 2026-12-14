@@ -96,7 +96,7 @@ const DIRECT_ACTIONS = new Set([
   "readmore", "font", "reverse",
   "alay", "apakah", "kapankah", "siapakah", "rate", "randomnumber",
   "cekkhodam", "faktaunik", "katabijak", "pantun", "puisi",
-  "version", "sender", "status", "kodebahasa", "settema",
+  "version", "sender", "status", "kodebahasa", "settema", "antiluar", "antidesah",
 ]);
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -255,6 +255,50 @@ async function run({ sock, jid, m, name, args, text, sender, prefix, say }) {
         theme.color = arg.trim().toLowerCase();
       }
       store[jid] = theme;
+      try { fs.writeFileSync(file, JSON.stringify(store, null, 2)); } catch {}
+      return say("Success!");
+    }
+    case "antiluar": {
+      const fs = require("fs");
+      const path = require("path");
+      const { DATA_DIR } = require("./config");
+      const file = path.join(DATA_DIR, "group-antiluar.json");
+      let store = {};
+      try { store = JSON.parse(fs.readFileSync(file, "utf8")); } catch {}
+      const cur = store[jid] || { on: false, codes: ["62", "60", "65"] };
+      const sub = (args[0] || "").toLowerCase();
+      if (!sub) {
+        return say(`*ANTILUAR*\n• Status : *${cur.on ? "Aktif" : "Nonaktif"}*\n• Kode negara diizinkan : \`${cur.codes.join(", ")}\`\n\nPakai:\n• \`${prefix}antiluar enable\` / \`disable\`\n• \`${prefix}antiluar set 62 60 1\`\n• \`${prefix}antiluar reset\``);
+      }
+      if (sub === "on" || sub === "enable") {
+        cur.on = true;
+      } else if (sub === "off" || sub === "disable") {
+        cur.on = false;
+      } else if (sub === "reset") {
+        cur.codes = ["62", "60", "65"];
+      } else if (sub === "set") {
+        const codes = args.slice(1).map((x) => x.replace(/\D/g, "")).filter((x) => x.length >= 1 && x.length <= 4);
+        if (!codes.length) return say(`Contoh: *${prefix}antiluar set 62 60 1*`);
+        cur.codes = [...new Set(codes)];
+      } else {
+        return say(`Gunakan: \`${prefix}antiluar enable|disable|set <kode>|reset\``);
+      }
+      store[jid] = cur;
+      try { fs.writeFileSync(file, JSON.stringify(store, null, 2)); } catch {}
+      return say("Success!");
+    }
+    case "antidesah": {
+      const fs = require("fs");
+      const path = require("path");
+      const { DATA_DIR } = require("./config");
+      const file = path.join(DATA_DIR, "group-antidesah.json");
+      let store = {};
+      try { store = JSON.parse(fs.readFileSync(file, "utf8")); } catch {}
+      const sub = (args[0] || "").toLowerCase();
+      if (!sub) return say(`*ANTIDESAH*\n• Status : *${store[jid] ? "Aktif" : "Nonaktif"}*\n• Pakai : \`${prefix}antidesah on\` / \`off\``);
+      if (sub === "on" || sub === "enable") store[jid] = true;
+      else if (sub === "off" || sub === "disable") store[jid] = false;
+      else return say(`Pakai: \`${prefix}antidesah on\` atau \`${prefix}antidesah off\``);
       try { fs.writeFileSync(file, JSON.stringify(store, null, 2)); } catch {}
       return say("Success!");
     }

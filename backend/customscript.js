@@ -72,7 +72,8 @@ const BOT_SUPPORTED = {
   mess: "any",
   console: new Set(["log", "warn", "error"]),
   group: new Set(["id", "kick", "isSewa"]),
-  groups: new Set(["join"]),
+  groups: new Set(["join", "fromLink"]),
+  users: new Set(["get", "update"]),
   user: new Set(["isPremium"]),
   owner: new Set(["addPremium", "isPremium", "isSewa"]),
   secret: new Set(["get"]),
@@ -787,6 +788,35 @@ async function hostOp(uid, env, req) {
       } catch (err) {
         return { ok: false, error: err.message || "Gagal bergabung ke grup." };
       }
+    }
+    case "groups.fromLink": {
+      const raw = String(a.link || "").trim();
+      const match = raw.match(/(?:chat\.whatsapp\.com\/)?([A-Za-z0-9]{15,30})/);
+      if (!match) return { ok: false, error: "Link undangan grup WhatsApp tidak valid." };
+      try {
+        const info = await env.c.sock.groupGetInviteInfo(match[1]);
+        return { ok: true, id: info?.id || "", name: info?.subject || "", size: info?.size || 0, desc: info?.desc || "" };
+      } catch (err) {
+        return { ok: false, error: err.message || "Gagal mengambil info grup." };
+      }
+    }
+    case "users.get": {
+      const phone = String(a.phone || "").replace(/\D/g, "");
+      if (!phone) return { ok: false, error: "Nomor user kosong." };
+      const E = env.c.deps?.E || require("./economy");
+      const u = E.getUser ? E.getUser(env.c.uid, phone) : null;
+      return u ? { ok: true, phone, level: u.level || 0, xp: u.xp || 0, limit: u.limit || 0, balance: u.balance || 0 } : { ok: false, error: "User tidak ditemukan." };
+    }
+    case "users.update": {
+      const phone = String(a.phone || "").replace(/\D/g, "");
+      const patch = a.patch && typeof a.patch === "object" ? a.patch : {};
+      if (!phone) return { ok: false, error: "Nomor user kosong." };
+      const E = env.c.deps?.E || require("./economy");
+      if (patch.addBalance && E.addBalance) E.addBalance(env.c.uid, phone, Number(patch.addBalance) || 0);
+      if (patch.addLimit && E.addLimit) E.addLimit(env.c.uid, phone, Number(patch.addLimit) || 0);
+      if (patch.addXp && E.addXp) E.addXp(env.c.uid, phone, Number(patch.addXp) || 0);
+      const u = E.getUser ? E.getUser(env.c.uid, phone) : null;
+      return { ok: true, phone, level: u?.level || 0, xp: u?.xp || 0, limit: u?.limit || 0, balance: u?.balance || 0 };
     }
     case "download": return downloadOp(env.c, !!a.quoted);
     case "upload": return uploadOp(env.c, !!a.quoted);
