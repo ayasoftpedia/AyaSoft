@@ -1868,20 +1868,11 @@ function linkedBotsOf(uid) {
 const liveGroupStatsCache = new Map(); // key -> { at, groups, members }
 const liveAvatarCache = new Map(); // key -> { at, url }
 async function getLiveBotAvatar(botObj, key, userId, phone) {
-  const cached = liveAvatarCache.get(key);
-  const ttl = cached?.url ? 10 * 60 * 1000 : 15 * 1000;
-  if (cached && Date.now() - cached.at < ttl) return cached.url;
-  let url = "";
-  if (botObj && botObj.state === "online" && botObj.sock?.profilePictureUrl) {
-    const jid = `${phone}@s.whatsapp.net`;
-    url = await botObj.sock.profilePictureUrl(jid, "image").catch(() => "") || "";
-  }
-  if (!url && userId) {
+  if (userId) {
     const u = auth.findUserById(userId);
-    if (u?.avatarExt) url = `/avatars/${u.id}.${u.avatarExt}`;
+    if (u?.avatarExt) return `/avatars/${u.id}.${u.avatarExt}`;
   }
-  liveAvatarCache.set(key, { at: Date.now(), url });
-  return url;
+  return "";
 }
 async function getLiveGroupStats(botObj, key) {
   const cached = liveGroupStatsCache.get(key);
