@@ -933,7 +933,7 @@ function defaultPlatformMenu(platform) {
 function getMenu(uid, platform) {
   if (BOT_MENU_PLATFORMS.includes(platform)) {
     const pm = (loadBot(uid).platformMenus || {})[platform];
-    return { text: pm && typeof pm.text === "string" ? pm.text.slice(0, 12000) : defaultPlatformMenu(platform), type: null };
+    return { text: pm && typeof pm.text === "string" ? pm.text.slice(0, 30000) : defaultPlatformMenu(platform), type: null };
   }
   const m = loadBot(uid).menu || {};
   return {
@@ -951,14 +951,14 @@ function setMenu(uid, patch, platform) {
     }
     const cur = getMenu(uid, platform);
     bot.platformMenus = { ...(bot.platformMenus || {}), [platform]: {
-      text: typeof patch.text === "string" ? patch.text.slice(0, 12000) : cur.text,
+      text: typeof patch.text === "string" ? patch.text.slice(0, 30000) : cur.text,
     } };
     saveBot(uid, bot);
     return { text: bot.platformMenus[platform].text, type: null };
   }
   const cur = getMenu(uid);
   bot.menu = {
-    text: typeof patch.text === "string" ? patch.text.slice(0, 4000) : cur.text,
+    text: typeof patch.text === "string" ? patch.text.slice(0, 30000) : cur.text,
     // "type" hanya diubah bila dikirim: simpan teks saja tidak menghapus tipe menu.
     type: "type" in patch ? (patch.type && typeof patch.type === "object" ? patch.type : null) : cur.type,
   };
