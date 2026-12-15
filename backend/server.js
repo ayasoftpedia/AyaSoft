@@ -1870,7 +1870,7 @@ const liveAvatarCache = new Map(); // key -> { at, url }
 async function getLiveBotAvatar(botObj, key, userId, phone) {
   if (userId) {
     const u = auth.findUserById(userId);
-    if (u?.avatarExt) return `/api/account/avatar/${u.id}?v=${u.avatarVer || 0}`;
+    if (u?.avatarExt) return `/avatars/${u.id}.${u.avatarExt}?v=${u.avatarVer || 0}`;
   }
   return "";
 }
