@@ -1870,9 +1870,27 @@ const liveAvatarCache = new Map(); // key -> { at, url }
 async function getLiveBotAvatar(botObj, key, userId, phone) {
   if (userId) {
     const u = auth.findUserById(userId);
-    if (u?.avatarExt) return `/avatars/${u.id}.${u.avatarExt}`;
+    if (u?.avatarExt) return `/api/account/avatar/${u.id}?v=${u.avatarVer || 0}`;
   }
   return "";
+}
+function findRunningBot(item) {
+  const isExtra = item.slot && item.slot !== "main";
+  const key = isExtra ? `${item.userId}:${item.slot}` : String(item.userId || item.phone);
+  let b = isExtra ? extraBots.get(key) : (item.userId ? bots.get(item.userId) : null);
+  if (b && b.state === "online") return { b, key };
+  const cleanPhone = String(item.phone || "").replace(/\D/g, "");
+  if (cleanPhone) {
+    for (const [k, cand] of bots.entries()) {
+      const cid = String(cand?.sock?.user?.id || "").replace(/:.*|@.*/g, "").replace(/\D/g, "");
+      if (cand?.state === "online" && cid === cleanPhone) return { b: cand, key: String(k) };
+    }
+    for (const [k, cand] of extraBots.entries()) {
+      const cid = String(cand?.sock?.user?.id || "").replace(/:.*|@.*/g, "").replace(/\D/g, "");
+      if (cand?.state === "online" && cid === cleanPhone) return { b: cand, key: String(k) };
+    }
+  }
+  return { b, key };
 }
 async function getLiveGroupStats(botObj, key) {
   const cached = liveGroupStatsCache.get(key);
@@ -1908,9 +1926,7 @@ app.get("/api/public-bots", async (req, res) => {
   const kept = [];
   let changed = false;
   for (const item of raw) {
-    const isExtra = item.slot && item.slot !== "main";
-    const key = isExtra ? `${item.userId}:${item.slot}` : String(item.userId || item.phone);
-    const b = isExtra ? extraBots.get(key) : (item.userId ? bots.get(item.userId) : null);
+    const { b, key } = findRunningBot(item);
     const online = !!(b && b.state === "online");
     const ownerUser = item.userId ? auth.findUserById(item.userId) : null;
     const isOfficial = !!(ownerUser && ownerUser.role === "admin");
@@ -2005,9 +2021,7 @@ app.post("/api/public-bots/join-random", async (req, res) => {
   const list = readPublicBots();
   const candidates = [];
   for (const item of list) {
-    const isExtra = item.slot && item.slot !== "main";
-    const key = isExtra ? `${item.userId}:${item.slot}` : String(item.userId || item.phone);
-    const b = isExtra ? extraBots.get(key) : (item.userId ? bots.get(item.userId) : null);
+    const { b, key } = findRunningBot(item);
     if (!b || b.state !== "online" || !b.sock?.groupAcceptInvite) continue;
     const ownerUser = item.userId ? auth.findUserById(item.userId) : null;
     const isOfficial = !!(ownerUser && ownerUser.role === "admin");
@@ -2057,9 +2071,7 @@ app.post("/api/public-bots/:id/join-group", async (req, res) => {
   const list = readPublicBots();
   const item = list.find((x) => x.id === req.params.id);
   if (!item) return res.status(404).json({ error: "Bot publik tidak ditemukan." });
-  const isExtra = item.slot && item.slot !== "main";
-  const key = isExtra ? `${item.userId}:${item.slot}` : String(item.userId || item.phone);
-  const b = isExtra ? extraBots.get(key) : (item.userId ? bots.get(item.userId) : null);
+  const { b, key } = findRunningBot(item);
   if (!b || b.state !== "online" || !b.sock?.groupAcceptInvite) {
     return res.status(503).json({ error: "Bot sedang offline. Coba lagi saat bot online." });
   }
