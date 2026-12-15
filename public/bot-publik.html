@@ -370,29 +370,23 @@
       </div>
     </section>
 
-    <!-- Quick-Join Bot Otomatis (Pilih Bot Terbaik & Stabil) -->
+    <!-- Quick-Join Bot Otomatis (Minimalis) -->
     <form class="quick-join" id="quickJoinForm">
-      <div class="qj-top">
+      <div class="qj-top" style="margin-bottom:12px">
         <span class="qj-ic" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         </span>
         <div class="qj-head-txt">
           <div class="qj-title-row">
             <span class="qj-title">Pasang Bot Otomatis ke Grup</span>
-            <span class="qj-badge">Smart Auto-Pick</span>
           </div>
-          <div class="qj-sub">Tempel tautan undangan grup WhatsApp Anda. Sistem akan memilihkan bot paling stabil (skor anti-logout tertinggi), berstatus resmi atau terpopuler, lalu langsung memasukkannya ke grup secara otomatis.</div>
+          <div class="qj-sub">Tempel link undangan grup WhatsApp — sistem otomatis memilih bot paling stabil &amp; aman.</div>
         </div>
-      </div>
-      <div class="qj-feats">
-        <span class="qj-feat"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Prioritas Anti-Logout</span>
-        <span class="qj-feat"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Pilih Bot Terstabil</span>
-        <span class="qj-feat"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Masuk Otomatis via Link</span>
       </div>
       <div class="qj-row">
         <div class="qj-inp-wrap">
           <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          <input class="qj-inp" id="qjLink" type="url" required placeholder="https://chat.whatsapp.com/xxxxxxxxxxxxxxx" autocomplete="off" />
+          <input class="qj-inp" id="qjLink" type="url" required placeholder="https://chat.whatsapp.com/..." autocomplete="off" />
         </div>
         <button class="btn pri" id="qjBtn" type="submit">
           <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
@@ -405,13 +399,11 @@
     <div class="ctrl-bar">
       <div class="search-box">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input class="search" id="q" type="search" placeholder="Cari nama bot, negara, pemilik, atau nomor WhatsApp…" />
+        <input class="search" id="q" type="search" placeholder="Cari nama bot, negara, atau nomor WhatsApp…" />
       </div>
       <div class="stat-pills">
-        <span class="sp"><b id="kTotal">0</b> Bot</span>
-        <span class="sp"><b id="kOnline">0</b> Online</span>
-        <span class="sp"><b id="kGroups">0</b> Grup</span>
-        <span class="sp live"><span class="live-dot"></span>Live</span>
+        <span class="sp"><span class="live-dot"></span><b id="kOnline">0</b> / <b id="kTotal">0</b> Online</span>
+        <span id="kGroups" style="display:none">0</span>
       </div>
     </div>
 
