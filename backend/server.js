@@ -1025,13 +1025,37 @@ const avatarUpload = multer({
   limits: { fileSize: 5 * 1024 * 1024 },
 });
 
+const NITRO_BORDERS = new Set(["royal-gold", "fire-blaze", "aurora", "sakura", "galaxy", "sea-pearl"]);
+const NITRO_BADGES = new Set(["crown", "cat", "halo", "fire", "wizard", "ribbon", "devil", "bolt", "diamond", "rocket"]);
+
 function accountMe(u) {
   return {
     name: u.name,
     email: u.email,
+    role: u.role || "user",
+    plan: u.plan || "free",
+    isNitro: !!(u.role === "admin" || u.plan === "nitro" || (u.nitroUntil && u.nitroUntil > Date.now())),
     avatar: u.avatarExt ? `/api/account/avatar/${u.id}?v=${u.avatarVer || 0}` : "",
+    profileBorder: u.profileBorder || "classic-blue",
+    profileBadge: u.profileBadge || "none",
   };
 }
+
+account.put("/profile-theme", (req, res) => {
+  const u = auth.findUserById(req.userId);
+  if (!u) return res.status(401).json({ error: "Sesi tidak ditemukan." });
+  const isNitro = !!(u.role === "admin" || u.plan === "nitro" || (u.nitroUntil && u.nitroUntil > Date.now()));
+  const border = String(req.body?.border || u.profileBorder || "classic-blue").slice(0, 32);
+  const badge = String(req.body?.badge || u.profileBadge || "none").slice(0, 32);
+  if (!isNitro && (NITRO_BORDERS.has(border) || NITRO_BADGES.has(badge))) {
+    return res.status(403).json({ error: "Border atau Badge ini khusus pengguna Nitro Plan." });
+  }
+  const updated = auth.updateUser(req.userId, (x) => {
+    x.profileBorder = border;
+    x.profileBadge = badge;
+  });
+  res.json({ ok: true, profileBorder: updated.profileBorder, profileBadge: updated.profileBadge });
+});
 
 account.get("/me", (req, res) => {
   const u = auth.findUserById(req.userId);

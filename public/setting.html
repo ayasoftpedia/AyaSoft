@@ -531,6 +531,39 @@
   .avatar-wrap:hover .avatar-box { transform: scale(1.03); }
   .avatar-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .avatar-box svg { width: 56%; }
+  .av-badge { position: absolute; top: -6px; left: -6px; width: 32px; height: 32px; border-radius: 50%; background: var(--surface); border: 2px solid var(--border); box-shadow: var(--su-raise-sm); display: none; place-items: center; font-size: 16px; z-index: 3; }
+  .av-badge.show { display: grid; }
+  /* Tema Profil Modal */
+  .pt-ov { position: fixed; inset: 0; background: rgba(6,8,18,.78); backdrop-filter: blur(8px); z-index: 95; display: none; align-items: center; justify-content: center; padding: 14px; }
+  .pt-ov.open { display: flex; }
+  .pt-dlg { width: 100%; max-width: 520px; max-height: 90vh; display: flex; flex-direction: column; border-radius: 22px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,.65), var(--su-raise); overflow: hidden; }
+  .pt-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+  .pt-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+  .pt-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .pt-x { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--field); color: var(--text); cursor: pointer; font-size: 16px; display: grid; place-items: center; }
+  .pt-body { padding: 16px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+  .pt-prev { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 16px; background: var(--field); border: 1px solid var(--border); box-shadow: var(--su-inset); }
+  .pt-prev-av { position: relative; width: 68px; height: 68px; flex: none; }
+  .pt-prev-box { width: 68px; height: 68px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--surface); border: 3px solid #648BFF; }
+  .pt-prev-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pt-prev-box svg { width: 58%; }
+  .pt-prev-bdg { position: absolute; top: -5px; right: -5px; width: 26px; height: 26px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--border); display: none; place-items: center; font-size: 13px; box-shadow: var(--su-raise-sm); }
+  .pt-prev-bdg.show { display: grid; }
+  .pt-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pt-tab { height: 38px; border-radius: 12px; border: 1px solid var(--border); background: var(--field); color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: var(--su-inset); }
+  .pt-tab.on { background: var(--surface); color: #648BFF; border-color: rgba(100,139,255,.45); box-shadow: var(--su-raise-sm); }
+  .pt-sec { font-size: 11.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 4px 0 8px; display: flex; align-items: center; gap: 6px; }
+  .pt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .pt-item { position: relative; padding: 12px 8px; border-radius: 14px; background: var(--field); border: 1.5px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 7px; cursor: pointer; text-align: center; transition: transform .14s, border-color .14s; }
+  .pt-item:hover { transform: translateY(-1px); border-color: rgba(100,139,255,.4); }
+  .pt-item.on { border-color: #648BFF; background: rgba(100,139,255,.1); }
+  .pt-item.locked { opacity: .62; }
+  .pt-sw { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); font-size: 19px; }
+  .pt-nm { font-size: 11.5px; font-weight: 700; color: var(--text); line-height: 1.2; }
+  .pt-tg { font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(53,201,138,.14); color: #35C98A; }
+  .pt-tg.nitro { background: rgba(242,184,75,.16); color: #F2B84B; }
+  .pt-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--border); background: var(--surface); }
+  @media (max-width: 440px) { .pt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .cam { position: absolute; right: -2px; bottom: 2px; width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--surface); background: #6b6fee; color: #fff; cursor: pointer; display: grid; place-items: center; transition: transform .15s, filter .2s; }
   .cam:hover { filter: brightness(1.1); transform: scale(1.08); }
   .cam svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -742,6 +775,7 @@ document.addEventListener("click", function (e) {
     <div class="hero-body">
       <div class="avatar-wrap">
         <div class="avatar-box" id="avatarBox"></div>
+        <span class="av-badge" id="heroBadge" aria-hidden="true"></span>
         <button class="cam" id="camBtn" type="button" aria-label="Ganti foto"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
       </div>
       <h2 class="hero-name" id="hName">Akun</h2>
@@ -750,6 +784,7 @@ document.addEventListener("click", function (e) {
       <input type="file" id="file" accept="image/png,image/jpeg" hidden />
       <div class="btn-row">
         <button class="btn-outline" id="pickBtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Pilih foto</button>
+        <button class="btn-outline" id="openThemeModal" type="button">✨ Tema Profil</button>
         <button class="btn-primary" id="savePhoto" type="button" disabled>Simpan Foto</button>
         <button class="btn-outline" id="cancelPhoto" type="button" hidden>Batal</button>
       </div>
@@ -854,13 +889,147 @@ $("saveName").addEventListener("click", e => run(e.currentTarget, async () => {
   curName = name; $("pName").textContent = name; $("hName").textContent = name; setAvatar(curAvatar); toast("Nama berhasil disimpan.");
 }, syncName));
 
-async function loadMe() {
+  async function loadMe() {
   try {
     const me = await api("/me");
     curName = me.name || ""; $("name").value = curName; $("pName").textContent = $("hName").textContent = curName || "Akun"; $("pEmail").textContent = $("hEmail").textContent = me.email || "";
-    setAvatar(me.avatar); syncName();
+    curIsNitro = !!me.isNitro;
+    curBorder = me.profileBorder || "classic-blue";
+    curBadge = me.profileBadge || "none";
+    setAvatar(me.avatar); applyProfileTheme(curBorder, curBadge); syncName();
   } catch (e) { setAvatar(""); toast("Profil belum bisa dimuat. " + e.message, "err"); }
 }
+
+/* ================= TEMA PROFIL (BORDER & BADGE) ================= */
+const PT_BORDERS = [
+  { id: "classic-blue", name: "Biru Klasik", css: "3px solid #3b82f6", glow: "0 0 14px rgba(59,130,246,.5)", nitro: false },
+  { id: "ocean", name: "Samudra", css: "3px solid #06b6d4", glow: "0 0 14px rgba(6,182,212,.5)", nitro: false },
+  { id: "purple-night", name: "Malam Ungu", css: "3px solid #8b5cf6", glow: "0 0 14px rgba(139,92,246,.5)", nitro: false },
+  { id: "mint", name: "Hijau Mint", css: "3px solid #10b981", glow: "0 0 14px rgba(16,185,129,.5)", nitro: false },
+  { id: "sunset", name: "Senja Jingga", css: "3px solid #f97316", glow: "0 0 14px rgba(249,115,22,.5)", nitro: false },
+  { id: "silver-moon", name: "Perak Bulan", css: "3px solid #94a3b8", glow: "0 0 14px rgba(148,163,184,.45)", nitro: false },
+  { id: "royal-gold", name: "Emas Royal", css: "3.5px solid #f59e0b", glow: "0 0 18px rgba(245,158,11,.75)", nitro: true },
+  { id: "fire-blaze", name: "Api Membara", css: "3.5px solid #ef4444", glow: "0 0 18px rgba(239,68,68,.75)", nitro: true },
+  { id: "aurora", name: "Aurora", css: "3.5px solid #22d3ee", glow: "0 0 20px rgba(34,211,238,.8)", nitro: true },
+  { id: "sakura", name: "Sakura", css: "3.5px solid #ec4899", glow: "0 0 18px rgba(236,72,153,.75)", nitro: true },
+  { id: "galaxy", name: "Galaksi", css: "3.5px solid #a855f7", glow: "0 0 20px rgba(168,85,247,.8)", nitro: true },
+  { id: "sea-pearl", name: "Mutiara Laut", css: "3.5px solid #38bdf8", glow: "0 0 18px rgba(56,189,248,.75)", nitro: true }
+];
+const PT_BADGES = [
+  { id: "none", name: "Tanpa Badge", icon: "🚫", nitro: false },
+  { id: "star", name: "Bintang", icon: "⭐", nitro: false },
+  { id: "sprout", name: "Tunas", icon: "🌱", nitro: false },
+  { id: "heart", name: "Hati", icon: "❤️", nitro: false },
+  { id: "flower", name: "Bunga", icon: "🌸", nitro: false },
+  { id: "cloud", name: "Awan", icon: "☁️", nitro: false },
+  { id: "music", name: "Not Musik", icon: "🎵", nitro: false },
+  { id: "rainbow", name: "Pelangi", icon: "🌈", nitro: false },
+  { id: "crown", name: "Mahkota Emas", icon: "👑", nitro: true },
+  { id: "cat", name: "Telinga Kucing", icon: "🐱", nitro: true },
+  { id: "halo", name: "Halo Malaikat", icon: "😇", nitro: true },
+  { id: "fire", name: "Api", icon: "🔥", nitro: true },
+  { id: "wizard", name: "Topi Penyihir", icon: "🧙", nitro: true },
+  { id: "ribbon", name: "Pita", icon: "🎀", nitro: true },
+  { id: "devil", name: "Tanduk Iblis", icon: "😈", nitro: true },
+  { id: "bolt", name: "Petir", icon: "⚡", nitro: true },
+  { id: "diamond", name: "Berlian", icon: "💎", nitro: true },
+  { id: "rocket", name: "Roket", icon: "🚀", nitro: true }
+];
+let curIsNitro = false, curBorder = "classic-blue", curBadge = "none", selBorder = "classic-blue", selBadge = "none", ptTab = "border";
+
+function applyProfileTheme(bId, gId) {
+  const b = PT_BORDERS.find(x => x.id === bId) || PT_BORDERS[0];
+  const g = PT_BADGES.find(x => x.id === gId) || PT_BADGES[0];
+  const box = $("avatarBox");
+  if (box) { box.style.border = b.css; box.style.boxShadow = b.glow; }
+  const hb = $("heroBadge");
+  if (hb) {
+    if (g.id !== "none") { hb.textContent = g.icon; hb.classList.add("show"); }
+    else { hb.textContent = ""; hb.classList.remove("show"); }
+  }
+}
+
+(function mountPtModal() {
+  const ov = document.createElement("div");
+  ov.className = "pt-ov"; ov.id = "ptModal";
+  ov.innerHTML = `<div class="pt-dlg">
+    <div class="pt-head"><div><h3>Tema Profil</h3><p>Atur border &amp; badge tampilan avatar kamu</p></div><button class="pt-x" type="button" id="ptClose">✕</button></div>
+    <div class="pt-body">
+      <div class="pt-prev">
+        <div class="pt-prev-av"><div class="pt-prev-box" id="ptPrevBox"></div><span class="pt-prev-bdg" id="ptPrevBdg"></span></div>
+        <div><div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase">Pratinjau</div><div style="font-size:16px;font-weight:800;margin:2px 0" id="ptPrevName">Biru Klasik</div><span class="pt-tg" id="ptPrevTier">GRATIS</span></div>
+      </div>
+      <div class="pt-tabs">
+        <button type="button" class="pt-tab on" data-pttab="border">Border</button>
+        <button type="button" class="pt-tab" data-pttab="badge">Badge</button>
+      </div>
+      <div id="ptContent"></div>
+    </div>
+    <div class="pt-foot">
+      <button type="button" class="btn-outline" id="ptCancel" style="width:100%">Batal</button>
+      <button type="button" class="btn-primary" id="ptSave" style="width:100%">Simpan</button>
+    </div>
+  </div>`;
+  document.body.appendChild(ov);
+
+  function renderPt() {
+    const b = PT_BORDERS.find(x => x.id === selBorder) || PT_BORDERS[0];
+    const g = PT_BADGES.find(x => x.id === selBadge) || PT_BADGES[0];
+    const pb = $("ptPrevBox");
+    pb.innerHTML = AyaProfile.html(curName, curAvatar);
+    pb.style.border = b.css; pb.style.boxShadow = b.glow;
+    const pg = $("ptPrevBdg");
+    if (g.id !== "none") { pg.textContent = g.icon; pg.classList.add("show"); } else { pg.textContent = ""; pg.classList.remove("show"); }
+    const activeObj = ptTab === "border" ? b : g;
+    $("ptPrevName").textContent = activeObj.name;
+    const tier = $("ptPrevTier");
+    tier.textContent = activeObj.nitro ? "NITRO" : "GRATIS";
+    tier.className = "pt-tg" + (activeObj.nitro ? " nitro" : "");
+
+    const list = ptTab === "border" ? PT_BORDERS : PT_BADGES;
+    const freeItems = list.filter(x => !x.nitro);
+    const nitroItems = list.filter(x => x.nitro);
+    const cardHtml = (it) => {
+      const active = (ptTab === "border" ? selBorder : selBadge) === it.id;
+      const locked = it.nitro && !curIsNitro;
+      const sw = ptTab === "border"
+        ? `<div class="pt-sw" style="border:${it.css};box-shadow:${it.glow}">✨</div>`
+        : `<div class="pt-sw">${it.icon}</div>`;
+      return `<div class="pt-item ${active ? "on" : ""} ${locked ? "locked" : ""}" data-ptid="${it.id}">${sw}<div class="pt-nm">${it.name}</div><span class="pt-tg ${it.nitro ? "nitro" : ""}">${locked ? "🔒 NITRO" : (it.nitro ? "NITRO" : "GRATIS")}</span></div>`;
+    };
+    $("ptContent").innerHTML =
+      `<div class="pt-sec">Gratis (${freeItems.length})</div><div class="pt-grid">${freeItems.map(cardHtml).join("")}</div>` +
+      `<div class="pt-sec" style="margin-top:14px">Nitro Plan (${nitroItems.length})</div><div class="pt-grid">${nitroItems.map(cardHtml).join("")}</div>`;
+  }
+
+  $("openThemeModal").addEventListener("click", () => {
+    selBorder = curBorder; selBadge = curBadge; ptTab = "border";
+    ov.querySelectorAll(".pt-tab").forEach(t => t.classList.toggle("on", t.dataset.pttab === ptTab));
+    renderPt(); ov.classList.add("open");
+  });
+  const closePt = () => ov.classList.remove("open");
+  $("ptClose").onclick = closePt; $("ptCancel").onclick = closePt;
+  ov.onclick = e => { if (e.target === ov) closePt(); };
+  ov.querySelectorAll(".pt-tab").forEach(t => t.onclick = () => {
+    ptTab = t.dataset.pttab;
+    ov.querySelectorAll(".pt-tab").forEach(x => x.classList.toggle("on", x.dataset.pttab === ptTab));
+    renderPt();
+  });
+  $("ptContent").onclick = e => {
+    const it = e.target.closest(".pt-item"); if (!it) return;
+    const id = it.dataset.ptid;
+    const obj = (ptTab === "border" ? PT_BORDERS : PT_BADGES).find(x => x.id === id);
+    if (obj?.nitro && !curIsNitro) { toast("Khusus pengguna Nitro Plan.", "err"); return; }
+    if (ptTab === "border") selBorder = id; else selBadge = id;
+    renderPt();
+  };
+  $("ptSave").onclick = e => run(e.currentTarget, async () => {
+    await api("/profile-theme", { method: "PUT", body: { border: selBorder, badge: selBadge } });
+    curBorder = selBorder; curBadge = selBadge;
+    applyProfileTheme(curBorder, curBadge);
+    closePt(); toast("Tema profil berhasil disimpan!");
+  });
+})();
 
 /* ================= FOTO ================= */
 let picked = null, blobUrl = null;
