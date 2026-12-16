@@ -1038,6 +1038,8 @@ function accountMe(u) {
     avatar: u.avatarExt ? `/api/account/avatar/${u.id}?v=${u.avatarVer || 0}` : "",
     profileBorder: u.profileBorder || "classic-blue",
     profileBadge: u.profileBadge || "none",
+    profileBanner: u.profileBanner || "default",
+    profileEffect: u.profileEffect || "none",
   };
 }
 
@@ -1047,14 +1049,18 @@ account.put("/profile-theme", (req, res) => {
   const isNitro = !!(u.role === "admin" || u.plan === "nitro" || (u.nitroUntil && u.nitroUntil > Date.now()));
   const border = String(req.body?.border || u.profileBorder || "classic-blue").slice(0, 32);
   const badge = String(req.body?.badge || u.profileBadge || "none").slice(0, 32);
+  const banner = String(req.body?.banner || u.profileBanner || "default").slice(0, 32);
+  const effect = String(req.body?.effect || u.profileEffect || "none").slice(0, 32);
   if (!isNitro && (NITRO_BORDERS.has(border) || NITRO_BADGES.has(badge))) {
-    return res.status(403).json({ error: "Border atau Badge ini khusus pengguna Nitro Plan." });
+    return res.status(403).json({ error: "Item ini khusus pengguna Nitro Plan." });
   }
   const updated = auth.updateUser(req.userId, (x) => {
     x.profileBorder = border;
     x.profileBadge = badge;
+    x.profileBanner = banner;
+    x.profileEffect = effect;
   });
-  res.json({ ok: true, profileBorder: updated.profileBorder, profileBadge: updated.profileBadge });
+  res.json({ ok: true, profileBorder: updated.profileBorder, profileBadge: updated.profileBadge, profileBanner: updated.profileBanner, profileEffect: updated.profileEffect });
 });
 
 account.get("/me", (req, res) => {

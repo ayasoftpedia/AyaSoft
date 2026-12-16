@@ -542,16 +542,21 @@
   .pt-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
   .pt-x { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--field); color: var(--text); cursor: pointer; font-size: 16px; display: grid; place-items: center; }
   .pt-body { padding: 16px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
-  .pt-prev { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 16px; background: var(--field); border: 1px solid var(--border); box-shadow: var(--su-inset); }
-  .pt-prev-av { position: relative; width: 68px; height: 68px; flex: none; }
-  .pt-prev-box { width: 68px; height: 68px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--surface); border: 3px solid #648BFF; }
-  .pt-prev-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .pt-prev-box svg { width: 58%; }
-  .pt-prev-bdg { position: absolute; top: -5px; right: -5px; width: 26px; height: 26px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--border); display: none; place-items: center; font-size: 13px; box-shadow: var(--su-raise-sm); }
-  .pt-prev-bdg.show { display: grid; }
-  .pt-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .pt-tab { height: 38px; border-radius: 12px; border: 1px solid var(--border); background: var(--field); color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: var(--su-inset); }
+  .pt-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .pt-tab { height: 36px; border-radius: 11px; border: 1px solid var(--border); background: var(--field); color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: var(--su-inset); }
   .pt-tab.on { background: var(--surface); color: #648BFF; border-color: rgba(100,139,255,.45); box-shadow: var(--su-raise-sm); }
+  .pt-prev { position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px; padding: 18px 16px; border-radius: 16px; background: var(--field); border: 1px solid var(--border); box-shadow: var(--su-inset); }
+  .pt-prev-info { position: relative; z-index: 2; }
+  .pt-prev-av { position: relative; z-index: 2; width: 72px; height: 72px; flex: none; }
+  .pt-prev-box { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--surface); border: 3px solid #648BFF; transition: .2s; }
+  .pt-fx { position: absolute; inset: -6px; border-radius: 50%; pointer-events: none; z-index: 1; }
+  .pt-fx.orbit { border: 2px dashed rgba(96,165,250,.85); animation: ptSpin 7s linear infinite; }
+  .pt-fx.pulse { box-shadow: 0 0 24px 4px rgba(168,85,247,.75); animation: ptPulse 2s ease-in-out infinite; }
+  .pt-fx.cyber { border: 2px solid rgba(34,211,238,.85); box-shadow: 0 0 18px rgba(34,211,238,.7); animation: ptPulse 2.4s ease-in-out infinite; }
+  .pt-fx.flame { box-shadow: 0 0 26px 5px rgba(249,115,22,.8); animation: ptPulse 1.6s ease-in-out infinite; }
+  @keyframes ptSpin { to { transform: rotate(360deg); } }
+  @keyframes ptPulse { 0%,100% { opacity: .6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+  .pt-ban-sw { width: 100%; height: 38px; border-radius: 10px; border: 1px solid var(--border); }
   .pt-sec { font-size: 11.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 4px 0 8px; display: flex; align-items: center; gap: 6px; }
   .pt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .pt-item { position: relative; padding: 12px 8px; border-radius: 14px; background: var(--field); border: 1.5px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 7px; cursor: pointer; text-align: center; transition: transform .14s, border-color .14s; }
@@ -896,7 +901,9 @@ $("saveName").addEventListener("click", e => run(e.currentTarget, async () => {
     curIsNitro = !!me.isNitro;
     curBorder = me.profileBorder || "classic-blue";
     curBadge = me.profileBadge || "none";
-    setAvatar(me.avatar); applyProfileTheme(curBorder, curBadge); syncName();
+    curBanner = me.profileBanner || "default";
+    curEffect = me.profileEffect || "none";
+    setAvatar(me.avatar); applyProfileTheme(curBorder, curBadge, curBanner, curEffect); syncName();
   } catch (e) { setAvatar(""); toast("Profil belum bisa dimuat. " + e.message, "err"); }
 }
 
@@ -935,13 +942,33 @@ const PT_BADGES = [
   { id: "diamond", name: "Berlian", icon: "💎", nitro: true },
   { id: "rocket", name: "Roket", icon: "🚀", nitro: true }
 ];
-let curIsNitro = false, curBorder = "classic-blue", curBadge = "none", selBorder = "classic-blue", selBadge = "none", ptTab = "border";
+const PT_BANNERS = [
+  { id: "default", name: "Default", bg: "linear-gradient(135deg,#1e293b,#0f172a)", nitro: false },
+  { id: "cosmic-blue", name: "Cosmic Blue", bg: "linear-gradient(135deg,#1d4ed8,#3b82f6,#1e1b4b)", nitro: false },
+  { id: "midnight-violet", name: "Midnight Violet", bg: "linear-gradient(135deg,#4c1d95,#7c3aed,#0f172a)", nitro: false },
+  { id: "aurora-night", name: "Aurora Night", bg: "linear-gradient(135deg,#0f766e,#06b6d4,#312e81)", nitro: true },
+  { id: "sakura-glow", name: "Sakura Glow", bg: "linear-gradient(135deg,#831843,#ec4899,#3b0764)", nitro: true },
+  { id: "solar-blaze", name: "Solar Blaze", bg: "linear-gradient(135deg,#7c2d12,#f97316,#1e1b4b)", nitro: true }
+];
+const PT_EFFECTS = [
+  { id: "none", name: "Tanpa Efek", icon: "🚫", cls: "", nitro: false },
+  { id: "orbit", name: "Orbit Kosmik", icon: "🪐", cls: "orbit", nitro: false },
+  { id: "pulse", name: "Aura Ungu", icon: "✨", cls: "pulse", nitro: true },
+  { id: "cyber", name: "Cyber Ring", icon: "💠", cls: "cyber", nitro: true },
+  { id: "flame", name: "Api Membara", icon: "🔥", cls: "flame", nitro: true }
+];
+let curIsNitro = false, curBorder = "classic-blue", curBadge = "none", curBanner = "default", curEffect = "none";
+let selBorder = "classic-blue", selBadge = "none", selBanner = "default", selEffect = "none", ptTab = "border";
 
-function applyProfileTheme(bId, gId) {
+function applyProfileTheme(bId, gId, banId, fxId) {
   const b = PT_BORDERS.find(x => x.id === bId) || PT_BORDERS[0];
   const g = PT_BADGES.find(x => x.id === gId) || PT_BADGES[0];
+  const ban = PT_BANNERS.find(x => x.id === banId) || PT_BANNERS[0];
   const box = $("avatarBox");
   if (box) { box.style.border = b.css; box.style.boxShadow = b.glow; }
+  const band = document.querySelector(".hero-band");
+  if (band && ban.id !== "default") band.style.background = ban.bg;
+  else if (band) band.style.background = "";
   const hb = $("heroBadge");
   if (hb) {
     if (g.id !== "none") { hb.textContent = g.icon; hb.classList.add("show"); }
@@ -953,21 +980,27 @@ function applyProfileTheme(bId, gId) {
   const ov = document.createElement("div");
   ov.className = "pt-ov"; ov.id = "ptModal";
   ov.innerHTML = `<div class="pt-dlg">
-    <div class="pt-head"><div><h3>Tema Profil</h3><p>Atur border &amp; badge tampilan avatar kamu</p></div><button class="pt-x" type="button" id="ptClose">✕</button></div>
+    <div class="pt-head"><div><h3>Tema Profil</h3><p>Atur border, badge, banner &amp; efek avatar kamu</p></div><button class="pt-x" type="button" id="ptClose">✕</button></div>
     <div class="pt-body">
-      <div class="pt-prev">
-        <div class="pt-prev-av"><div class="pt-prev-box" id="ptPrevBox"></div><span class="pt-prev-bdg" id="ptPrevBdg"></span></div>
-        <div><div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase">Pratinjau</div><div style="font-size:16px;font-weight:800;margin:2px 0" id="ptPrevName">Biru Klasik</div><span class="pt-tg" id="ptPrevTier">GRATIS</span></div>
+      <div class="pt-prev" id="ptPrevCard">
+        <div class="pt-prev-av"><div class="pt-fx" id="ptPrevFx"></div><div class="pt-prev-box" id="ptPrevBox"></div><span class="pt-prev-bdg" id="ptPrevBdg"></span></div>
+        <div class="pt-prev-info">
+          <div style="font-size:11px;font-weight:700;color:#35C98A">● Online</div>
+          <div style="font-size:16px;font-weight:800;margin:2px 0;color:#fff" id="ptPrevName">Akun</div>
+          <span class="pt-tg" id="ptPrevTier">GRATIS</span>
+        </div>
       </div>
       <div class="pt-tabs">
         <button type="button" class="pt-tab on" data-pttab="border">Border</button>
         <button type="button" class="pt-tab" data-pttab="badge">Badge</button>
+        <button type="button" class="pt-tab" data-pttab="banner">Banner</button>
+        <button type="button" class="pt-tab" data-pttab="effect">Efek</button>
       </div>
       <div id="ptContent"></div>
     </div>
     <div class="pt-foot">
       <button type="button" class="btn-outline" id="ptCancel" style="width:100%">Batal</button>
-      <button type="button" class="btn-primary" id="ptSave" style="width:100%">Simpan</button>
+      <button type="button" class="btn-primary" id="ptSave" style="width:100%">Simpan Perubahan</button>
     </div>
   </div>`;
   document.body.appendChild(ov);
@@ -975,26 +1008,33 @@ function applyProfileTheme(bId, gId) {
   function renderPt() {
     const b = PT_BORDERS.find(x => x.id === selBorder) || PT_BORDERS[0];
     const g = PT_BADGES.find(x => x.id === selBadge) || PT_BADGES[0];
+    const ban = PT_BANNERS.find(x => x.id === selBanner) || PT_BANNERS[0];
+    const fx = PT_EFFECTS.find(x => x.id === selEffect) || PT_EFFECTS[0];
+    $("ptPrevCard").style.background = ban.bg;
     const pb = $("ptPrevBox");
     pb.innerHTML = AyaProfile.html(curName, curAvatar);
     pb.style.border = b.css; pb.style.boxShadow = b.glow;
+    $("ptPrevFx").className = "pt-fx " + (fx.cls || "");
     const pg = $("ptPrevBdg");
     if (g.id !== "none") { pg.textContent = g.icon; pg.classList.add("show"); } else { pg.textContent = ""; pg.classList.remove("show"); }
-    const activeObj = ptTab === "border" ? b : g;
-    $("ptPrevName").textContent = activeObj.name;
+    $("ptPrevName").textContent = curName || "Akun";
     const tier = $("ptPrevTier");
-    tier.textContent = activeObj.nitro ? "NITRO" : "GRATIS";
-    tier.className = "pt-tg" + (activeObj.nitro ? " nitro" : "");
+    tier.textContent = curIsNitro ? "👑 NITRO" : "GRATIS";
+    tier.className = "pt-tg" + (curIsNitro ? " nitro" : "");
 
-    const list = ptTab === "border" ? PT_BORDERS : PT_BADGES;
+    const map = { border: PT_BORDERS, badge: PT_BADGES, banner: PT_BANNERS, effect: PT_EFFECTS };
+    const selMap = { border: selBorder, badge: selBadge, banner: selBanner, effect: selEffect };
+    const list = map[ptTab] || PT_BORDERS;
     const freeItems = list.filter(x => !x.nitro);
     const nitroItems = list.filter(x => x.nitro);
     const cardHtml = (it) => {
-      const active = (ptTab === "border" ? selBorder : selBadge) === it.id;
+      const active = selMap[ptTab] === it.id;
       const locked = it.nitro && !curIsNitro;
       const sw = ptTab === "border"
         ? `<div class="pt-sw" style="border:${it.css};box-shadow:${it.glow}">✨</div>`
-        : `<div class="pt-sw">${it.icon}</div>`;
+        : ptTab === "banner"
+          ? `<div class="pt-ban-sw" style="background:${it.bg}"></div>`
+          : `<div class="pt-sw">${it.icon}</div>`;
       return `<div class="pt-item ${active ? "on" : ""} ${locked ? "locked" : ""}" data-ptid="${it.id}">${sw}<div class="pt-nm">${it.name}</div><span class="pt-tg ${it.nitro ? "nitro" : ""}">${locked ? "🔒 NITRO" : (it.nitro ? "NITRO" : "GRATIS")}</span></div>`;
     };
     $("ptContent").innerHTML =
@@ -1003,7 +1043,7 @@ function applyProfileTheme(bId, gId) {
   }
 
   $("openThemeModal").addEventListener("click", () => {
-    selBorder = curBorder; selBadge = curBadge; ptTab = "border";
+    selBorder = curBorder; selBadge = curBadge; selBanner = curBanner; selEffect = curEffect; ptTab = "border";
     ov.querySelectorAll(".pt-tab").forEach(t => t.classList.toggle("on", t.dataset.pttab === ptTab));
     renderPt(); ov.classList.add("open");
   });
@@ -1018,15 +1058,19 @@ function applyProfileTheme(bId, gId) {
   $("ptContent").onclick = e => {
     const it = e.target.closest(".pt-item"); if (!it) return;
     const id = it.dataset.ptid;
-    const obj = (ptTab === "border" ? PT_BORDERS : PT_BADGES).find(x => x.id === id);
+    const map = { border: PT_BORDERS, badge: PT_BADGES, banner: PT_BANNERS, effect: PT_EFFECTS };
+    const obj = (map[ptTab] || []).find(x => x.id === id);
     if (obj?.nitro && !curIsNitro) { toast("Khusus pengguna Nitro Plan.", "err"); return; }
-    if (ptTab === "border") selBorder = id; else selBadge = id;
+    if (ptTab === "border") selBorder = id;
+    else if (ptTab === "badge") selBadge = id;
+    else if (ptTab === "banner") selBanner = id;
+    else selEffect = id;
     renderPt();
   };
   $("ptSave").onclick = e => run(e.currentTarget, async () => {
-    await api("/profile-theme", { method: "PUT", body: { border: selBorder, badge: selBadge } });
-    curBorder = selBorder; curBadge = selBadge;
-    applyProfileTheme(curBorder, curBadge);
+    await api("/profile-theme", { method: "PUT", body: { border: selBorder, badge: selBadge, banner: selBanner, effect: selEffect } });
+    curBorder = selBorder; curBadge = selBadge; curBanner = selBanner; curEffect = selEffect;
+    applyProfileTheme(curBorder, curBadge, curBanner, curEffect);
     closePt(); toast("Tema profil berhasil disimpan!");
   });
 })();
