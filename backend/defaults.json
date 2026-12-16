@@ -10551,7 +10551,11 @@
       "name": "hitamkan",
       "category": "AI",
       "desc": "Fitur hitamkan (ai)",
-      "aliases": [],
+      "aliases": [
+        "hitamkan",
+        "tohitam",
+        "penghitaman"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,
@@ -12753,7 +12757,11 @@
       "name": "bratvideo",
       "category": "STICKER",
       "desc": "Fitur bratvideo (sticker)",
-      "aliases": [],
+      "aliases": [
+        "bratvideo",
+        "bratvid",
+        "bvid"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,
@@ -13763,7 +13771,11 @@
       "name": "hdvideo",
       "category": "TOOLS",
       "desc": "Fitur hdvideo (tools)",
-      "aliases": [],
+      "aliases": [
+        "hdvideo",
+        "hdvid",
+        "upscalevideo"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,
@@ -13935,7 +13947,11 @@
       "name": "removebackground",
       "category": "TOOLS",
       "desc": "Fitur removebackground (tools)",
-      "aliases": [],
+      "aliases": [
+        "removebackground",
+        "removebg",
+        "nobg"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,
@@ -14111,7 +14127,11 @@
       "name": "upscale",
       "category": "TOOLS",
       "desc": "Fitur upscale (tools)",
-      "aliases": [],
+      "aliases": [
+        "upscale",
+        "hd",
+        "remini"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,
@@ -14468,6 +14488,45 @@
       "nitro": false,
       "cons": [],
       "example": "Kirim {prefix}smeme2 Atas | Bawah"
+    },
+    {
+      "name": "alightmotion",
+      "cat": "tools",
+      "category": "TOOLS",
+      "aliases": [
+        "alightmotion",
+        "am",
+        "amprem"
+      ],
+      "desc": "Akses akun/info Alight Motion Premium (Nitro)",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": true,
+      "cons": [],
+      "example": "Kirim {prefix}alightmotion"
+    },
+    {
+      "name": "viu",
+      "cat": "tools",
+      "category": "TOOLS",
+      "aliases": [
+        "viu",
+        "viuprem"
+      ],
+      "desc": "Akses akun/info Viu Premium (Nitro)",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": true,
+      "cons": [],
+      "example": "Kirim {prefix}viu"
     }
   ]
 }

@@ -1,5 +1,7 @@
 "use strict";
 
+const { downloadMediaMessage } = require("@whiskeysockets/baileys");
+
 // Maker & Downloader APIs khusus AyaSoft
 const ACTIONS = new Set([
   "spotifycard",
@@ -28,6 +30,13 @@ const ACTIONS = new Set([
   "aio",
   "ytmp3",
   "smeme2",
+  "upscale",
+  "removebackground",
+  "hdvideo",
+  "hitamkan",
+  "bratvideo",
+  "alightmotion",
+  "viu",
 ]);
 
 const DEFAULT_AVATAR = "https://telegra.ph/file/24fa902ead26340f3df2c.png";
@@ -129,6 +138,37 @@ async function sendStalk(sock, jid, m, say, title, url) {
     } catch (_) {}
   }
   return say(caption);
+}
+
+function unwrapMsg(msg) {
+  return msg?.ephemeralMessage?.message || msg?.viewOnceMessage?.message ||
+    msg?.viewOnceMessageV2?.message || msg?.viewOnceMessageV2Extension?.message || msg || {};
+}
+
+async function uploadMediaUrl(sock, m, jid, wantVideo = false) {
+  const root = unwrapMsg(m?.message);
+  let targetMsg = null;
+  let ext = wantVideo ? "mp4" : "jpg";
+  if (!wantVideo && root.imageMessage) targetMsg = { key: m.key, message: root };
+  else if (wantVideo && root.videoMessage) targetMsg = { key: m.key, message: root };
+  else {
+    const ctx = root.extendedTextMessage?.contextInfo || root.imageMessage?.contextInfo || root.videoMessage?.contextInfo || root.contextInfo;
+    const q = ctx?.quotedMessage ? unwrapMsg(ctx.quotedMessage) : null;
+    if (q) {
+      if (!wantVideo && q.imageMessage) targetMsg = { key: { remoteJid: jid, id: ctx.stanzaId, participant: ctx.participant, fromMe: false }, message: q };
+      else if (wantVideo && q.videoMessage) targetMsg = { key: { remoteJid: jid, id: ctx.stanzaId, participant: ctx.participant, fromMe: false }, message: q };
+    }
+  }
+  if (!targetMsg) return "";
+  const silentLog = { level: "silent", trace() {}, debug() {}, info() {}, warn() {}, error() {}, fatal() {}, child() { return silentLog; } };
+  const buf = await downloadMediaMessage(targetMsg, "buffer", {}, { logger: silentLog, reuploadRequest: sock.updateMediaMessage });
+  if (!buf || !buf.length) return "";
+  const fd = new FormData();
+  fd.append("reqtype", "fileupload");
+  fd.append("fileToUpload", new Blob([buf]), `media.${ext}`);
+  const up = await fetch("https://catbox.moe/user/api.php", { method: "POST", body: fd, signal: AbortSignal.timeout(25000) });
+  const link = (await up.text()).trim();
+  return /^https?:\/\//i.test(link) ? link : "";
 }
 
 function quotedInfo(m) {
@@ -389,6 +429,48 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         const avatar = await getAvatar(sock, senderJid);
         const url = `https://my.izuka-api.xyz/api/canvas/smeme?top=${encodeURIComponent(top)}&bottom=${encodeURIComponent(bottom)}&image=${encodeURIComponent(avatar)}`;
         return sendResult(sock, jid, m, say, await fetchMediaOrJson(url));
+      }
+
+      case "upscale": {
+        const mediaUrl = /^https?:\/\//i.test(effText) ? effText : await uploadMediaUrl(sock, m, jid, false);
+        if (!mediaUrl) return say(`Reply gambar atau kirim gambar dengan caption *${prefix}upscale*`);
+        const url = `https://api.snowping.cfd/api/imagehd/upscale?url=${encodeURIComponent(mediaUrl)}`;
+        return sendResult(sock, jid, m, say, await fetchMediaOrJson(url), "*[ HD Upscale ]*");
+      }
+
+      case "removebackground": {
+        const mediaUrl = /^https?:\/\//i.test(effText) ? effText : await uploadMediaUrl(sock, m, jid, false);
+        if (!mediaUrl) return say(`Reply gambar atau kirim gambar dengan caption *${prefix}removebg*`);
+        const url = `https://api.snowping.cfd/api/tools/removebg?url=${encodeURIComponent(mediaUrl)}`;
+        return sendResult(sock, jid, m, say, await fetchMediaOrJson(url), "*[ Remove Background ]*");
+      }
+
+      case "hdvideo": {
+        const mediaUrl = /^https?:\/\//i.test(effText) ? effText : await uploadMediaUrl(sock, m, jid, true);
+        if (!mediaUrl) return say(`Reply video atau kirim video dengan caption *${prefix}hdvideo*`);
+        const url = `https://api.snowping.cfd/api/tools/hdvideo?url=${encodeURIComponent(mediaUrl)}`;
+        return sendResult(sock, jid, m, say, await fetchMediaOrJson(url), "*[ HD Video ]*");
+      }
+
+      case "hitamkan": {
+        const mediaUrl = /^https?:\/\//i.test(effText) ? effText : await uploadMediaUrl(sock, m, jid, false);
+        if (!mediaUrl) return say(`Reply foto atau kirim foto dengan caption *${prefix}hitamkan*`);
+        const url = `https://api.snowping.cfd/api/imageai/tohitam?url=${encodeURIComponent(mediaUrl)}`;
+        return sendResult(sock, jid, m, say, await fetchMediaOrJson(url), "*[ Penghitaman ]*");
+      }
+
+      case "bratvideo": {
+        if (!effText) return say(`Format: *${prefix}bratvideo <teks>* (atau reply pesan)`);
+        const url = `https://api.snowping.cfd/api/maker/bratVid?text=${encodeURIComponent(effText)}`;
+        return sendResult(sock, jid, m, say, await fetchMediaOrJson(url));
+      }
+
+      case "alightmotion": {
+        return sendStalk(sock, jid, m, say, "ALIGHT MOTION PREMIUM", "https://api.snowping.cfd/api/premium/alightmotion");
+      }
+
+      case "viu": {
+        return sendStalk(sock, jid, m, say, "VIU PREMIUM", "https://api.snowping.cfd/api/premium/viu");
       }
 
       default:
