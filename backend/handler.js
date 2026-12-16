@@ -44,6 +44,7 @@ const mediatools = require("./mediatools");
 const toolsext = require("./toolsext");
 const aichat = require("./aichat");
 const commandpack = require("./commandpack");
+const makerapis = require("./makerapis");
 const videosound = require("./videosound");
 const smeme = require("./smeme");
 const brat = require("./brat");
@@ -596,6 +597,11 @@ async function handleOne(bot, sock, m) {
     }
   }
   cooldowns.set(key, now);
+  if (makerapis.ACTIONS.has(cmd.name)) {
+    const args = body.split(/\s+/).slice(1);
+    const say = (t) => sock.sendMessage(jid, { text: t }, { quoted: m });
+    return makerapis.run({ sock, jid, m, name: cmd.name, args, text: args.join(" "), sender, prefix: ctx.prefix, say });
+  }
   // Command baru yang dipetakan ke handler inti atau dijalankan langsung oleh commandpack.
   if (commandpack.DIRECT_ACTIONS.has(cmd.name)) {
     const args = body.split(/\s+/).slice(1);

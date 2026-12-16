@@ -3672,13 +3672,15 @@
       "cat": "tools",
       "aliases": [
         "fakeml",
-        "fa"
+        "fa",
+        "mlcard",
+        "mllobby"
       ],
       "desc": "Generator fake Mobile Legends",
       "limit": 1,
       "level": 0,
       "cd": 5,
-      "active": false,
+      "active": true,
       "maintenance": false,
       "beta": false,
       "nitro": true,
@@ -13587,7 +13589,11 @@
       "name": "fakecall",
       "category": "TOOLS",
       "desc": "Fitur fakecall (tools)",
-      "aliases": [],
+      "aliases": [
+        "fakecall",
+        "fakecallios",
+        "fcall"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,
@@ -13615,7 +13621,11 @@
       "name": "fakedana",
       "category": "TOOLS",
       "desc": "Fitur fakedana (tools)",
-      "aliases": [],
+      "aliases": [
+        "fakedana",
+        "fdana",
+        "danafake"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,
@@ -13657,7 +13667,11 @@
       "name": "fakestoryig",
       "category": "TOOLS",
       "desc": "Fitur fakestoryig (tools)",
-      "aliases": [],
+      "aliases": [
+        "fakestoryig",
+        "igstoryfake",
+        "fsig"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,
@@ -13671,7 +13685,11 @@
       "name": "faketweet",
       "category": "TOOLS",
       "desc": "Fitur faketweet (tools)",
-      "aliases": [],
+      "aliases": [
+        "faketweet",
+        "ftweet",
+        "tweet"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,
@@ -13769,7 +13787,11 @@
       "name": "iqc",
       "category": "TOOLS",
       "desc": "Fitur iqc (tools)",
-      "aliases": [],
+      "aliases": [
+        "iqc",
+        "iphoneqc",
+        "iqchat"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,
@@ -13993,7 +14015,11 @@
       "name": "spotifycard",
       "category": "TOOLS",
       "desc": "Fitur spotifycard (tools)",
-      "aliases": [],
+      "aliases": [
+        "spotifycard",
+        "scard",
+        "spotifycanvas"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,
@@ -14007,7 +14033,11 @@
       "name": "tiktokqc",
       "category": "TOOLS",
       "desc": "Fitur tiktokqc (tools)",
-      "aliases": [],
+      "aliases": [
+        "tiktokqc",
+        "ttqc",
+        "tiktokchat"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,
@@ -14114,6 +14144,66 @@
       "maintenance": false,
       "nitro": false,
       "cat": "general"
+    },
+    {
+      "name": "idcard",
+      "cat": "tools",
+      "category": "TOOLS",
+      "aliases": [
+        "idcard",
+        "kartuid",
+        "myid"
+      ],
+      "desc": "Buat kartu identitas (ID Card)",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}idcard"
+    },
+    {
+      "name": "fakeff",
+      "cat": "tools",
+      "category": "TOOLS",
+      "aliases": [
+        "fakeff",
+        "ffcard",
+        "fflobby"
+      ],
+      "desc": "Buat lobby/profil palsu Free Fire",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}fakeff"
+    },
+    {
+      "name": "capcut",
+      "cat": "downloader",
+      "category": "DOWNLOAD",
+      "aliases": [
+        "capcut",
+        "ccdl",
+        "capcutdl"
+      ],
+      "desc": "Download video template CapCut",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}capcut"
     }
   ]
 }
