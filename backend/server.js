@@ -1867,12 +1867,22 @@ function linkedBotsOf(uid) {
 // Cache statistik grup & anggota real-time per bot (30 detik) + cache foto profil WA (10 menit).
 const liveGroupStatsCache = new Map(); // key -> { at, groups, members }
 const liveAvatarCache = new Map(); // key -> { at, url }
-async function getLiveBotAvatar(botObj, key, userId, phone) {
+async function getLiveBotAvatar(botObj, key, userId, phone, item) {
   if (userId) {
     const u = auth.findUserById(userId);
     if (u?.avatarExt) return `/avatars/${u.id}.${u.avatarExt}?v=${u.avatarVer || 0}`;
   }
-  return "";
+  const cached = liveAvatarCache.get(key);
+  const ttl = cached?.url ? 5 * 60 * 1000 : 15 * 1000;
+  if (cached && Date.now() - cached.at < ttl) return cached.url || item?.lastAvatar || "";
+  let url = "";
+  if (botObj && botObj.state === "online" && botObj.sock?.profilePictureUrl && phone) {
+    const jid = `${String(phone).replace(/\D/g, "")}@s.whatsapp.net`;
+    url = await botObj.sock.profilePictureUrl(jid, "image").catch(() => "") || "";
+  }
+  if (url && item && item.lastAvatar !== url) item.lastAvatar = url;
+  liveAvatarCache.set(key, { at: Date.now(), url: url || item?.lastAvatar || "" });
+  return url || item?.lastAvatar || "";
 }
 function findRunningBot(item) {
   const isExtra = item.slot && item.slot !== "main";
@@ -1955,7 +1965,7 @@ app.get("/api/public-bots", async (req, res) => {
   const mapped = await Promise.all(kept.map(async ({ item, b, key, online, isOfficial }) => {
     const [st, avatar] = await Promise.all([
       online ? getLiveGroupStats(b, key) : Promise.resolve({ groups: 0, members: 0 }),
-      getLiveBotAvatar(b, key, item.userId, item.phone),
+      getLiveBotAvatar(b, key, item.userId, item.phone, item),
     ]);
     const uSet = item.userId ? U.getSettings(item.userId) : {};
     const prefixMode = uSet.prefixMode || "multi";
@@ -1966,10 +1976,17 @@ app.get("/api/public-bots", async (req, res) => {
     const country = detectCountryOfPhone(item.phone);
     const uptimeMs = online && b && (b.connectedAt || b.startedAt) ? Math.max(0, now - (b.connectedAt || b.startedAt)) : 0;
     const offlineHits = Number(item.offlineHits || 0);
+    const reconnects = Number(b?.metrics?.reconnects || 0);
+    const errors = Number(b?.metrics?.errors || 0);
     const isRestricted = !!(b && (b.disconnectCode === 403 || /ban|blocked|restricted|forbidden/i.test(String(b.disconnectReason || ""))));
-    // Kestabilan murni dihitung dari kondisi error/offline/banned bot (bukan dari jumlah user/grup).
-    let stabilityScore = isRestricted ? 15 : (online ? 100 - Math.min(40, offlineHits * 5) : Math.max(20, 65 - Math.min(45, offlineHits * 5)));
-    stabilityScore = Math.max(10, Math.min(100, stabilityScore));
+    // Kestabilan real-time (bisa naik saat uptime stabil, turun saat reconnect/error/offline/banned).
+    const uptimeBonus = Math.min(10, Math.floor(uptimeMs / 60_000)); // +1% per menit online stabil (maks +10%)
+    let stabilityScore = isRestricted
+      ? 10
+      : (online
+        ? 90 + uptimeBonus - Math.min(35, reconnects * 3 + errors * 2 + offlineHits * 4)
+        : Math.max(10, 55 - Math.min(45, offlineHits * 6 + reconnects * 2)));
+    stabilityScore = Math.max(10, Math.min(100, Math.round(stabilityScore)));
     return {
       id: item.id,
       name: item.name,

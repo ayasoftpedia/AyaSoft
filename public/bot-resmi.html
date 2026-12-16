@@ -490,7 +490,7 @@
   }
 
   load();
-  setInterval(load, 15000);
+  setInterval(function () { if (!document.hidden) load(); }, 5000);
 })();
 </script>
 </body>
