@@ -531,32 +531,44 @@
   .avatar-wrap:hover .avatar-box { transform: scale(1.03); }
   .avatar-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .avatar-box svg { width: 56%; }
-  .av-badge { position: absolute; top: -6px; left: -6px; width: 32px; height: 32px; border-radius: 50%; background: var(--surface); border: 2px solid var(--border); box-shadow: var(--su-raise-sm); display: none; place-items: center; font-size: 16px; z-index: 3; }
+  .av-badge { position: absolute; top: -6px; left: -6px; width: 32px; height: 32px; border-radius: 50%; background: var(--surface); border: 2px solid var(--border); box-shadow: var(--su-raise-sm); display: none; place-items: center; z-index: 3; }
   .av-badge.show { display: grid; }
-  /* Tema Profil Modal */
-  .pt-ov { position: fixed; inset: 0; background: rgba(6,8,18,.78); backdrop-filter: blur(8px); z-index: 95; display: none; align-items: center; justify-content: center; padding: 14px; }
-  .pt-ov.open { display: flex; }
-  .pt-dlg { width: 100%; max-width: 520px; max-height: 90vh; display: flex; flex-direction: column; border-radius: 22px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,.65), var(--su-raise); overflow: hidden; }
-  .pt-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--border); }
-  .pt-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
-  .pt-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
-  .pt-x { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--field); color: var(--text); cursor: pointer; font-size: 16px; display: grid; place-items: center; }
-  .pt-body { padding: 16px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
-  .pt-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-  .pt-tab { height: 36px; border-radius: 11px; border: 1px solid var(--border); background: var(--field); color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: var(--su-inset); }
+  .av-badge svg, .pt-prev-bdg svg, .pt-sw svg { width: 18px; height: 18px; display: block; }
+  /* Animated Scenic Banners */
+  .hero-band { position: relative; overflow: hidden; }
+  .hero-band::after, .pt-prev::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(2px 2px at 18% 28%, rgba(255,255,255,.75), transparent),
+      radial-gradient(2px 2px at 78% 22%, rgba(147,197,253,.8), transparent),
+      radial-gradient(1.5px 1.5px at 54% 68%, rgba(255,255,255,.65), transparent),
+      radial-gradient(2.5px 2.5px at 88% 72%, rgba(196,181,253,.75), transparent),
+      radial-gradient(1.5px 1.5px at 34% 82%, rgba(255,255,255,.6), transparent);
+    animation: ptTwinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes ptTwinkle { 0% { opacity: .45; transform: translateY(0); } 100% { opacity: 1; transform: translateY(-3px); } }
+  .pt-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .pt-tab { height: 36px; border-radius: 11px; border: 1px solid var(--border); background: var(--field); color: var(--muted); font: inherit; font-size: 11.8px; font-weight: 700; cursor: pointer; box-shadow: var(--su-inset); }
   .pt-tab.on { background: var(--surface); color: #648BFF; border-color: rgba(100,139,255,.45); box-shadow: var(--su-raise-sm); }
   .pt-prev { position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px; padding: 18px 16px; border-radius: 16px; background: var(--field); border: 1px solid var(--border); box-shadow: var(--su-inset); }
   .pt-prev-info { position: relative; z-index: 2; }
   .pt-prev-av { position: relative; z-index: 2; width: 72px; height: 72px; flex: none; }
   .pt-prev-box { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--surface); border: 3px solid #648BFF; transition: .2s; }
-  .pt-fx { position: absolute; inset: -6px; border-radius: 50%; pointer-events: none; z-index: 1; }
-  .pt-fx.orbit { border: 2px dashed rgba(96,165,250,.85); animation: ptSpin 7s linear infinite; }
-  .pt-fx.pulse { box-shadow: 0 0 24px 4px rgba(168,85,247,.75); animation: ptPulse 2s ease-in-out infinite; }
-  .pt-fx.cyber { border: 2px solid rgba(34,211,238,.85); box-shadow: 0 0 18px rgba(34,211,238,.7); animation: ptPulse 2.4s ease-in-out infinite; }
-  .pt-fx.flame { box-shadow: 0 0 26px 5px rgba(249,115,22,.8); animation: ptPulse 1.6s ease-in-out infinite; }
+  .pt-prev-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pt-prev-bdg { position: absolute; top: -5px; right: -5px; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--border); display: none; place-items: center; box-shadow: var(--su-raise-sm); z-index: 3; }
+  .pt-prev-bdg.show { display: grid; }
+  .pt-fx { position: absolute; inset: -7px; border-radius: 50%; pointer-events: none; z-index: 1; }
+  .pt-fx.orbit { border: 2px dashed rgba(96,165,250,.9); animation: ptSpin 6s linear infinite; }
+  .pt-fx.pulse { box-shadow: 0 0 24px 5px rgba(168,85,247,.75); animation: ptPulse 2s ease-in-out infinite; }
+  .pt-fx.cyber { border: 2px solid rgba(34,211,238,.9); box-shadow: 0 0 18px rgba(34,211,238,.7); animation: ptPulse 2.2s ease-in-out infinite; }
+  .pt-fx.flame { box-shadow: 0 0 26px 6px rgba(249,115,22,.82); animation: ptPulse 1.5s ease-in-out infinite; }
+  .pt-fx.aurora { border: 2.5px solid rgba(52,211,153,.85); box-shadow: 0 0 22px rgba(34,211,238,.75); animation: ptSpin 9s linear infinite; }
+  .pt-fx.sakura { border: 2px dotted rgba(244,114,182,.95); box-shadow: 0 0 18px rgba(236,72,153,.65); animation: ptSpin 8s linear infinite reverse; }
+  .pt-fx.bolt { border: 2px solid rgba(59,130,246,.95); box-shadow: 0 0 22px 4px rgba(59,130,246,.85); animation: ptPulse 1.2s ease-in-out infinite; }
+  .pt-fx.galaxy { border: 2.5px dashed rgba(192,132,252,.9); box-shadow: 0 0 24px rgba(139,92,246,.8); animation: ptSpin 5s linear infinite; }
   @keyframes ptSpin { to { transform: rotate(360deg); } }
-  @keyframes ptPulse { 0%,100% { opacity: .6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
-  .pt-ban-sw { width: 100%; height: 38px; border-radius: 10px; border: 1px solid var(--border); }
+  @keyframes ptPulse { 0%,100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.07); } }
+  .pt-ban-sw { position: relative; overflow: hidden; width: 100%; height: 42px; border-radius: 10px; border: 1px solid var(--border); }
+  .pt-ava-sw { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); background: var(--surface); }
   .pt-sec { font-size: 11.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 4px 0 8px; display: flex; align-items: center; gap: 6px; }
   .pt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .pt-item { position: relative; padding: 12px 8px; border-radius: 14px; background: var(--field); border: 1.5px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 7px; cursor: pointer; text-align: center; transition: transform .14s, border-color .14s; }
@@ -922,43 +934,82 @@ const PT_BORDERS = [
   { id: "galaxy", name: "Galaksi", css: "3.5px solid #a855f7", glow: "0 0 20px rgba(168,85,247,.8)", nitro: true },
   { id: "sea-pearl", name: "Mutiara Laut", css: "3.5px solid #38bdf8", glow: "0 0 18px rgba(56,189,248,.75)", nitro: true }
 ];
+const PT_SVG = {
+  none: '<svg viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="5" y1="5" x2="19" y2="19"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  sprout: '<svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2"><path d="M12 22v-9"/><path d="M12 13C12 7 17 4 21 4c0 5-3 9-9 9z"/><path d="M12 13C12 8 7 5 3 5c0 4 3 8 9 8z"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="#f43f5e"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+  flower: '<svg viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="5" r="2.5"/><circle cx="19" cy="12" r="2.5"/><circle cx="12" cy="19" r="2.5"/><circle cx="5" cy="12" r="2.5"/></svg>',
+  cloud: '<svg viewBox="0 0 24 24" fill="#93c5fd"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>',
+  music: '<svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+  rainbow: '<svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><path d="M22 17a10 10 0 0 0-20 0"/><path d="M18 17a6 6 0 0 0-12 0"/><path d="M14 17a2 2 0 0 0-4 0"/></svg>',
+  crown: '<svg viewBox="0 0 24 24" fill="#f59e0b"><path d="M2 19h20v2H2v-2zm0-11l5 4 5-7 5 7 5-4-2 9H4L2 8z"/></svg>',
+  cat: '<svg viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.2"><path d="M4 11V4l5 4h6l5-4v7a8 8 0 0 1-16 0z"/></svg>',
+  halo: '<svg viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.5"><ellipse cx="12" cy="8" rx="8" ry="3.5"/><circle cx="12" cy="16" r="4"/></svg>',
+  fire: '<svg viewBox="0 0 24 24" fill="#f97316"><path d="M12 2c.5 4-3 6-3 10a5 5 0 0 0 10 0c0-3-2-5-3-7-1 2-2 2-2 2s1-3-2-5z"/></svg>',
+  wizard: '<svg viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.2"><path d="M12 2L5 19h14L12 2z"/><line x1="2" y1="19" x2="22" y2="19"/></svg>',
+  ribbon: '<svg viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2.2"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 22l5-3 5 3-1.5-9.5"/></svg>',
+  devil: '<svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.2"><path d="M5 4l3 5h8l3-5-1 9a6 6 0 0 1-12 0L5 4z"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="#38bdf8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  diamond: '<svg viewBox="0 0 24 24" fill="#22d3ee"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/></svg>',
+  rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
+};
+const PT_LOGOS = [
+  { id: "av1", name: "Kuro", url: "https://api.dicebear.com/9.x/adventurer/svg?seed=Kuro&backgroundColor=1e1b4b", nitro: false },
+  { id: "av2", name: "Sora", url: "https://api.dicebear.com/9.x/adventurer/svg?seed=Sora&backgroundColor=0f172a", nitro: false },
+  { id: "av3", name: "Yuki", url: "https://api.dicebear.com/9.x/lorelei/svg?seed=Yuki&backgroundColor=1e293b", nitro: false },
+  { id: "av4", name: "Hana", url: "https://api.dicebear.com/9.x/lorelei/svg?seed=Hana&backgroundColor=312e81", nitro: false },
+  { id: "av5", name: "Ren", url: "https://api.dicebear.com/9.x/adventurer/svg?seed=Ren&backgroundColor=172554", nitro: false },
+  { id: "av6", name: "Mika", url: "https://api.dicebear.com/9.x/lorelei/svg?seed=Mika&backgroundColor=3b0764", nitro: false },
+  { id: "av7", name: "Kaito", url: "https://api.dicebear.com/9.x/adventurer/svg?seed=Kaito&backgroundColor=0c4a6e", nitro: true },
+  { id: "av8", name: "Luna", url: "https://api.dicebear.com/9.x/lorelei/svg?seed=Luna&backgroundColor=4c1d95", nitro: true },
+  { id: "av9", name: "Zero", url: "https://api.dicebear.com/9.x/adventurer/svg?seed=Zero&backgroundColor=450a0a", nitro: true },
+  { id: "av10", name: "Aoi", url: "https://api.dicebear.com/9.x/lorelei/svg?seed=Aoi&backgroundColor=134e4a", nitro: true },
+  { id: "av11", name: "Riku", url: "https://api.dicebear.com/9.x/adventurer/svg?seed=Riku&backgroundColor=1e1b4b", nitro: true },
+  { id: "av12", name: "Nyx", url: "https://api.dicebear.com/9.x/lorelei/svg?seed=Nyx&backgroundColor=500724", nitro: true }
+];
 const PT_BADGES = [
-  { id: "none", name: "Tanpa Badge", icon: "🚫", nitro: false },
-  { id: "star", name: "Bintang", icon: "⭐", nitro: false },
-  { id: "sprout", name: "Tunas", icon: "🌱", nitro: false },
-  { id: "heart", name: "Hati", icon: "❤️", nitro: false },
-  { id: "flower", name: "Bunga", icon: "🌸", nitro: false },
-  { id: "cloud", name: "Awan", icon: "☁️", nitro: false },
-  { id: "music", name: "Not Musik", icon: "🎵", nitro: false },
-  { id: "rainbow", name: "Pelangi", icon: "🌈", nitro: false },
-  { id: "crown", name: "Mahkota Emas", icon: "👑", nitro: true },
-  { id: "cat", name: "Telinga Kucing", icon: "🐱", nitro: true },
-  { id: "halo", name: "Halo Malaikat", icon: "😇", nitro: true },
-  { id: "fire", name: "Api", icon: "🔥", nitro: true },
-  { id: "wizard", name: "Topi Penyihir", icon: "🧙", nitro: true },
-  { id: "ribbon", name: "Pita", icon: "🎀", nitro: true },
-  { id: "devil", name: "Tanduk Iblis", icon: "😈", nitro: true },
-  { id: "bolt", name: "Petir", icon: "⚡", nitro: true },
-  { id: "diamond", name: "Berlian", icon: "💎", nitro: true },
-  { id: "rocket", name: "Roket", icon: "🚀", nitro: true }
+  { id: "none", name: "Tanpa Badge", svg: PT_SVG.none, nitro: false },
+  { id: "star", name: "Bintang", svg: PT_SVG.star, nitro: false },
+  { id: "sprout", name: "Tunas", svg: PT_SVG.sprout, nitro: false },
+  { id: "heart", name: "Hati", svg: PT_SVG.heart, nitro: false },
+  { id: "flower", name: "Bunga", svg: PT_SVG.flower, nitro: false },
+  { id: "cloud", name: "Awan", svg: PT_SVG.cloud, nitro: false },
+  { id: "music", name: "Not Musik", svg: PT_SVG.music, nitro: false },
+  { id: "rainbow", name: "Pelangi", svg: PT_SVG.rainbow, nitro: false },
+  { id: "crown", name: "Mahkota Emas", svg: PT_SVG.crown, nitro: true },
+  { id: "cat", name: "Telinga Kucing", svg: PT_SVG.cat, nitro: true },
+  { id: "halo", name: "Halo Malaikat", svg: PT_SVG.halo, nitro: true },
+  { id: "fire", name: "Api", svg: PT_SVG.fire, nitro: true },
+  { id: "wizard", name: "Topi Penyihir", svg: PT_SVG.wizard, nitro: true },
+  { id: "ribbon", name: "Pita", svg: PT_SVG.ribbon, nitro: true },
+  { id: "devil", name: "Tanduk Iblis", svg: PT_SVG.devil, nitro: true },
+  { id: "bolt", name: "Petir", svg: PT_SVG.bolt, nitro: true },
+  { id: "diamond", name: "Berlian", svg: PT_SVG.diamond, nitro: true },
+  { id: "rocket", name: "Roket", svg: PT_SVG.rocket, nitro: true }
 ];
 const PT_BANNERS = [
   { id: "default", name: "Default", bg: "linear-gradient(135deg,#1e293b,#0f172a)", nitro: false },
-  { id: "cosmic-blue", name: "Cosmic Blue", bg: "linear-gradient(135deg,#1d4ed8,#3b82f6,#1e1b4b)", nitro: false },
-  { id: "midnight-violet", name: "Midnight Violet", bg: "linear-gradient(135deg,#4c1d95,#7c3aed,#0f172a)", nitro: false },
-  { id: "aurora-night", name: "Aurora Night", bg: "linear-gradient(135deg,#0f766e,#06b6d4,#312e81)", nitro: true },
-  { id: "sakura-glow", name: "Sakura Glow", bg: "linear-gradient(135deg,#831843,#ec4899,#3b0764)", nitro: true },
-  { id: "solar-blaze", name: "Solar Blaze", bg: "linear-gradient(135deg,#7c2d12,#f97316,#1e1b4b)", nitro: true }
+  { id: "cosmic-blue", name: "Cosmic Blue", bg: "radial-gradient(circle at 80% 25%,rgba(96,165,250,.45),transparent 50%),linear-gradient(135deg,#1e3a8a,#1d4ed8,#0f172a)", nitro: false },
+  { id: "midnight-violet", name: "Midnight Violet", bg: "radial-gradient(circle at 75% 30%,rgba(192,132,252,.45),transparent 50%),linear-gradient(135deg,#4c1d95,#6d28d9,#0f172a)", nitro: false },
+  { id: "aurora-night", name: "Aurora Night", bg: "radial-gradient(circle at 20% 20%,rgba(45,212,191,.4),transparent 55%),linear-gradient(135deg,#0f766e,#0284c7,#1e1b4b)", nitro: true },
+  { id: "sakura-glow", name: "Sakura Glow", bg: "radial-gradient(circle at 85% 25%,rgba(244,114,182,.5),transparent 50%),linear-gradient(135deg,#831843,#db2777,#3b0764)", nitro: true },
+  { id: "solar-blaze", name: "Solar Blaze", bg: "radial-gradient(circle at 75% 20%,rgba(251,146,60,.5),transparent 50%),linear-gradient(135deg,#7c2d12,#ea580c,#1e1b4b)", nitro: true }
 ];
 const PT_EFFECTS = [
-  { id: "none", name: "Tanpa Efek", icon: "🚫", cls: "", nitro: false },
-  { id: "orbit", name: "Orbit Kosmik", icon: "🪐", cls: "orbit", nitro: false },
-  { id: "pulse", name: "Aura Ungu", icon: "✨", cls: "pulse", nitro: true },
-  { id: "cyber", name: "Cyber Ring", icon: "💠", cls: "cyber", nitro: true },
-  { id: "flame", name: "Api Membara", icon: "🔥", cls: "flame", nitro: true }
+  { id: "none", name: "Tanpa Efek", svg: PT_SVG.none, cls: "", nitro: false },
+  { id: "orbit", name: "Orbit Kosmik", svg: PT_SVG.rainbow, cls: "orbit", nitro: false },
+  { id: "pulse", name: "Aura Ungu", svg: PT_SVG.star, cls: "pulse", nitro: true },
+  { id: "cyber", name: "Cyber Ring", svg: PT_SVG.diamond, cls: "cyber", nitro: true },
+  { id: "flame", name: "Api Membara", svg: PT_SVG.fire, cls: "flame", nitro: true },
+  { id: "aurora", name: "Aurora Wave", svg: PT_SVG.cloud, cls: "aurora", nitro: true },
+  { id: "sakura", name: "Sakura Petal", svg: PT_SVG.flower, cls: "sakura", nitro: true },
+  { id: "bolt", name: "Petir Biru", svg: PT_SVG.bolt, cls: "bolt", nitro: true },
+  { id: "galaxy", name: "Galaksi Spin", svg: PT_SVG.shield, cls: "galaxy", nitro: true }
 ];
-let curIsNitro = false, curBorder = "classic-blue", curBadge = "none", curBanner = "default", curEffect = "none";
-let selBorder = "classic-blue", selBadge = "none", selBanner = "default", selEffect = "none", ptTab = "border";
+let curIsNitro = false, curBorder = "classic-blue", curBadge = "none", curBanner = "default", curEffect = "none", curPreset = "";
+let selBorder = "classic-blue", selBadge = "none", selBanner = "default", selEffect = "none", selPreset = "", ptTab = "border";
 
 function applyProfileTheme(bId, gId, banId, fxId) {
   const b = PT_BORDERS.find(x => x.id === bId) || PT_BORDERS[0];
@@ -971,8 +1022,8 @@ function applyProfileTheme(bId, gId, banId, fxId) {
   else if (band) band.style.background = "";
   const hb = $("heroBadge");
   if (hb) {
-    if (g.id !== "none") { hb.textContent = g.icon; hb.classList.add("show"); }
-    else { hb.textContent = ""; hb.classList.remove("show"); }
+    if (g.id !== "none") { hb.innerHTML = g.svg; hb.classList.add("show"); }
+    else { hb.innerHTML = ""; hb.classList.remove("show"); }
   }
 }
 
@@ -980,7 +1031,7 @@ function applyProfileTheme(bId, gId, banId, fxId) {
   const ov = document.createElement("div");
   ov.className = "pt-ov"; ov.id = "ptModal";
   ov.innerHTML = `<div class="pt-dlg">
-    <div class="pt-head"><div><h3>Tema Profil</h3><p>Atur border, badge, banner &amp; efek avatar kamu</p></div><button class="pt-x" type="button" id="ptClose">✕</button></div>
+    <div class="pt-head"><div><h3>Tema Profil</h3><p>Atur border, karakter avatar, badge, banner &amp; efek</p></div><button class="pt-x" type="button" id="ptClose">✕</button></div>
     <div class="pt-body">
       <div class="pt-prev" id="ptPrevCard">
         <div class="pt-prev-av"><div class="pt-fx" id="ptPrevFx"></div><div class="pt-prev-box" id="ptPrevBox"></div><span class="pt-prev-bdg" id="ptPrevBdg"></span></div>
@@ -992,6 +1043,7 @@ function applyProfileTheme(bId, gId, banId, fxId) {
       </div>
       <div class="pt-tabs">
         <button type="button" class="pt-tab on" data-pttab="border">Border</button>
+        <button type="button" class="pt-tab" data-pttab="logo">Logo</button>
         <button type="button" class="pt-tab" data-pttab="badge">Badge</button>
         <button type="button" class="pt-tab" data-pttab="banner">Banner</button>
         <button type="button" class="pt-tab" data-pttab="effect">Efek</button>
@@ -1012,30 +1064,33 @@ function applyProfileTheme(bId, gId, banId, fxId) {
     const fx = PT_EFFECTS.find(x => x.id === selEffect) || PT_EFFECTS[0];
     $("ptPrevCard").style.background = ban.bg;
     const pb = $("ptPrevBox");
-    pb.innerHTML = AyaProfile.html(curName, curAvatar);
+    pb.innerHTML = AyaProfile.html(curName, selPreset || curAvatar);
     pb.style.border = b.css; pb.style.boxShadow = b.glow;
     $("ptPrevFx").className = "pt-fx " + (fx.cls || "");
     const pg = $("ptPrevBdg");
-    if (g.id !== "none") { pg.textContent = g.icon; pg.classList.add("show"); } else { pg.textContent = ""; pg.classList.remove("show"); }
+    if (g.id !== "none") { pg.innerHTML = g.svg; pg.classList.add("show"); } else { pg.innerHTML = ""; pg.classList.remove("show"); }
     $("ptPrevName").textContent = curName || "Akun";
     const tier = $("ptPrevTier");
-    tier.textContent = curIsNitro ? "👑 NITRO" : "GRATIS";
+    tier.textContent = curIsNitro ? "NITRO" : "GRATIS";
     tier.className = "pt-tg" + (curIsNitro ? " nitro" : "");
 
-    const map = { border: PT_BORDERS, badge: PT_BADGES, banner: PT_BANNERS, effect: PT_EFFECTS };
-    const selMap = { border: selBorder, badge: selBadge, banner: selBanner, effect: selEffect };
+    const map = { border: PT_BORDERS, logo: PT_LOGOS, badge: PT_BADGES, banner: PT_BANNERS, effect: PT_EFFECTS };
+    const selMap = { border: selBorder, logo: selPreset, badge: selBadge, banner: selBanner, effect: selEffect };
     const list = map[ptTab] || PT_BORDERS;
     const freeItems = list.filter(x => !x.nitro);
     const nitroItems = list.filter(x => x.nitro);
     const cardHtml = (it) => {
-      const active = selMap[ptTab] === it.id;
+      const val = ptTab === "logo" ? it.url : it.id;
+      const active = selMap[ptTab] === val;
       const locked = it.nitro && !curIsNitro;
       const sw = ptTab === "border"
-        ? `<div class="pt-sw" style="border:${it.css};box-shadow:${it.glow}">✨</div>`
-        : ptTab === "banner"
-          ? `<div class="pt-ban-sw" style="background:${it.bg}"></div>`
-          : `<div class="pt-sw">${it.icon}</div>`;
-      return `<div class="pt-item ${active ? "on" : ""} ${locked ? "locked" : ""}" data-ptid="${it.id}">${sw}<div class="pt-nm">${it.name}</div><span class="pt-tg ${it.nitro ? "nitro" : ""}">${locked ? "🔒 NITRO" : (it.nitro ? "NITRO" : "GRATIS")}</span></div>`;
+        ? `<div class="pt-sw" style="border:${it.css};box-shadow:${it.glow}">${PT_SVG.shield}</div>`
+        : ptTab === "logo"
+          ? `<img class="pt-ava-sw" src="${it.url}" alt="${it.name}" loading="lazy"/>`
+          : ptTab === "banner"
+            ? `<div class="pt-ban-sw" style="background:${it.bg}"></div>`
+            : `<div class="pt-sw">${it.svg}</div>`;
+      return `<div class="pt-item ${active ? "on" : ""} ${locked ? "locked" : ""}" data-ptid="${it.id}">${sw}<div class="pt-nm">${it.name}</div><span class="pt-tg ${it.nitro ? "nitro" : ""}">${locked ? "NITRO" : (it.nitro ? "NITRO" : "GRATIS")}</span></div>`;
     };
     $("ptContent").innerHTML =
       `<div class="pt-sec">Gratis (${freeItems.length})</div><div class="pt-grid">${freeItems.map(cardHtml).join("")}</div>` +
@@ -1043,7 +1098,7 @@ function applyProfileTheme(bId, gId, banId, fxId) {
   }
 
   $("openThemeModal").addEventListener("click", () => {
-    selBorder = curBorder; selBadge = curBadge; selBanner = curBanner; selEffect = curEffect; ptTab = "border";
+    selBorder = curBorder; selBadge = curBadge; selBanner = curBanner; selEffect = curEffect; selPreset = curPreset; ptTab = "border";
     ov.querySelectorAll(".pt-tab").forEach(t => t.classList.toggle("on", t.dataset.pttab === ptTab));
     renderPt(); ov.classList.add("open");
   });
@@ -1058,18 +1113,20 @@ function applyProfileTheme(bId, gId, banId, fxId) {
   $("ptContent").onclick = e => {
     const it = e.target.closest(".pt-item"); if (!it) return;
     const id = it.dataset.ptid;
-    const map = { border: PT_BORDERS, badge: PT_BADGES, banner: PT_BANNERS, effect: PT_EFFECTS };
+    const map = { border: PT_BORDERS, logo: PT_LOGOS, badge: PT_BADGES, banner: PT_BANNERS, effect: PT_EFFECTS };
     const obj = (map[ptTab] || []).find(x => x.id === id);
     if (obj?.nitro && !curIsNitro) { toast("Khusus pengguna Nitro Plan.", "err"); return; }
     if (ptTab === "border") selBorder = id;
+    else if (ptTab === "logo") selPreset = obj.url;
     else if (ptTab === "badge") selBadge = id;
     else if (ptTab === "banner") selBanner = id;
     else selEffect = id;
     renderPt();
   };
   $("ptSave").onclick = e => run(e.currentTarget, async () => {
-    await api("/profile-theme", { method: "PUT", body: { border: selBorder, badge: selBadge, banner: selBanner, effect: selEffect } });
-    curBorder = selBorder; curBadge = selBadge; curBanner = selBanner; curEffect = selEffect;
+    const res = await api("/profile-theme", { method: "PUT", body: { border: selBorder, badge: selBadge, banner: selBanner, effect: selEffect, avatarPreset: selPreset } });
+    curBorder = selBorder; curBadge = selBadge; curBanner = selBanner; curEffect = selEffect; curPreset = selPreset;
+    if (res.avatar) setAvatar(res.avatar);
     applyProfileTheme(curBorder, curBadge, curBanner, curEffect);
     closePt(); toast("Tema profil berhasil disimpan!");
   });

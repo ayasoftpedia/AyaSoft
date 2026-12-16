@@ -1035,11 +1035,12 @@ function accountMe(u) {
     role: u.role || "user",
     plan: u.plan || "free",
     isNitro: !!(u.role === "admin" || u.plan === "nitro" || (u.nitroUntil && u.nitroUntil > Date.now())),
-    avatar: u.avatarExt ? `/api/account/avatar/${u.id}?v=${u.avatarVer || 0}` : "",
+    avatar: u.avatarExt ? `/api/account/avatar/${u.id}?v=${u.avatarVer || 0}` : (u.profileAvatarPreset || ""),
     profileBorder: u.profileBorder || "classic-blue",
     profileBadge: u.profileBadge || "none",
     profileBanner: u.profileBanner || "default",
     profileEffect: u.profileEffect || "none",
+    profileAvatarPreset: u.profileAvatarPreset || "",
   };
 }
 
@@ -1051,6 +1052,7 @@ account.put("/profile-theme", (req, res) => {
   const badge = String(req.body?.badge || u.profileBadge || "none").slice(0, 32);
   const banner = String(req.body?.banner || u.profileBanner || "default").slice(0, 32);
   const effect = String(req.body?.effect || u.profileEffect || "none").slice(0, 32);
+  const preset = typeof req.body?.avatarPreset === "string" ? req.body.avatarPreset.slice(0, 260) : (u.profileAvatarPreset || "");
   if (!isNitro && (NITRO_BORDERS.has(border) || NITRO_BADGES.has(badge))) {
     return res.status(403).json({ error: "Item ini khusus pengguna Nitro Plan." });
   }
@@ -1059,8 +1061,22 @@ account.put("/profile-theme", (req, res) => {
     x.profileBadge = badge;
     x.profileBanner = banner;
     x.profileEffect = effect;
+    if (preset && /^https?:\/\//i.test(preset)) {
+      x.profileAvatarPreset = preset;
+      x.avatarExt = "";
+    } else if (req.body?.avatarPreset === "") {
+      x.profileAvatarPreset = "";
+    }
   });
-  res.json({ ok: true, profileBorder: updated.profileBorder, profileBadge: updated.profileBadge, profileBanner: updated.profileBanner, profileEffect: updated.profileEffect });
+  res.json({
+    ok: true,
+    avatar: updated.avatarExt ? `/api/account/avatar/${updated.id}?v=${updated.avatarVer || 0}` : (updated.profileAvatarPreset || ""),
+    profileBorder: updated.profileBorder,
+    profileBadge: updated.profileBadge,
+    profileBanner: updated.profileBanner,
+    profileEffect: updated.profileEffect,
+    profileAvatarPreset: updated.profileAvatarPreset || "",
+  });
 });
 
 account.get("/me", (req, res) => {
