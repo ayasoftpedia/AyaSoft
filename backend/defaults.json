@@ -10845,7 +10845,11 @@
       "name": "ytmp3",
       "category": "DOWNLOAD",
       "desc": "Fitur ytmp3 (download)",
-      "aliases": [],
+      "aliases": [
+        "ytmp3",
+        "yta",
+        "ytaudio"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,

@@ -26,6 +26,7 @@ const ACTIONS = new Set([
   "ytstalk",
   "npmstalk",
   "aio",
+  "ytmp3",
 ]);
 
 const DEFAULT_AVATAR = "https://telegra.ph/file/24fa902ead26340f3df2c.png";
@@ -357,6 +358,16 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         if (!text || !/^https?:\/\//i.test(text)) return say(`Format: *${prefix}aio <link video/media>*\nContoh: ${prefix}aio https://vt.tiktok.com/...`);
         const url = `https://my.izuka-api.xyz/api/downloader/aio-v2?url=${encodeURIComponent(text)}`;
         return sendResult(sock, jid, m, say, await fetchMediaOrJson(url), "*[ AIO Downloader ]*");
+      }
+
+      case "ytmp3": {
+        if (!text || !/youtu\.?be/i.test(text)) return say(`Format: *${prefix}ytmp3 <link YouTube>*`);
+        const url = `https://my.izuka-api.xyz/api/downloader/ytmp3?url=${encodeURIComponent(text)}`;
+        const r = await fetchMediaOrJson(url);
+        if (r.kind !== "json") return sendResult(sock, jid, m, say, r);
+        const audioUrl = extractUrl(r.data, ["audio", "audioUrl", "audio_url", "download", "mp3", "url", "result"]);
+        if (!audioUrl) return say("Gagal mengambil audio YouTube. Coba link lain.");
+        return sock.sendMessage(jid, { audio: { url: audioUrl }, mimetype: "audio/mpeg", ptt: false }, { quoted: m });
       }
 
       default:
