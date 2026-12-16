@@ -873,6 +873,34 @@ Caption : {caption}</textarea>
   <div class="vars"><div class="vars-title">Variabel yang tersedia</div><div class="var-row"><code>{username}</code><span>Username uploader</span></div><div class="var-row"><code>{likes}</code><span>Jumlah likes</span></div><div class="var-row"><code>{replies}</code><span>Jumlah replies</span></div><div class="var-row"><code>{retweets}</code><span>Jumlah retweets</span></div><div class="var-row"><code>{caption}</code><span>Caption / isi tweet</span></div></div>
 </div></div>
   </div>
+  <div class="card msg-card" style="animation-delay:0.20s">
+    <div class="section-head">
+      <h3>Stiker Bersuara</h3>
+      <p>Panduan yang dikirim command stiker bersuara (sa) saat user membuat stiker bersuara.</p>
+    </div>
+    <div class="section-body"><div class="msg-item">
+  <div class="msg-label">Visual tersimpan <span class="msg-key">stickerAudioSaved</span></div>
+  <div class="msg-desc">Langkah kedua: gambar/stiker disimpan dan bot menunggu audionya. Visual berlaku 5 menit.</div>
+  <textarea class="msg-ta" data-key="stickerAudioSaved">Oke, visualnya sudah disimpan. Sekarang balas audio/VN atau video bersuara dengan *{prefix}{command}*
+
+Berlaku 5 menit, ketik *{prefix}{command} batal* kalau mau batal</textarea>
+  <div class="vars"><div class="vars-title">Variabel yang tersedia</div><div class="var-row"><code>{prefix}</code><span>Prefix yang dipakai user (mis. #)</span></div><div class="var-row"><code>{command}</code><span>Nama command yang dipanggil user (mis. sa)</span></div></div>
+</div><div class="msg-item">
+  <div class="msg-label">Suara belum ada <span class="msg-key">stickerAudioNoAudio</span></div>
+  <div class="msg-desc">User memanggil command tanpa membalas audio/VN atau video bersuara.</div>
+  <textarea class="msg-ta" data-key="stickerAudioNoAudio">Suaranya belum ada nih. Kirim/balas video bersuara (maks 30 detik) dengan *{prefix}{command}*, atau balas gambar/stiker dulu lalu balas audionya</textarea>
+  <div class="vars"><div class="vars-title">Variabel yang tersedia</div><div class="var-row"><code>{prefix}</code><span>Prefix yang dipakai user (mis. #)</span></div><div class="var-row"><code>{command}</code><span>Nama command yang dipanggil user (mis. sa)</span></div></div>
+</div><div class="msg-item">
+  <div class="msg-label">Visual belum ada <span class="msg-key">stickerAudioNoVisual</span></div>
+  <div class="msg-desc">User membalas audio, tapi belum menyimpan gambar/stiker sebagai visualnya.</div>
+  <textarea class="msg-ta" data-key="stickerAudioNoVisual">Visualnya belum ada nih. Balas gambar/stiker dulu dengan *{prefix}{command}*, baru balas audionya dengan *{prefix}{command}*</textarea>
+  <div class="vars"><div class="vars-title">Variabel yang tersedia</div><div class="var-row"><code>{prefix}</code><span>Prefix yang dipakai user (mis. #)</span></div><div class="var-row"><code>{command}</code><span>Nama command yang dipanggil user (mis. sa)</span></div></div>
+</div><div class="msg-item">
+  <div class="msg-label">Dibatalkan <span class="msg-key">stickerAudioCancel</span></div>
+  <div class="msg-desc">User mengetik command dengan kata batal untuk membuang visual yang disimpan.</div>
+  <textarea class="msg-ta" data-key="stickerAudioCancel">Oke, visual yang disimpan sudah dibatalkan</textarea>
+</div></div>
+  </div>
   <div class="card msg-card" style="animation-delay:0.22s">
     <div class="section-head">
       <h3>Profil User</h3>
