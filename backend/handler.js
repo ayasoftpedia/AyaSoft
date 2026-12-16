@@ -947,10 +947,10 @@ async function handleOne(bot, sock, m) {
 
       // 2. Ambil audio MP3 full lewat izuka ytmp3
       const dl = await fetch(`https://my.izuka-api.xyz/api/downloader/ytmp3?url=${encodeURIComponent(ytUrl)}`, {
-        signal: AbortSignal.timeout(25000),
+        signal: AbortSignal.timeout(45000),
       }).then((x) => x.json());
       const obj = dl?.result || dl?.data || dl || {};
-      const audioUrl = obj.audio || obj.audioUrl || obj.audio_url || obj.download || obj.mp3 || obj.url || "";
+      const audioUrl = obj.download_url || obj.downloadUrl || obj.audio || obj.audioUrl || obj.audio_url || obj.download || obj.mp3 || obj.url || "";
       if (obj.title) title = obj.title;
       if (obj.author || obj.channel) authorName = obj.author || obj.channel;
       if (obj.duration || obj.timestamp) dur = obj.duration || obj.timestamp;

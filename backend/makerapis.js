@@ -417,7 +417,7 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         const url = `https://my.izuka-api.xyz/api/downloader/ytmp3?url=${encodeURIComponent(text)}`;
         const r = await fetchMediaOrJson(url);
         if (r.kind !== "json") return sendResult(sock, jid, m, say, r);
-        const audioUrl = extractUrl(r.data, ["audio", "audioUrl", "audio_url", "download", "mp3", "url", "result"]);
+        const audioUrl = extractUrl(r.data, ["download_url", "downloadUrl", "audio", "audioUrl", "audio_url", "download", "mp3", "url", "result"]);
         if (!audioUrl) return say("Gagal mengambil audio YouTube. Coba link lain.");
         return sock.sendMessage(jid, { audio: { url: audioUrl }, mimetype: "audio/mpeg", ptt: false }, { quoted: m });
       }
