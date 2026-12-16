@@ -25,6 +25,7 @@ const ACTIONS = new Set([
   "robloxstalk",
   "ytstalk",
   "npmstalk",
+  "aio",
 ]);
 
 const DEFAULT_AVATAR = "https://telegra.ph/file/24fa902ead26340f3df2c.png";
@@ -350,6 +351,12 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
       case "npmstalk": {
         if (!text) return say(`Format: *${prefix}npmstalk <username>*`);
         return sendStalk(sock, jid, m, say, "NPM STALK", `https://my.izuka-api.xyz/api/stalk/npm?username=${encodeURIComponent(text.replace(/^@/, ""))}`);
+      }
+
+      case "aio": {
+        if (!text || !/^https?:\/\//i.test(text)) return say(`Format: *${prefix}aio <link video/media>*\nContoh: ${prefix}aio https://vt.tiktok.com/...`);
+        const url = `https://my.izuka-api.xyz/api/downloader/aio-v2?url=${encodeURIComponent(text)}`;
+        return sendResult(sock, jid, m, say, await fetchMediaOrJson(url), "*[ AIO Downloader ]*");
       }
 
       default:

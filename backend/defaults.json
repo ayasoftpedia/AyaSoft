@@ -14423,6 +14423,27 @@
       "nitro": false,
       "cons": [],
       "example": "Kirim {prefix}npmstalk"
+    },
+    {
+      "name": "aio",
+      "cat": "downloader",
+      "category": "DOWNLOAD",
+      "aliases": [
+        "aio",
+        "aiodl",
+        "dl",
+        "download"
+      ],
+      "desc": "All-in-One Downloader (TikTok, IG, FB, YT, X, dll)",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}aio <link>"
     }
   ]
 }
