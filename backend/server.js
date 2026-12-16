@@ -530,6 +530,10 @@ class Bot {
         connectTimeoutMs: 60_000,
         qrTimeout: 120_000,
         browser: browserIdentity(),
+        getMessage: async (key) => {
+          const hit = key?.id && global.__ayasoftMsgStore?.get(key.id);
+          return hit || undefined;
+        },
       });
       this.sock = sock;
     // Catat ID pesan yang dikirim bot, supaya balasan bot tidak diproses lagi sebagai command,
@@ -562,6 +566,11 @@ class Bot {
         global.__ayasoftSentIds.add(r.key.id);
         if (global.__ayasoftSentIds.size > 5000) global.__ayasoftSentIds.delete(global.__ayasoftSentIds.values().next().value);
         global.__ayasoftSaveIds?.();
+        if (r.message) {
+          if (!global.__ayasoftMsgStore) global.__ayasoftMsgStore = new Map();
+          global.__ayasoftMsgStore.set(r.key.id, r.message);
+          if (global.__ayasoftMsgStore.size > 1500) global.__ayasoftMsgStore.delete(global.__ayasoftMsgStore.keys().next().value);
+        }
       }
       return r;
     };

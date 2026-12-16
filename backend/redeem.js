@@ -94,14 +94,23 @@ async function run({ uid, name, args, sender, settings, isOwner, say, prefix }) 
   if (name === "redeem") {
     const code = (args[0] || "").toUpperCase();
     if (!code) return say(`Tulis kode redeem.\nContoh: ${p}redeem ${randomCode()}`);
-    const r = db[code];
-    if (!r) return say(`Kode *${code}* tidak ditemukan atau sudah tidak berlaku.`);
-    if (r.usedBy.includes(sender)) return say("Kamu sudah pernah mengklaim kode ini.");
-    if (r.usedBy.length >= r.maxUses) return say("Kode ini sudah mencapai batas pemakaian.");
-    r.usedBy.push(sender);
-    save(uid, db);
-    applyReward(uid, sender, r.type, r.amount, settings);
-    return say(`🎉 Kode *${code}* berhasil diklaim!\nHadiah: ${TYPES[r.type]} ${r.type === "premium" ? r.amount + " hari" : rp(r.amount)}`);
+    global.__ayaRedeemLock ??= new Set();
+    const lockKey = `${uid}:${code}`;
+    if (global.__ayaRedeemLock.has(lockKey)) return say("Kode sedang diproses, coba lagi sebentar.");
+    global.__ayaRedeemLock.add(lockKey);
+    try {
+      const freshDb = load(uid);
+      const r = freshDb[code];
+      if (!r) return say(`Kode *${code}* tidak ditemukan atau sudah tidak berlaku.`);
+      if (r.usedBy.includes(sender)) return say("Kamu sudah pernah mengklaim kode ini.");
+      if (r.usedBy.length >= r.maxUses) return say("Kode ini sudah mencapai batas pemakaian.");
+      r.usedBy.push(sender);
+      save(uid, freshDb);
+      applyReward(uid, sender, r.type, r.amount, settings);
+      return say(`🎉 Kode *${code}* berhasil diklaim!\nHadiah: ${TYPES[r.type]} ${r.type === "premium" ? r.amount + " hari" : rp(r.amount)}`);
+    } finally {
+      global.__ayaRedeemLock.delete(lockKey);
+    }
   }
 }
 

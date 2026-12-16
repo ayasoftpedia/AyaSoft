@@ -47,7 +47,13 @@ async function run({ bot, uid, sock, jid, m, name, args, settings, say }) {
     case "listgroup": {
       const groups = Object.values(await sock.groupFetchAllParticipating());
       if (!groups.length) return say("Bot belum berada di grup mana pun.");
-      const lines = groups.slice(0, 50).map((g, i) => `${i + 1}. ${g.subject} — ${g.participants?.length ?? 0} anggota`);
+      groups.sort((a, b) => (b.participants?.length ?? 0) - (a.participants?.length ?? 0));
+      const showLimit = args.some((a) => String(a).toLowerCase() === "--show-limit-received");
+      const limitMap = (settings && settings.limitReceivedGroup) || {};
+      const lines = groups.slice(0, 50).map((g, i) => {
+        const extra = showLimit ? ` | Limit received: ${Number(limitMap[g.id] || 0)}` : "";
+        return `${i + 1}. ${g.subject} — ${g.participants?.length ?? 0} anggota${extra}`;
+      });
       const more = groups.length > 50 ? `\n…dan ${groups.length - 50} grup lainnya` : "";
       return say(`Daftar grup (${groups.length}):\n${lines.join("\n")}${more}`);
     }
