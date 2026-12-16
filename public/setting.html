@@ -534,8 +534,17 @@
   .av-badge { position: absolute; top: -6px; left: -6px; width: 32px; height: 32px; border-radius: 50%; background: var(--surface); border: 2px solid var(--border); box-shadow: var(--su-raise-sm); display: none; place-items: center; z-index: 3; }
   .av-badge.show { display: grid; }
   .av-badge svg, .pt-prev-bdg svg, .pt-sw svg { width: 18px; height: 18px; display: block; }
-  /* Animated Scenic Banners */
+  /* Animated Scenic Banners + Floating Character */
   .hero-band { position: relative; overflow: hidden; }
+  .ban-char {
+    position: absolute; right: 10px; bottom: -10px; height: 118%; width: auto;
+    object-fit: contain; pointer-events: none; z-index: 1; opacity: .88;
+    filter: drop-shadow(0 0 18px rgba(96,165,250,.55));
+    mask-image: linear-gradient(to left, rgba(0,0,0,.95) 55%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,.95) 55%, transparent 100%);
+    animation: ptFloat 3.6s ease-in-out infinite;
+  }
+  @keyframes ptFloat { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.03); } }
   .hero-band::after, .pt-prev::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background-image: radial-gradient(2px 2px at 18% 28%, rgba(255,255,255,.75), transparent),
@@ -788,7 +797,7 @@ document.addEventListener("click", function (e) {
   </div>
 
   <section class="card hero-card">
-    <div class="hero-band"></div>
+    <div class="hero-band" id="heroBand"><img class="ban-char" id="heroBanChar" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Kuro" alt="" /></div>
     <div class="hero-body">
       <div class="avatar-wrap">
         <div class="avatar-box" id="avatarBox"></div>
@@ -801,7 +810,7 @@ document.addEventListener("click", function (e) {
       <input type="file" id="file" accept="image/png,image/jpeg" hidden />
       <div class="btn-row">
         <button class="btn-outline" id="pickBtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Pilih foto</button>
-        <button class="btn-outline" id="openThemeModal" type="button">✨ Tema Profil</button>
+        <button class="btn-outline" id="openThemeModal" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>Tema Profil</button>
         <button class="btn-primary" id="savePhoto" type="button" disabled>Simpan Foto</button>
         <button class="btn-outline" id="cancelPhoto" type="button" hidden>Batal</button>
       </div>
@@ -1020,6 +1029,8 @@ function applyProfileTheme(bId, gId, banId, fxId) {
   const band = document.querySelector(".hero-band");
   if (band && ban.id !== "default") band.style.background = ban.bg;
   else if (band) band.style.background = "";
+  const hc = $("heroBanChar");
+  if (hc) hc.src = curPreset || curAvatar || "https://api.dicebear.com/9.x/adventurer/svg?seed=Kuro";
   const hb = $("heroBadge");
   if (hb) {
     if (g.id !== "none") { hb.innerHTML = g.svg; hb.classList.add("show"); }
@@ -1034,6 +1045,7 @@ function applyProfileTheme(bId, gId, banId, fxId) {
     <div class="pt-head"><div><h3>Tema Profil</h3><p>Atur border, karakter avatar, badge, banner &amp; efek</p></div><button class="pt-x" type="button" id="ptClose">✕</button></div>
     <div class="pt-body">
       <div class="pt-prev" id="ptPrevCard">
+        <img class="ban-char" id="ptPrevChar" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Kuro" alt="" />
         <div class="pt-prev-av"><div class="pt-fx" id="ptPrevFx"></div><div class="pt-prev-box" id="ptPrevBox"></div><span class="pt-prev-bdg" id="ptPrevBdg"></span></div>
         <div class="pt-prev-info">
           <div style="font-size:11px;font-weight:700;color:#35C98A">● Online</div>
@@ -1063,6 +1075,8 @@ function applyProfileTheme(bId, gId, banId, fxId) {
     const ban = PT_BANNERS.find(x => x.id === selBanner) || PT_BANNERS[0];
     const fx = PT_EFFECTS.find(x => x.id === selEffect) || PT_EFFECTS[0];
     $("ptPrevCard").style.background = ban.bg;
+    const pc = $("ptPrevChar");
+    if (pc) pc.src = selPreset || curAvatar || "https://api.dicebear.com/9.x/adventurer/svg?seed=Kuro";
     const pb = $("ptPrevBox");
     pb.innerHTML = AyaProfile.html(curName, selPreset || curAvatar);
     pb.style.border = b.css; pb.style.boxShadow = b.glow;
