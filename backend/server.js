@@ -496,6 +496,28 @@ class Bot {
       this._reconnectTimer = null;
     }
   }
+
+  // Bersihkan hanya file session-*.json / sender-key-*.json yang korup (pertahankan creds.json agar tidak logout).
+  healSignalSessions() {
+    if (this._healingSignal || !this.wanted) return;
+    this._healingSignal = true;
+    try {
+      if (fs.existsSync(this.sessionDir)) {
+        for (const f of fs.readdirSync(this.sessionDir)) {
+          if (/^(session-|sender-key-)/.test(f)) {
+            fs.rmSync(path.join(this.sessionDir, f), { force: true });
+          }
+        }
+      }
+      this.log("Menyinkronkan ulang kunci sesi pesan otomatis (tanpa logout)…", "warn");
+      if (this.sock) {
+        try { this.sock.end(new Error("Signal session refresh")); } catch (_) {}
+      }
+    } catch (_) {
+    } finally {
+      setTimeout(() => { this._healingSignal = false; }, 15000);
+    }
+  }
   clearPresenceTimer() {
     if (this._presenceTimer) {
       clearInterval(this._presenceTimer);
@@ -581,6 +603,16 @@ class Bot {
         .catch(() => {});
     });
     sock.ev.on("messages.upsert", (event) => {
+      // Auto-heal jika ada pesan gagal dekripsi (Bad MAC / No sessions) tanpa perlu user restart sesi manual.
+      for (const m of event.messages || []) {
+        if (m.messageStubType === 2 && !this._healingSignal) {
+          this._decryptFails = (this._decryptFails || 0) + 1;
+          if (this._decryptFails >= 3) {
+            this._decryptFails = 0;
+            this.healSignalSessions();
+          }
+        }
+      }
       onMessages(this, sock, event);
       require("./waweb").onMessagesUpsert(this.userId, sock, event).catch(() => {});
     });
