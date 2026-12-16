@@ -1881,17 +1881,7 @@ async function getLiveBotAvatar(botObj, key, userId, phone, item) {
     const u = auth.findUserById(userId);
     if (u?.avatarExt) return `/avatars/${u.id}.${u.avatarExt}?v=${u.avatarVer || 0}`;
   }
-  const cached = liveAvatarCache.get(key);
-  const ttl = cached?.url ? 5 * 60 * 1000 : 15 * 1000;
-  if (cached && Date.now() - cached.at < ttl) return cached.url || item?.lastAvatar || "";
-  let url = "";
-  if (botObj && botObj.state === "online" && botObj.sock?.profilePictureUrl && phone) {
-    const jid = `${String(phone).replace(/\D/g, "")}@s.whatsapp.net`;
-    url = await botObj.sock.profilePictureUrl(jid, "image").catch(() => "") || "";
-  }
-  if (url && item && item.lastAvatar !== url) item.lastAvatar = url;
-  liveAvatarCache.set(key, { at: Date.now(), url: url || item?.lastAvatar || "" });
-  return url || item?.lastAvatar || "";
+  return "";
 }
 function findRunningBot(item) {
   const isExtra = item.slot && item.slot !== "main";
