@@ -10559,7 +10559,9 @@
       "limit": 1,
       "level": 0,
       "cd": 3,
-      "cons": [],
+      "cons": [
+        "premium"
+      ],
       "active": true,
       "maintenance": false,
       "nitro": true,
@@ -13779,7 +13781,9 @@
       "limit": 1,
       "level": 0,
       "cd": 3,
-      "cons": [],
+      "cons": [
+        "premium"
+      ],
       "active": true,
       "maintenance": false,
       "nitro": true,
@@ -13955,7 +13959,9 @@
       "limit": 1,
       "level": 0,
       "cd": 3,
-      "cons": [],
+      "cons": [
+        "premium"
+      ],
       "active": true,
       "maintenance": false,
       "nitro": true,
@@ -14135,7 +14141,9 @@
       "limit": 1,
       "level": 0,
       "cd": 3,
-      "cons": [],
+      "cons": [
+        "premium"
+      ],
       "active": true,
       "maintenance": false,
       "nitro": true,
@@ -14506,7 +14514,9 @@
       "maintenance": false,
       "beta": false,
       "nitro": true,
-      "cons": [],
+      "cons": [
+        "premium"
+      ],
       "example": "Kirim {prefix}alightmotion"
     },
     {
@@ -14525,7 +14535,9 @@
       "maintenance": false,
       "beta": false,
       "nitro": true,
-      "cons": [],
+      "cons": [
+        "premium"
+      ],
       "example": "Kirim {prefix}viu"
     }
   ]
