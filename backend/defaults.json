@@ -12767,7 +12767,9 @@
       "limit": 1,
       "level": 0,
       "cd": 3,
-      "cons": [],
+      "cons": [
+        "premium"
+      ],
       "active": true,
       "maintenance": false,
       "nitro": true,
@@ -13611,7 +13613,9 @@
       "limit": 1,
       "level": 0,
       "cd": 3,
-      "cons": [],
+      "cons": [
+        "premium"
+      ],
       "active": true,
       "maintenance": false,
       "nitro": true,
@@ -13689,7 +13693,9 @@
       "limit": 1,
       "level": 0,
       "cd": 3,
-      "cons": [],
+      "cons": [
+        "premium"
+      ],
       "active": true,
       "maintenance": false,
       "nitro": true,
@@ -13707,7 +13713,9 @@
       "limit": 1,
       "level": 0,
       "cd": 3,
-      "cons": [],
+      "cons": [
+        "premium"
+      ],
       "active": true,
       "maintenance": false,
       "nitro": true,
@@ -13815,7 +13823,9 @@
       "limit": 1,
       "level": 0,
       "cd": 3,
-      "cons": [],
+      "cons": [
+        "premium"
+      ],
       "active": true,
       "maintenance": false,
       "nitro": true,
@@ -14049,7 +14059,9 @@
       "limit": 1,
       "level": 0,
       "cd": 3,
-      "cons": [],
+      "cons": [
+        "premium"
+      ],
       "active": true,
       "maintenance": false,
       "nitro": true,
@@ -14067,7 +14079,9 @@
       "limit": 1,
       "level": 0,
       "cd": 3,
-      "cons": [],
+      "cons": [
+        "premium"
+      ],
       "active": true,
       "maintenance": false,
       "nitro": true,
@@ -14254,7 +14268,9 @@
       "maintenance": false,
       "beta": false,
       "nitro": false,
-      "cons": [],
+      "cons": [
+        "premium"
+      ],
       "example": "Kirim {prefix}monopoly create"
     },
     {
@@ -14274,7 +14290,9 @@
       "maintenance": false,
       "beta": false,
       "nitro": false,
-      "cons": [],
+      "cons": [
+        "premium"
+      ],
       "example": "Kirim {prefix}ludo create"
     },
     {
@@ -14474,7 +14492,9 @@
       "maintenance": false,
       "beta": false,
       "nitro": false,
-      "cons": [],
+      "cons": [
+        "premium"
+      ],
       "example": "Kirim {prefix}aio <link>"
     },
     {
