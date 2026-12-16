@@ -874,10 +874,14 @@ async function handleOne(bot, sock, m) {
     const mess = U.getMess(uid);
     if (mess.wait) sock.sendMessage(jid, { text: mess.wait }, { quoted: m }).catch(() => {});
     try {
-      const r = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(url)}&hd=1`).then((x) => x.json());
+      const r = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(url)}&hd=1`, { signal: AbortSignal.timeout(15000) }).then((x) => x.json());
       const d = r?.data;
       if (!d || (!d.play && !d.hdplay && !d.images?.length)) {
-        return sock.sendMessage(jid, { text: "Gagal mengambil video TikTok. Pastikan link publik dan valid." }, { quoted: m });
+        const msg = String(r?.msg || "");
+        if (/private|delete|not found|removed|expired|empty/i.test(msg)) {
+          return sock.sendMessage(jid, { text: "Postingan TikTok ini bersifat privat, sudah dihapus, atau tidak tersedia." }, { quoted: m });
+        }
+        return sock.sendMessage(jid, { text: "Gagal mengambil video TikTok. Pastikan link publik dan masih aktif." }, { quoted: m });
       }
       const tpl = mess.tiktok || "*[ Tiktok Downloader ]*\n\n- Username : {username}\n- Description : {description}";
       const caption = render(tpl, {

@@ -407,7 +407,11 @@ async function run({ bot, sock, jid, m, name, args, uid, owner, settings, say, U
   const src = sourceOf(m, jid, name === "stickeraudio");
   if (!src) {
     if (name === "takesticker") return say(`Reply stiker lalu tulis nama pack dan author.\nContoh: ${prefix}takesticker Koleksiku|Aya`);
-    if (name === "stickeraudio") return say(`• *Video beraudio:* Reply video dengan ${prefix}stickeraudio\n• *Stiker / Foto + Audio:* Reply stiker/foto dengan ${prefix}stickeraudio, lalu kirim audio/VN (tanpa command lagi).`);
+    if (name === "stickeraudio") {
+      const custom = U.getMess(uid)?.stickeraudio;
+      const fallback = `Bikin stiker bersuara gampang kok:\n• *Dari video:* Reply video pakai *${prefix}sa*\n• *Foto/stiker + audio:* Reply foto/stiker pakai *${prefix}sa*, lalu kirim VN/audio (tanpa command lagi).`;
+      return say((custom || fallback).replace(/\{prefix\}/g, prefix));
+    }
     if (name === "stickerwm") return say(`Kirim gambar/video dengan caption, atau reply gambar/video/stiker, lalu tulis nama pack dan author.\nContoh: ${prefix}stickerwm Koleksiku|Aya`);
     if (name === "stickercircle") return say(`Kirim gambar atau video dengan caption ${prefix}stickercircle, atau reply gambar/video dengan ${prefix}stickercircle.`);
     if (name === "toimg") return say(`Reply stiker yang mau diubah jadi gambar.\nContoh: reply stiker lalu tulis ${prefix}toimg`);
