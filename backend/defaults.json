@@ -14244,6 +14244,26 @@
       "nitro": false,
       "cons": [],
       "example": "Kirim {prefix}ludo create"
+    },
+    {
+      "name": "ignote",
+      "cat": "tools",
+      "category": "TOOLS",
+      "aliases": [
+        "ignote",
+        "igcatatan",
+        "notesig"
+      ],
+      "desc": "Buat tampilan Instagram Notes palsu",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}ignote zann | Halo semua | 3 menit"
     }
   ]
 }

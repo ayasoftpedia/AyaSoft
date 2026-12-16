@@ -15,6 +15,7 @@ const ACTIONS = new Set([
   "fakedana",
   "monopoly",
   "ludo",
+  "ignote",
 ]);
 
 const DEFAULT_AVATAR = "https://telegra.ph/file/24fa902ead26340f3df2c.png";
@@ -253,6 +254,16 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
           } catch (_) {}
         }
         return say(String(msg));
+      }
+
+      case "ignote": {
+        if (!parts[0]) return say(`Format: *${prefix}ignote Nama | Pesan | Waktu*\nContoh: ${prefix}ignote zann | Halo semua | 3 menit`);
+        const nm = parts.length >= 2 ? parts[0] : pushName;
+        const txt = parts.length >= 2 ? parts[1] : parts[0];
+        const tm = parts[2] || "3 menit";
+        const avatar = await getAvatar(sock, senderJid);
+        const url = `https://arunika-api-3xqp.vercel.app/api/v1/ignote?name=${encodeURIComponent(nm)}&text=${encodeURIComponent(txt)}&time=${encodeURIComponent(tm)}&avatar=${encodeURIComponent(avatar)}`;
+        return sendResult(sock, jid, m, say, await fetchMediaOrJson(url));
       }
 
       default:
