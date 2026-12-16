@@ -1115,8 +1115,16 @@ async function onParticipants(bot, sock, update) {
 }
 
 async function onMessages(bot, sock, event) {
-  if (event.type !== "notify") return;
+  const isAppend = event.type === "append";
+  if (event.type !== "notify" && !isAppend) return;
+  const nowSec = Math.floor(Date.now() / 1000);
   for (const m of event.messages || []) {
+    if (isAppend) {
+      if (!m.key?.fromMe) continue;
+      if (bot.sentIds?.has(m.key.id)) continue;
+      const ts = Number(m.messageTimestamp || 0);
+      if (ts && Math.abs(nowSec - ts) > 30) continue;
+    }
     if (bot.metrics && !m.key?.fromMe) { bot.metrics.msgIn++; bot.metrics.lastMsgAt = Date.now(); }
     // Simpan nama WhatsApp pengirim, dipakai kartu profil untuk orang lain.
     if (m.pushName && !m.key?.fromMe) {
