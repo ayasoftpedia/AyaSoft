@@ -138,7 +138,7 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         const uname = parts.length > 1 ? parts[0] : pushName;
         const cap = parts.length > 1 ? parts.slice(1).join(" | ") : parts[0];
         const avatar = await getAvatar(sock, senderJid);
-        const url = `https://my.izuka-api.xyz/api/canvas/ig-story-v2?username=${encodeURIComponent(uname)}&caption=${encodeURIComponent(cap)}&avatar=${encodeURIComponent(avatar)}`;
+        const url = `https://api.snowping.cfd/api/maker/fakeIgstory?username=${encodeURIComponent(uname)}&caption=${encodeURIComponent(cap)}&avatar=${encodeURIComponent(avatar)}`;
         return sendResult(sock, jid, m, say, await fetchMediaOrJson(url));
       }
 
