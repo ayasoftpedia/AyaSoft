@@ -16,6 +16,15 @@ const ACTIONS = new Set([
   "monopoly",
   "ludo",
   "ignote",
+  "zzzstalk",
+  "ffstalk",
+  "mlstalk",
+  "ttstalk",
+  "ghstalk",
+  "igstalk",
+  "robloxstalk",
+  "ytstalk",
+  "npmstalk",
 ]);
 
 const DEFAULT_AVATAR = "https://telegra.ph/file/24fa902ead26340f3df2c.png";
@@ -78,6 +87,45 @@ async function sendResult(sock, jid, m, say, result, caption = "") {
     return sock.sendMessage(jid, { image: { url: imgUrl }, caption }, { quoted: m });
   }
   return say("API tidak mengembalikan media yang valid.");
+}
+
+function formatStalkObj(title, data) {
+  const obj = data?.result || data?.data || data || {};
+  const lines = [`*[ ${title} ]*`, ""];
+  const walk = (o, depth = 0) => {
+    if (!o || typeof o !== "object" || depth > 2) return;
+    for (const [k, v] of Object.entries(o)) {
+      if (v == null || v === "" || /^(status|creator|success|code|avatar|photo|profile_?pic|image|banner|thumbnail|icon)$/i.test(k)) continue;
+      if (Array.isArray(v)) {
+        if (!v.length) continue;
+        if (typeof v[0] !== "object") lines.push(`• *${k}:* ${v.slice(0, 8).join(", ")}`);
+        else lines.push(`• *${k}:* ${v.length} item`);
+      } else if (typeof v === "object") {
+        walk(v, depth + 1);
+      } else {
+        const s = String(v).trim();
+        if (s && s.length < 300) lines.push(`• *${k}:* ${s}`);
+      }
+      if (lines.length >= 24) break;
+    }
+  };
+  walk(obj);
+  return lines.length > 2 ? lines.join("\n") : JSON.stringify(obj, null, 2).slice(0, 1200);
+}
+
+async function sendStalk(sock, jid, m, say, title, url) {
+  const r = await fetchMediaOrJson(url);
+  if (r.kind !== "json") return sendResult(sock, jid, m, say, r, `*[ ${title} ]*`);
+  const d = r.data;
+  if (d?.status === false || d?.error) return say(String(d.message || d.error || "Data tidak ditemukan."));
+  const caption = formatStalkObj(title, d);
+  const img = extractUrl(d, ["avatar", "avatar_url", "avatarLarger", "profile_pic_url", "profilePic", "photo", "image", "thumbnail", "icon"]);
+  if (img) {
+    try {
+      return await sock.sendMessage(jid, { image: { url: img }, caption }, { quoted: m });
+    } catch (_) {}
+  }
+  return say(caption);
 }
 
 async function run({ sock, jid, m, name, text, sender, prefix, say }) {
@@ -264,6 +312,44 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         const avatar = await getAvatar(sock, senderJid);
         const url = `https://arunika-api-3xqp.vercel.app/api/v1/ignote?name=${encodeURIComponent(nm)}&text=${encodeURIComponent(txt)}&time=${encodeURIComponent(tm)}&avatar=${encodeURIComponent(avatar)}`;
         return sendResult(sock, jid, m, say, await fetchMediaOrJson(url));
+      }
+
+      case "zzzstalk": {
+        if (!text) return say(`Format: *${prefix}zzzstalk <UID ZZZ>*`);
+        return sendStalk(sock, jid, m, say, "ZZZ STALK", `https://my.izuka-api.xyz/api/stalk/zzz?uid=${encodeURIComponent(text)}`);
+      }
+      case "ffstalk": {
+        if (!text) return say(`Format: *${prefix}ffstalk <UID Free Fire>*`);
+        return sendStalk(sock, jid, m, say, "FREE FIRE STALK", `https://my.izuka-api.xyz/api/stalk/freefire?uid=${encodeURIComponent(text)}`);
+      }
+      case "mlstalk": {
+        const mlParts = text.split(/[\s|]+/).filter(Boolean);
+        if (mlParts.length < 2) return say(`Format: *${prefix}mlstalk <UserID> <ServerID>*\nContoh: ${prefix}mlstalk 12345678 1234`);
+        return sendStalk(sock, jid, m, say, "MOBILE LEGENDS STALK", `https://my.izuka-api.xyz/api/stalk/mobilelegends?id=${encodeURIComponent(mlParts[0])}&server=${encodeURIComponent(mlParts[1])}`);
+      }
+      case "ttstalk": {
+        if (!text) return say(`Format: *${prefix}ttstalk <username>*`);
+        return sendStalk(sock, jid, m, say, "TIKTOK STALK", `https://my.izuka-api.xyz/api/stalk/tiktok?username=${encodeURIComponent(text.replace(/^@/, ""))}`);
+      }
+      case "ghstalk": {
+        if (!text) return say(`Format: *${prefix}ghstalk <username>*`);
+        return sendStalk(sock, jid, m, say, "GITHUB STALK", `https://my.izuka-api.xyz/api/stalk/github?username=${encodeURIComponent(text.replace(/^@/, ""))}`);
+      }
+      case "igstalk": {
+        if (!text) return say(`Format: *${prefix}igstalk <username>*`);
+        return sendStalk(sock, jid, m, say, "INSTAGRAM STALK", `https://my.izuka-api.xyz/api/stalk/instagram?username=${encodeURIComponent(text.replace(/^@/, ""))}`);
+      }
+      case "robloxstalk": {
+        if (!text) return say(`Format: *${prefix}robloxstalk <username>*`);
+        return sendStalk(sock, jid, m, say, "ROBLOX STALK", `https://my.izuka-api.xyz/api/stalk/roblox?username=${encodeURIComponent(text.replace(/^@/, ""))}`);
+      }
+      case "ytstalk": {
+        if (!text) return say(`Format: *${prefix}ytstalk <nama channel>*`);
+        return sendStalk(sock, jid, m, say, "YOUTUBE STALK", `https://my.izuka-api.xyz/api/stalk/youtube?channel=${encodeURIComponent(text)}`);
+      }
+      case "npmstalk": {
+        if (!text) return say(`Format: *${prefix}npmstalk <username>*`);
+        return sendStalk(sock, jid, m, say, "NPM STALK", `https://my.izuka-api.xyz/api/stalk/npm?username=${encodeURIComponent(text.replace(/^@/, ""))}`);
       }
 
       default:

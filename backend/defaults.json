@@ -14264,6 +14264,165 @@
       "nitro": false,
       "cons": [],
       "example": "Kirim {prefix}ignote zann | Halo semua | 3 menit"
+    },
+    {
+      "name": "zzzstalk",
+      "cat": "search",
+      "category": "SEARCH",
+      "aliases": [
+        "zzzstalk",
+        "stalkzzz",
+        "cekidzzz"
+      ],
+      "desc": "Stalk profil Zenless Zone Zero (ZZZ) dari UID",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}zzzstalk"
+    },
+    {
+      "name": "ffstalk",
+      "cat": "search",
+      "category": "SEARCH",
+      "aliases": [
+        "ffstalk",
+        "stalkff",
+        "cekidff"
+      ],
+      "desc": "Stalk detail akun Free Fire dari UID",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}ffstalk"
+    },
+    {
+      "name": "mlstalk",
+      "cat": "search",
+      "category": "SEARCH",
+      "aliases": [
+        "mlstalk",
+        "stalkml",
+        "cekidml"
+      ],
+      "desc": "Stalk akun Mobile Legends dari User ID & Server",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}mlstalk"
+    },
+    {
+      "name": "ttstalk",
+      "cat": "search",
+      "category": "SEARCH",
+      "aliases": [
+        "ttstalk",
+        "stalktt",
+        "tiktokstalk"
+      ],
+      "desc": "Stalk profil & statistik TikTok",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}ttstalk"
+    },
+    {
+      "name": "ghstalk",
+      "cat": "search",
+      "category": "SEARCH",
+      "aliases": [
+        "ghstalk",
+        "stalkgh",
+        "githubstalk"
+      ],
+      "desc": "Stalk profil & repo GitHub",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}ghstalk"
+    },
+    {
+      "name": "robloxstalk",
+      "cat": "search",
+      "category": "SEARCH",
+      "aliases": [
+        "robloxstalk",
+        "stalkroblox",
+        "rbxstalk"
+      ],
+      "desc": "Stalk profil, game & badge Roblox",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}robloxstalk"
+    },
+    {
+      "name": "ytstalk",
+      "cat": "search",
+      "category": "SEARCH",
+      "aliases": [
+        "ytstalk",
+        "stalkyt",
+        "youtubestalk"
+      ],
+      "desc": "Stalk info & subscriber channel YouTube",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}ytstalk"
+    },
+    {
+      "name": "npmstalk",
+      "cat": "search",
+      "category": "SEARCH",
+      "aliases": [
+        "npmstalk",
+        "stalknpm"
+      ],
+      "desc": "Stalk profil & paket NPM",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}npmstalk"
     }
   ]
 }
