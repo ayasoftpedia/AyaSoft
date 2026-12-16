@@ -12665,7 +12665,10 @@
       "name": "otakudesu",
       "category": "SEARCH",
       "desc": "Fitur otakudesu (search)",
-      "aliases": [],
+      "aliases": [
+        "otakudesu",
+        "otaku"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,
@@ -14563,6 +14566,139 @@
         "premium"
       ],
       "example": "Kirim {prefix}viu"
+    },
+    {
+      "name": "deepseek",
+      "cat": "ai",
+      "category": "AI",
+      "aliases": [
+        "deepseek",
+        "dsai"
+      ],
+      "desc": "Tanya AI DeepSeek",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}deepseek"
+    },
+    {
+      "name": "grok",
+      "cat": "ai",
+      "category": "AI",
+      "aliases": [
+        "grok",
+        "grokai"
+      ],
+      "desc": "Tanya AI Grok",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": true,
+      "cons": [],
+      "example": "Kirim {prefix}grok"
+    },
+    {
+      "name": "qwen",
+      "cat": "ai",
+      "category": "AI",
+      "aliases": [
+        "qwen",
+        "qwenai"
+      ],
+      "desc": "Tanya AI Qwen",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}qwen"
+    },
+    {
+      "name": "blackbox",
+      "cat": "ai",
+      "category": "AI",
+      "aliases": [
+        "blackbox",
+        "bbai"
+      ],
+      "desc": "Tanya AI Blackbox (coding & umum)",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}blackbox"
+    },
+    {
+      "name": "topanime",
+      "cat": "search",
+      "category": "SEARCH",
+      "aliases": [
+        "topanime",
+        "animetop"
+      ],
+      "desc": "Daftar Top Anime terpopuler",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}topanime"
+    },
+    {
+      "name": "alquran",
+      "cat": "search",
+      "category": "SEARCH",
+      "aliases": [
+        "alquran",
+        "quran"
+      ],
+      "desc": "Baca surah Al-Quran",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}alquran"
+    },
+    {
+      "name": "asmaulhusna",
+      "cat": "search",
+      "category": "SEARCH",
+      "aliases": [
+        "asmaulhusna",
+        "asmaul"
+      ],
+      "desc": "Daftar 99 Asmaul Husna",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}asmaulhusna"
     }
   ]
 }

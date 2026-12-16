@@ -37,6 +37,15 @@ const ACTIONS = new Set([
   "bratvideo",
   "alightmotion",
   "viu",
+  "deepseek",
+  "grok",
+  "qwen",
+  "blackbox",
+  "otakudesu",
+  "topanime",
+  "jadwalshalat",
+  "alquran",
+  "asmaulhusna",
 ]);
 
 const DEFAULT_AVATAR = "https://telegra.ph/file/24fa902ead26340f3df2c.png";
@@ -471,6 +480,40 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
 
       case "viu": {
         return sendStalk(sock, jid, m, say, "VIU PREMIUM", "https://api.snowping.cfd/api/premium/viu");
+      }
+
+      case "deepseek":
+      case "grok":
+      case "qwen":
+      case "blackbox": {
+        if (!effText) return say(`Format: *${prefix}${name} <pertanyaan>* (atau reply pesan)`);
+        const r = await fetchMediaOrJson(`https://my.izuka-api.xyz/api/ai/${name}?prompt=${encodeURIComponent(effText)}&text=${encodeURIComponent(effText)}&q=${encodeURIComponent(effText)}`);
+        if (r.kind !== "json") return sendResult(sock, jid, m, say, r);
+        const ans = r.data?.result?.response || r.data?.result?.answer || r.data?.result?.text || (typeof r.data?.result === "string" ? r.data.result : "") || r.data?.data || r.data?.answer || r.data?.message;
+        return say(ans ? String(ans).slice(0, 3500) : "AI tidak memberikan jawaban. Coba lagi.");
+      }
+
+      case "otakudesu": {
+        if (!effText) return say(`Format: *${prefix}otakudesu <judul anime>*`);
+        return sendStalk(sock, jid, m, say, "OTAKUDESU SEARCH", `https://my.izuka-api.xyz/api/anime/otakudesu-search?q=${encodeURIComponent(effText)}`);
+      }
+
+      case "topanime": {
+        return sendStalk(sock, jid, m, say, "TOP ANIME", "https://my.izuka-api.xyz/api/anime/top-anime");
+      }
+
+      case "jadwalshalat": {
+        const kota = effText || "Jakarta";
+        return sendStalk(sock, jid, m, say, `JADWAL SHALAT (${kota.toUpperCase()})`, `https://my.izuka-api.xyz/api/religion/jadwalsholat?kota=${encodeURIComponent(kota)}`);
+      }
+
+      case "alquran": {
+        const surah = effText || "1";
+        return sendStalk(sock, jid, m, say, `AL-QURAN SURAH ${surah}`, `https://my.izuka-api.xyz/api/religion/alquran?surah=${encodeURIComponent(surah)}`);
+      }
+
+      case "asmaulhusna": {
+        return sendStalk(sock, jid, m, say, "ASMAUL HUSNA", "https://my.izuka-api.xyz/api/religion/asmaulhusna");
       }
 
       default:
