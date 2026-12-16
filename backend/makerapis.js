@@ -27,6 +27,7 @@ const ACTIONS = new Set([
   "npmstalk",
   "aio",
   "ytmp3",
+  "smeme2",
 ]);
 
 const DEFAULT_AVATAR = "https://telegra.ph/file/24fa902ead26340f3df2c.png";
@@ -130,9 +131,20 @@ async function sendStalk(sock, jid, m, say, title, url) {
   return say(caption);
 }
 
+function quotedInfo(m) {
+  const root = m?.message?.ephemeralMessage?.message || m?.message || {};
+  const ctx = root.extendedTextMessage?.contextInfo || root.imageMessage?.contextInfo || root.videoMessage?.contextInfo || root.contextInfo;
+  if (!ctx?.quotedMessage) return { text: "", participant: "" };
+  const q = ctx.quotedMessage.ephemeralMessage?.message || ctx.quotedMessage;
+  const qText = q.conversation || q.extendedTextMessage?.text || q.imageMessage?.caption || q.videoMessage?.caption || "";
+  return { text: String(qText || "").trim(), participant: ctx.participant || "" };
+}
+
 async function run({ sock, jid, m, name, text, sender, prefix, say }) {
-  const parts = text.split("|").map((s) => s.trim()).filter(Boolean);
-  const senderJid = m?.key?.participant || m?.key?.remoteJid || (sender ? `${sender}@s.whatsapp.net` : "");
+  const qInfo = quotedInfo(m);
+  const effText = (text || "").trim() || qInfo.text;
+  const parts = effText.split("|").map((s) => s.trim()).filter(Boolean);
+  const senderJid = qInfo.participant || m?.key?.participant || m?.key?.remoteJid || (sender ? `${sender}@s.whatsapp.net` : "");
   const pushName = m?.pushName || "User";
 
   try {
@@ -212,9 +224,9 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
       }
 
       case "iqc": {
-        if (!text) return say(`Format: *${prefix}iqc Pesan*\nContoh: ${prefix}iqc Jangan lupa istirahat ya`);
+        if (!effText) return say(`Format: *${prefix}iqc Pesan* (atau reply pesan)\nContoh: ${prefix}iqc Jangan lupa istirahat ya`);
         const time = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" });
-        const url = `https://www.api-xyurei.my.id/api/maker/iqc?text=${encodeURIComponent(text)}&time=${encodeURIComponent(time)}`;
+        const url = `https://www.api-xyurei.my.id/api/maker/iqc?text=${encodeURIComponent(effText)}&time=${encodeURIComponent(time)}`;
         return sendResult(sock, jid, m, say, await fetchMediaOrJson(url));
       }
 
@@ -368,6 +380,15 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         const audioUrl = extractUrl(r.data, ["audio", "audioUrl", "audio_url", "download", "mp3", "url", "result"]);
         if (!audioUrl) return say("Gagal mengambil audio YouTube. Coba link lain.");
         return sock.sendMessage(jid, { audio: { url: audioUrl }, mimetype: "audio/mpeg", ptt: false }, { quoted: m });
+      }
+
+      case "smeme2": {
+        if (!parts[0]) return say(`Format: *${prefix}smeme2 Teks Atas | Teks Bawah* (bisa reply pesan/orang)\nContoh: ${prefix}smeme2 Ketika | Deadline mepet`);
+        const top = parts.length > 1 ? parts[0] : "";
+        const bottom = parts.length > 1 ? parts.slice(1).join(" ") : parts[0];
+        const avatar = await getAvatar(sock, senderJid);
+        const url = `https://my.izuka-api.xyz/api/canvas/smeme?top=${encodeURIComponent(top)}&bottom=${encodeURIComponent(bottom)}&image=${encodeURIComponent(avatar)}`;
+        return sendResult(sock, jid, m, say, await fetchMediaOrJson(url));
       }
 
       default:

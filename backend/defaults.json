@@ -14448,6 +14448,26 @@
       "nitro": false,
       "cons": [],
       "example": "Kirim {prefix}aio <link>"
+    },
+    {
+      "name": "smeme2",
+      "cat": "sticker",
+      "category": "STICKER",
+      "aliases": [
+        "smeme2",
+        "izukasmeme",
+        "memeapi"
+      ],
+      "desc": "Buat meme dari foto profil / reply menggunakan Izuka Canvas API",
+      "limit": 1,
+      "level": 0,
+      "cd": 5,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}smeme2 Atas | Bawah"
     }
   ]
 }
