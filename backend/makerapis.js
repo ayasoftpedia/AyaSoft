@@ -13,6 +13,8 @@ const ACTIONS = new Set([
   "faketweet",
   "iqc",
   "fakedana",
+  "monopoly",
+  "ludo",
 ]);
 
 const DEFAULT_AVATAR = "https://telegra.ph/file/24fa902ead26340f3df2c.png";
@@ -169,6 +171,88 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         if (!text) return say(`Format: *${prefix}fakedana Nominal*\nContoh: ${prefix}fakedana 500.000`);
         const url = `https://api-nanzz.my.id/docs/api/maker/fake-dana.php?text=${encodeURIComponent(text)}`;
         return sendResult(sock, jid, m, say, await fetchMediaOrJson(url));
+      }
+
+      case "monopoly": {
+        const sub = (text.split(/\s+/)[0] || "").toLowerCase();
+        const extra = text.split(/\s+/).slice(1).join(" ").trim();
+        const BASE = "https://arunika-api-3xqp.vercel.app/api/v1/monopoly";
+        const room = encodeURIComponent(jid);
+        const player = encodeURIComponent(sender || pushName);
+        const pname = encodeURIComponent(pushName);
+        if (!sub || sub === "help") {
+          return say(
+            `*[ MONOPOLY INDONESIA ]*\n\n` +
+            `• *${prefix}monopoly create* — Buat room baru\n` +
+            `• *${prefix}monopoly join* — Gabung room\n` +
+            `• *${prefix}monopoly start* — Mulai game\n` +
+            `• *${prefix}monopoly roll* — Lempar dadu\n` +
+            `• *${prefix}monopoly buy* — Beli properti\n` +
+            `• *${prefix}monopoly upgrade* — Upgrade rumah/hotel\n` +
+            `• *${prefix}monopoly pay* — Bayar sewa\n` +
+            `• *${prefix}monopoly board* — Lihat papan\n` +
+            `• *${prefix}monopoly card* — Ambil kartu Kesempatan/Dana Umum\n` +
+            `• *${prefix}monopoly status* — Cek status room\n` +
+            `• *${prefix}monopoly reset* — Reset room`
+          );
+        }
+        if (sub === "board") {
+          return sendResult(sock, jid, m, say, await fetchMediaOrJson(`${BASE}/board?room=${room}`), "*[ Papan Monopoly Indonesia ]*");
+        }
+        if (sub === "card") {
+          const type = extra || "kesempatan";
+          return sendResult(sock, jid, m, say, await fetchMediaOrJson(`${BASE}/card?room=${room}&type=${encodeURIComponent(type)}`), "*[ Kartu Monopoly ]*");
+        }
+        const url = `${BASE}?action=${encodeURIComponent(sub)}&room=${room}&player=${player}&name=${pname}${extra ? `&arg=${encodeURIComponent(extra)}` : ""}`;
+        const r = await fetchMediaOrJson(url);
+        if (r.kind !== "json") return sendResult(sock, jid, m, say, r);
+        const d = r.data?.data || r.data?.result || r.data || {};
+        const msg = d.message || r.data?.message || d.status || JSON.stringify(d).slice(0, 600);
+        if (["start", "roll", "buy", "upgrade"].includes(sub)) {
+          try {
+            const brd = await fetchMediaOrJson(`${BASE}/board?room=${room}`);
+            if (brd.kind === "image") return sock.sendMessage(jid, { image: brd.buffer, caption: String(msg) }, { quoted: m });
+          } catch (_) {}
+        }
+        return say(String(msg));
+      }
+
+      case "ludo": {
+        const sub = (text.split(/\s+/)[0] || "").toLowerCase();
+        const extra = text.split(/\s+/).slice(1).join(" ").trim();
+        const BASE = "https://arunika-api-3xqp.vercel.app/api/v1/ludo";
+        const room = encodeURIComponent(jid);
+        const player = encodeURIComponent(sender || pushName);
+        const pname = encodeURIComponent(pushName);
+        if (!sub || sub === "help") {
+          return say(
+            `*[ LUDO GAME ]*\n\n` +
+            `• *${prefix}ludo create* — Buat room Ludo\n` +
+            `• *${prefix}ludo join* — Gabung room\n` +
+            `• *${prefix}ludo start* — Mulai permainan\n` +
+            `• *${prefix}ludo roll* — Lempar dadu\n` +
+            `• *${prefix}ludo move <1-4>* — Gerakkan pion\n` +
+            `• *${prefix}ludo board* — Lihat papan Ludo\n` +
+            `• *${prefix}ludo status* — Cek giliran & pion\n` +
+            `• *${prefix}ludo leave* — Keluar room\n` +
+            `• *${prefix}ludo reset* — Reset room`
+          );
+        }
+        if (sub === "board") {
+          return sendResult(sock, jid, m, say, await fetchMediaOrJson(`${BASE}/board?room=${room}`), "*[ Papan Ludo ]*");
+        }
+        const url = `${BASE}?action=${encodeURIComponent(sub)}&room=${room}&player=${player}&name=${pname}${extra ? `&token=${encodeURIComponent(extra)}&pawn=${encodeURIComponent(extra)}` : ""}`;
+        const r = await fetchMediaOrJson(url);
+        if (r.kind !== "json") return sendResult(sock, jid, m, say, r);
+        const d = r.data?.data || r.data?.result || r.data || {};
+        const msg = d.message || r.data?.message || d.status || JSON.stringify(d).slice(0, 600);
+        if (["start", "roll", "move"].includes(sub)) {
+          try {
+            const brd = await fetchMediaOrJson(`${BASE}/board?room=${room}`);
+            if (brd.kind === "image") return sock.sendMessage(jid, { image: brd.buffer, caption: String(msg) }, { quoted: m });
+          } catch (_) {}
+        }
+        return say(String(msg));
       }
 
       default:

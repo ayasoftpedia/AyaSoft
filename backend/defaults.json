@@ -14204,6 +14204,46 @@
       "nitro": false,
       "cons": [],
       "example": "Kirim {prefix}capcut"
+    },
+    {
+      "name": "monopoly",
+      "cat": "game",
+      "category": "GAME",
+      "aliases": [
+        "monopoly",
+        "monopoli",
+        "mp"
+      ],
+      "desc": "Main Monopoly Indonesia multiplayer lengkap dengan papan & kartu",
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}monopoly create"
+    },
+    {
+      "name": "ludo",
+      "cat": "game",
+      "category": "GAME",
+      "aliases": [
+        "ludo",
+        "ludogame",
+        "ld"
+      ],
+      "desc": "Main Ludo multiplayer lengkap dengan papan visual",
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [],
+      "example": "Kirim {prefix}ludo create"
     }
   ]
 }
