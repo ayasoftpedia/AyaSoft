@@ -921,31 +921,60 @@ async function handleOne(bot, sock, m) {
     const q = body.slice(word.length).trim();
     if (!q) return sock.sendMessage(jid, { text: `Format: ${prefix}play <judul lagu>` }, { quoted: m });
     const mess = U.getMess(uid);
+    if (mess.wait) sock.sendMessage(jid, { text: mess.wait }, { quoted: m }).catch(() => {});
     try {
-      const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&country=ID&media=music&limit=1`).then((x) => x.json());
-      const t = r?.results?.[0];
-      if (!t) return sock.sendMessage(jid, { text: `Lagu *${q}* tidak ditemukan.` }, { quoted: m });
-      const sec = Math.floor((t.trackTimeMillis || 0) / 1000);
-      const dur = sec ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}` : "-";
-      const tpl = mess.play || "*[ PLAY ]*\n• Title : {title}\n• Author : {authorName}\n• Timestamp : {timestamp}";
+      // 1. Cari video YouTube pertama yang cocok (full lagu, bukan preview 30 detik)
+      let videoId = "", title = q, authorName = "-", dur = "-", views = "-", ago = "-";
+      const directMatch = q.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/))([A-Za-z0-9_-]{11})/);
+      if (directMatch) {
+        videoId = directMatch[1];
+      } else {
+        const html = await fetch(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, {
+          headers: { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" },
+          signal: AbortSignal.timeout(12000),
+        }).then((x) => x.text());
+        const mId = html.match(/"videoId":"([A-Za-z0-9_-]{11})"/);
+        if (mId) videoId = mId[1];
+        const mTitle = html.match(/"title":\{"runs":\[\{"text":"([^"]+)"\}/);
+        if (mTitle) title = mTitle[1];
+        const mAuth = html.match(/"ownerText":\{"runs":\[\{"text":"([^"]+)"/);
+        if (mAuth) authorName = mAuth[1];
+        const mDur = html.match(/"lengthText":\{"accessibility":\{[^}]+\},"simpleText":"([^"]+)"/);
+        if (mDur) dur = mDur[1];
+      }
+      if (!videoId) return sock.sendMessage(jid, { text: `Lagu *${q}* tidak ditemukan.` }, { quoted: m });
+      const ytUrl = `https://www.youtube.com/watch?v=${videoId}`;
+
+      // 2. Ambil audio MP3 full lewat izuka ytmp3
+      const dl = await fetch(`https://my.izuka-api.xyz/api/downloader/ytmp3?url=${encodeURIComponent(ytUrl)}`, {
+        signal: AbortSignal.timeout(25000),
+      }).then((x) => x.json());
+      const obj = dl?.result || dl?.data || dl || {};
+      const audioUrl = obj.audio || obj.audioUrl || obj.audio_url || obj.download || obj.mp3 || obj.url || "";
+      if (obj.title) title = obj.title;
+      if (obj.author || obj.channel) authorName = obj.author || obj.channel;
+      if (obj.duration || obj.timestamp) dur = obj.duration || obj.timestamp;
+      if (!audioUrl || !/^https?:\/\//i.test(audioUrl)) {
+        return sock.sendMessage(jid, { text: "Gagal mengambil audio full lagu. Coba judul lain atau coba lagi sebentar." }, { quoted: m });
+      }
+
+      const tpl = mess.play || "*[ PLAY ]*\n• Title : {title}\n• Author : {authorName}\n• Timestamp : {timestamp}\n• URL : {url}";
       const infoText = render(tpl, {
         ...ctx,
-        videoId: String(t.trackId || "-"),
-        title: t.trackName || "-",
-        url: t.trackViewUrl || "-",
-        filesize: "-",
-        reso: "128kbps",
+        videoId,
+        title,
+        url: ytUrl,
+        filesize: obj.size || "-",
+        reso: "128kbps MP3",
         timestamp: dur,
-        ago: t.releaseDate ? String(t.releaseDate).slice(0, 10) : "-",
-        views: "-",
-        authorName: t.artistName || "-",
-        authorUrl: t.artistViewUrl || "-",
-        description: t.collectionName || "-",
+        ago,
+        views,
+        authorName,
+        authorUrl: ytUrl,
+        description: title,
       });
       await sock.sendMessage(jid, { text: infoText }, { quoted: m });
-      if (t.previewUrl) {
-        await sock.sendMessage(jid, { audio: { url: t.previewUrl }, mimetype: "audio/mp4" }, { quoted: m });
-      }
+      await sock.sendMessage(jid, { audio: { url: audioUrl }, mimetype: "audio/mpeg", ptt: false }, { quoted: m });
       return;
     } catch {
       return sock.sendMessage(jid, { text: "Gagal memproses pencarian lagu. Coba lagi nanti." }, { quoted: m });
