@@ -196,8 +196,7 @@ async function renderImagePreset(buf, presetKey) {
   return sharp(baseBuf).composite(fixedComps).jpeg({ quality: 92 }).toBuffer();
 }
 
-async function prepareBaseFrame(buf, mode) {
-  const W = 720, H = 1280;
+async function prepareBaseFrame(buf, mode, W = 720, H = 1280) {
   let img = sharp(buf).rotate().resize(W, H, { fit: "cover", position: "center" });
   const comps = [];
 
@@ -226,31 +225,60 @@ async function prepareBaseFrame(buf, mode) {
   return sharp(baseBuf).composite(comps).jpeg({ quality: 94 }).toBuffer();
 }
 
-async function renderViralVideo(inputBufs, mode = "jj") {
+function parseVideoOptions(extraArgs = [], photoCount = 1) {
+  const defaultDur = photoCount <= 3 ? 12 : photoCount === 4 ? 14 : 15;
+  let duration = defaultDur;
+  let quality = "720p"; // sd/480p | hd/720p | fhd/1080p
+  let fps = 30;
+
+  for (const raw of extraArgs) {
+    const t = String(raw || "").trim().toLowerCase();
+    if (!t) continue;
+    const durM = t.match(/^(\d{1,2})(s|d|detik)?$/);
+    if (durM) {
+      const n = Number(durM[1]);
+      if (n >= 10 && n <= 20) duration = n;
+      continue;
+    }
+    if (t === "480p" || t === "sd" || t === "low") quality = "480p";
+    else if (t === "720p" || t === "hd") quality = "720p";
+    else if (t === "1080p" || t === "fhd" || t === "ultra" || t === "fullhd") quality = "1080p";
+    else if (t === "60fps" || t === "60") fps = 60;
+    else if (t === "30fps" || t === "30") fps = 30;
+  }
+
+  const dims = quality === "1080p" ? [1080, 1920] : quality === "480p" ? [480, 854] : [720, 1280];
+  return { duration, quality, fps, width: dims[0], height: dims[1] };
+}
+
+async function renderViralVideo(inputBufs, mode = "jj", opts = {}) {
   const bufs = Array.isArray(inputBufs) ? inputBufs.slice(0, 5) : [inputBufs];
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ayasoft-am-"));
   const outFile = path.join(tmpDir, "out.mp4");
   const count = bufs.length;
-  // 1 foto = 12 detik, 2-5 foto = 12-15 detik dibagi rata per foto (pas dengan ketukan beat)
-  const DURATION = count === 1 ? 12 : count === 2 ? 12 : count === 3 ? 12 : count === 4 ? 14 : 15;
+  const DURATION = Math.min(20, Math.max(10, Number(opts.duration) || (count <= 3 ? 12 : count === 4 ? 14 : 15)));
+  const FPS = opts.fps === 60 ? 60 : 30;
+  const W = opts.width || 720;
+  const H = opts.height || 1280;
+  const beatF = Math.max(10, Math.round(0.46875 * FPS)); // 128 BPM
   const clipDur = +(DURATION / count).toFixed(3);
-  const clipFrames = Math.max(30, Math.round(clipDur * 30));
+  const clipFrames = Math.max(FPS, Math.round(clipDur * FPS));
 
   try {
     const segFiles = [];
     for (let i = 0; i < count; i++) {
       const inFile = path.join(tmpDir, `in_${i}.jpg`);
       const segFile = path.join(tmpDir, `seg_${i}.mp4`);
-      const graded = await prepareBaseFrame(bufs[i], mode);
+      const graded = await prepareBaseFrame(bufs[i], mode, W, H);
       fs.writeFileSync(inFile, graded);
 
       const isIntro = count === 1 || i === 0;
-      const dropFrame = count === 1 ? 105 : Math.min(60, Math.round(clipFrames * 0.55));
+      const dropFrame = count === 1 ? Math.round(3.5 * FPS) : Math.min(Math.round(2.0 * FPS), Math.round(clipFrames * 0.55));
       let vf = "";
 
       if (mode === "sad") {
         vf = [
-          `zoompan=z='1.02+0.15*(on/${clipFrames})':x='iw/2-(iw/zoom/2)+sin(on*0.04)*10':y='ih/2-(ih/zoom/2)+cos(on*0.03)*8':d=${clipFrames}:s=720x1280:fps=30`,
+          `zoompan=z='1.02+0.15*(on/${clipFrames})':x='iw/2-(iw/zoom/2)+sin(on*0.04)*10':y='ih/2-(ih/zoom/2)+cos(on*0.03)*8':d=${clipFrames}:s=${W}x${H}:fps=${FPS}`,
           "eq=contrast=1.06:saturation=0.92",
           i === 0 ? "fade=t=in:st=0:d=0.8" : "fade=t=in:st=0:d=0.25",
           i === count - 1 ? `fade=t=out:st=${Math.max(0.2, clipDur - 1.0)}:d=1.0` : "null",
@@ -258,19 +286,19 @@ async function renderViralVideo(inputBufs, mode = "jj") {
         ].join(",");
       } else if (mode === "phonk") {
         const zExpr = isIntro
-          ? `if(lt(on,${dropFrame}),1.02+0.14*(on/${dropFrame}),1.08+0.22*pow(1-mod(on-${dropFrame},14)/14,3))`
-          : `1.08+0.22*pow(1-mod(on,14)/14,3)`;
+          ? `if(lt(on,${dropFrame}),1.02+0.14*(on/${dropFrame}),1.08+0.22*pow(1-mod(on-${dropFrame},${beatF})/${beatF},3))`
+          : `1.08+0.22*pow(1-mod(on,${beatF})/${beatF},3)`;
         const xExpr = isIntro
-          ? `iw/2-(iw/zoom/2)+if(lt(on,${dropFrame}),0,sin(on*1.9)*18*pow(1-mod(on-${dropFrame},14)/14,2))`
-          : `iw/2-(iw/zoom/2)+sin(on*1.9)*18*pow(1-mod(on,14)/14,2)`;
+          ? `iw/2-(iw/zoom/2)+if(lt(on,${dropFrame}),0,sin(on*1.9)*18*pow(1-mod(on-${dropFrame},${beatF})/${beatF},2))`
+          : `iw/2-(iw/zoom/2)+sin(on*1.9)*18*pow(1-mod(on,${beatF})/${beatF},2)`;
         const yExpr = isIntro
-          ? `ih/2-(ih/zoom/2)+if(lt(on,${dropFrame}),0,cos(on*2.3)*14*pow(1-mod(on-${dropFrame},14)/14,2))`
-          : `ih/2-(ih/zoom/2)+cos(on*2.3)*14*pow(1-mod(on,14)/14,2)`;
+          ? `ih/2-(ih/zoom/2)+if(lt(on,${dropFrame}),0,cos(on*2.3)*14*pow(1-mod(on-${dropFrame},${beatF})/${beatF},2))`
+          : `ih/2-(ih/zoom/2)+cos(on*2.3)*14*pow(1-mod(on,${beatF})/${beatF},2)`;
         const flashExpr = isIntro
-          ? `if(lt(n,${dropFrame}),0,0.22*lt(mod(n-${dropFrame},14),2))`
-          : `if(lt(n,3),0.28,0.22*lt(mod(n,14),2))`;
+          ? `if(lt(n,${dropFrame}),0,0.22*lt(mod(n-${dropFrame},${beatF}),2))`
+          : `if(lt(n,3),0.28,0.22*lt(mod(n,${beatF}),2))`;
         vf = [
-          `zoompan=z='${zExpr}':x='${xExpr}':y='${yExpr}':d=${clipFrames}:s=720x1280:fps=30`,
+          `zoompan=z='${zExpr}':x='${xExpr}':y='${yExpr}':d=${clipFrames}:s=${W}x${H}:fps=${FPS}`,
           "rgbashift=rh=5:bh=-5:rv=-2:bv=2:edge=smear",
           `eq=brightness='${flashExpr}':contrast=1.14:saturation=1.15`,
           i === 0 ? "fade=t=in:st=0:d=0.5" : "null",
@@ -279,13 +307,13 @@ async function renderViralVideo(inputBufs, mode = "jj") {
         ].join(",");
       } else if (mode === "velocity") {
         const zExpr = isIntro
-          ? `if(lt(on,${dropFrame}),1.02+0.12*(on/${dropFrame}),1.05+0.18*pow(1-mod(on-${dropFrame},14)/14,2.2))`
-          : `1.05+0.18*pow(1-mod(on,14)/14,2.2)`;
+          ? `if(lt(on,${dropFrame}),1.02+0.12*(on/${dropFrame}),1.05+0.18*pow(1-mod(on-${dropFrame},${beatF})/${beatF},2.2))`
+          : `1.05+0.18*pow(1-mod(on,${beatF})/${beatF},2.2)`;
         const flashExpr = isIntro
-          ? `if(lt(n,${dropFrame}),0.02,0.18*lt(mod(n-${dropFrame},14),2))`
-          : `if(lt(n,3),0.24,0.18*lt(mod(n,14),2))`;
+          ? `if(lt(n,${dropFrame}),0.02,0.18*lt(mod(n-${dropFrame},${beatF}),2))`
+          : `if(lt(n,3),0.24,0.18*lt(mod(n,${beatF}),2))`;
         vf = [
-          `zoompan=z='${zExpr}':x='iw/2-(iw/zoom/2)+sin(on*0.9)*10*pow(1-mod(on,14)/14,1.5)':y='ih/2-(ih/zoom/2)+cos(on*1.1)*8*pow(1-mod(on,14)/14,1.5)':d=${clipFrames}:s=720x1280:fps=30`,
+          `zoompan=z='${zExpr}':x='iw/2-(iw/zoom/2)+sin(on*0.9)*10*pow(1-mod(on,${beatF})/${beatF},1.5)':y='ih/2-(ih/zoom/2)+cos(on*1.1)*8*pow(1-mod(on,${beatF})/${beatF},1.5)':d=${clipFrames}:s=${W}x${H}:fps=${FPS}`,
           `eq=brightness='${flashExpr}':contrast=1.10:saturation=1.22`,
           i === 0 ? "fade=t=in:st=0:d=0.5" : "null",
           i === count - 1 ? `fade=t=out:st=${Math.max(0.2, clipDur - 0.7)}:d=0.7` : "null",
@@ -294,19 +322,19 @@ async function renderViralVideo(inputBufs, mode = "jj") {
       } else {
         // Viral JJ 128 BPM (no watermark)
         const zExpr = isIntro
-          ? `if(lt(on,${dropFrame}),1.01+0.15*(on/${dropFrame}),1.06+0.20*pow(1-mod(on-${dropFrame},14)/14,2.8))`
-          : `1.06+0.20*pow(1-mod(on,14)/14,2.8)`;
+          ? `if(lt(on,${dropFrame}),1.01+0.15*(on/${dropFrame}),1.06+0.20*pow(1-mod(on-${dropFrame},${beatF})/${beatF},2.8))`
+          : `1.06+0.20*pow(1-mod(on,${beatF})/${beatF},2.8)`;
         const xExpr = isIntro
-          ? `iw/2-(iw/zoom/2)+if(lt(on,${dropFrame}),0,sin(on*1.6)*14*pow(1-mod(on-${dropFrame},14)/14,2))`
-          : `iw/2-(iw/zoom/2)+sin(on*1.6)*14*pow(1-mod(on,14)/14,2)`;
+          ? `iw/2-(iw/zoom/2)+if(lt(on,${dropFrame}),0,sin(on*1.6)*14*pow(1-mod(on-${dropFrame},${beatF})/${beatF},2))`
+          : `iw/2-(iw/zoom/2)+sin(on*1.6)*14*pow(1-mod(on,${beatF})/${beatF},2)`;
         const yExpr = isIntro
-          ? `ih/2-(ih/zoom/2)+if(lt(on,${dropFrame}),0,cos(on*1.8)*12*pow(1-mod(on-${dropFrame},14)/14,2))`
-          : `ih/2-(ih/zoom/2)+cos(on*1.8)*12*pow(1-mod(on,14)/14,2)`;
+          ? `ih/2-(ih/zoom/2)+if(lt(on,${dropFrame}),0,cos(on*1.8)*12*pow(1-mod(on-${dropFrame},${beatF})/${beatF},2))`
+          : `ih/2-(ih/zoom/2)+cos(on*1.8)*12*pow(1-mod(on,${beatF})/${beatF},2)`;
         const flashExpr = isIntro
-          ? `if(lt(n,${dropFrame}),if(gt(n,${Math.max(1, dropFrame - 5)}),0.28,0),0.20*lt(mod(n-${dropFrame},14),2))`
-          : `if(lt(n,3),0.28,0.20*lt(mod(n,14),2))`;
+          ? `if(lt(n,${dropFrame}),if(gt(n,${Math.max(1, dropFrame - 5)}),0.28,0),0.20*lt(mod(n-${dropFrame},${beatF}),2))`
+          : `if(lt(n,3),0.28,0.20*lt(mod(n,${beatF}),2))`;
         vf = [
-          `zoompan=z='${zExpr}':x='${xExpr}':y='${yExpr}':d=${clipFrames}:s=720x1280:fps=30`,
+          `zoompan=z='${zExpr}':x='${xExpr}':y='${yExpr}':d=${clipFrames}:s=${W}x${H}:fps=${FPS}`,
           "rgbashift=rh=3:bh=-3:edge=smear",
           `eq=brightness='${flashExpr}':contrast=1.12:saturation=1.20`,
           i === 0 ? "fade=t=in:st=0:d=0.4" : "null",
@@ -371,6 +399,8 @@ function listPresetsText(prefix = ".") {
     `✨ *AM EDIT — Alight Motion Viral Preset (No Watermark)*`,
     `• *1 Foto:* Kirim/reply foto + *${prefix}amedit <preset>*`,
     `• *2–5 Foto:* Kirim/reply foto satu-satu dengan *${prefix}amedit add*, lalu ketik *${prefix}amedit jj* (atau *phonk* / *velocity* / *sad*)`,
+    `• *Opsi Tambahan (Opsional, boleh skip untuk default):* durasi \`10s\`–\`20s\`, grafik \`480p\` / \`720p\` / \`1080p\`, fps \`30fps\` / \`60fps\``,
+    `  Contoh: *${prefix}amedit jj 15s 1080p 60fps* atau langsung *${prefix}amedit jj*`,
     `• *Reset antrean foto:* *${prefix}amedit clear*\n`,
     `🎬 *Preset Video (12–15 Detik + Beat Audio):*`,
     ...vids.map(([k, v]) => `• *${k}* — ${v.label}\n  _${v.desc}_`),
@@ -382,6 +412,7 @@ function listPresetsText(prefix = ".") {
 module.exports = {
   PRESETS,
   resolvePreset,
+  parseVideoOptions,
   renderImagePreset,
   renderViralVideo,
   renderJedagJedugVideo: (buf) => renderViralVideo(buf, "jj"),

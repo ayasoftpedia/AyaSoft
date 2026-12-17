@@ -646,9 +646,10 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         }
 
         if (preset.type === "video") {
-          await say(`⏳ Merender video *${preset.label}* (${bufs.length} foto, No Watermark)...`);
-          const vidBuf = await am.renderViralVideo(bufs, preset.mode || presetKey);
-          return sock.sendMessage(jid, { video: vidBuf, caption: `✨ *AM Edit — ${preset.label}* (${bufs.length} foto)` }, { quoted: m });
+          const vOpts = am.parseVideoOptions(args.slice(1), bufs.length);
+          await say(`⏳ Merender video *${preset.label}* (${bufs.length} foto • ${vOpts.duration}s • ${vOpts.quality} ${vOpts.fps}fps • No Watermark)...`);
+          const vidBuf = await am.renderViralVideo(bufs, preset.mode || presetKey, vOpts);
+          return sock.sendMessage(jid, { video: vidBuf, caption: `✨ *AM Edit — ${preset.label}* (${bufs.length} foto • ${vOpts.duration}s • ${vOpts.quality} ${vOpts.fps}fps)` }, { quoted: m });
         }
         const outBuf = await am.renderImagePreset(bufs[0], presetKey);
         return sock.sendMessage(jid, { image: outBuf, caption: `✨ *AM Edit — ${preset.label}*` }, { quoted: m });
