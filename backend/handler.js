@@ -1248,14 +1248,15 @@ async function onMessages(bot, sock, event) {
     if (!m.key?.fromMe && bot.userId && U.getSettings(bot.userId).autoread) {
       sock.readMessages([m.key]).catch(() => {});
     }
-    try {
-      if (await sticker.onPendingAudio({ sock, m })) continue;
-      if (await aichat.onVoiceNote({ bot, sock, m })) continue;
+    // Jalankan tiap pesan secara paralel (non-blocking) agar 1 command berat tidak membuat pesan lain delay.
+    Promise.resolve().then(async () => {
+      if (await sticker.onPendingAudio({ sock, m })) return;
+      if (await aichat.onVoiceNote({ bot, sock, m })) return;
       await handleOne(bot, sock, m);
-    } catch (err) {
+    }).catch((err) => {
       if (bot.metrics) bot.metrics.errors++;
-      bot.log(`Error saat memproses pesan: ${err.message}`, "err");
-    }
+      bot.log(`Error saat memproses pesan: ${err?.message || err}`, "err");
+    });
   }
 }
 

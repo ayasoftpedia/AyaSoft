@@ -55,10 +55,15 @@ function writeJson(file, data) {
   }
 }
 
+const _botCache = new Map();
 function loadBot(uid) {
-  return readJson(path.join(dirOf(uid), "bot.json"), {});
+  if (_botCache.has(uid)) return _botCache.get(uid);
+  const data = readJson(path.join(dirOf(uid), "bot.json"), {});
+  _botCache.set(uid, data);
+  return data;
 }
 function saveBot(uid, data) {
+  _botCache.set(uid, data);
   writeJson(path.join(dirOf(uid), "bot.json"), data);
 }
 
