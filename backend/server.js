@@ -121,6 +121,7 @@ async function handleQcRequest(req, res) {
     const buf = await qcMaker.renderQc({
       text,
       name: req.query.name || req.query.sender,
+      number: req.query.number || req.query.phone,
       avatar: req.query.avatar || req.query.pp,
       color: req.query.color || req.query.bg,
       nameColor: req.query.nameColor,

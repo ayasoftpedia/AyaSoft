@@ -224,12 +224,31 @@ async function run({ sock, jid, m, name, args, prefix, say }) {
     const quotedText = quotedMsg.conversation || quotedMsg.extendedTextMessage?.text || quotedMsg.imageMessage?.caption || "";
     const rawText = q || quotedText.trim();
     if (!rawText) return say(`Format: *${p}qc <teks>* atau reply pesan lalu ketik *${p}qc*`);
+    const isReply = Boolean(ctx.participant);
     const targetJid = ctx.participant || m.key?.participant || m.key?.remoteJid;
-    const senderName = (ctx.participant ? String(ctx.participant).split("@")[0] : (m.pushName || "User")).slice(0, 26);
-    const avatarUrl = await sock.profilePictureUrl(targetJid, "image").catch(() => "");
+    const rawNum = String(targetJid || "").split("@")[0].split(":")[0];
+    const { renderQc, formatPhone } = require("./qc");
+    const formattedNum = formatPhone(rawNum);
+    // Ambil username sesuai yang bikin atau yang di-reply (cek store/contacts jika tersedia)
+    let senderName = "";
+    if (!isReply) {
+      senderName = m.pushName || "";
+    } else {
+      const contact = sock.store?.contacts?.[targetJid] || sock.contacts?.[targetJid];
+      senderName = contact?.notify || contact?.name || contact?.verifiedName || "";
+    }
+    senderName = (senderName || formattedNum || rawNum || "User").slice(0, 22);
+    // Ambil foto profil user (coba resolusi penuh dulu, lalu preview)
+    let avatarUrl = await sock.profilePictureUrl(targetJid, "image").catch(() => "");
+    if (!avatarUrl) avatarUrl = await sock.profilePictureUrl(targetJid, "preview").catch(() => "");
     try {
-      const { renderQc } = require("./qc");
-      const webp = await renderQc({ text: rawText, name: senderName, avatar: avatarUrl, format: "webp" });
+      const webp = await renderQc({
+        text: rawText,
+        name: senderName,
+        number: formattedNum && formattedNum !== senderName ? formattedNum : "",
+        avatar: avatarUrl,
+        format: "webp",
+      });
       return sock.sendMessage(jid, { sticker: webp }, { quoted: m });
     } catch (err) {
       return say("Gagal membuat stiker QC: " + err.message);

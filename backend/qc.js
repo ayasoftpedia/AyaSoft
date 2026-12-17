@@ -83,22 +83,33 @@ async function fetchAvatarDataUri(avatarUrl) {
   }
 }
 
-function buildQcSvg({ text, name, avatarDataUri, color, nameColor, time } = {}) {
+function formatPhone(raw) {
+  const digits = String(raw || "").replace(/[^0-9]/g, "");
+  if (!digits) return "";
+  if (digits.startsWith("62") && digits.length >= 10) {
+    return `+62 ${digits.slice(2, 5)}-${digits.slice(5, 9)}-${digits.slice(9)}`;
+  }
+  return `+${digits}`;
+}
+
+function buildQcSvg({ text, name, number, avatarDataUri, color, nameColor, time } = {}) {
   const cleanText = String(text || "").trim().slice(0, MAX_TEXT);
-  const cleanName = String(name || "User").trim().slice(0, 26) || "User";
+  const cleanName = String(name || "User").trim().slice(0, 22) || "User";
+  const cleanNumber = String(number || "").trim().slice(0, 22);
   const cleanTime = String(time || defaultTime()).trim().slice(0, 10) || defaultTime();
   const palette = resolveColors(color);
   const finalNameColor = /^#[0-9a-f]{6}$/i.test(String(nameColor || "")) ? nameColor : palette.name;
 
   const lines = wrapText(cleanText, 24).slice(0, 9);
   const lineH = 34;
-  const maxLineLen = Math.max(cleanName.length + 2, ...lines.map((l) => l.length), 8);
-  const bW = Math.min(392, Math.max(210, Math.round(maxLineLen * 13.8 + 64)));
+  const headerChars = cleanName.length + (cleanNumber ? cleanNumber.length + 3 : 2);
+  const maxLineLen = Math.max(headerChars, ...lines.map((l) => l.length), 8);
+  const bW = Math.min(396, Math.max(240, Math.round(maxLineLen * 13.5 + 58)));
   const bH = Math.max(114, 78 + lines.length * lineH);
   const bx = 98;
   const by = Math.max(24, Math.floor((SIZE - bH) / 2));
 
-  const initial = esc((cleanName[0] || "U").toUpperCase());
+  const initial = esc((cleanName.replace(/^~/, "")[0] || "U").toUpperCase());
   const textRows = lines
     .map(
       (line, i) =>
@@ -130,8 +141,9 @@ function buildQcSvg({ text, name, avatarDataUri, color, nameColor, time } = {}) 
     <rect x="${bx}" y="${by}" width="${bW}" height="${bH}" rx="22" fill="${palette.bubble}" stroke="${palette.border}" stroke-width="1"/>
   </g>
 
-  <!-- Sender Name -->
+  <!-- Sender Name & Phone Number -->
   <text x="${bx + 22}" y="${by + 34}" font-size="20" font-weight="700" fill="${finalNameColor}">${esc(cleanName)}</text>
+  ${cleanNumber ? `<text x="${bx + bW - 18}" y="${by + 33}" font-size="15" fill="${palette.time}" text-anchor="end">${esc(cleanNumber)}</text>` : ""}
 
   <!-- Message Text -->
   ${textRows}
@@ -149,6 +161,7 @@ async function renderQc(opts = {}) {
   const svg = buildQcSvg({
     text,
     name: opts.name,
+    number: opts.number || opts.phone,
     avatarDataUri,
     color: opts.color || opts.bg,
     nameColor: opts.nameColor,
@@ -159,4 +172,4 @@ async function renderQc(opts = {}) {
   return format === "webp" ? img.webp({ quality: 90 }).toBuffer() : img.png().toBuffer();
 }
 
-module.exports = { renderQc, buildQcSvg, MAX_TEXT };
+module.exports = { renderQc, buildQcSvg, formatPhone, MAX_TEXT };
