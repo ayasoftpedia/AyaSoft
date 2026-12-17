@@ -431,6 +431,23 @@ async function handleOne(bot, sock, m) {
   // Antidelete dan antiviewonce: jalankan di background agar tidak memperlambat respon command.
   if (isGroup) groupprotect.observe({ sock, uid, jid, m, bot }).catch((err) => bot.log?.(`Proteksi grup: ${err.message}`, "warn"));
 
+  // Simpan maksimal 5 foto terbaru per user per chat (untuk .amedit multi-foto / album tanpa reply satu-satu).
+  {
+    const rawImg = m.message?.imageMessage
+      || m.message?.ephemeralMessage?.message?.imageMessage
+      || m.message?.viewOnceMessage?.message?.imageMessage
+      || m.message?.viewOnceMessageV2?.message?.imageMessage;
+    if (rawImg) {
+      if (!global.__recentUserPhotos) global.__recentUserPhotos = new Map();
+      const rk = `${jid}|${sender}`;
+      const now = Date.now();
+      const arr = (global.__recentUserPhotos.get(rk) || []).filter((x) => now - x.at < 5 * 60_000);
+      arr.push({ msg: { key: m.key, message: { imageMessage: rawImg } }, at: now });
+      if (arr.length > 5) arr.splice(0, arr.length - 5);
+      global.__recentUserPhotos.set(rk, arr);
+    }
+  }
+
   const text = extractText(m.message).trim();
   if (!text) { logic.hit(uid, "tanpa_teks", { sender, group: isGroup }); return; }
 

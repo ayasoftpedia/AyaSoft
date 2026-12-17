@@ -647,10 +647,11 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         const hasQueue = queued && queued.bufs.length > 0 && Date.now() - queued.at <= 10 * 60_000;
         const targetMsg = getImgTarget();
 
-        if (!presetKey || (!targetMsg && !hasQueue)) {
-          if (repliedAlbum && presetKey) {
-            return say(`⚠️ WhatsApp tidak mengirim data gambar saat me-reply *Album* sekaligus.\n\nUntuk edit *2–5 foto*, buka albumnya lalu reply foto satu per satu dengan *${prefix}amedit add*, setelah itu ketik *${prefix}amedit ${presetKey}*!`);
-          }
+        // Ambil foto terbaru user di chat ini secara otomatis (mendukung kirim 2-5 foto/album langsung tanpa reply satu-satu)
+        const recentKey = `${jid}|${sender}`;
+        const recentArr = (global.__recentUserPhotos?.get(recentKey) || []).filter((x) => Date.now() - x.at < 5 * 60_000);
+
+        if (!presetKey || (!targetMsg && !hasQueue && !recentArr.length)) {
           return say(am.listPresetsText(prefix));
         }
 
@@ -663,6 +664,13 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
             if (extra) bufs.push(extra);
           }
           global.__amQueue.delete(qKey);
+        } else if (repliedAlbum || (!targetMsg && recentArr.length > 0)) {
+          for (const item of recentArr.slice(-5)) {
+            const b = await dlImg(item.msg).catch(() => null);
+            if (b) bufs.push(b);
+          }
+          global.__recentUserPhotos?.delete(recentKey);
+          if (!bufs.length) return say("Gagal mengunduh foto terbaru. Coba kirim ulang fotonya lalu ketik *.amedit jj*.");
         } else {
           const imgBuf = await dlImg(targetMsg);
           if (!imgBuf) return say("Gagal mengunduh gambar. Pastikan kamu mengirim atau me-reply foto.");
