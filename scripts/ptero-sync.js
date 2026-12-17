@@ -57,6 +57,13 @@ try {
     console.log("[ptero-sync] package.json berubah, menjalankan npm install...");
     run("npm install --omit=dev");
   }
+
+  // Pastikan Chrome Puppeteer terpasang untuk /api/iqc (3scode/iqc-generator)
+  const chromeCacheDir = path.join(process.env.HOME || "/home/container", ".cache", "puppeteer", "chrome");
+  if (!fs.existsSync(chromeCacheDir)) {
+    console.log("[ptero-sync] Memasang Chrome Puppeteer untuk renderer iQC...");
+    try { run("npx puppeteer browsers install chrome"); } catch (e) { console.error("[ptero-sync] Gagal install Chrome:", e.message); }
+  }
 } catch (err) {
   console.error("[ptero-sync] Gagal auto-sync:", err && err.message ? err.message : err);
   // Jangan gagalkan startup jika jaringan GitHub sementara bermasalah

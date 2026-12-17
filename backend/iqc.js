@@ -2,11 +2,36 @@
 // yang dirender lewat Puppeteer (headless Chromium) dari halaman /iqc/export,
 // dengan auto-deteksi Chromium sistem dan fallback Sharp SVG-to-PNG jika Chrome tidak terpasang.
 const fs = require("fs");
+const { execFile } = require("child_process");
 const sharp = require("sharp");
 
 const IDLE_MS = 5 * 60 * 1000;
 let browserPromise = null;
 let idleTimer = null;
+let installPromise = null;
+
+function ensurePuppeteerChrome() {
+  if (!installPromise) {
+    installPromise = new Promise((resolve, reject) => {
+      console.log("[iQC] Chrome belum terpasang, mengunduh Chromium Puppeteer...");
+      execFile(
+        process.platform === "win32" ? "npx.cmd" : "npx",
+        ["puppeteer", "browsers", "install", "chrome"],
+        { timeout: 180_000, maxBuffer: 10 * 1024 * 1024 },
+        (err, stdout, stderr) => {
+          if (err) {
+            console.error("[iQC] Gagal mengunduh Chrome:", stderr || err.message);
+            installPromise = null;
+            return reject(err);
+          }
+          console.log("[iQC] Chrome Puppeteer berhasil dipasang.");
+          resolve(stdout);
+        }
+      );
+    });
+  }
+  return installPromise;
+}
 
 function findSystemChrome() {
   const candidates = [
@@ -196,8 +221,17 @@ async function renderIqc(opts = {}) {
   let browser;
   try {
     browser = await getBrowser();
-  } catch {
-    return renderIqcFallback(state);
+  } catch (err) {
+    if (/Could not find Chrome/i.test(String(err && err.message))) {
+      try {
+        await ensurePuppeteerChrome();
+        browser = await getBrowser();
+      } catch {
+        return renderIqcFallback(state);
+      }
+    } else {
+      return renderIqcFallback(state);
+    }
   }
   const page = await browser.newPage();
   try {
