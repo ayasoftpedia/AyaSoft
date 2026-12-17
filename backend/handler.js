@@ -1229,6 +1229,25 @@ async function onMessages(bot, sock, event) {
   if (event.type !== "notify" && !isAppend) return;
   const nowSec = Math.floor(Date.now() / 1000);
   for (const m of event.messages || []) {
+    // Tangkap semua foto terbaru per chat (termasuk album 2-5 foto & foto fromMe) untuk .amedit.
+    {
+      const rJid = m.key?.remoteJid;
+      const rawImg = m.message?.imageMessage
+        || m.message?.ephemeralMessage?.message?.imageMessage
+        || m.message?.viewOnceMessage?.message?.imageMessage
+        || m.message?.viewOnceMessageV2?.message?.imageMessage
+        || m.message?.associatedChildMessage?.message?.imageMessage;
+      if (rJid && rawImg) {
+        if (!global.__recentChatPhotos) global.__recentChatPhotos = new Map();
+        const now = Date.now();
+        const arr = (global.__recentChatPhotos.get(rJid) || []).filter((x) => now - x.at < 10 * 60_000);
+        if (!arr.some((x) => x.id === m.key?.id)) {
+          arr.push({ id: m.key?.id, msg: { key: m.key, message: { imageMessage: rawImg } }, at: now });
+          if (arr.length > 5) arr.splice(0, arr.length - 5);
+          global.__recentChatPhotos.set(rJid, arr);
+        }
+      }
+    }
     if (isAppend) {
       if (!m.key?.fromMe) continue;
       if (bot.sentIds?.has(m.key.id)) continue;

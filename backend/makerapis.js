@@ -647,9 +647,8 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         const hasQueue = queued && queued.bufs.length > 0 && Date.now() - queued.at <= 10 * 60_000;
         const targetMsg = getImgTarget();
 
-        // Ambil foto terbaru user di chat ini secara otomatis (mendukung kirim 2-5 foto/album langsung tanpa reply satu-satu)
-        const recentKey = `${jid}|${sender}`;
-        const recentArr = (global.__recentUserPhotos?.get(recentKey) || []).filter((x) => Date.now() - x.at < 5 * 60_000);
+        // Ambil foto terbaru di chat ini secara otomatis (mendukung kirim 2-5 foto/album langsung tanpa reply satu-satu)
+        const recentArr = (global.__recentChatPhotos?.get(jid) || []).filter((x) => Date.now() - x.at < 10 * 60_000);
 
         if (!presetKey || (!targetMsg && !hasQueue && !recentArr.length)) {
           return say(am.listPresetsText(prefix));
@@ -669,7 +668,7 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
             const b = await dlImg(item.msg).catch(() => null);
             if (b) bufs.push(b);
           }
-          global.__recentUserPhotos?.delete(recentKey);
+          global.__recentChatPhotos?.delete(jid);
           if (!bufs.length) return say("Gagal mengunduh foto terbaru. Coba kirim ulang fotonya lalu ketik *.amedit jj*.");
         } else {
           const imgBuf = await dlImg(targetMsg);
