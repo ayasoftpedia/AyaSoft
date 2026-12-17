@@ -73,6 +73,39 @@ app.get("/api/status", (_req, res) => {
   res.json({ ok: true, maintenance: { on: m.on, message: m.on ? m.message : "" } });
 });
 
+// REST API & Web publik: iPhone Quote Chat (iQC) berbasis 3scode/iqc-generator + Puppeteer
+const iqcMaker = require("./iqc");
+app.get(["/iqc", "/iqc/export", "/iqc/templates", "/iqc/about"], (_req, res) => {
+  res.sendFile(path.join(__dirname, "..", "public", "iqc", "index.html"));
+});
+async function handleIqcRequest(req, res) {
+  const text = String(req.query.text || req.query.message || "").trim();
+  if (!text) {
+    return res.status(400).json({
+      ok: false,
+      error: 'Parameter "text" atau "message" wajib diisi. Contoh: /api/iqc?text=Halo+dunia&name=Aya&time=19:45&battery=85&carrier=Telkomsel',
+    });
+  }
+  try {
+    const buf = await iqcMaker.renderIqc({
+      text,
+      name: req.query.name || req.query.sender,
+      time: req.query.time,
+      battery: req.query.battery,
+      carrier: req.query.carrier,
+      type: req.query.type,
+      layout: req.query.layout,
+    });
+    res.set("Content-Type", "image/png");
+    res.set("Cache-Control", "public, max-age=300");
+    return res.send(buf);
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message || "Gagal merender gambar iQC" });
+  }
+}
+app.get("/api/iqc", handleIqcRequest);
+app.get("/api/maker/iqc", handleIqcRequest);
+
 app.post("/api/auth/register", (req, res) => {
   const m = maintenance.read();
   if (m.on) return res.status(503).json({ error: m.message, maintenance: true });

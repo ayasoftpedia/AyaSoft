@@ -298,9 +298,14 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
 
       case "iqc": {
         if (!effText) return say(`Format: *${prefix}iqc Pesan* (atau reply pesan)\nContoh: ${prefix}iqc Jangan lupa istirahat ya`);
-        const time = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" });
-        const url = `https://www.api-xyurei.my.id/api/maker/iqc?text=${encodeURIComponent(effText)}&time=${encodeURIComponent(time)}`;
-        return sendResult(sock, jid, m, say, await fetchMediaOrJson(url));
+        const time = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Jakarta" }).replace(".", ":");
+        try {
+          const { renderIqc } = require("./iqc");
+          const buf = await renderIqc({ text: effText, name: pushName || "Aya", time });
+          return sock.sendMessage(jid, { image: buf }, { quoted: m });
+        } catch (err) {
+          return say(`Gagal membuat gambar iQC: ${err.message || "error internal"}`);
+        }
       }
 
       case "fakedana": {
