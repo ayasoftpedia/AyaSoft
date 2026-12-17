@@ -406,7 +406,7 @@ app.get("/robots.txt", (_req, res) => {
   res.type("text/plain").send(`User-agent: *\nAllow: /\n${hidden.map((h) => `Disallow: ${h}`).join("\n")}\n\nSitemap: ${PUBLIC_URL}/sitemap.xml\n`);
 });
 // Sitemap hanya berisi URL bersih (tanpa .html) yang benar-benar menjawab 200, bukan redirect.
-const PUBLIC_PAGES = { "/": "landing", "/pricing": "pricing", "/faq": "faq", "/changelog": "changelog", "/dokumentasi": "dokumentasi", "/developer": "developer", "/bot-publik": "bot-publik", "/bot-resmi": "bot-resmi", "/login": "login", "/register": "register" };
+const PUBLIC_PAGES = { "/": "landing", "/pricing": "pricing", "/faq": "faq", "/changelog": "changelog", "/dokumentasi": "dokumentasi", "/developer": "developer", "/bot-publik": "bot-publik", "/bot-resmi": "bot-resmi", "/playground": "playground", "/login": "login", "/register": "register" };
 app.get("/sitemap.xml", (_req, res) => {
   const body = Object.keys(PUBLIC_PAGES).map((u) => {
     let lm = new Date();
@@ -437,7 +437,7 @@ function sendPublicPage(req, res, next) {
     res.type("html").send(html);
   });
 }
-app.get(["/login.html", "/landing.html", "/pricing.html", "/faq.html", "/changelog.html", "/dokumentasi.html", "/dokumentasi", "/register.html", "/privacy.html", "/terms.html", "/privacy", "/terms"], sendPublicPage);
+app.get(["/login.html", "/landing.html", "/pricing.html", "/faq.html", "/changelog.html", "/dokumentasi.html", "/dokumentasi", "/playground.html", "/playground", "/register.html", "/privacy.html", "/terms.html", "/privacy", "/terms"], sendPublicPage);
 app.get("/docs", (_req, res) => res.redirect(301, "/dokumentasi"));
 
 app.get("/api/public/stats", (_req, res) => {
