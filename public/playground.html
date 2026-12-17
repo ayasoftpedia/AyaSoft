@@ -1,156 +1,182 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>API Playground — AyaSoft</title>
-  <meta name="description" content="AyaSoft REST API Playground: uji langsung endpoint lokal iQC, QC Sticker, HD Upscale AI, Bot Publik, dan Developer API." />
+  <title>AyaSoft REST API Playground</title>
+  <meta name="description" content="AyaSoft REST API Playground — Daftar endpoint REST API publik (/api/iqc, /api/qc, /api/hd) dengan tester interaktif dan tampilan studio." />
   <link rel="icon" href="/assets/ayasoft-icon-192.png" />
-  <link rel="stylesheet" href="/soft-ui.css" />
-  <script src="/soft-theme.js?v=14" defer></script>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg, #0e1322); color: var(--text, #eef2ff); line-height: 1.6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
 
-    .pg-top { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg, #0e1322) 86%, transparent); border-bottom: 1px solid var(--border, rgba(255,255,255,.08)); }
-    .pg-top-in { max-width: 1240px; margin: 0 auto; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
-    .brand img { width: 32px; height: 32px; border-radius: 10px; background: #fff; padding: 2px; box-shadow: var(--su-raise-sm); }
-    .top-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .su-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 12px; font-size: 12.5px; font-weight: 600; background: var(--surface, #151c31); color: var(--text, #eef2ff); border: 1px solid var(--border, rgba(255,255,255,.08)); box-shadow: var(--su-raise-sm); cursor: pointer; transition: transform .12s, filter .15s; }
-    .su-btn:hover { filter: brightness(1.06); }
-    .su-btn:active { transform: scale(.97); box-shadow: var(--su-inset); }
-    .su-btn.pri { background: linear-gradient(135deg, #6366f1, #7c3aed); color: #fff; border-color: transparent; }
+    /* Topbar */
+    .top { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .top-in { max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; letter-spacing: -.02em; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); }
+    .brand span.tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    .nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 10px; font-size: 13px; font-weight: 600; background: #fff; color: var(--text); border: 1px solid var(--line); cursor: pointer; transition: background .15s, border-color .15s; }
+    .btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+    .btn.pri { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.pri:hover { background: #1d4ed8; }
 
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 22px 18px 60px; }
-    .hero { background: var(--surface, #151c31); border: 1px solid var(--border, rgba(255,255,255,.08)); border-radius: 24px; box-shadow: var(--su-raise); padding: 24px; margin-bottom: 20px; }
-    .kicker { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--surface-2, #1c2540); box-shadow: var(--su-inset); color: #818cf8; margin-bottom: 10px; }
-    .hero h1 { margin: 0 0 6px; font-size: clamp(22px, 3.5vw, 30px); font-weight: 800; letter-spacing: -.02em; }
-    .hero p { margin: 0 0 16px; color: var(--muted, #94a3b8); font-size: 13.8px; max-width: 720px; }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .pill { padding: 7px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--border, rgba(255,255,255,.08)); background: var(--surface-2, #1c2540); color: var(--muted, #94a3b8); cursor: pointer; }
-    .pill.on { background: #6366f1; color: #fff; border-color: transparent; }
+    /* Layout */
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 20px 64px; }
+    .head-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .head-card h1 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 4px; }
+    .head-card p { font-size: 13.5px; color: var(--muted); }
+    .base-pill { font-family: var(--mono); font-size: 12px; padding: 7px 12px; border-radius: 10px; background: #f1f5f9; border: 1px solid var(--line); color: #334155; }
 
-    .grid { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 20px; align-items: start; }
-    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab { padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--line); background: #fff; color: var(--muted); cursor: pointer; }
+    .tab.on { background: var(--text); color: #fff; border-color: var(--text); }
+    .search { padding: 8px 13px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-size: 13px; color: var(--text); min-width: 220px; outline: none; }
+    .search:focus { border-color: var(--accent); }
 
-    .api-list { display: flex; flex-direction: column; gap: 10px; }
-    .api-item { text-align: left; width: 100%; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--border, rgba(255,255,255,.08)); background: var(--surface, #151c31); box-shadow: var(--su-raise-sm); cursor: pointer; transition: border-color .15s, transform .12s; color: inherit; }
-    .api-item:hover { border-color: rgba(99,102,241,.45); }
-    .api-item.on { border-color: #6366f1; box-shadow: var(--su-inset); background: var(--surface-2, #1c2540); }
-    .api-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-    .badge-get { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 7px; background: rgba(34,197,94,.16); color: #22c55e; letter-spacing: .04em; }
-    .api-cat { font-size: 11px; color: var(--muted, #94a3b8); font-weight: 600; }
-    .api-name { font-size: 14.5px; font-weight: 700; margin-bottom: 2px; }
-    .api-path { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: #818cf8; }
-    .api-desc { font-size: 12.2px; color: var(--muted, #94a3b8); margin-top: 5px; }
+    .grid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
 
-    .panel { background: var(--surface, #151c31); border: 1px solid var(--border, rgba(255,255,255,.08)); border-radius: 22px; box-shadow: var(--su-raise); padding: 22px; }
-    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border, rgba(255,255,255,.08)); }
-    .panel-head h2 { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
-    .panel-head p { margin: 0; font-size: 13px; color: var(--muted, #94a3b8); }
+    /* Endpoint List */
+    .ep-list { display: flex; flex-direction: column; gap: 10px; }
+    .ep { text-align: left; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .ep:hover { border-color: #94a3b8; }
+    .ep.on { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+    .ep-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .m-get { font-family: var(--mono); font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0; }
+    .ep-cat { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .ep-path { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .ep-desc { font-size: 12.2px; color: var(--muted); }
 
-    .url-box { display: flex; align-items: center; gap: 8px; background: var(--surface-2, #1c2540); border: 1px solid var(--border, rgba(255,255,255,.08)); box-shadow: var(--su-inset); border-radius: 14px; padding: 10px 12px; margin-bottom: 16px; overflow-x: auto; }
-    .url-box code { flex: 1; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.2px; color: #a5b4fc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* Tester Panel */
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; }
+    .p-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .p-head h2 { font-size: 18px; font-weight: 800; margin-bottom: 3px; }
+    .p-head p { font-size: 13px; color: var(--muted); }
+
+    .url-bar { display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin-bottom: 16px; overflow-x: auto; }
+    .url-bar code { flex: 1; font-family: var(--mono); font-size: 12.2px; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
     @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
     .fld { display: flex; flex-direction: column; gap: 5px; }
     .fld.full { grid-column: 1 / -1; }
-    .fld label { font-size: 12px; font-weight: 700; color: var(--text-2, #cbd5e1); }
-    .fld input, .fld select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border, rgba(255,255,255,.1)); background: var(--surface-2, #1c2540); box-shadow: var(--su-inset); color: var(--text, #eef2ff); font-size: 13px; outline: none; }
-    .fld input:focus, .fld select:focus { border-color: #6366f1; }
+    .fld label { font-size: 12px; font-weight: 700; color: #334155; }
+    .fld input, .fld select { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--text); font-size: 13px; outline: none; }
+    .fld input:focus, .fld select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
 
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
-    .res-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted, #94a3b8); margin-bottom: 10px; }
-    .status-ok { color: #22c55e; font-weight: 700; }
-    .status-err { color: #ef4444; font-weight: 700; }
+    .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .st-ok { color: var(--green); font-weight: 700; }
+    .st-err { color: #dc2626; font-weight: 700; }
 
-    .result-box { min-height: 220px; border-radius: 18px; background: var(--surface-2, #1c2540); box-shadow: var(--su-inset); border: 1px solid var(--border, rgba(255,255,255,.08)); padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: auto; }
-    .result-box img { max-width: 100%; max-height: 460px; border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
-    .result-box pre { width: 100%; margin: 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: #a7f3d0; white-space: pre-wrap; word-break: break-word; max-height: 420px; overflow: auto; }
-    .muted-msg { color: var(--muted, #94a3b8); font-size: 13px; text-align: center; }
+    .preview { min-height: 240px; border-radius: 14px; background: #f8fafc; border: 1px dashed #cbd5e1; padding: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: auto; }
+    .preview img { max-width: 100%; max-height: 460px; border-radius: 12px; box-shadow: 0 8px 24px rgba(15,23,42,.12); background: #fff; }
+    .preview pre { width: 100%; font-family: var(--mono); font-size: 12px; color: #0f172a; white-space: pre-wrap; word-break: break-word; max-height: 380px; overflow: auto; }
+    .hint { font-size: 13px; color: var(--muted); text-align: center; }
   </style>
 </head>
 <body>
-  <header class="pg-top">
-    <div class="pg-top-in">
-      <a class="brand" href="/"><img src="/assets/logo-ayasoft.png" alt="AyaSoft" /><span>AyaSoft Playground</span></a>
-      <nav class="top-nav">
-        <a class="su-btn" href="/">Beranda</a>
-        <a class="su-btn" href="/iqc">UI iQC</a>
-        <a class="su-btn" href="/dokumentasi">Dokumentasi</a>
-        <button class="su-btn" id="themeBtn" type="button">Tema</button>
-        <a class="su-btn pri" href="/dashboard">Dashboard</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="/playground">
+        <img src="/assets/logo-ayasoft.png" alt="AyaSoft" />
+        <span>AyaSoft API</span>
+        <span class="tag">Playground</span>
+      </a>
+      <nav class="nav">
+        <a class="btn" href="/iqc">Studio iQC</a>
+        <a class="btn" href="/qc">Studio QC</a>
+        <a class="btn" href="/hd">Studio HD</a>
+        <a class="btn" href="/dokumentasi">Dokumentasi</a>
+        <a class="btn pri" href="/dashboard">Dashboard</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <span class="kicker">AyaSoft REST API • Live Interactive Tester</span>
-      <h1>REST API Playground</h1>
-      <p>Daftar lengkap REST API lokal milik AyaSoft. Pilih endpoint di sebelah kiri, isi parameter, lalu uji hasilnya secara langsung (pratinjau gambar PNG/WebP, unduh hasil, atau salin URL/cURL).</p>
-      <div class="filters" id="catFilters">
-        <button class="pill on" data-cat="all" type="button">Semua</button>
-        <button class="pill" data-cat="Maker" type="button">Maker</button>
-        <button class="pill" data-cat="AI &amp; Image" type="button">AI &amp; Image</button>
-        <button class="pill" data-cat="Platform" type="button">Platform</button>
+    <section class="head-card">
+      <div>
+        <h1>REST API Playground</h1>
+        <p>Daftar endpoint REST API aktif AyaSoft. Uji langsung parameter request atau buka tampilan studio masing-masing fitur.</p>
       </div>
+      <div class="base-pill" id="baseUrl">https://ayasoft.my.id</div>
     </section>
 
+    <div class="toolbar">
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-cat="all" type="button">Semua Endpoint</button>
+        <button class="tab" data-cat="Maker" type="button">Maker</button>
+        <button class="tab" data-cat="Image AI" type="button">Image AI</button>
+      </div>
+      <input class="search" id="search" type="search" placeholder="Cari endpoint (iqc, qc, hd)..." />
+    </div>
+
     <div class="grid">
-      <aside class="api-list" id="apiList"></aside>
-      <section class="panel" id="apiPanel">
-        <div class="panel-head">
+      <aside class="ep-list" id="epList"></aside>
+      <section class="panel">
+        <div class="p-head">
           <div>
-            <h2 id="pTitle">Pilih API</h2>
+            <h2 id="pName"></h2>
             <p id="pDesc"></p>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap" id="pLinks"></div>
+          <div id="pUiLink"></div>
         </div>
 
-        <div class="url-box">
-          <span class="badge-get">GET</span>
+        <div class="url-bar">
+          <span class="m-get">GET</span>
           <code id="pUrl"></code>
-          <button class="su-btn" id="copyUrlBtn" type="button">Salin URL</button>
-          <button class="su-btn" id="copyCurlBtn" type="button">cURL</button>
+          <button class="btn" id="copyUrl" type="button">Salin URL</button>
+          <button class="btn" id="copyCurl" type="button">cURL</button>
         </div>
 
         <form class="form-grid" id="pForm"></form>
 
         <div class="actions">
-          <button class="su-btn pri" id="runBtn" type="button">Jalankan Request</button>
-          <a class="su-btn" id="dlBtn" style="display:none" download="ayasoft-result.png">Unduh Hasil</a>
+          <button class="btn pri" id="runBtn" type="button">Execute Request</button>
+          <a class="btn" id="dlBtn" style="display:none" download="ayasoft.png">Unduh Gambar</a>
         </div>
 
-        <div class="res-meta" id="resMeta" style="display:none"></div>
-        <div class="result-box" id="resBox">
-          <div class="muted-msg">Klik <b>Jalankan Request</b> untuk melihat hasil live di sini.</div>
+        <div class="meta" id="resMeta" style="display:none"></div>
+        <div class="preview" id="resBox">
+          <div class="hint">Klik <b>Execute Request</b> untuk menguji endpoint secara langsung.</div>
         </div>
       </section>
     </div>
   </main>
 
   <script>
-    const APIS = [
+    const ENDPOINTS = [
       {
         id: "iqc",
         name: "iPhone Quote Chat (iQC)",
         cat: "Maker",
         path: "/api/iqc",
-        type: "image",
-        uiUrl: "/iqc",
-        desc: "Membuat gambar tangkapan layar chat WhatsApp iPhone (iOS) menggunakan engine lokal 3scode/iqc-generator.",
+        ui: "/iqc",
+        desc: "Generate tangkapan layar chat WhatsApp iPhone (iOS) resolusi tinggi (PNG).",
         fields: [
-          { key: "text", label: "Teks Pesan *", value: "Halo dari AyaSoft Playground!", full: true },
-          { key: "name", label: "Nama Kontak", value: "AyaSoft" },
-          { key: "time", label: "Jam (WIB)", value: "14:30" },
-          { key: "battery", label: "Baterai (%)", value: "85" },
-          { key: "carrier", label: "Operator", value: "Telkomsel" },
-          { key: "type", label: "Posisi Bubble", options: ["received", "sent"], value: "received" },
-          { key: "layout", label: "Rasio Layout", options: ["9:16", "1:1", "4:5"], value: "9:16" }
+          { key: "text", label: "text (wajib)", value: "Halo dari AyaSoft API!", full: true },
+          { key: "name", label: "name", value: "AyaSoft" },
+          { key: "time", label: "time", value: "14:30" },
+          { key: "battery", label: "battery (1-100)", value: "85" },
+          { key: "carrier", label: "carrier", value: "Telkomsel" },
+          { key: "type", label: "type", options: ["received", "sent"], value: "received" },
+          { key: "layout", label: "layout", options: ["9:16", "1:1", "4:5"], value: "9:16" }
         ]
       },
       {
@@ -158,88 +184,66 @@
         name: "Quoted Chat Sticker (QC)",
         cat: "Maker",
         path: "/api/qc",
-        type: "image",
-        desc: "Membuat stiker gelembung chat transparan (PNG/WebP) lengkap dengan foto profil, nama, dan nomor.",
+        ui: "/qc",
+        desc: "Generate stiker gelembung chat transparan (PNG/WebP) dengan foto profil, nama, dan nomor.",
         fields: [
-          { key: "text", label: "Teks Quote *", value: "Keren banget bot AyaSoft!", full: true },
-          { key: "name", label: "Nama Pengirim", value: "Satya" },
-          { key: "phone", label: "Nomor (opsional)", value: "+62 831-8235-9943" },
-          { key: "avatar", label: "URL Foto Profil (opsional)", value: "", full: true },
-          { key: "color", label: "Warna Bubble", value: "#1b1429" },
-          { key: "format", label: "Format Output", options: ["png", "webp"], value: "png" }
+          { key: "text", label: "text (wajib)", value: "Keren banget REST API AyaSoft!", full: true },
+          { key: "name", label: "name", value: "Satya" },
+          { key: "phone", label: "phone (opsional)", value: "+62 831-8235-9943" },
+          { key: "avatar", label: "avatar URL (opsional)", value: "", full: true },
+          { key: "color", label: "color (hex)", value: "#1b1429" },
+          { key: "format", label: "format", options: ["png", "webp"], value: "png" }
         ]
       },
       {
         id: "hd",
         name: "HD Image Upscaler (AI)",
-        cat: "AI & Image",
+        cat: "Image AI",
         path: "/api/hd",
-        type: "image",
-        desc: "Meningkatkan resolusi & ketajaman gambar secara otomatis (AI Real-ESRGAN / Swin2SR + Sharp lokal).",
+        ui: "/hd",
+        desc: "Perbesar & pertajam gambar otomatis menggunakan AI Real-ESRGAN / Swin2SR + Sharp lokal.",
         fields: [
-          { key: "url", label: "URL Gambar *", value: "https://ayasoft.my.id/assets/logo-ayasoft.png", full: true },
-          { key: "scale", label: "Skala Pembesaran", options: ["2", "4"], value: "2" }
+          { key: "url", label: "url gambar (wajib)", value: "https://ayasoft.my.id/assets/logo-ayasoft.png", full: true },
+          { key: "scale", label: "scale", options: ["2", "4"], value: "2" }
         ]
-      },
-      {
-        id: "public-bots",
-        name: "Daftar Bot Publik & Resmi",
-        cat: "Platform",
-        path: "/api/public-bots",
-        type: "json",
-        uiUrl: "/bot-publik",
-        desc: "Mengambil daftar live Bot Publik & Bot Resmi beserta status online, mode/prefix, stabilitas, dan rating.",
-        fields: []
-      },
-      {
-        id: "developer",
-        name: "Info Developer & Versi",
-        cat: "Platform",
-        path: "/api/public/developer",
-        type: "json",
-        uiUrl: "/developer",
-        desc: "Mengambil profil developer, statistik command, versi terbaru, dan daftar changelog otomatis.",
-        fields: []
       }
     ];
 
-    let activeCat = "all";
-    let activeApi = APIS[0];
-    let lastBlobUrl = null;
-
     const $ = (id) => document.getElementById(id);
+    $("baseUrl").textContent = location.origin;
+
+    let activeCat = "all";
+    let query = "";
+    let current = ENDPOINTS[0];
+    let blobUrl = null;
 
     function buildUrl() {
       const qs = new URLSearchParams();
-      (activeApi.fields || []).forEach((f) => {
-        const el = document.querySelector(`[data-key="${f.key}"]`);
+      current.fields.forEach((f) => {
+        const el = document.querySelector(`[data-k="${f.key}"]`);
         const v = el ? el.value.trim() : "";
         if (v !== "") qs.set(f.key, v);
       });
       const q = qs.toString();
-      return location.origin + activeApi.path + (q ? "?" + q : "");
-    }
-
-    function updateUrlPreview() {
-      $("pUrl").textContent = buildUrl();
+      return location.origin + current.path + (q ? "?" + q : "");
     }
 
     function renderList() {
-      const rows = APIS.filter((a) => activeCat === "all" || a.cat === activeCat);
-      $("apiList").innerHTML = rows.map((a) => `
-        <button class="api-item ${a.id === activeApi.id ? "on" : ""}" data-id="${a.id}" type="button">
-          <div class="api-head">
-            <span class="badge-get">GET</span>
-            <span class="api-cat">${a.cat}</span>
-          </div>
-          <div class="api-name">${a.name}</div>
-          <div class="api-path">${a.path}</div>
-          <div class="api-desc">${a.desc}</div>
+      const rows = ENDPOINTS.filter((e) => {
+        const okCat = activeCat === "all" || e.cat === activeCat;
+        const okQ = !query || (e.name + " " + e.path + " " + e.desc).toLowerCase().includes(query);
+        return okCat && okQ;
+      });
+      $("epList").innerHTML = rows.map((e) => `
+        <button class="ep ${e.id === current.id ? "on" : ""}" data-id="${e.id}" type="button">
+          <div class="ep-top"><span class="m-get">GET</span><span class="ep-cat">${e.cat}</span></div>
+          <div class="ep-path">${e.path}</div>
+          <div class="ep-desc">${e.desc}</div>
         </button>
       `).join("");
-      $("apiList").querySelectorAll(".api-item").forEach((b) => {
+      $("epList").querySelectorAll(".ep").forEach((b) => {
         b.addEventListener("click", () => {
-          activeApi = APIS.find((x) => x.id === b.dataset.id) || APIS[0];
+          current = ENDPOINTS.find((x) => x.id === b.dataset.id) || ENDPOINTS[0];
           renderList();
           renderPanel();
         });
@@ -247,95 +251,78 @@
     }
 
     function renderPanel() {
-      $("pTitle").textContent = activeApi.name;
-      $("pDesc").textContent = activeApi.desc;
-      $("pLinks").innerHTML = activeApi.uiUrl
-        ? `<a class="su-btn" href="${activeApi.uiUrl}" target="_blank" rel="noopener">Buka Tampilan UI</a>`
-        : "";
-
-      const form = $("pForm");
-      if (!activeApi.fields.length) {
-        form.innerHTML = `<div class="fld full"><span class="muted-msg" style="text-align:left">Endpoint ini tidak memerlukan parameter query.</span></div>`;
-      } else {
-        form.innerHTML = activeApi.fields.map((f) => {
-          const cls = f.full ? "fld full" : "fld";
-          if (f.options) {
-            return `<div class="${cls}"><label>${f.label}</label><select data-key="${f.key}">${f.options.map((o) => `<option value="${o}" ${o === f.value ? "selected" : ""}>${o}</option>`).join("")}</select></div>`;
-          }
-          return `<div class="${cls}"><label>${f.label}</label><input data-key="${f.key}" type="text" value="${String(f.value || "").replace(/"/g, "&quot;")}" /></div>`;
-        }).join("");
-        form.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", updateUrlPreview));
-      }
-      updateUrlPreview();
+      $("pName").textContent = current.name;
+      $("pDesc").textContent = current.desc;
+      $("pUiLink").innerHTML = current.ui ? `<a class="btn pri" href="${current.ui}">Buka Tampilan ${current.id.toUpperCase()}</a>` : "";
+      $("pForm").innerHTML = current.fields.map((f) => {
+        const cls = f.full ? "fld full" : "fld";
+        if (f.options) {
+          return `<div class="${cls}"><label>${f.label}</label><select data-k="${f.key}">${f.options.map((o) => `<option value="${o}" ${o === f.value ? "selected" : ""}>${o}</option>`).join("")}</select></div>`;
+        }
+        return `<div class="${cls}"><label>${f.label}</label><input data-k="${f.key}" type="text" value="${String(f.value || "").replace(/"/g, "&quot;")}" /></div>`;
+      }).join("");
+      $("pForm").querySelectorAll("input, select").forEach((el) => el.addEventListener("input", () => { $("pUrl").textContent = buildUrl(); }));
+      $("pUrl").textContent = buildUrl();
       $("dlBtn").style.display = "none";
       $("resMeta").style.display = "none";
-      $("resBox").innerHTML = `<div class="muted-msg">Klik <b>Jalankan Request</b> untuk melihat hasil live di sini.</div>`;
+      $("resBox").innerHTML = `<div class="hint">Klik <b>Execute Request</b> untuk menguji endpoint secara langsung.</div>`;
     }
 
-    async function runRequest() {
+    async function run() {
       const url = buildUrl();
-      const btn = $("runBtn");
-      btn.disabled = true;
-      btn.textContent = "Memproses...";
+      $("runBtn").disabled = true;
+      $("runBtn").textContent = "Memproses...";
       $("dlBtn").style.display = "none";
-      $("resBox").innerHTML = `<div class="muted-msg">Sedang memanggil <code>${activeApi.path}</code>...</div>`;
+      $("resBox").innerHTML = `<div class="hint">Memanggil <code>${current.path}</code>...</div>`;
       const t0 = performance.now();
       try {
         const res = await fetch(url);
         const ms = Math.round(performance.now() - t0);
         const ct = res.headers.get("content-type") || "";
         $("resMeta").style.display = "flex";
-        $("resMeta").innerHTML = `<span class="${res.ok ? "status-ok" : "status-err"}">HTTP ${res.status}</span><span>•</span><span>${ms} ms</span><span>•</span><span>${ct.split(";")[0]}</span>`;
-
+        $("resMeta").innerHTML = `<span class="${res.ok ? "st-ok" : "st-err"}">HTTP ${res.status}</span><span>•</span><span>${ms} ms</span><span>•</span><span>${ct.split(";")[0]}</span>`;
         if (!res.ok) {
-          const txt = await res.text();
-          $("resBox").innerHTML = `<pre>${txt.replace(/</g, "&lt;")}</pre>`;
+          $("resBox").innerHTML = `<pre>${(await res.text()).replace(/</g, "&lt;")}</pre>`;
           return;
         }
         if (ct.startsWith("image/")) {
           const blob = await res.blob();
-          if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
-          lastBlobUrl = URL.createObjectURL(blob);
-          $("resBox").innerHTML = `<img src="${lastBlobUrl}" alt="API Result" />`;
-          $("dlBtn").href = lastBlobUrl;
-          $("dlBtn").download = `ayasoft-${activeApi.id}.${ct.includes("webp") ? "webp" : "png"}`;
+          if (blobUrl) URL.revokeObjectURL(blobUrl);
+          blobUrl = URL.createObjectURL(blob);
+          $("resBox").innerHTML = `<img src="${blobUrl}" alt="Result" />`;
+          $("dlBtn").href = blobUrl;
+          $("dlBtn").download = `ayasoft-${current.id}.${ct.includes("webp") ? "webp" : "png"}`;
           $("dlBtn").style.display = "inline-flex";
         } else {
-          const data = await res.json();
-          $("resBox").innerHTML = `<pre>${JSON.stringify(data, null, 2).replace(/</g, "&lt;")}</pre>`;
+          $("resBox").innerHTML = `<pre>${JSON.stringify(await res.json(), null, 2).replace(/</g, "&lt;")}</pre>`;
         }
-      } catch (err) {
-        $("resBox").innerHTML = `<div class="muted-msg" style="color:#ef4444">Gagal memuat API: ${err.message}</div>`;
+      } catch (e) {
+        $("resBox").innerHTML = `<div class="hint" style="color:#dc2626">Error: ${e.message}</div>`;
       } finally {
-        btn.disabled = false;
-        btn.textContent = "Jalankan Request";
+        $("runBtn").disabled = false;
+        $("runBtn").textContent = "Execute Request";
       }
     }
 
-    $("runBtn").addEventListener("click", runRequest);
-    $("copyUrlBtn").addEventListener("click", () => {
+    $("runBtn").addEventListener("click", run);
+    $("copyUrl").addEventListener("click", () => {
       navigator.clipboard?.writeText(buildUrl());
-      $("copyUrlBtn").textContent = "Tersalin!";
-      setTimeout(() => { $("copyUrlBtn").textContent = "Salin URL"; }, 1400);
+      $("copyUrl").textContent = "Tersalin";
+      setTimeout(() => { $("copyUrl").textContent = "Salin URL"; }, 1200);
     });
-    $("copyCurlBtn").addEventListener("click", () => {
+    $("copyCurl").addEventListener("click", () => {
       navigator.clipboard?.writeText(`curl -s "${buildUrl()}"`);
-      $("copyCurlBtn").textContent = "Tersalin!";
-      setTimeout(() => { $("copyCurlBtn").textContent = "cURL"; }, 1400);
+      $("copyCurl").textContent = "Tersalin";
+      setTimeout(() => { $("copyCurl").textContent = "cURL"; }, 1200);
     });
-    $("catFilters").addEventListener("click", (e) => {
-      const b = e.target.closest(".pill");
+    $("tabs").addEventListener("click", (e) => {
+      const b = e.target.closest(".tab");
       if (!b) return;
       activeCat = b.dataset.cat;
-      $("catFilters").querySelectorAll(".pill").forEach((x) => x.classList.toggle("on", x === b));
+      $("tabs").querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === b));
       renderList();
     });
-    $("themeBtn").addEventListener("click", () => {
-      const cur = document.documentElement.getAttribute("data-theme") || "dark";
-      const next = cur === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      try { localStorage.setItem("ayasoft-theme", next); } catch {}
-    });
+    $("search").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); renderList(); });
 
     renderList();
     renderPanel();
