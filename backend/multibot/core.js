@@ -682,7 +682,7 @@ def(["pinterest", "pin"], "Search", "all", "Cari gambar dari Pinterest", async (
   const q = c.args.join(" ").trim();
   if (!q) return c.reply(`Format: ${c.prefix}pinterest <kata kunci>`);
   try {
-    const r = await fetchApiJson(`https://my.izuka-api.xyz/api/search/pinterest?q=${encodeURIComponent(q)}`);
+    const r = await fetchApiJson(`https://my.izuka-api.xyz/api/search/pinterest?query=${encodeURIComponent(q)}&q=${encodeURIComponent(q)}`);
     const arr = Array.isArray(r?.result) ? r.result : (Array.isArray(r?.data) ? r.data : []);
     const pick = arr[Math.floor(Math.random() * Math.min(arr.length, 8))];
     const img = typeof pick === "string" ? pick : (pick?.image || pick?.url || pick?.images_url || "");

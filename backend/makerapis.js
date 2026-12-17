@@ -552,7 +552,7 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
 
       case "pinterest": {
         if (!effText) return say(`Format: *${prefix}pinterest <kata kunci>*\nContoh: ${prefix}pinterest anime aesthetic`);
-        const url = `https://my.izuka-api.xyz/api/search/pinterest?q=${encodeURIComponent(effText)}`;
+        const url = `https://my.izuka-api.xyz/api/search/pinterest?query=${encodeURIComponent(effText)}&q=${encodeURIComponent(effText)}`;
         const r = await fetchMediaOrJson(url);
         if (r.kind !== "json") return sendResult(sock, jid, m, say, r);
         const arr = Array.isArray(r.data?.result) ? r.data.result : (Array.isArray(r.data?.data) ? r.data.data : []);
