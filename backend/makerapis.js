@@ -470,10 +470,32 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
       }
 
       case "upscale": {
-        const mediaUrl = /^https?:\/\//i.test(effText) ? effText : await uploadMediaUrl(sock, m, jid, false);
-        if (!mediaUrl) return say(`Reply gambar atau kirim gambar dengan caption *${prefix}upscale*`);
-        const url = `https://api.snowping.cfd/api/imagehd/upscale?url=${encodeURIComponent(mediaUrl)}`;
-        return sendResult(sock, jid, m, say, await fetchMediaOrJson(url), "*[ HD Upscale ]*");
+        const { renderHd } = require("./hd");
+        let hdInput = null;
+        if (/^https?:\/\//i.test(effText)) {
+          hdInput = { url: effText };
+        } else {
+          const root = unwrapMsg(m?.message);
+          let targetMsg = root.imageMessage ? { key: m.key, message: root } : null;
+          if (!targetMsg) {
+            const ctx = root.extendedTextMessage?.contextInfo || root.imageMessage?.contextInfo || root.contextInfo;
+            const q = ctx?.quotedMessage ? unwrapMsg(ctx.quotedMessage) : null;
+            if (q?.imageMessage) {
+              targetMsg = { key: { remoteJid: jid, id: ctx.stanzaId, participant: ctx.participant, fromMe: false }, message: q };
+            }
+          }
+          if (!targetMsg) return say(`Reply gambar atau kirim gambar dengan caption *${prefix}upscale* (atau *${prefix}hd*)`);
+          const silentLog = { level: "silent", trace() {}, debug() {}, info() {}, warn() {}, error() {}, fatal() {}, child() { return silentLog; } };
+          const buf = await downloadMediaMessage(targetMsg, "buffer", {}, { logger: silentLog, reuploadRequest: sock.updateMediaMessage });
+          if (!buf || !buf.length) return say("Gagal mengunduh gambar.");
+          hdInput = { buffer: buf };
+        }
+        try {
+          const out = await renderHd({ ...hdInput, scale: 2, format: "jpeg" });
+          return sock.sendMessage(jid, { image: out.buffer, caption: `*[ HD Upscale ]* (${out.width}x${out.height})` }, { quoted: m });
+        } catch (err) {
+          return say(`Gagal memproses HD: ${err.message || "error internal"}`);
+        }
       }
 
       case "removebackground": {

@@ -138,6 +138,31 @@ async function handleQcRequest(req, res) {
 app.get("/api/qc", handleQcRequest);
 app.get("/api/maker/qc", handleQcRequest);
 
+// REST API publik: HD / Upscale gambar lokal (sharp Lanczos3 + sharpen)
+const hdMaker = require("./hd");
+async function handleHdRequest(req, res) {
+  const url = String(req.query.url || "").trim();
+  if (!url) {
+    return res.status(400).json({
+      ok: false,
+      error: 'Parameter "url" wajib diisi. Contoh: /api/hd?url=https://example.com/foto.jpg&scale=2',
+    });
+  }
+  try {
+    const out = await hdMaker.renderHd({
+      url,
+      scale: req.query.scale,
+      format: req.query.format || "jpeg",
+    });
+    res.set("Content-Type", out.contentType);
+    res.set("Cache-Control", "public, max-age=300");
+    return res.send(out.buffer);
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message || "Gagal memproses gambar HD" });
+  }
+}
+app.get(["/api/hd", "/api/upscale", "/api/maker/hd", "/api/maker/upscale"], handleHdRequest);
+
 app.post("/api/auth/register", (req, res) => {
   const m = maintenance.read();
   if (m.on) return res.status(503).json({ error: m.message, maintenance: true });
