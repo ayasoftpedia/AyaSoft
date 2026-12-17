@@ -374,7 +374,7 @@ async function renderViralVideo(inputBufs, mode = "jj", opts = {}) {
         [
           "-y",
           "-f", "concat", "-safe", "0", "-i", listFile,
-          "-f", "lavfi", "-i", `aevalsrc=${audioExpr}:s=44100:d=${DURATION}`,
+          "-f", "lavfi", "-i", `aevalsrc='${audioExpr}':s=44100:d=${DURATION}`,
           "-c:v", "copy",
           "-c:a", "aac", "-b:a", "128k",
           "-shortest",
