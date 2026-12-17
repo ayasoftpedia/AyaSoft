@@ -608,8 +608,8 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         if (!imgBuf) return say("Gagal mengunduh gambar. Pastikan kamu mengirim atau me-reply foto.");
         const preset = am.PRESETS[presetKey];
         if (preset.type === "video") {
-          await say(`⏳ Memproses video *${preset.label}* (5 detik)...`);
-          const vidBuf = await am.renderJedagJedugVideo(imgBuf);
+          await say(`⏳ Merender video *${preset.label}*...`);
+          const vidBuf = await am.renderViralVideo(imgBuf, preset.mode || presetKey);
           return sock.sendMessage(jid, { video: vidBuf, caption: `✨ *AM Edit — ${preset.label}*` }, { quoted: m });
         }
         const outBuf = await am.renderImagePreset(imgBuf, presetKey);
