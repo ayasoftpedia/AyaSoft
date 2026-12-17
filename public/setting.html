@@ -556,17 +556,15 @@
   .pt-tg.nitro { background: rgba(242,184,75,.18); color: #F2B84B; }
   .pt-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 18px; border-top: 1px solid var(--border); background: var(--surface); flex: none; }
   @media (max-width: 520px) { .pt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  /* Animated Scenic Banners + Floating Character */
+  /* Full-bleed Pro Anime Character Banners with Ken Burns Animation */
   .hero-band { position: relative; overflow: hidden; }
-  .ban-char {
-    position: absolute; right: 10px; bottom: -10px; height: 118%; width: auto;
-    object-fit: contain; pointer-events: none; z-index: 1; opacity: .88;
-    filter: drop-shadow(0 0 18px rgba(96,165,250,.55));
-    mask-image: linear-gradient(to left, rgba(0,0,0,.95) 55%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,.95) 55%, transparent 100%);
-    animation: ptFloat 3.6s ease-in-out infinite;
+  .ban-bg-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 22%; pointer-events: none; z-index: 0;
+    animation: ptKenBurns 14s ease-in-out infinite alternate;
   }
-  @keyframes ptFloat { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.03); } }
+  .ban-char { display: none; }
+  @keyframes ptKenBurns { 0% { transform: scale(1) translateX(0); } 100% { transform: scale(1.09) translateX(-1.5%); } }
   .hero-band::after, .pt-prev::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background-image: radial-gradient(2px 2px at 18% 28%, rgba(255,255,255,.75), transparent),
@@ -820,7 +818,7 @@ document.addEventListener("click", function (e) {
   </div>
 
   <section class="card hero-card">
-    <div class="hero-band" id="heroBand"><img class="ban-char" id="heroBanChar" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Kuro" alt="" /></div>
+    <div class="hero-band" id="heroBand"><img class="ban-bg-img" id="heroBanChar" src="/assets/profile/banner-cosmic.jpg" alt="" /></div>
     <div class="hero-body">
       <div class="avatar-wrap">
         <div class="avatar-box" id="avatarBox"></div>
@@ -988,18 +986,9 @@ const PT_SVG = {
   shield: '<svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
 };
 const PT_LOGOS = [
-  { id: "av1", name: "Kuro", url: "https://api.dicebear.com/9.x/adventurer/svg?seed=Kuro&backgroundColor=1e1b4b", nitro: false },
-  { id: "av2", name: "Sora", url: "https://api.dicebear.com/9.x/adventurer/svg?seed=Sora&backgroundColor=0f172a", nitro: false },
-  { id: "av3", name: "Yuki", url: "https://api.dicebear.com/9.x/lorelei/svg?seed=Yuki&backgroundColor=1e293b", nitro: false },
-  { id: "av4", name: "Hana", url: "https://api.dicebear.com/9.x/lorelei/svg?seed=Hana&backgroundColor=312e81", nitro: false },
-  { id: "av5", name: "Ren", url: "https://api.dicebear.com/9.x/adventurer/svg?seed=Ren&backgroundColor=172554", nitro: false },
-  { id: "av6", name: "Mika", url: "https://api.dicebear.com/9.x/lorelei/svg?seed=Mika&backgroundColor=3b0764", nitro: false },
-  { id: "av7", name: "Kaito", url: "https://api.dicebear.com/9.x/adventurer/svg?seed=Kaito&backgroundColor=0c4a6e", nitro: true },
-  { id: "av8", name: "Luna", url: "https://api.dicebear.com/9.x/lorelei/svg?seed=Luna&backgroundColor=4c1d95", nitro: true },
-  { id: "av9", name: "Zero", url: "https://api.dicebear.com/9.x/adventurer/svg?seed=Zero&backgroundColor=450a0a", nitro: true },
-  { id: "av10", name: "Aoi", url: "https://api.dicebear.com/9.x/lorelei/svg?seed=Aoi&backgroundColor=134e4a", nitro: true },
-  { id: "av11", name: "Riku", url: "https://api.dicebear.com/9.x/adventurer/svg?seed=Riku&backgroundColor=1e1b4b", nitro: true },
-  { id: "av12", name: "Nyx", url: "https://api.dicebear.com/9.x/lorelei/svg?seed=Nyx&backgroundColor=500724", nitro: true }
+  { id: "av1", name: "Kuro Cyber", url: "/assets/profile/banner-cosmic.jpg", pos: "82% 20%", nitro: false },
+  { id: "av2", name: "Sakura Moon", url: "/assets/profile/banner-sakura.jpg", pos: "80% 18%", nitro: false },
+  { id: "av3", name: "Aurora Mage", url: "/assets/profile/banner-aurora.jpg", pos: "80% 18%", nitro: true }
 ];
 const PT_BADGES = [
   { id: "none", name: "Tanpa Badge", svg: PT_SVG.none, nitro: false },
@@ -1022,12 +1011,9 @@ const PT_BADGES = [
   { id: "rocket", name: "Roket", svg: PT_SVG.rocket, nitro: true }
 ];
 const PT_BANNERS = [
-  { id: "default", name: "Default Night", bg: "linear-gradient(135deg,#1e293b,#0f172a)", art: "https://api.dicebear.com/9.x/adventurer/svg?seed=ShadowKnight", nitro: false },
-  { id: "cosmic-blue", name: "Cosmic Blue", bg: "radial-gradient(circle at 80% 25%,rgba(96,165,250,.45),transparent 50%),linear-gradient(135deg,#1e3a8a,#1d4ed8,#0f172a)", art: "https://api.dicebear.com/9.x/adventurer/svg?seed=CosmicHero", nitro: false },
-  { id: "midnight-violet", name: "Midnight Violet", bg: "radial-gradient(circle at 75% 30%,rgba(192,132,252,.45),transparent 50%),linear-gradient(135deg,#4c1d95,#6d28d9,#0f172a)", art: "https://api.dicebear.com/9.x/lorelei/svg?seed=VioletQueen", nitro: false },
-  { id: "aurora-night", name: "Aurora Night", bg: "radial-gradient(circle at 20% 20%,rgba(45,212,191,.4),transparent 55%),linear-gradient(135deg,#0f766e,#0284c7,#1e1b4b)", art: "https://api.dicebear.com/9.x/adventurer/svg?seed=AuroraMage", nitro: true },
-  { id: "sakura-glow", name: "Sakura Glow", bg: "radial-gradient(circle at 85% 25%,rgba(244,114,182,.5),transparent 50%),linear-gradient(135deg,#831843,#db2777,#3b0764)", art: "https://api.dicebear.com/9.x/lorelei/svg?seed=SakuraSpirit", nitro: true },
-  { id: "solar-blaze", name: "Solar Blaze", bg: "radial-gradient(circle at 75% 20%,rgba(251,146,60,.5),transparent 50%),linear-gradient(135deg,#7c2d12,#ea580c,#1e1b4b)", art: "https://api.dicebear.com/9.x/adventurer/svg?seed=SolarBlaze", nitro: true }
+  { id: "cosmic-blue", name: "Cosmic Cyber", bg: "#0f172a", art: "/assets/profile/banner-cosmic.jpg", nitro: false },
+  { id: "sakura-glow", name: "Sakura Moon", bg: "#1e102d", art: "/assets/profile/banner-sakura.jpg", nitro: false },
+  { id: "aurora-night", name: "Aurora Mage", bg: "#0c1f2e", art: "/assets/profile/banner-aurora.jpg", nitro: true }
 ];
 const PT_EFFECTS = [
   { id: "none", name: "Tanpa Efek", svg: PT_SVG.none, cls: "", nitro: false },
@@ -1068,7 +1054,7 @@ function applyProfileTheme(bId, gId, banId, fxId) {
     <div class="pt-head"><div><h3>Tema Profil</h3><p>Atur border, karakter avatar, badge, banner &amp; efek</p></div><button class="pt-x" type="button" id="ptClose">✕</button></div>
     <div class="pt-body">
       <div class="pt-prev" id="ptPrevCard">
-        <img class="ban-char" id="ptPrevChar" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Kuro" alt="" />
+        <img class="ban-bg-img" id="ptPrevChar" src="/assets/profile/banner-cosmic.jpg" alt="" />
         <div class="pt-prev-av"><div class="pt-fx" id="ptPrevFx"></div><div class="pt-prev-box" id="ptPrevBox"></div><span class="pt-prev-bdg" id="ptPrevBdg"></span></div>
         <div class="pt-prev-info">
           <div style="font-size:11px;font-weight:700;color:#35C98A">● Online</div>
@@ -1123,9 +1109,9 @@ function applyProfileTheme(bId, gId, banId, fxId) {
       const sw = ptTab === "border"
         ? `<div class="pt-sw" style="border:${it.css};box-shadow:${it.glow}">${PT_SVG.shield}</div>`
         : ptTab === "logo"
-          ? `<img class="pt-ava-sw" src="${it.url}" alt="${it.name}" loading="lazy"/>`
+          ? `<img class="pt-ava-sw" src="${it.url}" alt="${it.name}" style="object-position:${it.pos || "center"}" loading="lazy"/>`
           : ptTab === "banner"
-            ? `<div class="pt-ban-sw" style="background:${it.bg}"><img src="${it.art}" alt="" style="position:absolute;right:2px;bottom:-4px;height:115%;opacity:.9"/></div>`
+            ? `<div class="pt-ban-sw" style="background:${it.bg}"><img src="${it.art}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 22%"/></div>`
             : `<div class="pt-sw">${it.svg}</div>`;
       return `<div class="pt-item ${active ? "on" : ""} ${locked ? "locked" : ""}" data-ptid="${it.id}">${sw}<div class="pt-nm">${it.name}</div><span class="pt-tg ${it.nitro ? "nitro" : ""}">${locked ? "NITRO" : (it.nitro ? "NITRO" : "GRATIS")}</span></div>`;
     };

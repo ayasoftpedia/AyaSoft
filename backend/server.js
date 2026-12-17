@@ -1061,7 +1061,7 @@ account.put("/profile-theme", (req, res) => {
     x.profileBadge = badge;
     x.profileBanner = banner;
     x.profileEffect = effect;
-    if (preset && /^https?:\/\//i.test(preset)) {
+    if (preset && (/^https?:\/\//i.test(preset) || preset.startsWith("/assets/"))) {
       x.profileAvatarPreset = preset;
       x.avatarExt = "";
     } else if (req.body?.avatarPreset === "") {
