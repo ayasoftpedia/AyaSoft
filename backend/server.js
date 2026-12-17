@@ -155,6 +155,7 @@ async function handleHdRequest(req, res) {
       format: req.query.format || "jpeg",
     });
     res.set("Content-Type", out.contentType);
+    res.set("X-HD-Engine", out.engine || "local-sharp");
     res.set("Cache-Control", "public, max-age=300");
     return res.send(out.buffer);
   } catch (err) {
