@@ -69,7 +69,10 @@ async function getAvatar(sock, senderJid) {
 
 async function fetchMediaOrJson(url) {
   const res = await fetch(url, {
-    headers: { "user-agent": "Mozilla/5.0 (compatible; AyaSoftBot/4.0)" },
+    headers: {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+      "accept": "image/*,video/*,application/json,*/*;q=0.8",
+    },
     signal: AbortSignal.timeout(20000),
   });
   if (!res.ok) throw new Error(`API merespons ${res.status}`);
@@ -233,16 +236,30 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
       }
 
       case "fakeff": {
-        if (!text) return say(`Format: *${prefix}fakeff Nickname*\nContoh: ${prefix}fakeff AYA•PRO`);
-        const url = `https://api-xemoz-official.my.id/api/maker/fakeff.php?text=${encodeURIComponent(text)}`;
-        return sendResult(sock, jid, m, say, await fetchMediaOrJson(url));
+        if (!effText) return say(`Format: *${prefix}fakeff Nickname*\nContoh: ${prefix}fakeff AYA•PRO`);
+        const urls = [
+          `https://my.izuka-api.xyz/api/canvas/fake-ff?name=${encodeURIComponent(effText)}&text=${encodeURIComponent(effText)}`,
+          `https://api-xemoz-official.my.id/api/maker/fakeff.php?name=${encodeURIComponent(effText)}&text=${encodeURIComponent(effText)}`,
+        ];
+        let lastErr;
+        for (const u of urls) {
+          try { return await sendResult(sock, jid, m, say, await fetchMediaOrJson(u)); } catch (e) { lastErr = e; }
+        }
+        throw lastErr;
       }
 
       case "fakeml": {
-        if (!text) return say(`Format: *${prefix}fakeml Nickname*\nContoh: ${prefix}fakeml AyaSoft`);
+        if (!effText) return say(`Format: *${prefix}fakeml Nickname*\nContoh: ${prefix}fakeml AyaSoft`);
         const avatar = await getAvatar(sock, senderJid);
-        const url = `https://api-xemoz-official.my.id/api/maker/fakeml.php?text=${encodeURIComponent(text)}&avatar=${encodeURIComponent(avatar)}`;
-        return sendResult(sock, jid, m, say, await fetchMediaOrJson(url));
+        const urls = [
+          `https://my.izuka-api.xyz/api/canvas/fake-ml?name=${encodeURIComponent(effText)}&text=${encodeURIComponent(effText)}&avatar=${encodeURIComponent(avatar)}`,
+          `https://api-xemoz-official.my.id/api/maker/fakeml.php?name=${encodeURIComponent(effText)}&text=${encodeURIComponent(effText)}&avatar=${encodeURIComponent(avatar)}`,
+        ];
+        let lastErr;
+        for (const u of urls) {
+          try { return await sendResult(sock, jid, m, say, await fetchMediaOrJson(u)); } catch (e) { lastErr = e; }
+        }
+        throw lastErr;
       }
 
       case "tiktokqc": {

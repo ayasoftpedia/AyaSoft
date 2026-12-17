@@ -401,8 +401,8 @@ async function handleOne(bot, sock, m) {
     if (!isCommand) { logic.hit(uid, "autosticker", { sender, group: true }); sticker.autoConvert({ sock, m, jid, settings: s0, bot }).catch(() => {}); }
   }
 
-  // Antidelete dan antiviewonce: catat pesan grup dan tangani penghapusan atau view once.
-  if (isGroup) await groupprotect.observe({ sock, uid, jid, m, bot }).catch((err) => bot.log?.(`Proteksi grup: ${err.message}`, "warn"));
+  // Antidelete dan antiviewonce: jalankan di background agar tidak memperlambat respon command.
+  if (isGroup) groupprotect.observe({ sock, uid, jid, m, bot }).catch((err) => bot.log?.(`Proteksi grup: ${err.message}`, "warn"));
 
   const text = extractText(m.message).trim();
   if (!text) { logic.hit(uid, "tanpa_teks", { sender, group: isGroup }); return; }
