@@ -1958,6 +1958,7 @@ async function getLiveBotAvatar(botObj, key, userId, phone, item) {
   if (userId) {
     const u = auth.findUserById(userId);
     if (u?.avatarExt) return `/avatars/${u.id}.${u.avatarExt}?v=${u.avatarVer || 0}`;
+    if (u?.profileAvatarPreset) return u.profileAvatarPreset;
   }
   return "";
 }
