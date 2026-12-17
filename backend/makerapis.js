@@ -599,20 +599,58 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
 
       case "amedit": {
         const am = require("./amedit");
-        const presetKey = am.resolvePreset(args[0]);
+        if (!global.__amQueue) global.__amQueue = new Map();
+        const qKey = `${jid}|${senderJid || ""}`;
+        const sub = String(args[0] || "").trim().toLowerCase();
+
+        if (sub === "clear" || sub === "reset") {
+          global.__amQueue.delete(qKey);
+          return say("Antrean foto AM Edit sudah dikosongkan.");
+        }
+        if (sub === "add" || sub === "tambah") {
+          const targetMsg = await pickMediaMessage(m, ["image"]);
+          if (!targetMsg) return say(`Kirim atau reply foto dengan caption *${prefix}amedit add* (maksimal 5 foto).`);
+          const imgBuf = await downloadMediaBuf(targetMsg);
+          if (!imgBuf) return say("Gagal mengunduh foto.");
+          const cur = global.__amQueue.get(qKey) || { bufs: [], at: Date.now() };
+          if (Date.now() - cur.at > 10 * 60_000) cur.bufs = [];
+          if (cur.bufs.length >= 5) return say(`Antrean sudah penuh (5/5 foto). Langsung ketik *${prefix}amedit jj*, *phonk*, *velocity*, atau *sad* untuk render!`);
+          cur.bufs.push(imgBuf);
+          cur.at = Date.now();
+          global.__amQueue.set(qKey, cur);
+          return say(`Foto *${cur.bufs.length}/5* ditambahkan!\nKirim lagi *${prefix}amedit add* untuk tambah foto, atau ketik *${prefix}amedit jj* / *phonk* / *velocity* / *sad* untuk mulai render (No Watermark).`);
+        }
+
+        const presetKey = am.resolvePreset(sub);
+        const queued = global.__amQueue.get(qKey);
+        const hasQueue = queued && queued.bufs.length > 0 && Date.now() - queued.at <= 10 * 60_000;
         const targetMsg = await pickMediaMessage(m, ["image"]);
-        if (!targetMsg || !presetKey) {
+
+        if (!presetKey || (!targetMsg && !hasQueue)) {
           return say(am.listPresetsText(prefix));
         }
-        const imgBuf = await downloadMediaBuf(targetMsg);
-        if (!imgBuf) return say("Gagal mengunduh gambar. Pastikan kamu mengirim atau me-reply foto.");
+
         const preset = am.PRESETS[presetKey];
-        if (preset.type === "video") {
-          await say(`⏳ Merender video *${preset.label}*...`);
-          const vidBuf = await am.renderViralVideo(imgBuf, preset.mode || presetKey);
-          return sock.sendMessage(jid, { video: vidBuf, caption: `✨ *AM Edit — ${preset.label}*` }, { quoted: m });
+        let bufs = [];
+        if (hasQueue) {
+          bufs = [...queued.bufs];
+          if (targetMsg && bufs.length < 5) {
+            const extra = await downloadMediaBuf(targetMsg);
+            if (extra) bufs.push(extra);
+          }
+          global.__amQueue.delete(qKey);
+        } else {
+          const imgBuf = await downloadMediaBuf(targetMsg);
+          if (!imgBuf) return say("Gagal mengunduh gambar. Pastikan kamu mengirim atau me-reply foto.");
+          bufs = [imgBuf];
         }
-        const outBuf = await am.renderImagePreset(imgBuf, presetKey);
+
+        if (preset.type === "video") {
+          await say(`⏳ Merender video *${preset.label}* (${bufs.length} foto, No Watermark)...`);
+          const vidBuf = await am.renderViralVideo(bufs, preset.mode || presetKey);
+          return sock.sendMessage(jid, { video: vidBuf, caption: `✨ *AM Edit — ${preset.label}* (${bufs.length} foto)` }, { quoted: m });
+        }
+        const outBuf = await am.renderImagePreset(bufs[0], presetKey);
         return sock.sendMessage(jid, { image: outBuf, caption: `✨ *AM Edit — ${preset.label}*` }, { quoted: m });
       }
 

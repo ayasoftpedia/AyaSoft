@@ -226,61 +226,118 @@ async function prepareBaseFrame(buf, mode) {
   return sharp(baseBuf).composite(comps).jpeg({ quality: 94 }).toBuffer();
 }
 
-async function renderViralVideo(buf, mode = "jj") {
+async function renderViralVideo(inputBufs, mode = "jj") {
+  const bufs = Array.isArray(inputBufs) ? inputBufs.slice(0, 5) : [inputBufs];
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ayasoft-am-"));
-  const inFile = path.join(tmpDir, "in.jpg");
   const outFile = path.join(tmpDir, "out.mp4");
-  const DURATION = 12; // 12 detik (360 frame @ 30fps)
-  const FRAMES = DURATION * 30;
+  const count = bufs.length;
+  // 1 foto = 12 detik, 2-5 foto = 12-15 detik dibagi rata per foto (pas dengan ketukan beat)
+  const DURATION = count === 1 ? 12 : count === 2 ? 12 : count === 3 ? 12 : count === 4 ? 14 : 15;
+  const clipDur = +(DURATION / count).toFixed(3);
+  const clipFrames = Math.max(30, Math.round(clipDur * 30));
 
   try {
-    const graded = await prepareBaseFrame(buf, mode);
-    fs.writeFileSync(inFile, graded);
+    const segFiles = [];
+    for (let i = 0; i < count; i++) {
+      const inFile = path.join(tmpDir, `in_${i}.jpg`);
+      const segFile = path.join(tmpDir, `seg_${i}.mp4`);
+      const graded = await prepareBaseFrame(bufs[i], mode);
+      fs.writeFileSync(inFile, graded);
 
-    let vf = "";
+      const isIntro = count === 1 || i === 0;
+      const dropFrame = count === 1 ? 105 : Math.min(60, Math.round(clipFrames * 0.55));
+      let vf = "";
+
+      if (mode === "sad") {
+        vf = [
+          `zoompan=z='1.02+0.15*(on/${clipFrames})':x='iw/2-(iw/zoom/2)+sin(on*0.04)*10':y='ih/2-(ih/zoom/2)+cos(on*0.03)*8':d=${clipFrames}:s=720x1280:fps=30`,
+          "eq=contrast=1.06:saturation=0.92",
+          i === 0 ? "fade=t=in:st=0:d=0.8" : "fade=t=in:st=0:d=0.25",
+          i === count - 1 ? `fade=t=out:st=${Math.max(0.2, clipDur - 1.0)}:d=1.0` : "null",
+          "format=yuv420p",
+        ].join(",");
+      } else if (mode === "phonk") {
+        const zExpr = isIntro
+          ? `if(lt(on,${dropFrame}),1.02+0.14*(on/${dropFrame}),1.08+0.22*pow(1-mod(on-${dropFrame},14)/14,3))`
+          : `1.08+0.22*pow(1-mod(on,14)/14,3)`;
+        const xExpr = isIntro
+          ? `iw/2-(iw/zoom/2)+if(lt(on,${dropFrame}),0,sin(on*1.9)*18*pow(1-mod(on-${dropFrame},14)/14,2))`
+          : `iw/2-(iw/zoom/2)+sin(on*1.9)*18*pow(1-mod(on,14)/14,2)`;
+        const yExpr = isIntro
+          ? `ih/2-(ih/zoom/2)+if(lt(on,${dropFrame}),0,cos(on*2.3)*14*pow(1-mod(on-${dropFrame},14)/14,2))`
+          : `ih/2-(ih/zoom/2)+cos(on*2.3)*14*pow(1-mod(on,14)/14,2)`;
+        const flashExpr = isIntro
+          ? `if(lt(n,${dropFrame}),0,0.22*lt(mod(n-${dropFrame},14),2))`
+          : `if(lt(n,3),0.28,0.22*lt(mod(n,14),2))`;
+        vf = [
+          `zoompan=z='${zExpr}':x='${xExpr}':y='${yExpr}':d=${clipFrames}:s=720x1280:fps=30`,
+          "rgbashift=rh=5:bh=-5:rv=-2:bv=2:edge=smear",
+          `eq=brightness='${flashExpr}':contrast=1.14:saturation=1.15`,
+          i === 0 ? "fade=t=in:st=0:d=0.5" : "null",
+          i === count - 1 ? `fade=t=out:st=${Math.max(0.2, clipDur - 0.7)}:d=0.7` : "null",
+          "format=yuv420p",
+        ].join(",");
+      } else if (mode === "velocity") {
+        const zExpr = isIntro
+          ? `if(lt(on,${dropFrame}),1.02+0.12*(on/${dropFrame}),1.05+0.18*pow(1-mod(on-${dropFrame},14)/14,2.2))`
+          : `1.05+0.18*pow(1-mod(on,14)/14,2.2)`;
+        const flashExpr = isIntro
+          ? `if(lt(n,${dropFrame}),0.02,0.18*lt(mod(n-${dropFrame},14),2))`
+          : `if(lt(n,3),0.24,0.18*lt(mod(n,14),2))`;
+        vf = [
+          `zoompan=z='${zExpr}':x='iw/2-(iw/zoom/2)+sin(on*0.9)*10*pow(1-mod(on,14)/14,1.5)':y='ih/2-(ih/zoom/2)+cos(on*1.1)*8*pow(1-mod(on,14)/14,1.5)':d=${clipFrames}:s=720x1280:fps=30`,
+          `eq=brightness='${flashExpr}':contrast=1.10:saturation=1.22`,
+          i === 0 ? "fade=t=in:st=0:d=0.5" : "null",
+          i === count - 1 ? `fade=t=out:st=${Math.max(0.2, clipDur - 0.7)}:d=0.7` : "null",
+          "format=yuv420p",
+        ].join(",");
+      } else {
+        // Viral JJ 128 BPM (no watermark)
+        const zExpr = isIntro
+          ? `if(lt(on,${dropFrame}),1.01+0.15*(on/${dropFrame}),1.06+0.20*pow(1-mod(on-${dropFrame},14)/14,2.8))`
+          : `1.06+0.20*pow(1-mod(on,14)/14,2.8)`;
+        const xExpr = isIntro
+          ? `iw/2-(iw/zoom/2)+if(lt(on,${dropFrame}),0,sin(on*1.6)*14*pow(1-mod(on-${dropFrame},14)/14,2))`
+          : `iw/2-(iw/zoom/2)+sin(on*1.6)*14*pow(1-mod(on,14)/14,2)`;
+        const yExpr = isIntro
+          ? `ih/2-(ih/zoom/2)+if(lt(on,${dropFrame}),0,cos(on*1.8)*12*pow(1-mod(on-${dropFrame},14)/14,2))`
+          : `ih/2-(ih/zoom/2)+cos(on*1.8)*12*pow(1-mod(on,14)/14,2)`;
+        const flashExpr = isIntro
+          ? `if(lt(n,${dropFrame}),if(gt(n,${Math.max(1, dropFrame - 5)}),0.28,0),0.20*lt(mod(n-${dropFrame},14),2))`
+          : `if(lt(n,3),0.28,0.20*lt(mod(n,14),2))`;
+        vf = [
+          `zoompan=z='${zExpr}':x='${xExpr}':y='${yExpr}':d=${clipFrames}:s=720x1280:fps=30`,
+          "rgbashift=rh=3:bh=-3:edge=smear",
+          `eq=brightness='${flashExpr}':contrast=1.12:saturation=1.20`,
+          i === 0 ? "fade=t=in:st=0:d=0.4" : "null",
+          i === count - 1 ? `fade=t=out:st=${Math.max(0.2, clipDur - 0.7)}:d=0.7` : "null",
+          "format=yuv420p",
+        ].join(",");
+      }
+
+      await new Promise((resolve, reject) => {
+        execFile(
+          "ffmpeg",
+          ["-y", "-loop", "1", "-i", inFile, "-vf", vf, "-t", String(clipDur), "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-an", segFile],
+          { timeout: 60_000, maxBuffer: 5 * 1024 * 1024 },
+          (err, _o, stderr) => (err ? reject(new Error(stderr || err.message)) : resolve())
+        );
+      });
+      segFiles.push(segFile);
+    }
+
+    const listFile = path.join(tmpDir, "list.txt");
+    fs.writeFileSync(listFile, segFiles.map((f) => `file '${f.replace(/'/g, "'\\''")}'`).join("\n"));
+
     let audioExpr = "";
-
     if (mode === "sad") {
-      // 12s Sad/Galau: slow cinematic zoom-in + subtle breathing sway + fade in/out
-      vf = [
-        `zoompan=z='1.02+0.16*(on/${FRAMES})':x='iw/2-(iw/zoom/2)+sin(on*0.04)*10':y='ih/2-(ih/zoom/2)+cos(on*0.03)*8':d=${FRAMES}:s=720x1280:fps=30`,
-        "eq=contrast=1.06:saturation=0.92",
-        `fade=t=in:st=0:d=1.0,fade=t=out:st=${DURATION - 1.2}:d=1.2`,
-        "format=yuv420p",
-      ].join(",");
-      // Chill warm ambient pad pulse
       audioExpr = "0.22*sin(2*PI*110*t)*exp(-mod(t,2)*1.2)+0.16*sin(2*PI*164.8*t)*exp(-mod(t,2)*1.4)+0.12*sin(2*PI*220*t)*0.5*(1+sin(2*PI*0.25*t))";
     } else if (mode === "phonk") {
-      // 12s Phonk: 0-3.5s dark slow zoom -> 3.5-12s aggressive 128 BPM (14f) hard zoom + heavy shake + RGB split + flash
-      vf = [
-        `zoompan=z='if(lt(on,105),1.02+0.14*(on/105),1.08+0.22*pow(1-mod(on-105,14)/14,3))':x='iw/2-(iw/zoom/2)+if(lt(on,105),0,sin(on*1.9)*18*pow(1-mod(on-105,14)/14,2))':y='ih/2-(ih/zoom/2)+if(lt(on,105),0,cos(on*2.3)*14*pow(1-mod(on-105,14)/14,2))':d=${FRAMES}:s=720x1280:fps=30`,
-        "rgbashift=rh=5:bh=-5:rv=-2:bv=2:edge=smear",
-        "eq=brightness='if(lt(n,105),0,0.22*lt(mod(n-105,14),2))':contrast='if(lt(n,105),1.08,1.16)':saturation=1.15",
-        `fade=t=in:st=0:d=0.6,fade=t=out:st=${DURATION - 0.8}:d=0.8`,
-        "format=yuv420p",
-      ].join(",");
-      // Punchy 128 BPM phonk kick + cowbell-ish synth drop after 3.5s
-      audioExpr = "if(lt(t,3.5),0.25*sin(2*PI*55*t)*exp(-mod(t,0.46875)*7),0.55*sin(2*PI*(45+95*exp(-mod(t-3.5,0.46875)*24))*t)*exp(-mod(t-3.5,0.46875)*9)+0.18*sin(2*PI*587*t)*exp(-mod(t-3.5,0.234375)*18))";
+      audioExpr = "if(lt(t,2.0),0.25*sin(2*PI*55*t)*exp(-mod(t,0.46875)*7),0.55*sin(2*PI*(45+95*exp(-mod(t-2.0,0.46875)*24))*t)*exp(-mod(t-2.0,0.46875)*9)+0.18*sin(2*PI*587*t)*exp(-mod(t-2.0,0.234375)*18))";
     } else if (mode === "velocity") {
-      // 12s Velocity: 0-3.5s smooth zoom -> 3.5-12s bouncy velocity pulse + soft flash
-      vf = [
-        `zoompan=z='if(lt(on,105),1.02+0.12*(on/105),1.05+0.18*pow(1-mod(on-105,14)/14,2.2))':x='iw/2-(iw/zoom/2)+if(lt(on,105),sin(on*0.08)*6,sin(on*0.9)*10*pow(1-mod(on-105,14)/14,1.5))':y='ih/2-(ih/zoom/2)+if(lt(on,105),0,cos(on*1.1)*8*pow(1-mod(on-105,14)/14,1.5))':d=${FRAMES}:s=720x1280:fps=30`,
-        "eq=brightness='if(lt(n,105),0.02,0.18*lt(mod(n-105,14),2))':contrast=1.10:saturation=1.22",
-        `fade=t=in:st=0:d=0.6,fade=t=out:st=${DURATION - 0.8}:d=0.8`,
-        "format=yuv420p",
-      ].join(",");
-      audioExpr = "if(lt(t,3.5),0.22*sin(2*PI*220*t)*exp(-mod(t,0.46875)*6),0.45*sin(2*PI*(50+80*exp(-mod(t-3.5,0.46875)*20))*t)*exp(-mod(t-3.5,0.46875)*8)+0.15*sin(2*PI*440*t)*exp(-mod(t-3.5,0.234375)*14))";
+      audioExpr = "if(lt(t,2.0),0.22*sin(2*PI*220*t)*exp(-mod(t,0.46875)*6),0.45*sin(2*PI*(50+80*exp(-mod(t-2.0,0.46875)*20))*t)*exp(-mod(t-2.0,0.46875)*8)+0.15*sin(2*PI*440*t)*exp(-mod(t-2.0,0.234375)*14))";
     } else {
-      // Viral JJ (128 BPM): 0-3.5s cinematic intro -> 3.5-12s hard beat-drop zoom punch + shake + RGB shift + flash
-      vf = [
-        `zoompan=z='if(lt(on,105),1.01+0.15*(on/105),1.06+0.20*pow(1-mod(on-105,14)/14,2.8))':x='iw/2-(iw/zoom/2)+if(lt(on,105),0,sin(on*1.6)*14*pow(1-mod(on-105,14)/14,2))':y='ih/2-(ih/zoom/2)+if(lt(on,105),0,cos(on*1.8)*12*pow(1-mod(on-105,14)/14,2))':d=${FRAMES}:s=720x1280:fps=30`,
-        "rgbashift=rh=3:bh=-3:edge=smear",
-        "eq=brightness='if(lt(n,105),if(gt(n,99),0.28,0),0.20*lt(mod(n-105,14),2))':contrast=1.12:saturation=1.20",
-        `fade=t=in:st=0:d=0.5,fade=t=out:st=${DURATION - 0.8}:d=0.8`,
-        "format=yuv420p",
-      ].join(",");
-      // 128 BPM punchy JJ sub-kick + crisp beat drop at 3.5s
-      audioExpr = "if(lt(t,3.5),0.24*sin(2*PI*65*t)*exp(-mod(t,0.46875)*8),0.55*sin(2*PI*(48+90*exp(-mod(t-3.5,0.46875)*22))*t)*exp(-mod(t-3.5,0.46875)*8.5)+0.16*sin(2*PI*330*t)*exp(-mod(t-3.5,0.234375)*16))";
+      audioExpr = "if(lt(t,2.0),0.24*sin(2*PI*65*t)*exp(-mod(t,0.46875)*8),0.55*sin(2*PI*(48+90*exp(-mod(t-2.0,0.46875)*22))*t)*exp(-mod(t-2.0,0.46875)*8.5)+0.16*sin(2*PI*330*t)*exp(-mod(t-2.0,0.234375)*16))";
     }
 
     await new Promise((resolve, reject) => {
@@ -288,26 +345,16 @@ async function renderViralVideo(buf, mode = "jj") {
         "ffmpeg",
         [
           "-y",
-          "-loop", "1",
-          "-i", inFile,
-          "-f", "lavfi",
-          "-i", `aevalsrc=${audioExpr}:s=44100:d=${DURATION}`,
-          "-vf", vf,
-          "-t", String(DURATION),
-          "-c:v", "libx264",
-          "-preset", "veryfast",
-          "-crf", "22",
-          "-c:a", "aac",
-          "-b:a", "128k",
+          "-f", "concat", "-safe", "0", "-i", listFile,
+          "-f", "lavfi", "-i", `aevalsrc=${audioExpr}:s=44100:d=${DURATION}`,
+          "-c:v", "copy",
+          "-c:a", "aac", "-b:a", "128k",
           "-shortest",
           "-movflags", "+faststart",
           outFile,
         ],
-        { timeout: 90_000, maxBuffer: 8 * 1024 * 1024 },
-        (err, _stdout, stderr) => {
-          if (err) return reject(new Error(stderr || err.message));
-          resolve();
-        }
+        { timeout: 60_000, maxBuffer: 5 * 1024 * 1024 },
+        (err, _o, stderr) => (err ? reject(new Error(stderr || err.message)) : resolve())
       );
     });
 
@@ -321,13 +368,14 @@ function listPresetsText(prefix = ".") {
   const vids = Object.entries(PRESETS).filter(([, v]) => v.type === "video");
   const imgs = Object.entries(PRESETS).filter(([, v]) => v.type === "image");
   return [
-    `✨ *AM EDIT — Alight Motion Viral Preset*`,
-    `Reply atau kirim foto dengan caption: *${prefix}amedit <preset>*\n`,
-    `🎬 *Preset Video (12 Detik + Beat Audio):*`,
+    `✨ *AM EDIT — Alight Motion Viral Preset (No Watermark)*`,
+    `• *1 Foto:* Kirim/reply foto + *${prefix}amedit <preset>*`,
+    `• *2–5 Foto:* Kirim/reply foto satu-satu dengan *${prefix}amedit add*, lalu ketik *${prefix}amedit jj* (atau *phonk* / *velocity* / *sad*)`,
+    `• *Reset antrean foto:* *${prefix}amedit clear*\n`,
+    `🎬 *Preset Video (12–15 Detik + Beat Audio):*`,
     ...vids.map(([k, v]) => `• *${k}* — ${v.label}\n  _${v.desc}_`),
     `\n🎨 *Preset Foto HD:*`,
     ...imgs.map(([k, v]) => `• *${k}* — ${v.label}`),
-    `\nContoh: *${prefix}amedit jj*, *${prefix}amedit phonk*, *${prefix}amedit velocity*`,
   ].join("\n");
 }
 
