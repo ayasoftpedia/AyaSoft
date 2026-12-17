@@ -236,16 +236,17 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
       }
 
       case "fakeff": {
-        if (!effText) return say(`Format: *${prefix}fakeff Nickname*\nContoh: ${prefix}fakeff AYA•PRO`);
-        const urls = [
-          `https://my.izuka-api.xyz/api/canvas/fake-ff?name=${encodeURIComponent(effText)}&text=${encodeURIComponent(effText)}`,
-          `https://api-xemoz-official.my.id/api/maker/fakeff.php?name=${encodeURIComponent(effText)}&text=${encodeURIComponent(effText)}`,
-        ];
-        let lastErr;
-        for (const u of urls) {
-          try { return await sendResult(sock, jid, m, say, await fetchMediaOrJson(u)); } catch (e) { lastErr = e; }
+        if (!effText) return say(`Format: *${prefix}fakeff Nickname* (opsional: *Nickname | Guild | Level*)\nContoh: ${prefix}fakeff AYA•PRO`);
+        const { renderFakeFf } = require("./fakeff");
+        const ffName = parts[0] || effText;
+        const ffGuild = parts[1] || undefined;
+        const ffLevel = parts[2] || undefined;
+        try {
+          const buf = await renderFakeFf({ name: ffName, guild: ffGuild, level: ffLevel });
+          return sock.sendMessage(jid, { image: buf, caption: `*[ Fake Free Fire ]*\nNickname: *${ffName}*` }, { quoted: m });
+        } catch (err) {
+          return say(`Gagal membuat FakeFF: ${err.message || "error internal"}`);
         }
-        throw lastErr;
       }
 
       case "fakeml": {

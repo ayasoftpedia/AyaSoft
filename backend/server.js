@@ -164,6 +164,35 @@ async function handleHdRequest(req, res) {
 }
 app.get(["/api/hd", "/api/upscale", "/api/maker/hd", "/api/maker/upscale"], handleHdRequest);
 
+// REST API publik: Fake Free Fire Lobby / Profile Card lokal (sharp)
+const fakeffMaker = require("./fakeff");
+async function handleFakeFfRequest(req, res) {
+  const name = String(req.query.name || req.query.text || "").trim();
+  if (!name) {
+    return res.status(400).json({
+      ok: false,
+      error: 'Parameter "name" atau "text" wajib diisi. Contoh: /api/fakeff?name=AYA%E2%80%A2PRO&guild=AYASOFT&level=76',
+    });
+  }
+  try {
+    const buf = await fakeffMaker.renderFakeFf({
+      name,
+      guild: req.query.guild,
+      level: req.query.level,
+      rank: req.query.rank,
+      likes: req.query.likes,
+      diamonds: req.query.diamonds,
+      gold: req.query.gold,
+    });
+    res.set("Content-Type", "image/png");
+    res.set("Cache-Control", "public, max-age=300");
+    return res.send(buf);
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message || "Gagal merender FakeFF" });
+  }
+}
+app.get(["/api/fakeff", "/api/maker/fakeff", "/api/fflobby"], handleFakeFfRequest);
+
 app.post("/api/auth/register", (req, res) => {
   const m = maintenance.read();
   if (m.on) return res.status(503).json({ error: m.message, maintenance: true });
