@@ -46,6 +46,13 @@ const ACTIONS = new Set([
   "jadwalshalat",
   "alquran",
   "asmaulhusna",
+  "igdl",
+  "facebook",
+  "spotify",
+  "twitterdl",
+  "mediafire",
+  "pinterest",
+  "screenshot",
 ]);
 
 const DEFAULT_AVATAR = "https://telegra.ph/file/24fa902ead26340f3df2c.png";
@@ -514,6 +521,34 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
 
       case "asmaulhusna": {
         return sendStalk(sock, jid, m, say, "ASMAUL HUSNA", "https://my.izuka-api.xyz/api/religion/asmaulhusna");
+      }
+
+      case "igdl":
+      case "facebook":
+      case "spotify":
+      case "twitterdl":
+      case "mediafire": {
+        if (!effText || !/^https?:\/\//i.test(effText)) return say(`Format: *${prefix}${name} <link>*`);
+        const url = `https://my.izuka-api.xyz/api/downloader/aio-v2?url=${encodeURIComponent(effText)}`;
+        return sendResult(sock, jid, m, say, await fetchMediaOrJson(url), `*[ ${name.toUpperCase()} DOWNLOADER ]*`);
+      }
+
+      case "pinterest": {
+        if (!effText) return say(`Format: *${prefix}pinterest <kata kunci>*\nContoh: ${prefix}pinterest anime aesthetic`);
+        const url = `https://my.izuka-api.xyz/api/search/pinterest?q=${encodeURIComponent(effText)}`;
+        const r = await fetchMediaOrJson(url);
+        if (r.kind !== "json") return sendResult(sock, jid, m, say, r);
+        const arr = Array.isArray(r.data?.result) ? r.data.result : (Array.isArray(r.data?.data) ? r.data.data : []);
+        const pick = arr[Math.floor(Math.random() * Math.min(arr.length, 8))];
+        const imgUrl = typeof pick === "string" ? pick : (pick?.image || pick?.url || pick?.images_url || extractUrl(r.data, ["image", "url"]));
+        if (!imgUrl) return say(`Gambar Pinterest untuk *${effText}* tidak ditemukan.`);
+        return sock.sendMessage(jid, { image: { url: imgUrl }, caption: `*[ PINTEREST ]* ${effText}` }, { quoted: m });
+      }
+
+      case "screenshot": {
+        if (!effText || !/^https?:\/\//i.test(effText)) return say(`Format: *${prefix}screenshot <https://...>*`);
+        const url = `https://my.izuka-api.xyz/api/tools/ssweb?url=${encodeURIComponent(effText)}`;
+        return sendResult(sock, jid, m, say, await fetchMediaOrJson(url), `*[ SCREENSHOT ]* ${effText}`);
       }
 
       default:
