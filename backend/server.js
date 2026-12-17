@@ -106,6 +106,37 @@ async function handleIqcRequest(req, res) {
 app.get("/api/iqc", handleIqcRequest);
 app.get("/api/maker/iqc", handleIqcRequest);
 
+// REST API publik: Quoted Chat (QC) generator lokal (PNG/WebP transparan)
+const qcMaker = require("./qc");
+async function handleQcRequest(req, res) {
+  const text = String(req.query.text || req.query.message || "").trim();
+  if (!text) {
+    return res.status(400).json({
+      ok: false,
+      error: 'Parameter "text" atau "message" wajib diisi. Contoh: /api/qc?text=Halo+dunia&name=Aya&color=dark',
+    });
+  }
+  try {
+    const format = String(req.query.format || "png").toLowerCase() === "webp" ? "webp" : "png";
+    const buf = await qcMaker.renderQc({
+      text,
+      name: req.query.name || req.query.sender,
+      avatar: req.query.avatar || req.query.pp,
+      color: req.query.color || req.query.bg,
+      nameColor: req.query.nameColor,
+      time: req.query.time,
+      format,
+    });
+    res.set("Content-Type", format === "webp" ? "image/webp" : "image/png");
+    res.set("Cache-Control", "public, max-age=300");
+    return res.send(buf);
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message || "Gagal merender gambar QC" });
+  }
+}
+app.get("/api/qc", handleQcRequest);
+app.get("/api/maker/qc", handleQcRequest);
+
 app.post("/api/auth/register", (req, res) => {
   const m = maintenance.read();
   if (m.on) return res.status(503).json({ error: m.message, maintenance: true });
