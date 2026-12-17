@@ -183,6 +183,7 @@ async function handleFakeFfRequest(req, res) {
       likes: req.query.likes,
       diamonds: req.query.diamonds,
       gold: req.query.gold,
+      template: req.query.template,
     });
     res.set("Content-Type", "image/png");
     res.set("Cache-Control", "public, max-age=300");
