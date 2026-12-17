@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="/soft-ui.css" />
   <style>
     * { box-sizing: border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
     .topbar { position:sticky; top:0; z-index:40; background:var(--bg); border-bottom:1px solid var(--border); }
     .topbar-in { max-width:960px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
     .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:800; font-size:17px; }
@@ -21,9 +21,10 @@
     .nav-links a.chip.active { background:#6366f1; color:#fff; border-color:transparent; }
     .container { max-width:960px; margin:28px auto 64px; padding:0 20px; }
     .hero-card { padding:28px; margin-bottom:22px; }
-    .hero-card .chip { display:inline-block; padding:5px 12px; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:12px; }
+    .hero-meta { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .hero-card .chip { display:inline-flex; padding:5px 12px; font-size:12px; font-weight:600; color:var(--muted); }
     .hero-card h1 { margin:0 0 8px; font-size:26px; letter-spacing:-0.02em; color:var(--text); }
-    .hero-card p { margin:0; color:var(--muted); font-size:14.5px; max-width:680px; }
+    .hero-card p { margin:0; color:var(--muted); font-size:14.5px; max-width:720px; }
     .doc { padding:28px; }
     .doc h2 { font-size:17.5px; margin:26px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--border); color:var(--text); }
     .doc h2:first-child { margin-top:0; }
@@ -32,6 +33,7 @@
     .doc li { margin-bottom:6px; }
     .doc strong { color:var(--text); }
     .doc a { color:#6366f1; text-decoration:none; font-weight:600; }
+    .doc a:hover { text-decoration:underline; }
     .foot { text-align:center; margin-top:26px; font-size:13px; color:var(--muted); }
     .foot a { color:#6366f1; text-decoration:none; font-weight:600; }
     @media (max-width:640px) { .hero-card, .doc { padding:20px 18px; } .hero-card h1 { font-size:21px; } }
@@ -42,6 +44,7 @@
     <div class="topbar-in">
       <a class="brand" href="/"><img src="/assets/ayasoft-icon-192.png" alt="AyaSoft" /><span>AyaSoft</span></a>
       <nav class="nav-links">
+        <a href="/dokumentasi" class="chip">Dokumentasi</a>
         <a href="/terms" class="chip active">Syarat &amp; Ketentuan</a>
         <a href="/privacy" class="chip">Kebijakan Privasi</a>
         <a href="/login" class="chip">Masuk</a>
@@ -51,9 +54,12 @@
 
   <main class="container">
     <section class="card hero-card">
-      <span class="chip">Dokumen Resmi • Diperbarui Desember 2026</span>
+      <div class="hero-meta">
+        <span class="chip">Dokumen Resmi • Berlaku Efektif Desember 2026</span>
+        <span class="chip" id="liveVer">Platform v2.6.0</span>
+      </div>
       <h1>Syarat &amp; Ketentuan Layanan</h1>
-      <p>Harap membaca Syarat &amp; Ketentuan ini dengan saksama sebelum mendaftar, masuk, atau menghubungkan bot pada platform AyaSoft (ayasoft.my.id).</p>
+      <p>Harap membaca Syarat &amp; Ketentuan ini dengan saksama sebelum mendaftar, masuk, mendaftarkan bot ke direktori publik, atau menghubungkan bot pada platform AyaSoft (ayasoft.my.id).</p>
     </section>
 
     <article class="card doc">
@@ -63,16 +69,17 @@
       <h2>2. Deskripsi Layanan</h2>
       <p>AyaSoft menyediakan platform manajemen dan otomasi bot multi-platform berbasis cloud yang meliputi:</p>
       <ul>
-        <li>Pengelolaan bot <strong>WhatsApp</strong> (Multi-Device), <strong>Telegram</strong>, dan <strong>Discord</strong> dari satu dashboard web.</li>
+        <li>Pengelolaan bot <strong>WhatsApp</strong> (Multi-Device QR &amp; Pairing Code), <strong>Telegram</strong>, dan <strong>Discord</strong> dari satu dashboard web terpadu.</li>
+        <li>Direktori <strong>Bot Publik</strong> dan <strong>Bot Resmi</strong> yang menampilkan status online live, mode &amp; prefix dari Config, indikator stabilitas, fitur Pasang Bot Otomatis ke grup, serta sistem Rating Real-Time (1–5 bintang).</li>
         <li>Integrasi <strong>WhatsApp Web</strong> terisolasi per akun untuk membaca, membalas, dan mengelola percakapan, grup, status, serta arsip pesan.</li>
-        <li>Ratusan perintah (command) siap pakai, sistem ekonomi/game, moderasi grup, serta dukungan <strong>Custom Script</strong> pada lingkungan terisolasi (sandbox).</li>
+        <li>Lebih dari 600 perintah (command) siap pakai, sistem ekonomi/limit/sewa, kustomisasi <em>Mess</em> &amp; <em>Tema Profil</em>, serta dukungan <strong>Custom Script</strong> pada lingkungan terisolasi (sandbox).</li>
       </ul>
 
       <h2>3. Kelayakan, Akun Pengguna &amp; Keamanan</h2>
       <ul>
         <li>Anda wajib memberikan informasi pendaftaran yang benar, akurat, dan dapat dipertanggungjawabkan.</li>
         <li>Setiap akun bersifat personal. Anda bertanggung jawab penuh atas kerahasiaan kata sandi, sesi login, token bot (Discord/Telegram), dan sesi autentikasi WhatsApp yang Anda tautkan.</li>
-        <li>Segala tindakan, pesan, atau transaksi yang dilakukan melalui akun dan instance bot Anda merupakan tanggung jawab Anda sepenuhnya.</li>
+        <li>Segala tindakan, pesan, konfigurasi, atau transaksi yang dilakukan melalui akun dan instance bot Anda merupakan tanggung jawab Anda sepenuhnya.</li>
       </ul>
 
       <h2>4. Ketentuan Penggunaan yang Diperbolehkan &amp; Larangan</h2>
@@ -80,53 +87,67 @@
       <ul>
         <li>Mengirim spam massal, penipuan (<em>phishing/scam</em>), penyebaran malware, atau aktivitas ilegal berdasarkan hukum Republik Indonesia maupun hukum internasional.</li>
         <li>Melanggar kebijakan resmi pihak ketiga, termasuk <strong>WhatsApp Terms of Service</strong>, <strong>Discord Terms of Service &amp; Developer Policy</strong>, serta <strong>Telegram Terms of Service</strong>.</li>
+        <li>Memanipulasi sistem rating Bot Publik, membuat akun ganda untuk spam rating, atau mendaftarkan bot fiktif/tidak aktif ke direktori publik.</li>
         <li>Melakukan upaya peretasan, eksploitasi celah keamanan, DDoS, penyalahgunaan <em>Custom Script</em>, atau tindakan yang mengganggu stabilitas infrastruktur AyaSoft.</li>
         <li>Menyebarkan konten pornografi, ujaran kebencian, kekerasan, pencemaran nama baik, atau pelanggaran hak cipta.</li>
       </ul>
 
-      <h2>5. Koneksi Pihak Ketiga &amp; Risiko Pemblokiran</h2>
+      <h2>5. Direktori Bot Publik &amp; Bot Resmi</h2>
+      <ul>
+        <li>Pemilik bot yang mendaftarkan botnya ke <strong>Bot Publik</strong> menyetujui bahwa nama bot, nomor bot, avatar akun, jumlah grup aktif, mode/prefix, status online, stabilitas, dan rating ditampilkan kepada publik.</li>
+        <li>Bot Publik yang tidak aktif selama lebih dari 15 hari dapat dihapus otomatis dari daftar publik guna menjaga kualitas direktori.</li>
+        <li><strong>Bot Resmi</strong> adalah bot yang dikelola atau diverifikasi langsung oleh tim AyaSoft dengan lencana verifikasi biru.</li>
+      </ul>
+
+      <h2>6. Koneksi Pihak Ketiga &amp; Risiko Pemblokiran</h2>
       <ul>
         <li>Pengguna wajib menggunakan nomor WhatsApp, token bot Telegram, dan token bot Discord milik sendiri secara sah.</li>
         <li>AyaSoft tidak berafiliasi secara resmi dengan WhatsApp LLC, Discord Inc., maupun Telegram FZ-LLC.</li>
         <li>AyaSoft tidak bertanggung jawab atas pembatasan, penangguhan, atau pemblokiran (<em>banned</em>) nomor/akun/bot oleh penyedia platform pihak ketiga akibat pola penggunaan pengguna.</li>
       </ul>
 
-      <h2>6. WhatsApp Web, Arsip Pesan &amp; Media</h2>
+      <h2>7. WhatsApp Web, Arsip Pesan &amp; Media</h2>
       <ul>
         <li>Fitur WhatsApp Web dan Message Archive hanya menyimpan pesan yang diterima secara sah oleh instance bot milik pengguna sendiri dan terisolasi sepenuhnya dari pengguna lain.</li>
         <li>AyaSoft menghormati batasan privasi protokol WhatsApp, termasuk tidak menyediakan mekanisme untuk membobol atau mengunduh paksa media <em>View Once</em> (Sekali Lihat).</li>
       </ul>
 
-      <h2>7. Masa Percobaan (Trial), Paket Berbayar &amp; Pembayaran</h2>
+      <h2>8. Masa Percobaan (Trial), Paket Berbayar &amp; Pembayaran</h2>
       <ul>
-        <li>AyaSoft dapat memberikan masa percobaan gratis (<em>trial</em>) dengan durasi yang ditentukan oleh pengelola dan dapat berubah sewaktu-waktu.</li>
-        <li>Paket berbayar aktif otomatis setelah pembayaran (termasuk QRIS) terverifikasi dan berlaku sesuai durasi paket yang dipilih per platform.</li>
+        <li>AyaSoft dapat memberikan masa percobaan gratis (<em>trial</em>) dengan batas fitur/owner tertentu yang dapat berubah sewaktu-waktu.</li>
+        <li>Paket berbayar (Standard, Pro, Nitro, dll.) aktif otomatis setelah pembayaran (termasuk QRIS) terverifikasi dan berlaku sesuai durasi paket yang dipilih per platform.</li>
         <li>Seluruh pembayaran yang telah berhasil diproses bersifat final dan <strong>tidak dapat dikembalikan (non-refundable)</strong>, kecuali terjadi gangguan sistem menyeluruh dari sisi AyaSoft yang membuat layanan tidak dapat digunakan sama sekali.</li>
       </ul>
 
-      <h2>8. Hak Kekayaan Intelektual</h2>
-      <p>Seluruh desain antarmuka (AyaSoft Soft UI), kode sumber, logo, merek dagang, dan dokumentasi pada platform ini merupakan hak kekayaan intelektual milik <strong>AyaSoft (Satya)</strong>. Pengguna dilarang menyalin, memodifikasi, atau mendistribusikan ulang komponen platform tanpa izin tertulis.</p>
+      <h2>9. Hak Kekayaan Intelektual</h2>
+      <p>Seluruh desain antarmuka (AyaSoft Soft UI), kode sumber, logo, aset banner/tema profil bawaan, merek dagang, dan dokumentasi pada platform ini merupakan hak kekayaan intelektual milik <strong>AyaSoft (Satya)</strong>. Pengguna dilarang menyalin, memodifikasi, atau mendistribusikan ulang komponen platform tanpa izin tertulis.</p>
 
-      <h2>9. Penangguhan &amp; Penghentian Layanan</h2>
-      <p>AyaSoft berhak menangguhkan sementara atau menghentikan permanen akun dan/atau instance bot tanpa pemberitahuan sebelumnya apabila ditemukan indikasi pelanggaran Syarat &amp; Ketentuan ini, penyalahgunaan sumber daya server, atau aktivitas berbahaya.</p>
+      <h2>10. Penangguhan &amp; Penghentian Layanan</h2>
+      <p>AyaSoft berhak menangguhkan sementara atau menghentikan permanen akun, keikutsertaan di Bot Publik, dan/atau instance bot tanpa pemberitahuan sebelumnya apabila ditemukan indikasi pelanggaran Syarat &amp; Ketentuan ini, penyalahgunaan sumber daya server, atau aktivitas berbahaya.</p>
 
-      <h2>10. Batasan Tanggung Jawab &amp; Perubahan Ketentuan</h2>
-      <p>Layanan disediakan sebagaimana adanya (<em>"as is"</em>). Kami berupaya menjaga uptime optimal, namun tidak menjamin layanan bebas gangguan 100% setiap saat. Kami dapat memperbarui Syarat &amp; Ketentuan ini sewaktu-waktu; penggunaan berkelanjutan setelah pembaruan dianggap sebagai persetujuan Anda.</p>
+      <h2>11. Batasan Tanggung Jawab &amp; Perubahan Ketentuan</h2>
+      <p>Layanan disediakan sebagaimana adanya (<em>"as is"</em>). Kami berupaya menjaga uptime dan stabilitas optimal (termasuk pemulihan koneksi otomatis), namun tidak menjamin layanan bebas gangguan 100% setiap saat. Kami dapat memperbarui Syarat &amp; Ketentuan ini sewaktu-waktu; penggunaan berkelanjutan setelah pembaruan dianggap sebagai persetujuan Anda.</p>
 
-      <h2>11. Hukum yang Berlaku &amp; Kontak Resmi</h2>
+      <h2>12. Hukum yang Berlaku &amp; Kontak Resmi</h2>
       <p>Syarat &amp; Ketentuan ini diatur dan ditafsirkan berdasarkan hukum Negara Kesatuan Republik Indonesia. Untuk pertanyaan atau bantuan, hubungi pengembang resmi <strong>AyaSoft (Satya)</strong> melalui:</p>
       <ul>
-        <li><strong>Website:</strong> <a href="https://ayasoft.my.id">https://ayasoft.my.id</a></li>
+        <li><strong>Website:</strong> <a href="https://ayasoft.my.id">https://ayasoft.my.id</a> · <a href="/dokumentasi">Dokumentasi Resmi</a></li>
         <li><strong>Email:</strong> <a href="mailto:notify@ayasoft.my.id">notify@ayasoft.my.id</a></li>
         <li><strong>WhatsApp Support:</strong> <a href="https://wa.me/6283182359943" target="_blank" rel="noopener">+62 831-8235-9943</a></li>
-        <li><strong>Profil Pengembang:</strong> <a href="/developer">ayasoft.my.id/developer</a></li>
       </ul>
     </article>
 
     <div class="foot">
-      &copy; 2026 AyaSoft • <a href="/privacy">Kebijakan Privasi</a> • <a href="/login">Kembali ke Login</a>
+      &copy; 2026 AyaSoft • <a href="/privacy">Kebijakan Privasi</a> • <a href="/dokumentasi">Dokumentasi</a> • <a href="/login">Kembali ke Login</a>
     </div>
   </main>
   <script src="/soft-theme.js?v=14"></script>
+  <script>
+    fetch("/api/public/developer").then(function(r){return r.json()}).then(function(d){
+      var v = d && d.devInfo && d.devInfo.latestVersion;
+      var el = document.getElementById("liveVer");
+      if (v && el) el.textContent = "Platform " + v;
+    }).catch(function(){});
+  </script>
 </body>
 </html>

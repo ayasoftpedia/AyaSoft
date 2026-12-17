@@ -1,3 +1,10 @@
+*v2.6.0 (2026-12-17) — Bot Publik & Resmi, Tema Profil, Rating Asli & Stabilitas*
+• Direktori Bot Publik (/bot-publik) & Bot Resmi (/bot-resmi) dengan lencana terverifikasi, status online live, mode & prefix otomatis dari Config, serta fitur Pasang Bot Otomatis ke grup.
+• Sistem Rating Real-Time 1–5 bintang asli dari pengguna (1 user 1 rating) dan indikator Stabilitas berbasis kesehatan koneksi bot.
+• Tema Profil 5-tab di halaman Setting (Border, Logo, Badge, Banner AI animasi Ken Burns, dan Efek) lengkap dengan pratinjau langsung.
+• Pengaturan halaman Config terhubung penuh ke fitur bot (Footer Text menu, Online saat terhubung, Notif Premium, Join To Use Cooldown) dan status Developer (Limit Unlimited) pada .me, .profile, dan .menu.
+• Penambahan 35+ command REST API (Maker, Downloader YouTube MP3/TikTok/CapCut/AIO, 9 Stalker, Monopoly & Ludo, AI, Anime, Religi), auto-heal sesi Signal, dan fast-path .ping < 50ms.
+
 *v2.5.0 (2026-12-13) — Manajemen Developer, Dokumentasi & Peningkatan Bot*
 • Integrasi modul Manajemen Developer di Panel Admin & halaman /developer dinamis.
 • Halaman Dokumentasi Resmi standalone Soft UI (/dokumentasi).

@@ -617,6 +617,32 @@ document.addEventListener("click", function (e) {
   // Skema: { version, type: "fitur" | "improvement" | "fix", date: "YYYY-MM-DD", title, description, items: [] }
   const CHANGELOG = [
     {
+      "version": "2.6.0",
+      "type": "fitur",
+      "date": "2026-12-17",
+      "title": "Bot Publik & Resmi, Tema Profil, Rating Asli & Stabilitas",
+      "description": "Pembaruan besar menghadirkan direktori Bot Publik & Resmi dengan rating real-time, Tema Profil 5-tab, sinkronisasi penuh halaman Config, serta 35+ command REST API baru.",
+      "items": [
+        "Direktori Bot Publik (/bot-publik) & Bot Resmi (/bot-resmi) dengan lencana terverifikasi, status online live, mode & prefix otomatis dari Config, serta Pasang Bot Otomatis ke grup",
+        "Sistem Rating Real-Time 1–5 bintang asli dari pengguna (1 user 1 rating) dan indikator Stabilitas berbasis kesehatan koneksi bot",
+        "Tema Profil 5-tab di halaman Setting (Border, Logo, Badge, Banner AI animasi Ken Burns, dan Efek) lengkap dengan pratinjau langsung",
+        "Pengaturan halaman Config terhubung penuh ke fitur bot (Footer Text menu, Online saat terhubung, Notif Premium, Join To Use Cooldown) dan status Developer (Limit Unlimited)",
+        "Penambahan 35+ command REST API (Maker, Downloader YouTube MP3/TikTok/CapCut/AIO, 9 Stalker, Monopoly & Ludo, AI, Anime, Religi), auto-heal sesi Signal, dan fast-path .ping < 50ms"
+      ]
+    },
+    {
+      "version": "2.5.0",
+      "type": "fitur",
+      "date": "2026-12-13",
+      "title": "Manajemen Developer, Dokumentasi Resmi & Peningkatan Bot",
+      "description": "Integrasi modul Manajemen Developer dinamis, halaman Dokumentasi Resmi Soft UI, dan peningkatan fitur bot WhatsApp.",
+      "items": [
+        "Integrasi modul Manajemen Developer di Panel Admin & halaman /developer dinamis",
+        "Halaman Dokumentasi Resmi standalone Soft UI (/dokumentasi)",
+        "Fitur .everyone, auto-respon global owner (.addrespon/.listrespon/.delrespon), .totalpesan real-time tanpa delay, serta diagnostik .cekplatform"
+      ]
+    },
+    {
       "version": "2.4.0",
       "type": "fitur",
       "date": "2026-12-12",
@@ -860,6 +886,32 @@ document.addEventListener("click", function (e) {
   });
   filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; activeType = b.dataset.type; render(); });
   render();
+  // Sinkronisasi otomatis dari /api/public/developer (CHANGELOG.md & Manajemen Developer)
+  fetch("/api/public/developer").then((r) => r.json()).then((d) => {
+    const live = Array.isArray(d?.changelogs) ? d.changelogs : [];
+    if (!live.length) return;
+    const seen = new Set(CHANGELOG.map((x) => String(x.version).replace(/^v/i, "")));
+    let changed = false;
+    live.forEach((c) => {
+      const ver = String(c.version || "").replace(/^v/i, "").trim();
+      if (!ver || seen.has(ver)) return;
+      seen.add(ver);
+      CHANGELOG.push({
+        version: ver,
+        type: /fix|perbaik/i.test(c.type || c.title || "") ? "fix" : /improv|tingkat/i.test(c.type || c.title || "") ? "improvement" : "fitur",
+        date: c.date || new Date().toISOString().slice(0, 10),
+        title: c.title || `Pembaruan v${ver}`,
+        description: c.summary || c.description || "",
+        items: Array.isArray(c.items) ? c.items : (Array.isArray(c.highlights) ? c.highlights : []),
+      });
+      changed = true;
+    });
+    if (changed) {
+      sorted.length = 0;
+      sorted.push(...[...CHANGELOG].sort((a, b) => cmpVer(b.version, a.version)));
+      render();
+    }
+  }).catch(() => {});
 </script>
 <script src="profile.js"></script>
 <script src="notif.js" defer></script>
