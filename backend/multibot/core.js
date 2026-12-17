@@ -539,6 +539,106 @@ function fmtDur(ms) {
 }
 
 // Daftarkan seluruh command tambahan Telegram & Discord
+// ---------- REST API Commands (AI, Stalker, Search, Downloader) untuk Discord & Telegram ----------
+async function fetchApiJson(url) {
+  const r = await fetch(url, { headers: { "user-agent": "AyaSoftMultiBot/4.0" }, signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error(`API ${r.status}`);
+  return r.json();
+}
+function fmtApiObj(title, data) {
+  const obj = data?.result || data?.data || data || {};
+  const lines = [`**${title}**`];
+  const walk = (o, d = 0) => {
+    if (!o || typeof o !== "object" || d > 2) return;
+    for (const [k, v] of Object.entries(o)) {
+      if (v == null || v === "" || /^(status|creator|success|code|avatar|photo|image|banner|thumbnail|icon)$/i.test(k)) continue;
+      if (Array.isArray(v)) { if (v.length && typeof v[0] !== "object") lines.push(`• ${k}: ${v.slice(0, 6).join(", ")}`); }
+      else if (typeof v === "object") walk(v, d + 1);
+      else { const s = String(v).trim(); if (s && s.length < 240) lines.push(`• ${k}: ${s}`); }
+      if (lines.length >= 20) break;
+    }
+  };
+  walk(obj);
+  return lines.length > 1 ? lines.join("\n") : JSON.stringify(obj).slice(0, 1000);
+}
+for (const [aiName, aliases] of [["deepseek", ["deepseek", "dsai"]], ["grok", ["grok", "grokai"]], ["qwen", ["qwen", "qwenai"]], ["blackbox", ["blackbox", "bbai"]]]) {
+  def(aliases, "AI", "all", `Tanya AI ${aiName}`, async (c) => {
+    const q = c.args.join(" ").trim();
+    if (!q) return c.reply(`Format: ${c.prefix}${aiName} <pertanyaan>`);
+    try {
+      const d = await fetchApiJson(`https://my.izuka-api.xyz/api/ai/${aiName}?prompt=${encodeURIComponent(q)}&text=${encodeURIComponent(q)}&q=${encodeURIComponent(q)}`);
+      const ans = d?.result?.response || d?.result?.answer || d?.result?.text || (typeof d?.result === "string" ? d.result : "") || d?.data || d?.answer || d?.message;
+      return c.reply(ans ? String(ans).slice(0, 1900) : "AI tidak memberikan jawaban.");
+    } catch (e) { return c.reply(`Gagal menghubungi AI ${aiName}: ${e.message}`); }
+  });
+}
+for (const [cmdNames, pathPart, param, title] of [
+  [["ffstalk", "stalkff", "cekidff"], "freefire", "uid", "FREE FIRE STALK"],
+  [["ttstalk", "stalktt", "tiktokstalk"], "tiktok", "username", "TIKTOK STALK"],
+  [["igstalk", "stalkig", "instagramstalk"], "instagram", "username", "INSTAGRAM STALK"],
+  [["ghstalk", "stalkgh", "githubstalk"], "github", "username", "GITHUB STALK"],
+  [["robloxstalk", "stalkroblox", "rbxstalk"], "roblox", "username", "ROBLOX STALK"],
+  [["ytstalk", "stalkyt", "youtubestalk"], "youtube", "channel", "YOUTUBE STALK"],
+  [["zzzstalk", "stalkzzz", "cekidzzz"], "zzz", "uid", "ZZZ STALK"],
+  [["npmstalk", "stalknpm"], "npm", "username", "NPM STALK"],
+]) {
+  def(cmdNames, "Search", "all", `Stalk ${pathPart}`, async (c) => {
+    const q = c.args.join(" ").trim().replace(/^@/, "");
+    if (!q) return c.reply(`Format: ${c.prefix}${cmdNames[0]} <${param}>`);
+    try {
+      const d = await fetchApiJson(`https://my.izuka-api.xyz/api/stalk/${pathPart}?${param}=${encodeURIComponent(q)}`);
+      return c.reply(fmtApiObj(title, d));
+    } catch (e) { return c.reply(`Gagal stalk ${pathPart}: ${e.message}`); }
+  });
+}
+def(["mlstalk", "stalkml", "cekidml"], "Search", "all", "Stalk Mobile Legends (ID & Server)", async (c) => {
+  if (c.args.length < 2) return c.reply(`Format: ${c.prefix}mlstalk <UserID> <ServerID>`);
+  try {
+    const d = await fetchApiJson(`https://my.izuka-api.xyz/api/stalk/mobilelegends?id=${encodeURIComponent(c.args[0])}&server=${encodeURIComponent(c.args[1])}`);
+    return c.reply(fmtApiObj("MOBILE LEGENDS STALK", d));
+  } catch (e) { return c.reply(`Gagal stalk ML: ${e.message}`); }
+});
+def(["otakudesu", "otaku"], "Search", "all", "Cari anime di Otakudesu", async (c) => {
+  const q = c.args.join(" ").trim();
+  if (!q) return c.reply(`Format: ${c.prefix}otakudesu <judul anime>`);
+  try { return c.reply(fmtApiObj("OTAKUDESU", await fetchApiJson(`https://my.izuka-api.xyz/api/anime/otakudesu-search?q=${encodeURIComponent(q)}`))); }
+  catch (e) { return c.reply(`Gagal mencari anime: ${e.message}`); }
+});
+def(["topanime", "animetop"], "Search", "all", "Daftar Top Anime", async (c) => {
+  try { return c.reply(fmtApiObj("TOP ANIME", await fetchApiJson("https://my.izuka-api.xyz/api/anime/top-anime"))); }
+  catch (e) { return c.reply(`Gagal mengambil Top Anime: ${e.message}`); }
+});
+def(["jadwalshalat", "sholat", "jadwalsholat"], "Search", "all", "Jadwal shalat per kota", async (c) => {
+  const kota = c.args.join(" ").trim() || "Jakarta";
+  try { return c.reply(fmtApiObj(`JADWAL SHALAT (${kota.toUpperCase()})`, await fetchApiJson(`https://my.izuka-api.xyz/api/religion/jadwalsholat?kota=${encodeURIComponent(kota)}`))); }
+  catch (e) { return c.reply(`Gagal mengambil jadwal shalat: ${e.message}`); }
+});
+def(["alquran", "quran"], "Search", "all", "Baca surah Al-Quran", async (c) => {
+  const surah = c.args.join(" ").trim() || "1";
+  try { return c.reply(fmtApiObj(`AL-QURAN SURAH ${surah}`, await fetchApiJson(`https://my.izuka-api.xyz/api/religion/alquran?surah=${encodeURIComponent(surah)}`))); }
+  catch (e) { return c.reply(`Gagal mengambil surah: ${e.message}`); }
+});
+def(["aio", "aiodl", "dl", "igdl", "facebook", "spotify", "twitterdl"], "Downloader", "all", "All-in-One Downloader (TikTok, IG, FB, YT, X, Spotify)", async (c) => {
+  const link = c.args[0];
+  if (!link || !/^https?:\/\//i.test(link)) return c.reply(`Format: ${c.prefix}aio <link>`);
+  try {
+    const d = await fetchApiJson(`https://my.izuka-api.xyz/api/downloader/aio-v2?url=${encodeURIComponent(link)}`);
+    const obj = d?.result || d?.data || d || {};
+    const dlUrl = obj.download_url || obj.video || obj.url || obj.play || obj.hdplay || "";
+    return c.reply(dlUrl ? `Link Download:\n${dlUrl}` : fmtApiObj("AIO DOWNLOADER", d));
+  } catch (e) { return c.reply(`Gagal mengunduh: ${e.message}`); }
+});
+def(["ytmp3", "yta", "ytaudio"], "Downloader", "all", "Download audio MP3 YouTube", async (c) => {
+  const link = c.args[0];
+  if (!link || !/youtu\.?be/i.test(link)) return c.reply(`Format: ${c.prefix}ytmp3 <link YouTube>`);
+  try {
+    const d = await fetchApiJson(`https://my.izuka-api.xyz/api/downloader/ytmp3?url=${encodeURIComponent(link)}`);
+    const obj = d?.result || d?.data || d || {};
+    const dlUrl = obj.download_url || obj.audio || obj.url || "";
+    return c.reply(dlUrl ? `**${obj.title || "YouTube MP3"}**\nDownload MP3: ${dlUrl}` : "Gagal mengambil link MP3.");
+  } catch (e) { return c.reply(`Gagal mengunduh MP3: ${e.message}`); }
+});
+
 extraplatform.registerAll(def, { targetOf, startedAt, fmtDur, KEY_PREFIX: PREFIX_KEY });
 
 // ---------- Pencarian command & cooldown ----------
