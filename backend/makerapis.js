@@ -604,12 +604,16 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         const amArgs = String(effText || "").trim().split(/\s+/).filter(Boolean);
         const sub = String(amArgs[0] || "").trim().toLowerCase();
 
+        let repliedAlbum = false;
         const getImgTarget = () => {
           const root = unwrapMsg(m?.message);
-          if (root?.imageMessage) return { key: m.key, message: root };
+          if (root?.imageMessage || (root?.documentMessage && /^image\//i.test(root.documentMessage.mimetype || ""))) {
+            return { key: m.key, message: root };
+          }
           const ctx = root?.extendedTextMessage?.contextInfo || root?.imageMessage?.contextInfo || root?.contextInfo;
           const q = ctx?.quotedMessage ? unwrapMsg(ctx.quotedMessage) : null;
-          if (q?.imageMessage) {
+          if (q?.albumMessage) repliedAlbum = true;
+          if (q?.imageMessage || (q?.documentMessage && /^image\//i.test(q.documentMessage.mimetype || ""))) {
             return { key: { remoteJid: jid, id: ctx.stanzaId, participant: ctx.participant, fromMe: false }, message: q };
           }
           return null;
@@ -644,6 +648,9 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         const targetMsg = getImgTarget();
 
         if (!presetKey || (!targetMsg && !hasQueue)) {
+          if (repliedAlbum && presetKey) {
+            return say(`⚠️ WhatsApp tidak mengirim data gambar saat me-reply *Album* sekaligus.\n\nUntuk edit *2–5 foto*, buka albumnya lalu reply foto satu per satu dengan *${prefix}amedit add*, setelah itu ketik *${prefix}amedit ${presetKey}*!`);
+          }
           return say(am.listPresetsText(prefix));
         }
 
