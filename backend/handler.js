@@ -408,6 +408,20 @@ async function handleOne(bot, sock, m) {
   if (!text) { logic.hit(uid, "tanpa_teks", { sender, group: isGroup }); return; }
 
   const settings = U.getSettings(uid);
+  // Fast-path khusus .ping agar respon instan (< 50ms) tanpa menunggu realJidOf / groupprotect.
+  {
+    const pMode = settings.prefixMode || "multi";
+    const pChars = [...(settings.prefixChars || ".!/#")];
+    let matchedPref = "";
+    if (pMode === "single" && pChars[0] && text.startsWith(pChars[0])) matchedPref = pChars[0];
+    else if (pMode === "multi") matchedPref = pChars.find((c) => text.startsWith(c)) || "";
+    const afterPref = (pMode === "none" ? text : (matchedPref ? text.slice(matchedPref.length) : "")).trim().toLowerCase();
+    if (afterPref === "ping" && (pMode === "none" || matchedPref)) {
+      const respMs = Math.max(1, Date.now() - startedAt);
+      if (bot.metrics) bot.metrics.cmd++;
+      return sock.sendMessage(jid, { text: pingText(respMs) }, { quoted: m });
+    }
+  }
   // Hanya owner sesuai paket yang aktif (trial 1, paket 5).
   const maxOwners = auth.maxOwners(auth.findUserById(uid));
   // Pengirim di chat bisa berupa ID LID (bukan nomor asli). Ambil nomor asli bila tersedia,
