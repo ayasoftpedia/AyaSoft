@@ -604,14 +604,30 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         const amArgs = String(effText || "").trim().split(/\s+/).filter(Boolean);
         const sub = String(amArgs[0] || "").trim().toLowerCase();
 
+        const getImgTarget = () => {
+          const root = unwrapMsg(m?.message);
+          if (root?.imageMessage) return { key: m.key, message: root };
+          const ctx = root?.extendedTextMessage?.contextInfo || root?.imageMessage?.contextInfo || root?.contextInfo;
+          const q = ctx?.quotedMessage ? unwrapMsg(ctx.quotedMessage) : null;
+          if (q?.imageMessage) {
+            return { key: { remoteJid: jid, id: ctx.stanzaId, participant: ctx.participant, fromMe: false }, message: q };
+          }
+          return null;
+        };
+        const dlImg = async (tMsg) => {
+          const silentLog = { level: "silent", trace() {}, debug() {}, info() {}, warn() {}, error() {}, fatal() {}, child() { return silentLog; } };
+          const b = await downloadMediaMessage(tMsg, "buffer", {}, { logger: silentLog, reuploadRequest: sock.updateMediaMessage });
+          return b && b.length ? b : null;
+        };
+
         if (sub === "clear" || sub === "reset") {
           global.__amQueue.delete(qKey);
           return say("Antrean foto AM Edit sudah dikosongkan.");
         }
         if (sub === "add" || sub === "tambah") {
-          const targetMsg = await pickMediaMessage(m, ["image"]);
+          const targetMsg = getImgTarget();
           if (!targetMsg) return say(`Kirim atau reply foto dengan caption *${prefix}amedit add* (maksimal 5 foto).`);
-          const imgBuf = await downloadMediaBuf(targetMsg);
+          const imgBuf = await dlImg(targetMsg);
           if (!imgBuf) return say("Gagal mengunduh foto.");
           const cur = global.__amQueue.get(qKey) || { bufs: [], at: Date.now() };
           if (Date.now() - cur.at > 10 * 60_000) cur.bufs = [];
@@ -625,7 +641,7 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         const presetKey = am.resolvePreset(sub);
         const queued = global.__amQueue.get(qKey);
         const hasQueue = queued && queued.bufs.length > 0 && Date.now() - queued.at <= 10 * 60_000;
-        const targetMsg = await pickMediaMessage(m, ["image"]);
+        const targetMsg = getImgTarget();
 
         if (!presetKey || (!targetMsg && !hasQueue)) {
           return say(am.listPresetsText(prefix));
@@ -636,12 +652,12 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         if (hasQueue) {
           bufs = [...queued.bufs];
           if (targetMsg && bufs.length < 5) {
-            const extra = await downloadMediaBuf(targetMsg);
+            const extra = await dlImg(targetMsg);
             if (extra) bufs.push(extra);
           }
           global.__amQueue.delete(qKey);
         } else {
-          const imgBuf = await downloadMediaBuf(targetMsg);
+          const imgBuf = await dlImg(targetMsg);
           if (!imgBuf) return say("Gagal mengunduh gambar. Pastikan kamu mengirim atau me-reply foto.");
           bufs = [imgBuf];
         }
