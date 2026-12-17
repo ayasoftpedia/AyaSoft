@@ -9,15 +9,20 @@ const { spawnSync } = require("child_process");
 // ---------- Log server (ring buffer 500 baris) ----------
 const LOGS = [];
 let seq = 0;
+const SIGNAL_NOISE_RE = /Session error:Error: Bad MAC|Closing open session in favor of incoming prekey bundle|Closing stale open session|Decrypted message with closed session|Failed to decrypt message with any known session/i;
 function record(level, msg, src = "server") {
-  LOGS.push({ id: ++seq, t: Date.now(), level, src, msg: String(msg).slice(0, 2000) });
+  const s = String(msg);
+  if (SIGNAL_NOISE_RE.test(s)) return;
+  LOGS.push({ id: ++seq, t: Date.now(), level, src, msg: s.slice(0, 2000) });
   if (LOGS.length > 500) LOGS.shift();
 }
 const fmtArg = (a) => (typeof a === "string" ? a : a instanceof Error ? a.stack || a.message : util.inspect(a, { depth: 2, breakLength: Infinity }));
 for (const [method, level] of [["log", "info"], ["info", "info"], ["warn", "warn"], ["error", "err"]]) {
   const orig = console[method].bind(console);
   console[method] = (...args) => {
-    try { record(level, args.map(fmtArg).join(" ")); } catch (_) {}
+    const line = args.map(fmtArg).join(" ");
+    if (SIGNAL_NOISE_RE.test(line)) return;
+    try { record(level, line); } catch (_) {}
     orig(...args);
   };
 }
