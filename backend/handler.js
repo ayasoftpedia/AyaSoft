@@ -189,6 +189,7 @@ function buildCtx({ uid, settings, pushName, sender, prefix, isOwner, isDev = fa
     pushname: pushName || sender,
     prefix,
     namebot: settings.botName,
+    footer: settings.footer || "",
     ucapan: greeting(now),
     tanggal: new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" }).format(now),
     hari: new Intl.DateTimeFormat("id-ID", { weekday: "long", timeZone: "Asia/Jakarta" }).format(now),
@@ -275,7 +276,11 @@ function activeOnlyMenu(uid, menu) {
 }
 
 async function sendMenu(sock, jid, quoted, menu, ctx, bot) {
-  const text = render(menu.text, ctx);
+  let text = render(menu.text, ctx);
+  const cfgFooter = String(ctx.footer || "").trim();
+  if (cfgFooter && !text.includes(cfgFooter)) {
+    text = `${text}\n\n_${cfgFooter}_`;
+  }
   const t = menu.type || {};
   const kind = t.type || "text";
 
@@ -312,7 +317,7 @@ async function sendMenu(sock, jid, quoted, menu, ctx, bot) {
   if (kind === "button" && t.button) {
     const b = t.button;
     const body = render(text, ctx);
-    const payload = { text: body, footer: b.footer ? render(b.footer, ctx) : undefined, title: b.title ? render(b.title, ctx) : undefined, interactiveButtons: buildInteractiveButtons(b.items, ctx) };
+    const payload = { text: body, footer: b.footer ? render(b.footer, ctx) : (cfgFooter || undefined), title: b.title ? render(b.title, ctx) : undefined, interactiveButtons: buildInteractiveButtons(b.items, ctx) };
     if (b.kind === "image" && b.imageUrl) {
       payload.image = { url: b.imageUrl };
       payload.caption = body;
@@ -587,7 +592,17 @@ async function handleOne(bot, sock, m) {
   // Join To Use: pengguna harus tergabung di grup tertentu.
   if (settings.joinOn && settings.joinId && !isOwner && !(settings.joinBypassPremium && premium) && (!settings.joinPrivOnly || !isGroup)) {
     const g = await groupInfo(sock, settings.joinId, settings.joinNoCache).catch(() => null);
-    if (g && !g.participants.has(sender)) return deny("tolak_join", reply("joinToUse"));
+    if (g && !g.participants.has(sender)) {
+      const jcdMs = Math.max(0, Number(settings.joinCooldown) || 0) * 60_000;
+      const jkey = `join|${uid}|${sender}`;
+      const jnow = Date.now();
+      if (jcdMs > 0 && jnow - (cooldowns.get(jkey) || 0) < jcdMs) {
+        logic.hit(uid, "tolak_join", { cmd: cmd.name, sender, group: isGroup });
+        return;
+      }
+      if (jcdMs > 0) cooldowns.set(jkey, jnow);
+      return deny("tolak_join", reply("joinToUse"));
+    }
   }
 
   // Cooldown per command per pengirim.

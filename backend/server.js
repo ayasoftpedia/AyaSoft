@@ -548,7 +548,7 @@ class Bot {
         logger,
         printQRInTerminal: false,
         syncFullHistory: false,
-        markOnlineOnConnect: true,
+        markOnlineOnConnect: !!U.getSettings(uid).allow?.nOnline,
         connectTimeoutMs: 60_000,
         qrTimeout: 120_000,
         browser: browserIdentity(),
@@ -1146,7 +1146,7 @@ app.use("/api/account", account);
 
 // ---------- API config, mess, command, menu, statistik (per user) ----------
 const SETTINGS_TEXT = {
-  botName: 30, packname: 30, author: 30, prefixChars: 20, joinId: 60,
+  botName: 30, packname: 30, author: 30, footer: 120, prefixChars: 20, joinId: 60,
 };
 function cleanSettings(b, maxOwners) {
   const out = {};

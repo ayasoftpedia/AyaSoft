@@ -39,6 +39,9 @@ async function run({ uid, sock, jid, m, name, args, settings, say }) {
 
   if (name === "delpremium") {
     E.delPremium(uid, phone, settings);
+    if (settings.allow?.nPremium) {
+      sock.sendMessage(`${phone}@s.whatsapp.net`, { text: `ℹ️ Status *Premium* kamu di *${settings.botName || "Bot"}* telah berakhir atau dihapus oleh owner.` }).catch(() => {});
+    }
     return say(`Premium ${phone} dihapus.`);
   }
 
@@ -47,6 +50,9 @@ async function run({ uid, sock, jid, m, name, args, settings, say }) {
     const days = amountArg === undefined ? NaN : Math.floor(Number(amountArg));
     if (!(days >= 1 && days <= 3650)) return say(`Tulis jumlah hari (1-3650).\nContoh: !addpremium @user 30`);
     const res = E.addPremium(uid, phone, days, settings);
+    if (settings.allow?.nPremium) {
+      sock.sendMessage(`${phone}@s.whatsapp.net`, { text: `✨ Selamat! Status *Premium* kamu di *${settings.botName || "Bot"}* telah diaktifkan selama *${res.premiumDays} hari*.` }).catch(() => {});
+    }
     return say(`Premium ${phone} aktif. Sisa ${res.premiumDays} hari.`);
   }
 

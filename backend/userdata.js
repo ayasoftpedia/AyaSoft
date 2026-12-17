@@ -10,6 +10,7 @@ const DEFAULT_SETTINGS = {
   botName: "Aya Bot",
   packname: "AyaSoft",
   author: "Aya Team",
+  footer: "",
   limitDaily: 100,
   balancePerLimit: 100,
   transferTax: 5,               // pajak transfer balance, dalam persen
