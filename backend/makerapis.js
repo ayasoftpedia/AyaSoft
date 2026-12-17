@@ -601,7 +601,8 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         const am = require("./amedit");
         if (!global.__amQueue) global.__amQueue = new Map();
         const qKey = `${jid}|${senderJid || ""}`;
-        const sub = String(args[0] || "").trim().toLowerCase();
+        const amArgs = String(effText || "").trim().split(/\s+/).filter(Boolean);
+        const sub = String(amArgs[0] || "").trim().toLowerCase();
 
         if (sub === "clear" || sub === "reset") {
           global.__amQueue.delete(qKey);
@@ -646,7 +647,7 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         }
 
         if (preset.type === "video") {
-          const vOpts = am.parseVideoOptions(args.slice(1), bufs.length);
+          const vOpts = am.parseVideoOptions(amArgs.slice(1), bufs.length);
           await say(`⏳ Merender video *${preset.label}* (${bufs.length} foto • ${vOpts.duration}s • ${vOpts.quality} ${vOpts.fps}fps • No Watermark)...`);
           const vidBuf = await am.renderViralVideo(bufs, preset.mode || presetKey, vOpts);
           return sock.sendMessage(jid, { video: vidBuf, caption: `✨ *AM Edit — ${preset.label}* (${bufs.length} foto • ${vOpts.duration}s • ${vOpts.quality} ${vOpts.fps}fps)` }, { quoted: m });
