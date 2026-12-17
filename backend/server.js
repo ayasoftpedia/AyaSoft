@@ -724,13 +724,17 @@ class Bot {
         .catch(() => {});
     });
     sock.ev.on("messages.upsert", (event) => {
-      // Auto-heal jika ada pesan gagal dekripsi (Bad MAC / No sessions) tanpa perlu user restart sesi manual.
-      for (const m of event.messages || []) {
-        if (m.messageStubType === 2 && !this._healingSignal) {
-          this._decryptFails = (this._decryptFails || 0) + 1;
-          if (this._decryptFails >= 3) {
-            this._decryptFails = 0;
-            this.healSignalSessions();
+      // Auto-heal jika ada banyak pesan live gagal dekripsi (Bad MAC / No sessions), dengan cooldown 30 menit agar tidak loop reconnect.
+      if (event.type === "notify") {
+        const now = Date.now();
+        for (const m of event.messages || []) {
+          if (m.messageStubType === 2 && !this._healingSignal && now - (this._lastHealAt || 0) > 30 * 60_000) {
+            this._decryptFails = (this._decryptFails || 0) + 1;
+            if (this._decryptFails >= 15) {
+              this._decryptFails = 0;
+              this._lastHealAt = now;
+              this.healSignalSessions();
+            }
           }
         }
       }
