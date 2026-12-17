@@ -4179,7 +4179,10 @@
       "cat": "group",
       "aliases": [
         "groupsetting",
-        "grou"
+        "grou",
+        "grup",
+        "group",
+        "gc"
       ],
       "desc": "Buka atau tutup chat grup (open/close)",
       "limit": 0,
@@ -14699,6 +14702,56 @@
       "nitro": false,
       "cons": [],
       "example": "Kirim {prefix}asmaulhusna"
+    },
+    {
+      "name": "open",
+      "cat": "group",
+      "category": "GROUP",
+      "aliases": [
+        "open",
+        "buka",
+        "opengc",
+        "bukagrup"
+      ],
+      "desc": "Buka grup agar semua anggota bisa kirim pesan",
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "group",
+        "admin",
+        "botAdmin"
+      ],
+      "example": "Kirim {prefix}open"
+    },
+    {
+      "name": "close",
+      "cat": "group",
+      "category": "GROUP",
+      "aliases": [
+        "close",
+        "tutup",
+        "closegc",
+        "tutupgrup"
+      ],
+      "desc": "Tutup grup agar hanya admin yang bisa kirim pesan",
+      "limit": 0,
+      "level": 0,
+      "cd": 3,
+      "active": true,
+      "maintenance": false,
+      "beta": false,
+      "nitro": false,
+      "cons": [
+        "group",
+        "admin",
+        "botAdmin"
+      ],
+      "example": "Kirim {prefix}close"
     }
   ]
 }
