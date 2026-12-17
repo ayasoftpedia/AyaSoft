@@ -679,9 +679,27 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
 
         if (preset.type === "video") {
           const vOpts = am.parseVideoOptions(amArgs.slice(1), bufs.length);
-          await say(`⏳ Merender video *${preset.label}* (${bufs.length} foto • ${vOpts.duration}s • ${vOpts.quality} ${vOpts.fps}fps • No Watermark)...`);
+          const qMult = vOpts.quality === "1080p" ? 2.1 : vOpts.quality === "480p" ? 0.65 : 1.0;
+          const fMult = vOpts.fps === 60 ? 1.8 : 1.0;
+          const estSec = Math.max(8, Math.round((vOpts.duration * 1.15 + bufs.length * 1.5) * qMult * fMult));
+          const fmtTime = (sec) => sec >= 60 ? `${Math.floor(sec / 60)} menit ${sec % 60 ? (sec % 60) + " detik" : ""}`.trim() : `${sec} detik`;
+          await say(
+            `⏳ *Sedang memproses AM Edit...*\n` +
+            `• Preset: *${preset.label}*\n` +
+            `• Detail: ${bufs.length} foto • ${vOpts.duration}s • ${vOpts.quality} ${vOpts.fps}fps (No Watermark)\n` +
+            `• Perkiraan selesai: *~${fmtTime(estSec)}*`
+          );
+          const t0 = Date.now();
           const vidBuf = await am.renderViralVideo(bufs, preset.mode || presetKey, vOpts);
-          return sock.sendMessage(jid, { video: vidBuf, caption: `✨ *AM Edit — ${preset.label}* (${bufs.length} foto • ${vOpts.duration}s • ${vOpts.quality} ${vOpts.fps}fps)` }, { quoted: m });
+          const tookSec = Math.max(1, Math.round((Date.now() - t0) / 1000));
+          return sock.sendMessage(
+            jid,
+            {
+              video: vidBuf,
+              caption: `✅ *Selesai dalam ${fmtTime(tookSec)}!*\n✨ *AM Edit — ${preset.label}*\n(${bufs.length} foto • ${vOpts.duration}s • ${vOpts.quality} ${vOpts.fps}fps • No Watermark)`,
+            },
+            { quoted: m }
+          );
         }
         const outBuf = await am.renderImagePreset(bufs[0], presetKey);
         return sock.sendMessage(jid, { image: outBuf, caption: `✨ *AM Edit — ${preset.label}*` }, { quoted: m });
