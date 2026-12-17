@@ -13840,6 +13840,26 @@
       "cat": "sticker"
     },
     {
+      "name": "amedit",
+      "category": "TOOLS",
+      "desc": "Edit foto/video jedag-jedug dengan preset Alight Motion (jj, glow, dark, warm, cyber, retro, bw, hdr)",
+      "aliases": [
+        "amedit",
+        "ampreset",
+        "editam",
+        "jedagjedug",
+        "jj"
+      ],
+      "limit": 2,
+      "cd": 5,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "tools"
+    },
+    {
       "name": "iqc",
       "category": "TOOLS",
       "desc": "Fitur iqc (tools)",

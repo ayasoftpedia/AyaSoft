@@ -53,6 +53,7 @@ const ACTIONS = new Set([
   "mediafire",
   "pinterest",
   "screenshot",
+  "amedit",
 ]);
 
 const DEFAULT_AVATAR = "https://telegra.ph/file/24fa902ead26340f3df2c.png";
@@ -594,6 +595,25 @@ async function run({ sock, jid, m, name, text, sender, prefix, say }) {
         if (!effText || !/^https?:\/\//i.test(effText)) return say(`Format: *${prefix}screenshot <https://...>*`);
         const url = `https://my.izuka-api.xyz/api/tools/ssweb?url=${encodeURIComponent(effText)}`;
         return sendResult(sock, jid, m, say, await fetchMediaOrJson(url), `*[ SCREENSHOT ]* ${effText}`);
+      }
+
+      case "amedit": {
+        const am = require("./amedit");
+        const presetKey = am.resolvePreset(args[0]);
+        const targetMsg = await pickMediaMessage(m, ["image"]);
+        if (!targetMsg || !presetKey) {
+          return say(am.listPresetsText(prefix));
+        }
+        const imgBuf = await downloadMediaBuf(targetMsg);
+        if (!imgBuf) return say("Gagal mengunduh gambar. Pastikan kamu mengirim atau me-reply foto.");
+        const preset = am.PRESETS[presetKey];
+        if (preset.type === "video") {
+          await say(`⏳ Memproses video *${preset.label}* (5 detik)...`);
+          const vidBuf = await am.renderJedagJedugVideo(imgBuf);
+          return sock.sendMessage(jid, { video: vidBuf, caption: `✨ *AM Edit — ${preset.label}*` }, { quoted: m });
+        }
+        const outBuf = await am.renderImagePreset(imgBuf, presetKey);
+        return sock.sendMessage(jid, { image: outBuf, caption: `✨ *AM Edit — ${preset.label}*` }, { quoted: m });
       }
 
       default:
