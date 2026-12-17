@@ -199,8 +199,8 @@ function buildCtx({ uid, settings, pushName, sender, prefix, isOwner, isDev = fa
     sender,
     status: statusOf({ isDev, isOwner, premium }),
     ...E.view(uid, sender, settings),
-    // Owner selalu unlimited. Premium unlimited sampai masa premiumnya habis (diatur di E.view).
-    ...(isOwner ? { limit: "Unlimited" } : {}),
+    // Owner & Developer selalu unlimited. Premium unlimited sampai masa premiumnya habis (diatur di E.view).
+    ...(isOwner || isDev ? { limit: "Unlimited" } : {}),
     runtime: `${rd} hari ${rh} jam`,
     ownerList: ownerListOf(uid, settings),
     ...extra,
@@ -537,7 +537,9 @@ async function handleOne(bot, sock, m) {
 
   const mess = U.getMess(uid);
   const premium = !isOwner && E.isPremium(uid, sender);
-  const isDev = phoneOf(sock.user?.id) === sender || isPlatformDev;
+  const selfBotPhone = phoneOf(sock.user?.id);
+  const isAdminAcc = auth.findUserById(uid)?.role === "admin";
+  const isDev = isPlatformDev || (selfBotPhone && (selfBotPhone === sender || selfBotPhone === senderPn)) || (isAdminAcc && (fromMe || isOwner));
   const ctx = buildCtx({ uid, settings, pushName: m.pushName, sender, prefix: prefix || settings.prefixChars[0] || "", isOwner, isDev, premium, bot });
   const reply = (key, extra = {}) => {
     const fullCtx = { ...ctx, ...extra };
