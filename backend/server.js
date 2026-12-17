@@ -548,7 +548,7 @@ class Bot {
         logger,
         printQRInTerminal: false,
         syncFullHistory: false,
-        markOnlineOnConnect: !!U.getSettings(uid).allow?.nOnline,
+        markOnlineOnConnect: !!U.getSettings(this.userId).allow?.nOnline,
         connectTimeoutMs: 60_000,
         qrTimeout: 120_000,
         browser: browserIdentity(),
