@@ -638,6 +638,62 @@ def(["ytmp3", "yta", "ytaudio"], "Downloader", "all", "Download audio MP3 YouTub
     return c.reply(dlUrl ? `**${obj.title || "YouTube MP3"}**\nDownload MP3: ${dlUrl}` : "Gagal mengambil link MP3.");
   } catch (e) { return c.reply(`Gagal mengunduh MP3: ${e.message}`); }
 });
+def(["play", "musik", "song"], "Downloader", "all", "Cari & putar/download lagu full MP3 dari YouTube", async (c) => {
+  const q = c.args.join(" ").trim();
+  if (!q) return c.reply(`Format: ${c.prefix}play <judul lagu>`);
+  try {
+    let videoId = "", title = q;
+    const dm = q.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/))([A-Za-z0-9_-]{11})/);
+    if (dm) videoId = dm[1];
+    else {
+      const html = await fetch(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, {
+        headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(12000),
+      }).then((x) => x.text());
+      const mId = html.match(/"videoId":"([A-Za-z0-9_-]{11})"/);
+      if (mId) videoId = mId[1];
+      const mT = html.match(/"title":\{"runs":\[\{"text":"([^"]+)"\}/);
+      if (mT) title = mT[1];
+    }
+    if (!videoId) return c.reply(`Lagu "${q}" tidak ditemukan.`);
+    const ytUrl = `https://www.youtube.com/watch?v=${videoId}`;
+    const d = await fetchApiJson(`https://my.izuka-api.xyz/api/downloader/ytmp3?url=${encodeURIComponent(ytUrl)}`);
+    const obj = d?.result || d?.data || d || {};
+    const dlUrl = obj.download_url || obj.audio || obj.url || "";
+    return c.reply(`🎵 **${obj.title || title}**\n• YouTube: ${ytUrl}${dlUrl ? `\n• Audio MP3 Full: ${dlUrl}` : ""}`);
+  } catch (e) { return c.reply(`Gagal memutar lagu: ${e.message}`); }
+});
+def(["tiktok", "tt", "ttdl"], "Downloader", "all", "Download video TikTok tanpa watermark", async (c) => {
+  const link = c.args[0];
+  if (!link || !/tiktok\.com/i.test(link)) return c.reply(`Format: ${c.prefix}tiktok <link TikTok>`);
+  try {
+    const r = await fetchApiJson(`https://www.tikwm.com/api/?url=${encodeURIComponent(link)}&hd=1`);
+    const d = r?.data;
+    if (!d || (!d.play && !d.hdplay)) return c.reply("Video TikTok privat, dihapus, atau tidak ditemukan.");
+    return c.reply(`🎬 **${d.author?.unique_id || "TikTok"}**\n${(d.title || "").slice(0, 180)}\n• Video HD: ${d.hdplay || d.play}`);
+  } catch (e) { return c.reply(`Gagal download TikTok: ${e.message}`); }
+});
+def(["capcut", "ccdl", "capcutdl"], "Downloader", "all", "Download template video CapCut", async (c) => {
+  const link = c.args[0];
+  if (!link || !/capcut\.com/i.test(link)) return c.reply(`Format: ${c.prefix}capcut <link CapCut>`);
+  try { return c.reply(fmtApiObj("CAPCUT DOWNLOADER", await fetchApiJson(`https://api.snowping.cfd/api/downloader/capcut?url=${encodeURIComponent(link)}`))); }
+  catch (e) { return c.reply(`Gagal download CapCut: ${e.message}`); }
+});
+def(["pinterest", "pin"], "Search", "all", "Cari gambar dari Pinterest", async (c) => {
+  const q = c.args.join(" ").trim();
+  if (!q) return c.reply(`Format: ${c.prefix}pinterest <kata kunci>`);
+  try {
+    const r = await fetchApiJson(`https://my.izuka-api.xyz/api/search/pinterest?q=${encodeURIComponent(q)}`);
+    const arr = Array.isArray(r?.result) ? r.result : (Array.isArray(r?.data) ? r.data : []);
+    const pick = arr[Math.floor(Math.random() * Math.min(arr.length, 8))];
+    const img = typeof pick === "string" ? pick : (pick?.image || pick?.url || pick?.images_url || "");
+    return c.reply(img ? `🖼️ **Pinterest: ${q}**\n${img}` : `Gambar "${q}" tidak ditemukan.`);
+  } catch (e) { return c.reply(`Gagal mencari Pinterest: ${e.message}`); }
+});
+def(["screenshot", "ssweb"], "Tools", "all", "Screenshot tampilan website", async (c) => {
+  const link = c.args[0];
+  if (!link || !/^https?:\/\//i.test(link)) return c.reply(`Format: ${c.prefix}screenshot <https://...>`);
+  return c.reply(`📸 **Screenshot Website**\nhttps://my.izuka-api.xyz/api/tools/ssweb?url=${encodeURIComponent(link)}`);
+});
 
 extraplatform.registerAll(def, { targetOf, startedAt, fmtDur, KEY_PREFIX: PREFIX_KEY });
 
