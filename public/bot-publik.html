@@ -177,11 +177,21 @@
 
   .bc-top { display: flex; align-items: center; gap: 14px; }
   .bc-rating-top {
-    flex: none; margin-left: auto; text-align: right;
-    font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums;
+    flex: none; margin-left: auto; text-align: right; cursor: pointer;
+    font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums;
     color: #fbbf24; letter-spacing: -.02em; line-height: 1;
-    display: inline-flex; align-items: center; gap: 4px;
+    display: inline-flex; flex-direction: column; align-items: flex-end; gap: 3px;
+    background: none; border: 0; padding: 4px 6px; border-radius: 10px; transition: background .15s;
   }
+  .bc-rating-top:hover { background: rgba(251,191,36,.12); }
+  .bc-rating-top small { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+  .star-row { display: flex; justify-content: center; gap: 10px; margin: 14px 0 18px; }
+  .star-btn {
+    width: 44px; height: 44px; border-radius: 13px; border: 1px solid var(--border);
+    background: var(--field); color: var(--muted); font-size: 22px; cursor: pointer;
+    box-shadow: var(--su-inset); transition: transform .12s, color .12s, border-color .12s;
+  }
+  .star-btn.on { color: #fbbf24; border-color: rgba(251,191,36,.5); transform: scale(1.06); }
   .bc-ava-wrap { position: relative; width: 54px; height: 54px; flex: none; }
   .bc-ava {
     width: 54px; height: 54px; border-radius: 16px; overflow: hidden;
@@ -460,6 +470,25 @@
     </form>
   </div>
 
+  <!-- Pop-up Beri Rating 1-5 Bintang -->
+  <div class="ov" id="rateModal" role="dialog" aria-modal="true">
+    <div class="dlg" style="max-width:380px;text-align:center">
+      <h2 id="rateTitle" style="margin-bottom:6px">Beri Rating Bot</h2>
+      <p style="margin-bottom:4px">Pilih 1 sampai 5 bintang sesuai pengalaman kamu memakai bot ini.</p>
+      <div class="star-row" id="starRow">
+        <button type="button" class="star-btn" data-star="1">★</button>
+        <button type="button" class="star-btn" data-star="2">★</button>
+        <button type="button" class="star-btn" data-star="3">★</button>
+        <button type="button" class="star-btn" data-star="4">★</button>
+        <button type="button" class="star-btn" data-star="5">★</button>
+      </div>
+      <div class="dlg-acts" style="justify-content:center">
+        <button class="btn" type="button" id="cancelRate">Batal</button>
+        <button class="btn pri" type="button" id="submitRate">Kirim Rating</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Pop-up Konfirmasi Hapus Custom Soft UI -->
   <div class="ov" id="delModal" role="dialog" aria-modal="true">
     <div class="dlg" style="max-width:400px">
@@ -532,7 +561,10 @@ function render() {
             <span>Oleh ${esc(b.ownerName)}</span>
           </div>
         </div>
-        <div class="bc-rating-top" title="Rating real-time">★ ${Number(b.rating || 0).toFixed(1)}</div>
+        <button type="button" class="bc-rating-top" data-rate="${esc(b.id)}" data-rname="${esc(b.name)}" data-myrate="${Number(b.myRating || 0)}" title="Klik untuk beri rating 1–5 bintang">
+          <span>★ ${b.ratingCount ? Number(b.rating).toFixed(1) : "Baru"}</span>
+          <small>${b.ratingCount ? `${b.ratingCount} ulasan` : "Beri rating"}</small>
+        </button>
       </div>
 
       <div class="bc-details">
@@ -640,12 +672,40 @@ document.getElementById("grid").onclick = async (e) => {
     joinModal.classList.add("open");
     return;
   }
+  const rt = e.target.closest("[data-rate]");
+  if (rt) {
+    window.__rateBotId = rt.dataset.rate;
+    window.__rateStars = Number(rt.dataset.myrate || 5) || 5;
+    document.getElementById("rateTitle").textContent = "Rating " + (rt.dataset.rname || "Bot");
+    document.querySelectorAll("#starRow .star-btn").forEach((b) => b.classList.toggle("on", Number(b.dataset.star) <= window.__rateStars));
+    document.getElementById("rateModal").classList.add("open");
+    return;
+  }
   const dl = e.target.closest("[data-del]");
   if (dl) {
     delBotId = dl.dataset.del;
     document.getElementById("delModal").classList.add("open");
   }
 };
+const rateModal = document.getElementById("rateModal");
+document.getElementById("cancelRate").onclick = () => rateModal.classList.remove("open");
+rateModal.onclick = (e) => { if (e.target === rateModal) rateModal.classList.remove("open"); };
+document.getElementById("starRow").onclick = (e) => {
+  const b = e.target.closest("[data-star]"); if (!b) return;
+  window.__rateStars = Number(b.dataset.star);
+  document.querySelectorAll("#starRow .star-btn").forEach((x) => x.classList.toggle("on", Number(x.dataset.star) <= window.__rateStars));
+};
+document.getElementById("submitRate").onclick = async () => {
+  const btn = document.getElementById("submitRate"); btn.disabled = true;
+  try {
+    const r = await fetch("/api/public-bots/" + encodeURIComponent(window.__rateBotId) + "/rate", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ stars: window.__rateStars || 5 }),
+    });
+    if (r.ok) { rateModal.classList.remove("open"); load(); }
+  } finally { btn.disabled = false; }
+};
+
 const delModal = document.getElementById("delModal");
 document.getElementById("cancelDel").onclick = () => delModal.classList.remove("open");
 delModal.onclick = (e) => { if (e.target === delModal) delModal.classList.remove("open"); };

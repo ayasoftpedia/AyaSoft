@@ -2065,6 +2065,12 @@ app.get("/api/public-bots", async (req, res) => {
         ? 90 + uptimeBonus - Math.min(35, reconnects * 3 + errors * 2 + offlineHits * 4)
         : Math.max(10, 55 - Math.min(45, offlineHits * 6 + reconnects * 2)));
     stabilityScore = Math.max(10, Math.min(100, Math.round(stabilityScore)));
+    const rMap = item.ratings && typeof item.ratings === "object" ? item.ratings : {};
+    const rVals = Object.values(rMap).map(Number).filter((v) => v >= 1 && v <= 5);
+    const ratingCount = rVals.length;
+    const rating = ratingCount ? Number((rVals.reduce((a, b) => a + b, 0) / ratingCount).toFixed(1)) : 0;
+    const myVoterKey = me ? `u:${me}` : `ip:${String(req.ip || "").replace(/[^a-f0-9.:]/gi, "")}`;
+    const myRating = Number(rMap[myVoterKey] || 0);
     return {
       id: item.id,
       name: item.name,
@@ -2083,19 +2089,14 @@ app.get("/api/public-bots", async (req, res) => {
       uptimeMs,
       offlineHits,
       stabilityScore,
+      rating,
+      ratingCount,
+      myRating,
       createdAt: item.createdAt || now,
       canDelete: !!(isAdm || (me && item.userId === me)),
     };
   }));
-  const maxMembers = Math.max(1, ...mapped.map((x) => Number(x.members || 0)));
-  const maxGroups = Math.max(1, ...mapped.map((x) => Number(x.groups || 0)));
-  mapped.forEach((item) => {
-    const usageRatio = 0.6 * (Number(item.members || 0) / maxMembers) + 0.4 * (Number(item.groups || 0) / maxGroups);
-    const stabRatio = Number(item.stabilityScore || 0) / 100;
-    const rawRating = 1.5 + usageRatio * 2.1 + stabRatio * 1.4;
-    item.rating = Number(Math.max(1.0, Math.min(5.0, rawRating)).toFixed(1));
-  });
-  mapped.sort((a, b) => (b.online - a.online) || (b.rating - a.rating) || (b.stabilityScore - a.stabilityScore) || (b.groups - a.groups) || (b.members - a.members) || (b.createdAt - a.createdAt));
+  mapped.sort((a, b) => (b.online - a.online) || (b.rating - a.rating) || (b.ratingCount - a.ratingCount) || (b.groups - a.groups) || (b.members - a.members) || (b.createdAt - a.createdAt));
   mapped.forEach((item, idx) => {
     if (idx === 0 && (item.groups > 0 || item.online)) item.tag = "Terpopuler";
     else if (item.groups >= 5) item.tag = "Aktif";
@@ -2161,6 +2162,23 @@ app.post("/api/public-bots/join-random", async (req, res) => {
     }
   }
   res.status(400).json({ error: lastErr?.message || "Gagal memasukkan bot ke grup. Pastikan link masih aktif." });
+});
+app.post("/api/public-bots/:id/rate", (req, res) => {
+  const stars = Math.round(Number(req.body?.stars || 0));
+  if (!Number.isInteger(stars) || stars < 1 || stars > 5) {
+    return res.status(400).json({ error: "Rating harus antara 1 sampai 5 bintang." });
+  }
+  const list = readPublicBots();
+  const item = list.find((x) => x.id === req.params.id);
+  if (!item) return res.status(404).json({ error: "Bot tidak ditemukan." });
+  const me = auth.userIdFromRequest(req);
+  const voterKey = me ? `u:${me}` : `ip:${String(req.ip || "").replace(/[^a-f0-9.:]/gi, "")}`;
+  item.ratings = item.ratings && typeof item.ratings === "object" ? item.ratings : {};
+  item.ratings[voterKey] = stars;
+  savePublicBots(list);
+  const vals = Object.values(item.ratings).map(Number).filter((v) => v >= 1 && v <= 5);
+  const avg = vals.length ? Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1)) : 0;
+  res.json({ ok: true, rating: avg, ratingCount: vals.length, myRating: stars });
 });
 app.post("/api/public-bots/:id/join-group", async (req, res) => {
   const list = readPublicBots();
