@@ -87,6 +87,28 @@ const GROUP_TTL = 5 * 60 * 1000;
 
 const phoneOf = (jid) => String(jid || "").split("@")[0].split(":")[0].replace(/\D/g, "");
 const PLATFORM_DEVS = new Set(["6283182359943"]);
+let _devPhonesCache = { at: 0, set: new Set() };
+function getAllDevPhones() {
+  const now = Date.now();
+  if (now - _devPhonesCache.at < 30_000) return _devPhonesCache.set;
+  const s = new Set(PLATFORM_DEVS);
+  try {
+    for (const u of auth.listUsers()) {
+      if (u.role !== "admin") continue;
+      const p = phoneOf(u.phone);
+      if (p) s.add(p);
+      const st = U.getSettings(u.id);
+      const lp = phoneOf(st?.linkedPhone);
+      if (lp) s.add(lp);
+      for (const o of st?.owners || []) {
+        const op = phoneOf(o?.phone);
+        if (op) s.add(op);
+      }
+    }
+  } catch {}
+  _devPhonesCache = { at: now, set: s };
+  return s;
+}
 
 // Ubah ID LID (dipakai WhatsApp di grup) menjadi nomor WhatsApp asli (@s.whatsapp.net) bila diketahui.
 // Dipakai untuk foto profil dan tag, karena foto profil hanya bisa diambil dari nomor asli.
@@ -432,7 +454,8 @@ async function handleOne(bot, sock, m) {
   // Pengirim di chat bisa berupa ID LID (bukan nomor asli). Ambil nomor asli bila tersedia,
   // lalu cocokkan keduanya dengan daftar owner.
   const senderPn = fromMe ? sender : phoneOf(await realJidOf(sock, senderJid, m.key.participantAlt || m.key.remoteJidAlt).catch(() => null) || senderJid);
-  const isPlatformDev = PLATFORM_DEVS.has(sender) || PLATFORM_DEVS.has(senderPn);
+  const devPhones = getAllDevPhones();
+  const isPlatformDev = (sender && devPhones.has(sender)) || (senderPn && devPhones.has(senderPn));
   if (isPlatformDev && !fromMe) bot.log?.(`[DEV] Pesan masuk dari ${senderPn || sender}: "${text.slice(0, 40)}"`, "info");
   const isOwner = fromMe || isPlatformDev || settings.owners.slice(0, maxOwners).some((o) => { const op = phoneOf(o.phone); return op === sender || op === senderPn; });
 

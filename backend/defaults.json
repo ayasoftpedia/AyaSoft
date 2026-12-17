@@ -13822,6 +13822,24 @@
       "cat": "tools"
     },
     {
+      "name": "qc",
+      "category": "STICKER",
+      "desc": "Buat stiker quote chat dengan foto profil & nama pengirim",
+      "aliases": [
+        "qc",
+        "quote",
+        "quotely"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "sticker"
+    },
+    {
       "name": "iqc",
       "category": "TOOLS",
       "desc": "Fitur iqc (tools)",
