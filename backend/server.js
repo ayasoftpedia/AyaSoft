@@ -671,6 +671,7 @@ class Bot {
         syncFullHistory: false,
         markOnlineOnConnect: !!U.getSettings(this.userId).allow?.nOnline,
         connectTimeoutMs: 60_000,
+        keepAliveIntervalMs: 25_000,
         qrTimeout: 120_000,
         browser: browserIdentity(),
         getMessage: async (key) => {
@@ -791,6 +792,7 @@ class Bot {
         this.pairingCode = null;
         this._retryCount = 0;
         this._replacedRetries = 0;
+        this._badSessionRetries = 0;
         this.clearReconnectTimer();
         // Simpan nomor WhatsApp asli bot (bukan ID LID), dipakai di kartu profil.
         const jidNow = this.sock?.user?.id || "";
@@ -835,7 +837,7 @@ class Bot {
           this.metrics.reconnects++;
           this.clearReconnectTimer();
           const retryCount = isReplaced ? ++this._replacedRetries : (this._badSessionRetries = (this._badSessionRetries || 0) + 1);
-          const delayMs = Math.min(30000, 5000 * retryCount);
+          const delayMs = Math.min(15000, 3000 * retryCount);
           this.log(`${this.disconnectReason}, menyambung ulang otomatis (${retryCount}) dalam ${Math.round(delayMs / 1000)} dtk…`, "warn");
           this.setState("connecting");
           this._reconnectTimer = setTimeout(async () => {
