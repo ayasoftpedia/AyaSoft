@@ -89,10 +89,11 @@
     var initial = wraps.filter(function (w) { return w.querySelector(".nav-link.active"); })[0] || wraps[0];
     if (initial) setOpen(initial, true);
     wraps.forEach(function (w) {
-      w.querySelector(".nav-toggle").addEventListener("click", function () {
+      w.querySelector(".nav-toggle").addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
         var willOpen = !w.classList.contains("open");
-        wraps.forEach(function (x) { setOpen(x, false); });
-        if (willOpen) setOpen(w, true);
+        setOpen(w, willOpen);
       });
     });
   }
