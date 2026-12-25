@@ -7,34 +7,34 @@
 • Pembaruan halaman Tentang Developer dengan tampilan ekosistem teknologi interaktif dan direktori verifikasi keamanan domain.
 • Optimasi performa pemuatan halaman dashboard di perangkat mobile maupun desktop.
 
-*v2.6.0 (2026-12-17) — Bot Publik & Resmi, Tema Profil, Rating Asli & Stabilitas*
-• Direktori Bot Publik (/bot-publik) & Bot Resmi (/bot-resmi) dengan lencana terverifikasi, status online live, mode & prefix otomatis dari Config, serta fitur Pasang Bot Otomatis ke grup.
-• Sistem Rating Real-Time 1–5 bintang asli dari pengguna (1 user 1 rating) dan indikator Stabilitas berbasis kesehatan koneksi bot.
-• Tema Profil 5-tab di halaman Setting (Border, Logo, Badge, Banner AI animasi Ken Burns, dan Efek) lengkap dengan pratinjau langsung.
-• Pengaturan halaman Config terhubung penuh ke fitur bot (Footer Text menu, Online saat terhubung, Notif Premium, Join To Use Cooldown) dan status Developer (Limit Unlimited) pada .me, .profile, dan .menu.
-• Penambahan 35+ command REST API (Maker, Downloader YouTube MP3/TikTok/CapCut/AIO, 9 Stalker, Monopoly & Ludo, AI, Anime, Religi), auto-heal sesi Signal, dan fast-path .ping < 50ms.
+*v2.6.0 (2026-12-17) — Direktori Bot Publik, Bot Resmi & Tema Profil*
+• Peluncuran direktori Bot Publik dan Bot Resmi lengkap dengan lencana verifikasi, status online langsung, serta fitur pasang bot otomatis ke grup.
+• Sistem rating bintang 1–5 yang akurat dari pengguna serta indikator stabilitas berdasarkan kesehatan koneksi bot.
+• Kehadiran Tema Profil 5 kategori di halaman Pengaturan (Border, Logo, Badge, Banner animasi, dan Efek) dengan pratinjau langsung.
+• Integrasi penuh pengaturan halaman Config ke perilaku bot, termasuk footer menu, status online, notifikasi premium, dan jeda Join To Use.
+• Penambahan lebih dari 35 perintah hiburan, pengunduh media (YouTube MP3, TikTok, CapCut, All-in-One), cek profil, dan permainan papan interaktif.
 
-*v2.5.0 (2026-12-13) — Manajemen Developer, Dokumentasi & Peningkatan Bot*
-• Integrasi modul Manajemen Developer di Panel Admin & halaman /developer dinamis.
-• Halaman Dokumentasi Resmi standalone Soft UI (/dokumentasi).
-• Fitur .everyone, auto-respon global owner (.addrespon/.listrespon/.delrespon), .totalpesan real-time tanpa delay, serta diagnostik .cekplatform.
-• Peningkatan responsivitas tampilan mobile di semua ukuran layar.
+*v2.5.0 (2026-12-13) — Halaman Developer & Pusat Dokumentasi*
+• Peluncuran halaman Tentang Developer yang terintegrasi langsung dengan panel administrasi.
+• Kehadiran halaman Dokumentasi Resmi dengan panduan terstruktur dan pencarian cepat.
+• Penambahan fitur sebutan massal grup, auto-respon global owner, penghitung pesan real-time, serta diagnostik platform.
+• Peningkatan kenyamanan tata letak antarmuka di berbagai ukuran layar ponsel.
 
-*v2.4.0 (2026-12-12) — Command Lengkap & Fitur Media*
-• Seluruh 583 command bot aktif (AI, Ekonomi, Game, Fun, Search, Utilities, Sosial, Event, Grup & Moderasi).
-• Pencarian .pin / .pinterest lebih akurat sesuai kata kunci.
-• Tier rank profil diperbarui (Warrior III s/d Mythical Immortal).
-• .stickeraudio kini menghasilkan Video Note bersuara dari video atau foto/stiker + VN.
+*v2.4.0 (2026-12-12) — Ekspansi Perintah & Peningkatan Media*
+• Pengaktifan seluruh koleksi perintah pada kategori AI, Ekonomi, Game, Hiburan, Pencarian, Utilitas, Sosial, Event, dan Moderasi Grup.
+• Peningkatan akurasi hasil pencarian gambar Pinterest sesuai kata kunci pengguna.
+• Pembaruan sistem tingkatan rank profil mulai dari Warrior III hingga Mythical Immortal.
+• Peningkatan fitur stiker bersuara untuk mendukung konversi video maupun gabungan foto dengan pesan suara.
 
-*v2.3.0 (2026-12-11) — WhatsApp Web di Dashboard*
-• Akses WhatsApp Web langsung di dashboard dengan 5 menu (Chat, Status, Komunitas, Panggilan, Profil).
-• Kirim teks, foto, video, dokumen, VN, 160+ emoji, dan koleksi stiker.
-• Dukungan Status 24 jam, Channel WhatsApp, Kelola Grup, Pesan Berbintang & Message Archive.
+*v2.3.0 (2026-12-11) — Integrasi WhatsApp Web di Dashboard*
+• Pengelolaan percakapan WhatsApp langsung dari dashboard melalui lima menu utama: Chat, Status, Komunitas, Panggilan, dan Profil.
+• Dukungan penuh pengiriman teks, foto, video, dokumen, pesan suara, koleksi emoji, dan stiker.
+• Dukungan Status 24 jam, saluran WhatsApp, pengaturan grup, pesan berbintang, serta arsip pesan.
 
-*v2.2.0 (2026-12-10) — Discord Bot v2 & Mini-Game*
-• Discord Bot v2 dengan 40 slash command (/) & Rich Embeds.
-• Batas waktu otomatis di seluruh mini-game & perbaikan auto-kembali dari AFK.
+*v2.2.0 (2026-12-10) — Discord Bot v2 & Penyempurnaan Mini-Game*
+• Peluncuran Discord Bot generasi kedua dengan 40 perintah garis miring (slash command) dan tampilan embed interaktif.
+• Penambahan batas waktu otomatis pada mini-game serta penyempurnaan pemulihan status AFK otomatis.
 
-*v2.1.0 (2026-12-10) — Tampilan Web & Halaman Legal*
-• Statistik pengguna real-time & uptime di halaman utama.
-• Halaman Syarat & Ketentuan serta Kebijakan Privasi dengan tampilan Soft UI.
+*v2.1.0 (2026-12-10) — Statistik Publik & Dokumen Legal*
+• Penampilan statistik pengguna aktif dan uptime layanan secara real-time di halaman utama.
+• Pembaruan halaman Syarat & Ketentuan serta Kebijakan Privasi dengan tampilan yang lebih jelas dan mudah dibaca.
