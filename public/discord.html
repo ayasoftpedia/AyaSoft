@@ -940,10 +940,16 @@ setInterval(load, 5000); setInterval(loadStats, 30000);
 (() => {
 })();
 </script>
-<script src="https://panelpediabot.com/livechat.js" data-id="c58417b5542677b71b98c45ca5029b18" defer>  document.addEventListener("click", function (e) {
-    var q = e.target.closest(".faq-q");
-    if (q) { var it = q.closest(".faq-item"); if (it) it.classList.toggle("open"); }
-  });
+<script src="https://panelpediabot.com/livechat.js" data-id="c58417b5542677b71b98c45ca5029b18" defer></script>
+<script>
+document.addEventListener("click", function (e) {
+  var q = e.target.closest(".faq-q");
+  if (!q) return;
+  var it = q.closest(".faq-item");
+  if (!it) return;
+  it.classList.toggle("open");
+  q.setAttribute("aria-expanded", it.classList.contains("open") ? "true" : "false");
+});
 </script>
 </body>
 </html>
