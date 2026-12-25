@@ -391,6 +391,23 @@
   /* Sembunyikan scrollbar. Halaman dan area yang bisa di-scroll tetap bisa digeser. */
   html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
   *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  /* ---------- FAQ ---------- */
+  .faq-wrap { padding: 4px 20px 20px; }
+  .faq-q {
+    width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 16px 18px; margin-top: 12px; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; cursor: pointer;
+    color: var(--text); font-size: 14px; font-weight: 600; text-align: left; line-height: 1.4;
+    transition: border-color .2s;
+  }
+  .faq-q:hover { border-color: var(--brand-1); }
+  .chev { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; transition: transform .25s; color: var(--muted); }
+  .faq-item.open .chev { transform: rotate(180deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height .3s ease; padding: 0 18px; font-size: 13.5px; line-height: 1.7; color: var(--text-2); }
+  .faq-item.open .faq-a { max-height: 400px; padding: 12px 18px 14px; }
+  .faq-a ol { padding-left: 18px; }
+  .faq-a li { margin-bottom: 8px; }
+  .faq-a b { color: var(--text); font-weight: 600; }
 </style>
 <script id="ayaNotifScript">
 (function () {
@@ -426,6 +443,23 @@
   .nav-link.soon .beta + * { display: none; }
   .nav-link.soon:has(.beta)::after { margin-left: 8px; }
   .drawer-logo { cursor: pointer; }
+  /* ---------- FAQ ---------- */
+  .faq-wrap { padding: 4px 20px 20px; }
+  .faq-q {
+    width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 16px 18px; margin-top: 12px; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; cursor: pointer;
+    color: var(--text); font-size: 14px; font-weight: 600; text-align: left; line-height: 1.4;
+    transition: border-color .2s;
+  }
+  .faq-q:hover { border-color: var(--brand-1); }
+  .chev { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; transition: transform .25s; color: var(--muted); }
+  .faq-item.open .chev { transform: rotate(180deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height .3s ease; padding: 0 18px; font-size: 13.5px; line-height: 1.7; color: var(--text-2); }
+  .faq-item.open .faq-a { max-height: 400px; padding: 12px 18px 14px; }
+  .faq-a ol { padding-left: 18px; }
+  .faq-a li { margin-bottom: 8px; }
+  .faq-a b { color: var(--text); font-weight: 600; }
 </style>
 <script id="ayaNavScript">
 /* Navigasi seragam: menu profil, tombol Keluar, logo, dan item menu yang belum tersedia */
@@ -543,6 +577,23 @@ document.addEventListener("click", function (e) {
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid2 { grid-template-columns: minmax(0, 1fr); }
   }
+  /* ---------- FAQ ---------- */
+  .faq-wrap { padding: 4px 20px 20px; }
+  .faq-q {
+    width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 16px 18px; margin-top: 12px; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; cursor: pointer;
+    color: var(--text); font-size: 14px; font-weight: 600; text-align: left; line-height: 1.4;
+    transition: border-color .2s;
+  }
+  .faq-q:hover { border-color: var(--brand-1); }
+  .chev { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; transition: transform .25s; color: var(--muted); }
+  .faq-item.open .chev { transform: rotate(180deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height .3s ease; padding: 0 18px; font-size: 13.5px; line-height: 1.7; color: var(--text-2); }
+  .faq-item.open .faq-a { max-height: 400px; padding: 12px 18px 14px; }
+  .faq-a ol { padding-left: 18px; }
+  .faq-a li { margin-bottom: 8px; }
+  .faq-a b { color: var(--text); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -674,7 +725,7 @@ document.addEventListener("click", function (e) {
   </div>
 
   <div class="grid2">
-    <div class="card" style="margin-top:14px">
+    <div class="card" style="margin-top:14px;display:none">
       <div class="section-head"><h3>Pemakaian 7 Hari</h3><p>Jumlah command yang dijalankan di <span class="pname"></span></p></div>
       <div class="section-body">
         <div class="chart" id="chart"></div>
@@ -692,15 +743,53 @@ document.addEventListener("click", function (e) {
   <div class="card" style="margin-top:14px">
     <div class="section-head"><h3>Kontrol Bot</h3><p id="ctlSub">Hubungkan bot dengan token</p></div>
     <div class="section-body">
-      <div id="guide"></div>
+      <div id="guide" style="display:none"></div>
       <label class="field-label" for="tok">Token <span class="req">*</span></label>
       <div class="row2"><input class="input" id="tok" type="password" autocomplete="off" /><button class="btn-sm" id="saveTok">Simpan</button></div>
-      <p class="hint2" id="tokHint"></p>
+      <p class="hint2" id="tokHint" style="display:none"></p>
       <label class="field-label" for="own">ID owner</label>
       <div class="row2"><input class="input" id="own" type="text" inputmode="numeric" placeholder="ID angka, pisah dengan koma" /><button class="btn-sm" id="saveOwn">Simpan</button></div>
-      <p class="hint2">Kirim <b>!id</b> ke bot untuk melihat ID kamu. Maksimal 5 owner.</p>
       <div class="err-note" id="errNote" style="display:none"></div>
       <div class="controls"><button class="ctl ctl-start" id="startBtn">Start</button><button class="ctl ctl-stop" id="stopBtn" disabled>Stop</button><button class="ctl ctl-del" id="delBtn">Hapus Token</button></div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="card" style="margin-top:14px">
+    <div class="section-head">
+      <h3>FAQ</h3>
+      <p>Panduan &amp; pertanyaan yang sering ditanyakan seputar Bot Telegram</p>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item open">
+        <button class="faq-q" type="button">Bagaimana cara membuat dan menghubungkan token Bot Telegram?
+          <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a">
+          <ol>
+            <li>Buka <b>@BotFather</b> di Telegram, lalu kirim perintah <b>/newbot</b>.</li>
+            <li>Ikuti instruksi untuk memberi nama dan username bot.</li>
+            <li>Salin token yang diberikan, tempel di kolom <b>Token</b> di atas, lalu klik <b>Simpan</b>.</li>
+            <li>Tekan tombol <b>Start</b> untuk menyalakan bot.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Bagaimana cara mendapatkan ID owner?
+          <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a">
+          <p>Kirim perintah <b>!id</b> ke bot Telegram kamu untuk melihat ID angka milikmu. Masukkan di kolom <b>ID owner</b> (pisahkan dengan koma jika lebih dari satu, maksimal 5 owner), lalu klik <b>Simpan</b>.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Kenapa fitur antilink/antispam tidak jalan di grup?
+          <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a">
+          <p>Pastikan bot sudah dijadikan <b>Admin</b> di grup tersebut, atau matikan pengaturan <b>Group Privacy</b> melalui @BotFather agar bot dapat membaca pesan anggota.</p>
+        </div>
+      </div>
     </div>
   </div>
 </main>
@@ -845,6 +934,10 @@ setInterval(load, 5000); setInterval(loadStats, 30000);
 (() => {
 })();
 </script>
-<script src="https://panelpediabot.com/livechat.js" data-id="c58417b5542677b71b98c45ca5029b18" defer></script>
+<script src="https://panelpediabot.com/livechat.js" data-id="c58417b5542677b71b98c45ca5029b18" defer>  document.addEventListener("click", function (e) {
+    var q = e.target.closest(".faq-q");
+    if (q) { var it = q.closest(".faq-item"); if (it) it.classList.toggle("open"); }
+  });
+</script>
 </body>
 </html>
