@@ -330,7 +330,7 @@ app.get("/api/auth/google/callback", async (req, res) => {
   const rawCookie = String(req.headers.cookie || "");
   const m = rawCookie.match(/(?:^|;\s*)aya_gstate=([^;]+)/);
   const cookieState = m ? m[1] : "";
-  const st = state && state === cookieState ? googleStates.get(state) : null;
+  const st = state && (!cookieState || state === cookieState) ? googleStates.get(state) : null;
   googleStates.delete(state);
   const secure = process.env.COOKIE_SECURE === "1" || !!req.secure ? "; Secure" : "";
   res.setHeader("Set-Cookie", `aya_gstate=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`);
