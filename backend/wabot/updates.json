@@ -1,0 +1,101 @@
+{
+  "channelJid": "120363415601880277@newsletter",
+  "pendingDescription": "",
+  "autoPost": true,
+  "lastPostedVersion": "v1.1.3",
+  "releases": [
+    {
+      "version": "v1.1.3",
+      "date": "19 Desember 2026",
+      "items": [
+        {
+          "title": "Menambahkan minigame #fishit",
+          "desc": "Game memancing lengkap dengan sistem pancingan (#rodshop), umpan (#umpanshop), #enchant, mutasi ikan (#mutasifish), #tas, #sell, #trade, #galery, dan #mission rahasia."
+        },
+        {
+          "title": "Menambahkan stiker animasi #brat2",
+          "desc": "Buat stiker brat bergaya teks muncul satu per satu dengan efek kilau diagonal yang mendukung emoji."
+        }
+      ]
+    },
+    {
+      "version": "v1.1.2",
+      "date": "19 Desember 2026",
+      "items": [
+        {
+          "title": "Memperbaiki #play agar lebih akurat",
+          "desc": "Hasil pencarian lagu sekarang otomatis menyaring versi DJ/remix jika tidak diminta, sehingga lagu yang dikirim lebih sesuai dengan kata kunci."
+        },
+        {
+          "title": "Memisahkan sesi tiap game",
+          "desc": "Anggota grup sekarang bisa memainkan beberapa game berbeda secara bersamaan (mis. #tebakgambar dan #tebakbom) tanpa saling menimpa."
+        },
+        {
+          "title": "Memperbaiki #tebakgambar dan rekap #tebakbom",
+          "desc": "Soal #tebakgambar kini tampil normal tanpa error, dan akhir permainan #tebakbom menampilkan rekap total kotak serta hadiah per pemain."
+        },
+        {
+          "title": "Mempercepat #brat, #bratvid, dan respons grup",
+          "desc": "Pembuatan stiker #brat dan #bratvid kini jauh lebih cepat (tetap mendukung emoji berwarna), dan balasan bot di grup lebih responsif."
+        },
+        {
+          "title": "Memperbaiki perintah media saat membalas pesan lama",
+          "desc": "#sticker, #sa, #smeme, #tomp3, #tovn, dan perintah media lainnya tetap bisa digunakan walau membalas media yang sudah berjam-jam."
+        }
+      ]
+    },
+    {
+      "version": "v1.1.1",
+      "date": "19 Desember 2026",
+      "items": [
+        {
+          "title": "Memperbaiki #listtotalpesan",
+          "desc": "Daftar total pesan sekarang langsung menampilkan semua member grup, otomatis menghitung total di bawah, dan menghapus member yang keluar dari grup."
+        },
+        {
+          "title": "Menambahkan #antibot, #antidelete, dan #antibadword",
+          "desc": "Admin grup sekarang bisa mengaktifkan perlindungan otomatis terhadap bot lain, pesan dihapus, dan kata terlarang."
+        },
+        {
+          "title": "Menambahkan #nexara, #nulis, dan #smeme",
+          "desc": "Tersedia chat AI dengan memori obrolan dan pilihan gaya bicara, fitur tulis kertas bergaris, serta pembuat stiker meme."
+        }
+      ]
+    },
+    {
+      "version": "v1.1.0",
+      "date": "18 Desember 2026",
+      "items": [
+        {
+          "title": "Menambahkan .settema",
+          "desc": "Admin grup sekarang bisa mengganti tema chat grup untuk semua anggota dengan warna (mis. .settema pink atau kode hex), foto wallpaper, skema warna bubble (.settema preset royal-blue, atau gabung seperti .settema hitam bubble emerald), atau kembali ke bawaan dengan .settema reset."
+        },
+        {
+          "title": "Menambahkan .antidesah",
+          "desc": "Admin grup bisa mengaktifkan .antidesah untuk menghapus, memberi warn, atau mengeluarkan member yang mengirim audio atau stiker bersuara prank yang sudah didaftarkan lewat .antidesah add."
+        },
+        {
+          "title": "Memperbarui .antiluar",
+          "desc": "Admin grup sekarang bisa memilih sendiri kode negara yang boleh masuk lewat .antiluar set 62 60 1 atau mengembalikannya ke bawaan (62, 60, 65) dengan .antiluar reset. Daftar kode negara juga tampil di .groupinfo."
+        },
+        {
+          "title": "Menambahkan fitur Status Grup (.upswgc & .upswgcv2)",
+          "desc": "Owner dan admin sekarang bisa langsung memposting teks, foto, maupun video ke status profil grup, serta mengatur .antigroupsw dengan mode delete, warn, atau kick."
+        },
+        {
+          "title": "Melengkapi .stickeraudio (.sa)",
+          "desc": "Stiker bersuara dari video sampai 30 detik sekarang bergerak sepanjang videonya. Sekarang juga mendukung kirim gambar + balas audio sekaligus (suara tanpa batas untuk stiker diam), .sa visual, .sa batal, serta terbaca normal di .toimg dan .antisticker."
+        },
+        {
+          "title": "Memperbaiki .ig dan .listgroup",
+          "desc": "Link share Instagram (instagram.com/share/...) sekarang bisa didownload tanpa error, daftar .listgroup diurutkan dari member terbanyak, dan .listgroup --show-limit-received kini menampilkan data limit tiap grup."
+        }
+      ]
+    }
+  ],
+  "lastMessageKey": {
+    "remoteJid": "120363415601880277@newsletter",
+    "fromMe": true,
+    "id": "YUEPONTA781CFC9395776BA2"
+  }
+}
