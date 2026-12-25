@@ -86,6 +86,15 @@
   window.addEventListener("load", syncMeta);
   new MutationObserver(syncMeta).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme"] });
 
+  // Muat pengubah bahasa & auto-terjemahan global AyaSoft (khusus di dalam dashboard, bukan halaman login/publik)
+  if (!/^\/(login|register|admin-login|landing|forgot|reset)(\.html)?$/i.test(location.pathname) && !document.getElementById("ayaI18nScript")) {
+    var i18n = document.createElement("script");
+    i18n.id = "ayaI18nScript";
+    i18n.src = "/i18n.js?v=10";
+    i18n.defer = true;
+    document.head.appendChild(i18n);
+  }
+
   // Tambahkan menu Bot Publik (/bot-publik) ke menu grup burger pada semua halaman dashboard.
   function mountPublicBotsLink() {
     var nav = document.querySelector(".drawer nav");
