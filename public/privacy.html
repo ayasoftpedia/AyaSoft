@@ -4,13 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kebijakan Privasi — AyaSoft</title>
+  <meta name="description" content="Kebijakan Privasi resmi platform AyaSoft (ayasoft.my.id) mengenai pengumpulan, penggunaan, isolasi, keamanan, dan hak perlindungan data pribadi pengguna sesuai UU PDP No. 27 Tahun 2022." />
   <link rel="icon" href="/assets/ayasoft-icon-192.png" />
   <link rel="stylesheet" href="/soft-ui.css?v=2" />
   <style>
     * { box-sizing: border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.75; }
     .topbar { position:sticky; top:0; z-index:40; background:var(--bg); border-bottom:1px solid var(--border); }
-    .topbar-in { max-width:960px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .topbar-in { max-width:980px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
     .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:800; font-size:17px; }
     .brand img { width:30px; height:30px; border-radius:10px; box-shadow:var(--su-raise-sm); }
     .nav-links { display:flex; align-items:center; gap:8px; font-size:13px; flex-wrap:wrap; }
@@ -19,24 +20,26 @@
     .nav-links a.chip:hover { color:var(--text); }
     .nav-links a.chip:active { transform:scale(.97); box-shadow:var(--su-inset); }
     .nav-links a.chip.active { background:#6366f1; color:#fff; border-color:transparent; }
-    .container { max-width:960px; margin:28px auto 64px; padding:0 20px; }
-    .hero-card { padding:28px; margin-bottom:22px; }
-    .hero-meta { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .container { max-width:980px; margin:28px auto 64px; padding:0 20px; }
+    .hero-card { padding:30px; margin-bottom:22px; }
+    .hero-meta { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
     .hero-card .chip { display:inline-flex; padding:5px 12px; font-size:12px; font-weight:600; color:var(--muted); }
-    .hero-card h1 { margin:0 0 8px; font-size:26px; letter-spacing:-0.02em; color:var(--text); }
-    .hero-card p { margin:0; color:var(--muted); font-size:14.5px; max-width:720px; }
-    .doc { padding:28px; }
-    .doc h2 { font-size:17.5px; margin:26px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--border); color:var(--text); }
+    .hero-card h1 { margin:0 0 10px; font-size:27px; letter-spacing:-0.02em; color:var(--text); }
+    .hero-card p { margin:0; color:var(--muted); font-size:14.5px; max-width:780px; }
+    .doc { padding:30px; }
+    .doc h2 { font-size:18px; margin:28px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--border); color:var(--text); }
     .doc h2:first-child { margin-top:0; }
+    .doc h3 { font-size:15px; margin:16px 0 6px; color:var(--text); }
     .doc p, .doc li { color:var(--text-2); font-size:14.5px; }
     .doc ul { padding-left:20px; margin:8px 0 14px; }
-    .doc li { margin-bottom:6px; }
+    .doc li { margin-bottom:7px; }
     .doc strong { color:var(--text); }
     .doc a { color:#6366f1; text-decoration:none; font-weight:600; }
     .doc a:hover { text-decoration:underline; }
+    .doc code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; padding:2px 6px; border-radius:6px; background:var(--surface-2); color:var(--text); }
     .foot { text-align:center; margin-top:26px; font-size:13px; color:var(--muted); }
     .foot a { color:#6366f1; text-decoration:none; font-weight:600; }
-    @media (max-width:640px) { .hero-card, .doc { padding:20px 18px; } .hero-card h1 { font-size:21px; } }
+    @media (max-width:640px) { .hero-card, .doc { padding:20px 18px; } .hero-card h1 { font-size:22px; } }
   </style>
 </head>
 <body>
@@ -55,67 +58,106 @@
   <main class="container">
     <section class="card hero-card">
       <div class="hero-meta">
-        <span class="chip">Dokumen Resmi • Berlaku Efektif Desember 2026</span>
-        <span class="chip" id="liveVer">Platform v2.6.0</span>
-        <span class="chip">Mengacu UU PDP No. 27/2022</span>
+        <span class="chip">Dokumen Hukum Resmi • Berlaku Efektif 25 Desember 2026</span>
+        <span class="chip" id="liveVer">Platform v2.7.0</span>
+        <span class="chip">Kepatuhan UU PDP No. 27/2022</span>
       </div>
       <h1>Kebijakan Privasi (Privacy Policy)</h1>
-      <p>AyaSoft berkomitmen melindungi privasi, kerahasiaan, dan keamanan data pribadi Anda saat menggunakan dashboard web, direktori Bot Publik/Resmi, maupun layanan otomasi bot WhatsApp, Telegram, dan Discord.</p>
+      <p>Kebijakan Privasi ini menjelaskan secara transparan bagaimana <strong>AyaSoft</strong> (<strong>ayasoft.my.id</strong>) mengumpulkan, menyimpan, memproses, melindungi, dan menghapus data pribadi serta data operasional Anda ketika menggunakan situs web, dashboard manajemen, direktori Bot Publik/Resmi, maupun layanan otomasi bot WhatsApp, Telegram, dan Discord.</p>
     </section>
 
     <article class="card doc">
-      <h2>1. Data yang Kami Kumpulkan</h2>
+      <h2>1. Ruang Lingkup &amp; Pengendali Data</h2>
+      <p>Kebijakan Privasi ini berlaku bagi seluruh pengunjung, pengguna terdaftar, pemilik bot, dan anggota komunitas yang berinteraksi dengan ekosistem layanan <strong>AyaSoft</strong> yang dikelola oleh <strong>Satya (AyaSoft)</strong>. Dengan mendaftar, masuk, atau menggunakan layanan kami, Anda menyatakan telah membaca dan memahami tata cara pemrosesan data yang diuraikan dalam dokumen ini.</p>
+
+      <h2>2. Kategori Data yang Kami Kumpulkan</h2>
+      <h3>2.1 Data Identitas &amp; Akun</h3>
       <ul>
-        <li><strong>Data Akun &amp; Profil:</strong> Nama tampilan, alamat email, kata sandi (disimpan menggunakan hash kriptografi satu arah yang tidak dapat dibaca balik), nomor WhatsApp (opsional), foto profil, serta preferensi <em>Tema Profil</em> (border, logo, badge, banner, dan efek).</li>
-        <li><strong>Data Konfigurasi &amp; Sesi Bot:</strong> Pengaturan halaman Config (nama bot, packname/author stiker, footer, limit harian, daftar owner, prefix, notifikasi otomatis, Join To Use), token bot Telegram/Discord, serta sesi autentikasi WhatsApp Multi-Device.</li>
-        <li><strong>Data Direktori Bot Publik &amp; Rating:</strong> Jika Anda mendaftarkan bot ke halaman <em>Bot Publik</em> atau <em>Bot Resmi</em>, informasi publik seperti nama bot, nomor bot, negara, jumlah grup aktif, mode/prefix, status online, indikator stabilitas, dan rating bintang (1–5) yang diberikan pengguna akan ditampilkan secara publik.</li>
-        <li><strong>Data Percakapan &amp; WhatsApp Web:</strong> Riwayat pesan, kontak, grup, status, dan arsip pesan yang diterima oleh instance bot milik Anda semata-mata untuk ditampilkan di dashboard WhatsApp Web Anda secara terisolasi.</li>
-        <li><strong>Data Transaksi &amp; Log Teknis:</strong> Riwayat invoice pembayaran QRIS/paket, alamat IP, jenis browser/perangkat, dan log diagnostik sistem untuk pemeliharaan stabilitas serta pencegahan penyalahgunaan.</li>
+        <li><strong>Informasi Pendaftaran:</strong> Nama tampilan, alamat email, kata sandi (disimpan secara permanen dalam bentuk hash kriptografi satu arah yang tidak dapat dibaca kembali), serta nomor WhatsApp apabila diisi secara sukarela.</li>
+        <li><strong>Autentikasi Pihak Ketiga (Google OAuth):</strong> Apabila Anda masuk menggunakan akun Google, kami hanya menerima profil dasar (nama, alamat email, dan foto profil) yang dibutuhkan untuk membuat dan memverifikasi akun Anda.</li>
+        <li><strong>Personalisasi Akun:</strong> Foto profil yang Anda unggah serta preferensi <em>Tema Profil</em> (border, logo, badge, banner, dan efek tampilan).</li>
       </ul>
 
-      <h2>2. Tujuan Pemrosesan Data</h2>
+      <h3>2.2 Data Konfigurasi &amp; Kredensial Bot</h3>
       <ul>
-        <li>Menjalankan, menyinkronkan, dan memelihara koneksi bot WhatsApp, Telegram, Discord, serta dashboard WhatsApp Web milik Anda secara stabil.</li>
-        <li>Memproses autentikasi akun, pemulihan kata sandi, notifikasi otomatis (status premium, masa aktif sewa, peringatan sistem), dan verifikasi transaksi pembayaran.</li>
-        <li>Menghitung indikator stabilitas koneksi dan rating pengguna secara akurat (1 akun 1 rating) di direktori Bot Publik &amp; Bot Resmi tanpa manipulasi.</li>
-        <li>Mendeteksi serta mencegah spam, penyalahgunaan API, akses tidak sah, dan gangguan keamanan infrastruktur.</li>
+        <li>Pengaturan bot pada halaman <em>Config</em>: nama bot, packname dan author stiker, footer menu, batas limit harian, harga konversi limit, daftar nomor owner, karakter dan mode prefix, status notifikasi otomatis, serta aturan <em>Join To Use</em>.</li>
+        <li>Kustomisasi teks balasan otomatis (<em>Mess</em>), pengaturan perintah (<em>Command</em>), template menu, serta <em>Custom Script</em> yang Anda tulis sendiri.</li>
+        <li>Data sesi autentikasi WhatsApp Multi-Device, token bot Telegram, dan token bot Discord yang Anda hubungkan agar bot dapat berjalan 24 jam.</li>
       </ul>
 
-      <h2>3. Isolasi Data &amp; Standar Keamanan</h2>
+      <h3>2.3 Data Direktori Bot Publik, Bot Resmi &amp; Rating</h3>
       <ul>
-        <li>Setiap akun pengguna memiliki direktori penyimpanan dan sesi bot yang <strong>terisolasi secara ketat</strong>; pengguna lain tidak dapat mengakses percakapan, media, arsip, maupun kredensial bot milik Anda.</li>
-        <li>Kredensial sesi WhatsApp (Signal keys) dan token bot disimpan secara aman di sisi server dan tidak pernah diekspos ke browser publik maupun pihak lain.</li>
-        <li>Kami <strong>tidak pernah menjual, menyewakan, atau memperdagangkan</strong> data pribadi pengguna kepada pihak ketiga mana pun.</li>
+        <li>Apabila Anda mendaftarkan bot ke halaman <strong>Bot Publik</strong> atau <strong>Bot Resmi</strong>, data yang ditampilkan kepada publik meliputi: nama bot, nomor bot, negara, avatar akun pemilik, jumlah grup aktif, total pengguna, mode &amp; prefix, status koneksi (online/offline), indikator stabilitas koneksi, serta skor rata-rata rating bintang (1–5) dan jumlah penilai.</li>
+        <li>Kami menyimpan catatan keterkaitan antara akun penilai dan bot yang dinilai semata-mata untuk memastikan aturan <strong>1 akun 1 rating</strong> berjalan adil dan bebas manipulasi.</li>
       </ul>
 
-      <h2>4. Media Sekali Lihat (View Once)</h2>
-      <p>Sesuai prinsip privasi protokol WhatsApp, AyaSoft tidak membobol, memalsukan akses, atau mengarsipkan paksa isi media <em>View Once</em> (Sekali Lihat). Sistem hanya menampilkan penanda metadata yang sah secara protokol.</p>
-
-      <h2>5. Integrasi &amp; Layanan Pihak Ketiga</h2>
-      <p>Untuk menjalankan fitur yang Anda aktifkan, sebagian data diproses melalui penyedia pihak ketiga terkait, meliputi <strong>WhatsApp</strong>, <strong>Telegram Bot API</strong>, <strong>Discord API</strong>, penyedia pembayaran <strong>QRIS</strong>, layanan email <strong>SMTP</strong>, serta penyedia <strong>REST API eksternal</strong> untuk fitur hiburan/downloader/maker/AI yang dipanggil secara sukarela melalui perintah bot. Pemrosesan oleh pihak ketiga tersebut tunduk pada kebijakan privasi masing-masing penyedia.</p>
-
-      <h2>6. Cookie &amp; Penyimpanan Lokal Browser</h2>
-      <p>Kami menggunakan cookie sesi terautentikasi (<code>HttpOnly</code>) dan <em>localStorage</em> browser untuk menjaga status login Anda, mengingat preferensi tema antarmuka (terang/gelap), serta menyimpan konfigurasi tampilan dashboard.</p>
-
-      <h2>7. Retensi &amp; Penghapusan Data</h2>
+      <h3>2.4 Data Percakapan &amp; WhatsApp Web</h3>
       <ul>
-        <li>Data akun dan konfigurasi disimpan selama akun Anda aktif atau selama diperlukan untuk menyediakan layanan.</li>
-        <li>Bot publik yang tidak aktif selama lebih dari 15 hari berturut-turut dapat dibersihkan otomatis dari direktori publik (kecuali Bot Resmi).</li>
-        <li>Anda dapat memutuskan sesi bot, mereset sesi autentikasi, menghapus bot dari direktori publik, atau mengajukan penghapusan akun beserta seluruh data terkait secara permanen kapan saja melalui kontak resmi kami.</li>
+        <li>Riwayat pesan, daftar kontak, informasi grup, status, dan arsip pesan yang diterima oleh instance bot milik Anda diproses semata-mata untuk menjalankan perintah bot dan menampilkannya pada dashboard <strong>WhatsApp Web</strong> milik Anda secara terisolasi.</li>
+        <li>AyaSoft tidak membaca, menganalisis, atau memanfaatkan isi percakapan pribadi Anda untuk tujuan periklanan maupun profilisasi komersial.</li>
       </ul>
 
-      <h2>8. Hak Subjek Data (UU PDP Indonesia)</h2>
-      <p>Sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP), Anda berhak untuk mengakses, memperbarui, mengoreksi, menarik persetujuan pemrosesan, serta meminta penghapusan data pribadi Anda yang tersimpan di sistem AyaSoft.</p>
-
-      <h2>9. Perubahan Kebijakan Privasi</h2>
-      <p>Kami dapat memperbarui Kebijakan Privasi ini sewaktu-waktu seiring pengembangan fitur baru atau penyesuaian regulasi. Versi terbaru beserta tanggal berlaku efektif akan selalu ditampilkan di bagian atas halaman ini.</p>
-
-      <h2>10. Kontak Resmi &amp; Permintaan Privasi</h2>
-      <p>Jika Anda memiliki pertanyaan, laporan keamanan, atau permintaan penghapusan data terkait privasi, silakan hubungi pengembang resmi <strong>AyaSoft (Satya)</strong> melalui:</p>
+      <h3>2.5 Data Transaksi, Dukungan &amp; Log Teknis</h3>
       <ul>
-        <li><strong>Email:</strong> <a href="mailto:notify@ayasoft.my.id">notify@ayasoft.my.id</a></li>
+        <li>Riwayat pemesanan paket, invoice pembayaran (termasuk transaksi QRIS), status langganan per platform, serta riwayat komunikasi tiket dukungan.</li>
+        <li>Data teknis standar seperti alamat IP, jenis browser, sistem operasi, stempel waktu akses, serta log diagnostik server dan bot untuk menjaga kestabilan sistem, pemulihan koneksi otomatis, dan pencegahan penyalahgunaan.</li>
+      </ul>
+
+      <h2>3. Dasar Hukum &amp; Tujuan Pemrosesan Data</h2>
+      <ul>
+        <li><strong>Pelaksanaan Layanan:</strong> Menyediakan, mengoperasikan, menyinkronkan, dan memelihara bot WhatsApp, Telegram, Discord, serta dashboard web sesuai konfigurasi Anda.</li>
+        <li><strong>Autentikasi &amp; Keamanan Akun:</strong> Memverifikasi identitas login, melindungi sesi dari akses tidak sah, mencegah spam, penyalahgunaan API, serta menjaga integritas infrastruktur.</li>
+        <li><strong>Administrasi Pembayaran &amp; Notifikasi:</strong> Memproses aktivasi paket berbayar, pengingat masa aktif sewa/premium, serta notifikasi perubahan layanan penting.</li>
+        <li><strong>Kualitas &amp; Keandalan Sistem:</strong> Menghitung indikator stabilitas koneksi secara objektif berdasarkan performa aktual dan memfasilitasi pemecahan masalah teknis.</li>
+      </ul>
+
+      <h2>4. Isolasi Data &amp; Standar Keamanan</h2>
+      <ul>
+        <li><strong>Isolasi Per Akun:</strong> Setiap akun pengguna memiliki ruang penyimpanan data, sesi bot, dan arsip percakapan yang terisolasi secara ketat. Pengguna lain tidak memiliki akses ke kredensial, percakapan, media, maupun konfigurasi bot milik Anda.</li>
+        <li><strong>Proteksi Kredensial &amp; Transmisi:</strong> Seluruh lalu lintas web dilindungi enkripsi HTTPS/TLS serta kebijakan keamanan header (<em>Content Security Policy</em>, perlindungan frame/clickjacking, dan cookie sesi <code>HttpOnly</code>). Kredensial sesi dan token bot tidak pernah diekspos ke publik.</li>
+        <li><strong>Larangan Penjualan Data:</strong> AyaSoft <strong>tidak pernah menjual, menyewakan, menukar, atau memperdagangkan</strong> data pribadi pengguna kepada pihak ketiga mana pun.</li>
+      </ul>
+
+      <h2>5. Media Sekali Lihat (View Once)</h2>
+      <p>Sesuai prinsip privasi dan batasan protokol WhatsApp, AyaSoft tidak membobol, memalsukan akses, atau mengarsipkan secara paksa konten media <em>View Once</em> (Sekali Lihat). Sistem hanya menampilkan penanda metadata yang sah secara protokol.</p>
+
+      <h2>6. Layanan &amp; Integrasi Pihak Ketiga</h2>
+      <p>Untuk menjalankan fitur yang Anda pilih secara aktif, sebagian data teknis dapat berinteraksi dengan layanan pihak ketiga berikut:</p>
+      <ul>
+        <li><strong>Platform Pesan:</strong> WhatsApp, Telegram Bot API, dan Discord API untuk mengirim serta menerima pesan sesuai perintah bot.</li>
+        <li><strong>Autentikasi &amp; Pembayaran:</strong> Google OAuth (bila memilih login Google) dan penyedia gerbang pembayaran QRIS untuk verifikasi transaksi.</li>
+        <li><strong>Infrastruktur &amp; Utilitas:</strong> Cloudflare (proteksi jaringan, CDN, dan SSL/TLS), layanan email SMTP untuk notifikasi akun, serta layanan pihak ketiga untuk cuaca real-time berbasis perkiraan lokasi (<code>ipwho.is</code> dan <code>api.open-meteo.com</code>) pada tampilan banner halaman Developer.</li>
+        <li><strong>REST API Fitur Bot:</strong> Permintaan yang dipicu secara sukarela oleh pengguna melalui perintah bot (seperti pengunduh media, pencarian gambar, pembuat stiker/kartu, atau fitur AI) diproses melalui penyedia API terkait sesuai kebijakan privasi masing-masing penyedia.</li>
+      </ul>
+
+      <h2>7. Cookie &amp; Penyimpanan Lokal Browser</h2>
+      <p>Kami menggunakan cookie sesi terautentikasi (<code>HttpOnly</code>, <code>SameSite=Lax</code>) untuk menjaga status login dan keamanan alur autentikasi Google, serta <em>localStorage</em> pada browser Anda untuk mengingat preferensi tema tampilan (terang/gelap) dan pengaturan kenyamanan antarmuka.</p>
+
+      <h2>8. Masa Retensi &amp; Penghapusan Data</h2>
+      <ul>
+        <li>Data akun, konfigurasi bot, dan riwayat invoice disimpan selama akun Anda aktif atau selama dibutuhkan untuk penyediaan layanan dan pemenuhan kewajiban administrasi.</li>
+        <li>Bot yang terdaftar di direktori <strong>Bot Publik</strong> dan tidak aktif selama lebih dari 15 hari berturut-turut dapat dihapus secara otomatis dari daftar publik guna menjaga keakuratan direktori (dikecualikan bagi <strong>Bot Resmi</strong>).</li>
+        <li>Anda berhak memutuskan koneksi bot, mereset sesi autentikasi, menghapus bot dari direktori publik, atau mengajukan penghapusan akun beserta seluruh data terkait secara permanen kapan saja melalui kanal dukungan resmi kami.</li>
+      </ul>
+
+      <h2>9. Hak Anda Sebagai Subjek Data (UU PDP No. 27/2022)</h2>
+      <p>Sesuai Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, Anda memiliki hak untuk:</p>
+      <ul>
+        <li>Memperoleh informasi yang jelas mengenai tujuan dan tata cara pemrosesan data pribadi Anda.</li>
+        <li>Mengakses, memperbarui, dan mengoreksi data profil atau konfigurasi yang tidak akurat melalui dashboard.</li>
+        <li>Menarik persetujuan pemrosesan atau mencabut integrasi bot yang sedang terhubung kapan saja.</li>
+        <li>Meminta penghapusan atau pemusnahan data pribadi sesuai ketentuan peraturan perundang-undangan yang berlaku.</li>
+      </ul>
+
+      <h2>10. Perubahan Kebijakan Privasi</h2>
+      <p>Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu untuk menyesuaikan perkembangan fitur, peningkatan keamanan, atau ketentuan hukum terbaru. Setiap perubahan akan langsung dipublikasikan pada halaman ini disertai pembaruan tanggal berlaku efektif di bagian atas.</p>
+
+      <h2>11. Kontak Resmi &amp; Permintaan Privasi</h2>
+      <p>Apabila Anda memiliki pertanyaan, laporan kerentanan keamanan, keluhan, atau permohonan penghapusan data pribadi, silakan hubungi pengelola resmi <strong>AyaSoft</strong> melalui:</p>
+      <ul>
+        <li><strong>Email Resmi:</strong> <a href="mailto:notify@ayasoft.my.id">notify@ayasoft.my.id</a></li>
         <li><strong>WhatsApp Support:</strong> <a href="https://wa.me/6283182359943" target="_blank" rel="noopener">+62 831-8235-9943</a></li>
-        <li><strong>Website:</strong> <a href="https://ayasoft.my.id">https://ayasoft.my.id</a> · <a href="/developer">Tentang Developer</a> · <a href="/dokumentasi">Dokumentasi Resmi</a></li>
+        <li><strong>Website &amp; Halaman Terkait:</strong> <a href="https://ayasoft.my.id">https://ayasoft.my.id</a> · <a href="/developer">Tentang Developer</a> · <a href="/dokumentasi">Dokumentasi Resmi</a></li>
       </ul>
     </article>
 
