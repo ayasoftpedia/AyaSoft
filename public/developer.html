@@ -888,9 +888,9 @@ document.addEventListener("click", function (e) {
           return `<section class="dev-sec" style="max-width:100%;overflow:hidden;box-sizing:border-box">
             <div class="dev-sec-head"><h2>Engineer &amp; Teknologi</h2><span>Teknologi inti di balik arsitektur AyaSoft</span></div>
             <style>
-              html,body{max-width:100%;overflow-x:hidden}
-              .dev-sec{max-width:100%;box-sizing:border-box}
-              .aya-marquee{position:relative;overflow:hidden;width:100%;max-width:100%;padding:6px 0 10px;margin-bottom:20px;contain:layout paint;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+              html,body{max-width:100vw;overflow-x:hidden}
+              main.wrap,.wrap>*,.dev-sec{min-width:0;max-width:100%;box-sizing:border-box}
+              .aya-marquee{position:relative;overflow:hidden;display:block;width:100%;min-width:0;max-width:100%;padding:6px 0 10px;margin-bottom:20px;contain:inline-size layout paint;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
               .aya-track{display:flex;align-items:center;gap:10px;width:max-content;list-style:none;margin:0;padding:0;animation:ayaMarquee 26s linear infinite;will-change:transform}
               @media(hover:hover){.aya-marquee:hover .aya-track{animation-play-state:paused}}
               @keyframes ayaMarquee{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
