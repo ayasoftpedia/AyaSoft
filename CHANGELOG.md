@@ -1,11 +1,11 @@
-*v2.7.0 (2026-12-25) — Migrasi Engine Bot Baru, Sinkronisasi Config & Halaman Developer*
-• Migrasi handler pesan WhatsApp ke engine baru `backend/wabot/` dan pembaruan library Baileys ke `@pontalabs/baileys@^1.3.2`.
-• Penonaktifan listener grup lama (`welcome`, `promotedetect`, `antikudeta`) agar tidak terjadi konflik eksekusi ganda.
-• Sinkronisasi pengaturan halaman `/config` (nama bot, mode/karakter prefix, daftar owner, anticall) langsung ke handler bot baru.
-• Penambahan 35 command baru (`upswgc`, `upch`, `jadibot`, `fishit`, `rodshop`, `umpanshop`, `tiktokdownload`, `instagramdownload`, dll.) serta pembaruan alias di halaman `/command`.
-• Perbaikan menu grup di dalam burger drawer agar setiap grup dapat dibuka dan ditutup secara mandiri.
-• Pembaruan halaman `/developer`: marquee berjalan kanan-ke-kiri **Engineer & Teknologi** dan grid 8 kartu **Keamanan & Trusted** dengan logo resmi masing-masing penyedia.
-• Penghapusan script terjemahan otomatis (`i18n.js`) untuk meringankan beban muat halaman.
+*v2.7.0 (2026-12-25) — Pembaruan Mesin Bot, Katalog Perintah & Halaman Developer*
+• Pembaruan arsitektur mesin bot WhatsApp untuk meningkatkan kecepatan respons dan stabilitas koneksi jangka panjang.
+• Penyempurnaan pengelolaan grup agar seluruh perintah moderasi berjalan konsisten tanpa duplikasi tindakan.
+• Sinkronisasi pengaturan identitas bot, prefix, daftar owner, dan fitur anti-panggilan secara real-time dari dashboard.
+• Penambahan 35 perintah baru mencakup fitur manajemen saluran, sub-bot (jadibot), pengunduh media, serta permainan interaktif lengkap dengan alias terbaru.
+• Penyempurnaan navigasi menu samping pada dashboard agar setiap kategori dapat dibuka dan ditutup dengan lebih leluasa.
+• Pembaruan halaman Tentang Developer dengan tampilan ekosistem teknologi interaktif dan direktori verifikasi keamanan domain.
+• Optimasi performa pemuatan halaman dashboard di perangkat mobile maupun desktop.
 
 *v2.6.0 (2026-12-17) — Bot Publik & Resmi, Tema Profil, Rating Asli & Stabilitas*
 • Direktori Bot Publik (/bot-publik) & Bot Resmi (/bot-resmi) dengan lencana terverifikasi, status online live, mode & prefix otomatis dari Config, serta fitur Pasang Bot Otomatis ke grup.
