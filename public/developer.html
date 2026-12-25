@@ -811,47 +811,68 @@ document.addEventListener("click", function (e) {
         technologies: () => {
           const list = Array.isArray(d.technologies) ? d.technologies : [];
           const defaultTech = [
-            { name: "Docker", slug: "docker", color: "#2496ED" },
-            { name: "Cloudflare", slug: "cloudflare", color: "#F38020" },
             { name: "Node.js", slug: "nodedotjs", color: "#339933" },
-            { name: "Express.js", slug: "express", color: "#64748B" },
+            { name: "Express.js", slug: "express", color: "#475569" },
             { name: "Baileys MD", slug: "whatsapp", color: "#25D366" },
+            { name: "Telegram API", slug: "telegram", color: "#26A5E4" },
+            { name: "Discord.js", slug: "discord", color: "#5865F2" },
+            { name: "Cloudflare", slug: "cloudflare", color: "#F38020" },
+            { name: "Docker", slug: "docker", color: "#2496ED" },
+            { name: "Pterodactyl", slug: "pterodactyl", color: "#10529F" },
             { name: "Puppeteer", slug: "puppeteer", color: "#40B5A4" },
             { name: "FFmpeg", slug: "ffmpeg", color: "#007808" },
-            { name: "SQLite", slug: "sqlite", color: "#003B57" },
-            { name: "Python", slug: "python", color: "#3776AB" },
+            { name: "Sharp", slug: "sharp", color: "#7CB342" },
+            { name: "SQLite", slug: "sqlite", color: "#0284C7" },
             { name: "WebSocket", slug: "socketdotio", color: "#6366F1" },
-            { name: "Sharp", slug: "sharp", color: "#99CC00" },
-            { name: "Pterodactyl", slug: "pterodactyl", color: "#10529F" },
+            { name: "Google OAuth", slug: "google", color: "#4285F4" },
+            { name: "GitHub", slug: "github", color: "#334155" },
+            { name: "JavaScript", slug: "javascript", color: "#CA8A04" },
+            { name: "HTML5", slug: "html5", color: "#E34F26" },
+            { name: "CSS3", slug: "css3", color: "#1572B6" },
+            { name: "Linux", slug: "linux", color: "#374151" },
           ];
           const slugMap = {
             docker: ["docker", "#2496ED"],
             cloudflare: ["cloudflare", "#F38020"],
             node: ["nodedotjs", "#339933"],
-            express: ["express", "#64748B"],
+            express: ["express", "#475569"],
             baileys: ["whatsapp", "#25D366"],
             whatsapp: ["whatsapp", "#25D366"],
+            telegram: ["telegram", "#26A5E4"],
+            discord: ["discord", "#5865F2"],
             puppeteer: ["puppeteer", "#40B5A4"],
             ffmpeg: ["ffmpeg", "#007808"],
-            sqlite: ["sqlite", "#003B57"],
+            sqlite: ["sqlite", "#0284C7"],
             mariadb: ["mariadb", "#003545"],
             mysql: ["mysql", "#4479A1"],
             python: ["python", "#3776AB"],
-            sharp: ["sharp", "#99CC00"],
+            sharp: ["sharp", "#7CB342"],
             pterodactyl: ["pterodactyl", "#10529F"],
             websocket: ["socketdotio", "#6366F1"],
+            google: ["google", "#4285F4"],
             github: ["github", "#334155"],
-            linux: ["linux", "#FCC624"],
+            javascript: ["javascript", "#CA8A04"],
+            html: ["html5", "#E34F26"],
+            css: ["css3", "#1572B6"],
+            linux: ["linux", "#374151"],
             nginx: ["nginx", "#009639"],
             redis: ["redis", "#DC382D"],
           };
-          const techItems = list.length
-            ? list.map((t) => {
-                const key = Object.keys(slugMap).find((k) => String(t.name || "").toLowerCase().includes(k));
-                const [slug, color] = key ? slugMap[key] : ["codeforces", "#6366F1"];
-                return { name: t.name, slug, color };
-              })
-            : defaultTech;
+          const seenTech = new Set();
+          const techItems = [];
+          const pushTech = (t) => {
+            const label = String(t.name || "").trim();
+            const norm = label.toLowerCase();
+            if (!label || seenTech.has(norm)) return;
+            seenTech.add(norm);
+            techItems.push(t);
+          };
+          list.forEach((t) => {
+            const key = Object.keys(slugMap).find((k) => String(t.name || "").toLowerCase().includes(k));
+            const [slug, color] = key ? slugMap[key] : ["codeforces", "#6366F1"];
+            pushTech({ name: t.name, slug, color });
+          });
+          defaultTech.forEach(pushTech);
 
           const makeTechItem = (t, hidden) => `
             <li class="aya-mitem"${hidden ? ' aria-hidden="true"' : ""}>
@@ -877,8 +898,9 @@ document.addEventListener("click", function (e) {
             <style>
               html,body{max-width:100vw;overflow-x:clip}
               main.wrap,.wrap>*,.dev-sec{min-width:0;max-width:100%;box-sizing:border-box}
-              .aya-marquee{position:relative;overflow:hidden;display:block;width:100%;min-width:0;max-width:100%;padding:6px 0 10px;margin-bottom:20px;contain:inline-size layout paint;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-              .aya-track{display:flex;align-items:center;gap:10px;width:max-content;list-style:none;margin:0;padding:0;animation:ayaMarquee 26s linear infinite;will-change:transform}
+              .aya-marquee{position:relative;overflow:hidden;display:block;width:100%;max-width:100%;padding:6px 0 10px;margin-bottom:20px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 3%,#000 97%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 3%,#000 97%,transparent 100%)}
+              .aya-track{display:flex;align-items:center;width:max-content;animation:ayaMarquee 36s linear infinite;will-change:transform}
+              .aya-group{display:flex;align-items:center;gap:10px;padding-right:10px;list-style:none;margin:0;flex-shrink:0}
               @media(hover:hover){.aya-marquee:hover .aya-track{animation-play-state:paused}}
               @keyframes ayaMarquee{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
               .aya-mitem{display:inline-flex;align-items:center;gap:8px;padding:8px 13px 8px 9px;border-radius:12px;background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));box-shadow:var(--su-raise-sm);white-space:nowrap;flex-shrink:0}
@@ -896,10 +918,10 @@ document.addEventListener("click", function (e) {
               .aya-ts{font-size:10.8px;color:var(--muted,#94a3b8);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
             </style>
             <div class="aya-marquee" aria-label="Teknologi AyaSoft">
-              <ul class="aya-track">
-                ${techItems.map((t) => makeTechItem(t, false)).join("")}
-                ${techItems.map((t) => makeTechItem(t, true)).join("")}
-              </ul>
+              <div class="aya-track">
+                <ul class="aya-group">${techItems.map((t) => makeTechItem(t, false)).join("")}</ul>
+                <ul class="aya-group" aria-hidden="true">${techItems.map((t) => makeTechItem(t, true)).join("")}</ul>
+              </div>
             </div>
             <div class="dev-sec-head" style="margin-top:4px"><h2>Keamanan &amp; Trusted</h2><span>Verifikasi reputasi domain &amp; standar keamanan AyaSoft</span></div>
             <div class="aya-trust-grid">${trustCards.map((c) => `
