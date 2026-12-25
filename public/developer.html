@@ -872,19 +872,6 @@ document.addEventListener("click", function (e) {
             { title: "Safe Domain", sub: "Trust By Norton", href: "https://safeweb.norton.com/report/show?url=ayasoft.my.id", domain: "norton.com" },
           ];
 
-          const navLinks = [
-            ["/", "Beranda"],
-            ["/dashboard", "Dashboard"],
-            ["/bot-publik", "Bot Publik"],
-            ["/bot-resmi", "Bot Resmi"],
-            ["/pricing", "Pricing"],
-            ["/dokumentasi", "Dokumentasi"],
-            ["/changelog", "Changelog"],
-            ["/faq", "FAQ"],
-            ["/privacy", "Privasi"],
-            ["/terms", "Ketentuan"],
-          ];
-
           return `<section class="dev-sec" style="max-width:100%;overflow:hidden;box-sizing:border-box">
             <div class="dev-sec-head"><h2>Engineer &amp; Teknologi</h2><span>Teknologi inti di balik arsitektur AyaSoft</span></div>
             <style>
@@ -907,9 +894,6 @@ document.addEventListener("click", function (e) {
               .aya-ttx{display:flex;flex-direction:column;min-width:0;overflow:hidden}
               .aya-tt{font-size:12.2px;font-weight:700;color:var(--text,#eef2ff);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
               .aya-ts{font-size:10.8px;color:var(--muted,#94a3b8);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-              .aya-nav-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border,rgba(255,255,255,.08))}
-              .aya-nav-pill{display:inline-flex;align-items:center;padding:7px 12px;border-radius:10px;background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));color:var(--text-2,#cbd5e1);font-size:12px;font-weight:600;text-decoration:none;transition:border-color .15s,color .15s}
-              .aya-nav-pill:hover{border-color:#6366f1;color:var(--text,#eef2ff)}
             </style>
             <div class="aya-marquee" aria-label="Teknologi AyaSoft">
               <ul class="aya-track">
@@ -924,9 +908,6 @@ document.addEventListener("click", function (e) {
                 <span class="aya-ttx"><span class="aya-tt">${esc(c.title)}</span><span class="aya-ts">${esc(c.sub)}</span></span>
               </a>`).join("")}
             </div>
-            <nav class="aya-nav-row" aria-label="Navigasi halaman AyaSoft">
-              ${navLinks.map(([href, label]) => `<a class="aya-nav-pill" href="${href}">${label}</a>`).join("")}
-            </nav>
           </section>`;
         },
         changelogs: () => {
