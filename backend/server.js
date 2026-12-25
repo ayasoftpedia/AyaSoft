@@ -18,6 +18,7 @@ const auth = require("./auth");
 const U = require("./userdata");
 const E = require("./economy");
 const { onMessages, onParticipants } = require("./handler");
+const handleWabotMessage = require("./wabot/handler");
 const promotedetect = require("./promotedetect");
 const antikudeta = require("./antikudeta");
 const sewa = require("./sewa");
@@ -739,7 +740,22 @@ class Bot {
           }
         }
       }
-      onMessages(this, sock, event);
+      if (event.type === "notify" || event.type === "append") {
+        const nowSec = Math.floor(Date.now() / 1000);
+        for (const m of event.messages || []) {
+          if (event.type === "append") {
+            if (!m.key?.fromMe) continue;
+            if (this.sentIds?.has(m.key.id)) continue;
+            const ts = Number(m.messageTimestamp || 0);
+            if (ts && Math.abs(nowSec - ts) > 30) continue;
+          }
+          if (this.metrics && !m.key?.fromMe) { this.metrics.msgIn++; this.metrics.lastMsgAt = Date.now(); }
+          Promise.resolve().then(() => handleWabotMessage(sock, m)).catch((err) => {
+            if (this.metrics) this.metrics.errors++;
+            this.log(`Error pesan wabot: ${err?.message || err}`, "err");
+          });
+        }
+      }
       require("./waweb").onMessagesUpsert(this.userId, sock, event).catch(() => {});
     });
     sock.ev.on("messaging-history.set", (data) => {
