@@ -359,7 +359,7 @@
 
   /* ---------- Desktop: sidebar + grid dua kolom ---------- */
   @media (min-width: 1100px) {
-    .wrap { max-width: 1240px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 18px; padding: 28px 28px 60px; }
+    .wrap { max-width: 1100px; grid-template-columns: 1fr; align-items: start; gap: 18px; padding: 28px 28px 60px; }
     .wrap > * { min-width: 0; }
     .stats { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .wrap > .terminal { grid-column: 1 / -1; }
@@ -479,7 +479,7 @@ document.addEventListener("click", function (e) {
   .hint2 { font-size:12px; color:var(--muted); margin:6px 0 14px; }
   .err-note { font-size:13px; color:#fca5a5; margin-bottom:12px; }
   .toast2 { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--surface-2); border:1px solid var(--border); color:var(--text); padding:11px 18px; border-radius:12px; font-size:13.5px; z-index:99; box-shadow:0 10px 30px rgba(0,0,0,.35); }
-  @media (min-width:700px){ .stats{grid-template-columns:repeat(4,1fr);} .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;} .grid2>.card{margin-top:0 !important;} }
+  @media (min-width:700px){ .stats{grid-template-columns:repeat(4,1fr);} .grid2{display:grid;grid-template-columns:1fr;gap:14px;align-items:start;} .grid2>.card{margin-top:0 !important;} }
 
   /* ---------- Soft surface: isi kartu pemakaian dan kontrol ---------- */
   .chart { padding: 16px 14px 16px; border-radius: 18px; background: var(--field); box-shadow: var(--su-inset); height: 176px; }
