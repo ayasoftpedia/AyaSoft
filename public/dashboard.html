@@ -245,7 +245,7 @@
   .section-head p { font-size: 13px; color: var(--muted); }
   .section-body { padding: 20px; }
   /* Kartu Kontrol Bot punya tinggi yang sama di tampilan QR, pairing, dan kode */
-  #qrView, #pairView, #codeView { min-height: 292px; box-sizing: border-box; }
+  #qrView, #pairView, #codeView { box-sizing: border-box; }
 
   .placeholder {
     min-height: 110px; border: 1.5px dashed var(--border); border-radius: 14px;
@@ -372,7 +372,7 @@
 
   /* ---------- Desktop: sidebar + grid dua kolom ---------- */
   @media (min-width: 1100px) {
-    .wrap { max-width: 1240px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 18px; padding: 28px 28px 60px; }
+    .wrap { max-width: 1100px; grid-template-columns: 1fr; align-items: start; gap: 18px; padding: 28px 28px 60px; }
     .wrap > * { min-width: 0; }
     .stats { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .wrap > .terminal { grid-column: 1 / -1; }
@@ -624,8 +624,8 @@ document.addEventListener("click", function (e) {
       <p>Sambungkan WhatsApp kamu</p>
     </div>
 
-    <!-- Tampilan QR / status -->
-    <div class="section-body" id="qrView">
+    <!-- Tampilan QR / status (hanya muncul saat Start / connecting / online) -->
+    <div class="section-body" id="qrView" style="display:none">
       <div class="placeholder" id="qrPlaceholder">Menunggu QR atau status dari bot…</div>
       <div class="online-note" id="onlineNote" style="display:none">Bot kamu sudah online. Gunakan tombol di bawah untuk kontrol.</div>
       <div id="qrWrap" style="display:none">
@@ -844,15 +844,20 @@ document.addEventListener("click", function (e) {
 
   function renderQrArea() {
     if (state === "online") {
+      if (pairView.style.display === "none" && codeView.style.display === "none") qrView.style.display = "block";
       qrPlaceholder.style.display = "none";
       qrWrap.style.display = "none";
       onlineNote.style.display = "grid";
     } else if (state === "connecting") {
+      if (pairView.style.display === "none" && codeView.style.display === "none") qrView.style.display = "block";
       onlineNote.style.display = "none";
       qrPlaceholder.style.display = hasQr ? "none" : "grid";
       qrWrap.style.display = hasQr ? "block" : "none";
     } else {
-      qrPlaceholder.style.display = "grid";
+      qrView.style.display = "none";
+      pairView.style.display = "none";
+      codeView.style.display = "none";
+      qrPlaceholder.style.display = "none";
       qrWrap.style.display = "none";
       onlineNote.style.display = "none";
     }
