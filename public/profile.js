@@ -86,16 +86,7 @@
       w.classList.toggle("open", on);
       w.querySelector(".nav-toggle").setAttribute("aria-expanded", on ? "true" : "false");
     }
-    var initial = wraps.filter(function (w) { return w.querySelector(".nav-link.active"); })[0] || wraps[0];
-    if (initial) setOpen(initial, true);
-    wraps.forEach(function (w) {
-      w.querySelector(".nav-toggle").addEventListener("click", function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var willOpen = !w.classList.contains("open");
-        setOpen(w, willOpen);
-      });
-    });
+    wraps.forEach(function (w) { setOpen(w, true); });
   }
 
   function buildDrawerFoot() {
