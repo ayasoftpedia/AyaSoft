@@ -1107,23 +1107,37 @@ document.addEventListener("click", function (e) {
   var ripples = [];
   var droplets = [];
   var smoke = [];
-  // Cuaca real-time dunia nyata (Open-Meteo Indonesia WIB, refresh tiap 15 menit)
-  var weather = { target: 0, cur: 0, wind: 1.0, cloudCover: 0.4 };
-  function fetchRealWeather() {
-    fetch("https://api.open-meteo.com/v1/forecast?latitude=-6.2088&longitude=106.8456&current=weather_code,wind_speed_10m,cloud_cover")
+  // Cuaca real-time mengikuti lokasi pengunjung otomatis (Open-Meteo + IP geolocation, fallback Jakarta WIB)
+  var weather = { target: 0, cur: 0, wind: 1.0, cloudCover: 0.4, lat: -6.2088, lon: 106.8456, located: false };
+  function loadWeatherAt(lat, lon) {
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=weather_code,wind_speed_10m,cloud_cover")
       .then(function (r) { return r.json(); })
       .then(function (d) {
         var cur = d && d.current;
         if (!cur) return;
         var code = Number(cur.weather_code || 0);
-        // WMO code >= 51 = gerimis/hujan/badai
+        // WMO code >= 51 = gerimis/hujan/badai, <= 1 = cerah/kemarau
         weather.target = code >= 61 ? 1 : (code >= 51 ? 0.55 : 0);
         weather.wind = Math.max(0.4, Math.min(2.6, Number(cur.wind_speed_10m || 8) / 10));
-        weather.cloudCover = Math.max(0.15, Math.min(1, Number(cur.cloud_cover || 40) / 100));
+        weather.cloudCover = Math.max(code <= 1 ? 0.12 : 0.3, Math.min(1, Number(cur.cloud_cover || 40) / 100));
       }).catch(function () {});
   }
+  function fetchRealWeather() {
+    if (weather.located) return loadWeatherAt(weather.lat, weather.lon);
+    fetch("https://ipwho.is/")
+      .then(function (r) { return r.json(); })
+      .then(function (geo) {
+        if (geo && geo.success && isFinite(geo.latitude) && isFinite(geo.longitude)) {
+          weather.lat = geo.latitude;
+          weather.lon = geo.longitude;
+          weather.located = true;
+        }
+      })
+      .catch(function () {})
+      .finally(function () { loadWeatherAt(weather.lat, weather.lon); });
+  }
   fetchRealWeather();
-  setInterval(fetchRealWeather, 15 * 60 * 1000);
+  setInterval(fetchRealWeather, 10 * 60 * 1000);
 
   // Kapal perahu: jarang muncul, berlayar -> berhenti menebar jaring/memancing -> lanjut pergi (tidak bolak-balik)
   var boat = { state: "away", x: -0.14, tx: 0.28, dir: 1, sp: 0.00018, timer: 420 };
