@@ -2231,7 +2231,11 @@
       "cat": "group",
       "aliases": [
         "cekidgroup",
-        "ceki"
+        "ceki",
+        "cekidgc",
+        "idgc",
+        "idgrup",
+        "idgroup"
       ],
       "desc": "Lihat ID JID grup saat ini",
       "limit": 0,
@@ -11029,8 +11033,10 @@
     {
       "name": "uno",
       "category": "GAME",
-      "desc": "Fitur uno (game)",
-      "aliases": [],
+      "desc": "Bermain kartu UNO bersama anggota grup menggunakan stiker kartu.",
+      "aliases": [
+        "uno"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,
@@ -11089,8 +11095,10 @@
     {
       "name": "antidesah",
       "category": "GROUP",
-      "desc": "Fitur antidesah (group)",
-      "aliases": [],
+      "desc": "Menindak pengirim audio atau stiker bersuara prank yang sudah didaftarkan lewat .antidesah add.",
+      "aliases": [
+        "antidesah"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,
@@ -11617,8 +11625,10 @@
     {
       "name": "resettotalpesan",
       "category": "GROUP",
-      "desc": "Fitur resettotalpesan (group)",
-      "aliases": [],
+      "desc": "Mereset seluruh catatan jumlah pesan di grup ini kembali ke 0.",
+      "aliases": [
+        "resettotalpesan"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,
@@ -11777,8 +11787,10 @@
     {
       "name": "settema",
       "category": "GROUP",
-      "desc": "Fitur settema (group)",
-      "aliases": [],
+      "desc": "Mengganti tema chat grup untuk semua anggota dengan warna, foto wallpaper, preset bubble, atau mengembalikannya ke bawaan.",
+      "aliases": [
+        "settema"
+      ],
       "limit": 1,
       "level": 0,
       "cd": 3,
@@ -12209,8 +12221,10 @@
     {
       "name": "listsewa",
       "category": "OWNER",
-      "desc": "Fitur listsewa (owner)",
-      "aliases": [],
+      "desc": "Menampilkan daftar seluruh grup yang sedang menyewa bot.",
+      "aliases": [
+        "listsewa"
+      ],
       "limit": 0,
       "level": 0,
       "cd": 3,
@@ -14790,6 +14804,596 @@
         "botAdmin"
       ],
       "example": "Kirim {prefix}close"
+    },
+    {
+      "name": "upswgc",
+      "category": "GROUP",
+      "desc": "Memposting teks, foto, atau video ke status profil grup (khusus owner).",
+      "aliases": [
+        "upswgc"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "group"
+    },
+    {
+      "name": "upswgcv2",
+      "category": "GROUP",
+      "desc": "Memposting foto, video, atau teks ke status profil grup (admin & owner).",
+      "aliases": [
+        "upswgcv2"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [
+        "group"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "group"
+    },
+    {
+      "name": "delowner",
+      "category": "OWNER",
+      "desc": "Menghapus nomor dari daftar Owner tambahan bot.",
+      "aliases": [
+        "delowner"
+      ],
+      "limit": 0,
+      "cd": 3,
+      "level": 0,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "owner"
+    },
+    {
+      "name": "listowner",
+      "category": "OWNER",
+      "desc": "Menampilkan daftar Developer dan seluruh Owner bot.",
+      "aliases": [
+        "listowner"
+      ],
+      "limit": 0,
+      "cd": 3,
+      "level": 0,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "owner"
+    },
+    {
+      "name": "upch",
+      "category": "OWNER",
+      "desc": "Mengirim teks, foto, video, audio full, VN, stiker, atau dokumen ke Channel WhatsApp.",
+      "aliases": [
+        "upch"
+      ],
+      "limit": 0,
+      "cd": 3,
+      "level": 0,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "owner"
+    },
+    {
+      "name": "setch",
+      "category": "OWNER",
+      "desc": "Mengatur Channel WhatsApp default untuk Auto-UPCH (khusus Developer).",
+      "aliases": [
+        "setch"
+      ],
+      "limit": 0,
+      "cd": 3,
+      "level": 0,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "owner"
+    },
+    {
+      "name": "autoupch",
+      "category": "OWNER",
+      "desc": "Mengaktifkan atau mematikan posting pengumuman update otomatis ke Channel (khusus Developer).",
+      "aliases": [
+        "autoupch"
+      ],
+      "limit": 0,
+      "cd": 3,
+      "level": 0,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "owner"
+    },
+    {
+      "name": "jadibot",
+      "category": "OWNER",
+      "desc": "Menghubungkan nomor WhatsApp tambahan sebagai sub-bot menggunakan pairing code.",
+      "aliases": [
+        "jadibot"
+      ],
+      "limit": 0,
+      "cd": 3,
+      "level": 0,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "owner"
+    },
+    {
+      "name": "listbot",
+      "category": "OWNER",
+      "desc": "Menampilkan daftar sub-bot yang sedang terhubung.",
+      "aliases": [
+        "listbot"
+      ],
+      "limit": 0,
+      "cd": 3,
+      "level": 0,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "owner"
+    },
+    {
+      "name": "stopbot",
+      "category": "OWNER",
+      "desc": "Memutuskan koneksi dan menghapus sesi sub-bot tertentu.",
+      "aliases": [
+        "stopbot"
+      ],
+      "limit": 0,
+      "cd": 3,
+      "level": 0,
+      "cons": [
+        "owner"
+      ],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "owner"
+    },
+    {
+      "name": "tiktokdownload",
+      "category": "DOWNLOADER",
+      "desc": "Mengunduh video atau slide foto TikTok tanpa watermark.",
+      "aliases": [
+        "tiktokdownload",
+        "tt",
+        "tiktok"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "downloader"
+    },
+    {
+      "name": "instagramdownload",
+      "category": "DOWNLOADER",
+      "desc": "Mengunduh Reels, foto, atau link share Instagram.",
+      "aliases": [
+        "instagramdownload",
+        "ig",
+        "igdl"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "downloader"
+    },
+    {
+      "name": "fishit",
+      "category": "GAME",
+      "desc": "Cek profil pemancing lengkap, equipment, statistik Luck, Mutasi, Max TON, dan rekor tangkapan.",
+      "aliases": [
+        "fishit"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "game"
+    },
+    {
+      "name": "fishinfo",
+      "category": "GAME",
+      "desc": "Menampilkan panduan lengkap semua perintah game Fishit.",
+      "aliases": [
+        "fishinfo"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "game"
+    },
+    {
+      "name": "mancing",
+      "category": "GAME",
+      "desc": "Aksi gacha tarik ikan untuk mendapatkan ikan, koin, XP, mutasi, dan ikan Secret.",
+      "aliases": [
+        "mancing"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "game"
+    },
+    {
+      "name": "rod",
+      "category": "GAME",
+      "desc": "Cek info pancingan yang terpasang & pasang pancingan yang sudah dimiliki.",
+      "aliases": [
+        "rod"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "game"
+    },
+    {
+      "name": "rodshop",
+      "category": "GAME",
+      "desc": "Melihat daftar toko pancingan dan membeli pancingan baru.",
+      "aliases": [
+        "rodshop"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "game"
+    },
+    {
+      "name": "rodlist",
+      "category": "GAME",
+      "desc": "Melihat daftar pancingan yang sudah dibeli dan dimiliki.",
+      "aliases": [
+        "rodlist"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "game"
+    },
+    {
+      "name": "umpan",
+      "category": "GAME",
+      "desc": "Cek info umpan yang terpasang & pasang umpan yang sudah dimiliki.",
+      "aliases": [
+        "umpan"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "game"
+    },
+    {
+      "name": "umpanshop",
+      "category": "GAME",
+      "desc": "Melihat daftar toko umpan dan membeli umpan baru.",
+      "aliases": [
+        "umpanshop"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "game"
+    },
+    {
+      "name": "enchant",
+      "category": "TOOLS",
+      "desc": "Gacha efek pasif untuk meningkatkan peluang mancing (biaya: 20.000 Koin).",
+      "aliases": [
+        "enchant"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "tools"
+    },
+    {
+      "name": "tas",
+      "category": "TOOLS",
+      "desc": "Melihat daftar riwayat dan koleksi ikan hasil pancingan di dalam tas.",
+      "aliases": [
+        "tas"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "tools"
+    },
+    {
+      "name": "trade",
+      "category": "TOOLS",
+      "desc": "Mengirim ikan dari tasmu ke pemain lain dengan tag atau reply.",
+      "aliases": [
+        "trade"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "tools"
+    },
+    {
+      "name": "mission",
+      "category": "TOOLS",
+      "desc": "Mengecek progres misi rahasia Fishit (Fly Rod & Umpan King Fly).",
+      "aliases": [
+        "mission"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "tools"
+    },
+    {
+      "name": "galery",
+      "category": "TOOLS",
+      "desc": "Melihat daftar koleksi spesies ikan yang sudah dan belum pernah ditangkap.",
+      "aliases": [
+        "galery",
+        "gallery"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "tools"
+    },
+    {
+      "name": "gallery",
+      "category": "TOOLS",
+      "desc": "Melihat daftar koleksi spesies ikan yang sudah dan belum pernah ditangkap.",
+      "aliases": [
+        "gallery",
+        "galery"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "tools"
+    },
+    {
+      "name": "mutasifish",
+      "category": "GAME",
+      "desc": "Melihat daftar lengkap jenis mutasi ikan beserta persentase peluangnya.",
+      "aliases": [
+        "mutasifish"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "game"
+    },
+    {
+      "name": "shopfish",
+      "category": "GAME",
+      "desc": "Toko upgrade permanen Luck, Mutasi, Max TON, dan consumable Boost Luck.",
+      "aliases": [
+        "shopfish"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "game"
+    },
+    {
+      "name": "fishafk",
+      "category": "GAME",
+      "desc": "Auto-mancing untuk target sampai tas penuh (khusus Owner).",
+      "aliases": [
+        "fishafk"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "game"
+    },
+    {
+      "name": "fishklaim",
+      "category": "GAME",
+      "desc": "Memberikan rod atau umpan langsung ke target (khusus Owner).",
+      "aliases": [
+        "fishklaim"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "game"
+    },
+    {
+      "name": "boost",
+      "category": "TOOLS",
+      "desc": "Menyalakan atau mematikan event Global Boost Rate-Up Secret (khusus Owner).",
+      "aliases": [
+        "boost",
+        "booster"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "tools"
+    },
+    {
+      "name": "booster",
+      "category": "TOOLS",
+      "desc": "Menyalakan atau mematikan event Global Boost Rate-Up Secret (khusus Owner).",
+      "aliases": [
+        "booster",
+        "boost"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "tools"
+    },
+    {
+      "name": "addkoinfish",
+      "category": "GAME",
+      "desc": "Menambahkan koin Fishit ke target (khusus Owner).",
+      "aliases": [
+        "addkoinfish"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "game"
+    },
+    {
+      "name": "addxpfish",
+      "category": "GAME",
+      "desc": "Menambahkan XP Fishit ke target (khusus Owner).",
+      "aliases": [
+        "addxpfish"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "game"
+    },
+    {
+      "name": "sa",
+      "category": "STICKER",
+      "desc": "Membuat stiker bersuara (bunyi saat diketuk). Mendukung video, gambar + reply audio (suara tanpa batas), dan mode 2 langkah (.sa visual / .sa batal).",
+      "aliases": [
+        "sa",
+        "stickeraudio",
+        "saudio"
+      ],
+      "limit": 1,
+      "cd": 3,
+      "level": 0,
+      "cons": [],
+      "active": true,
+      "maintenance": false,
+      "nitro": false,
+      "cat": "sticker"
     }
   ]
 }

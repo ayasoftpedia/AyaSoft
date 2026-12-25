@@ -617,6 +617,22 @@ document.addEventListener("click", function (e) {
   // Skema: { version, type: "fitur" | "improvement" | "fix", date: "YYYY-MM-DD", title, description, items: [] }
   const CHANGELOG = [
     {
+      "version": "2.7.0",
+      "type": "fitur",
+      "date": "2026-12-25",
+      "title": "Migrasi Engine Bot Baru, Sinkronisasi Config & Halaman Developer",
+      "description": "Pergantian handler WhatsApp ke modul backend/wabot/, pembaruan library Baileys, penambahan 35 command baru beserta alias, dan perbaikan antarmuka drawer serta halaman Developer.",
+      "items": [
+        "Migrasi pesan masuk WhatsApp ke backend/wabot/handler.js dan pembaruan Baileys ke @pontalabs/baileys@^1.3.2",
+        "Nonaktifnya listener grup lama (welcome, promote/demote, antikudeta) untuk mencegah duplikasi aksi",
+        "Pengaturan /config (nama bot, mode & karakter prefix, daftar owner, anticall) terhubung langsung ke handler baru",
+        "Sinkronisasi 35 command baru dan penggabungan alias dari help_catalog.js ke halaman /command (total 818 command)",
+        "Setiap grup menu di burger drawer kini bisa dibuka dan ditutup secara mandiri tanpa saling menutup",
+        "Halaman /developer diperbarui dengan marquee kanan-ke-kiri Engineer & Teknologi serta 8 kartu Keamanan & Trusted berlogo resmi",
+        "Script terjemahan otomatis (i18n.js) dihapus dari dashboard"
+      ]
+    },
+    {
       "version": "2.6.0",
       "type": "fitur",
       "date": "2026-12-17",
