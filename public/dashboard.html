@@ -821,6 +821,8 @@ document.addEventListener("click", function (e) {
 
   // Render QR asli dari backend: { size, data[] } (1 = modul gelap).
   let hasQr = false;
+  let botInteracted = false;
+  let activeView = "qr";
   function renderQr(qr) {
     const svg = $("qrSvg");
     if (!qr) { hasQr = false; svg.innerHTML = ""; return; }
@@ -837,6 +839,7 @@ document.addEventListener("click", function (e) {
   }
 
   function showOnly(view) {
+    activeView = view;
     qrView.style.display = view === "qr" ? "block" : "none";
     pairView.style.display = view === "pair" ? "block" : "none";
     codeView.style.display = view === "code" ? "block" : "none";
@@ -844,15 +847,22 @@ document.addEventListener("click", function (e) {
 
   function renderQrArea() {
     if (state === "online") {
-      if (pairView.style.display === "none" && codeView.style.display === "none") qrView.style.display = "block";
+      botInteracted = true;
+      if (activeView === "qr") qrView.style.display = "block";
       qrPlaceholder.style.display = "none";
       qrWrap.style.display = "none";
       onlineNote.style.display = "grid";
     } else if (state === "connecting") {
-      if (pairView.style.display === "none" && codeView.style.display === "none") qrView.style.display = "block";
+      botInteracted = true;
+      if (activeView === "qr") qrView.style.display = "block";
       onlineNote.style.display = "none";
       qrPlaceholder.style.display = hasQr ? "none" : "grid";
       qrWrap.style.display = hasQr ? "block" : "none";
+    } else if (botInteracted) {
+      showOnly(activeView);
+      qrPlaceholder.style.display = hasQr ? "none" : "grid";
+      qrWrap.style.display = hasQr ? "block" : "none";
+      onlineNote.style.display = "none";
     } else {
       qrView.style.display = "none";
       pairView.style.display = "none";
@@ -982,6 +992,8 @@ document.addEventListener("click", function (e) {
 
   // ---------- Tombol kontrol ----------
   startBtn.addEventListener("click", () => {
+    botInteracted = true;
+    renderQrArea();
     api("/api/bot/start").catch((err) => {
       addLog(err.message, "err");
       if (window.ayaNotify) window.ayaNotify(err.message, "err");
@@ -989,12 +1001,14 @@ document.addEventListener("click", function (e) {
   });
 
   stopBtn.addEventListener("click", () => {
+    botInteracted = true;
     api("/api/bot/stop").catch((err) => addLog(err.message, "err"));
   });
 
   $("delBtn").addEventListener("click", () => {
+    botInteracted = true;
     api("/api/bot/logout")
-      .then(() => showOnly("qr"))
+      .then(() => showOnly(activeView))
       .catch((err) => addLog(err.message, "err"));
   });
 
