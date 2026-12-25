@@ -18,7 +18,12 @@ const auth = require("./auth");
 const U = require("./userdata");
 const E = require("./economy");
 const { onMessages, onParticipants } = require("./handler");
-const handleWabotMessage = require("./wabot/handler");
+let handleWabotMessage = null;
+try {
+  handleWabotMessage = require("./wabot/handler");
+} catch (err) {
+  console.error("[wabot] Gagal memuat ./wabot/handler:", err && err.stack ? err.stack : err);
+}
 const promotedetect = require("./promotedetect");
 const antikudeta = require("./antikudeta");
 const sewa = require("./sewa");
@@ -750,7 +755,7 @@ class Bot {
             if (ts && Math.abs(nowSec - ts) > 30) continue;
           }
           if (this.metrics && !m.key?.fromMe) { this.metrics.msgIn++; this.metrics.lastMsgAt = Date.now(); }
-          Promise.resolve().then(() => handleWabotMessage(sock, m)).catch((err) => {
+          Promise.resolve().then(() => (handleWabotMessage ? handleWabotMessage(sock, m) : onMessages(this, sock, { type: event.type, messages: [m] }))).catch((err) => {
             if (this.metrics) this.metrics.errors++;
             this.log(`Error pesan wabot: ${err?.message || err}`, "err");
           });
