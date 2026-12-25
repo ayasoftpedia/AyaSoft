@@ -1329,21 +1329,74 @@ document.addEventListener("click", function (e) {
       ctx.beginPath(); ctx.arc(celX, celY, 13, 0, Math.PI * 2); ctx.fill();
     }
     if (ph.moonAlpha > 0) {
-      // Bulan juga terbit dari kiri (18:00) -> puncak (00:00) -> terbenam ke kanan (06:00)
+      // Bulan mengikuti orbit & fase lunar asli (siklus sinodik 29.53058867 hari)
       var mh = h >= 18 ? (h - 18) : (h + 6);
       var mprog = Math.max(0, Math.min(1, mh / 12));
       celX = W * (0.14 + mprog * 0.72);
       celY = lakeY - Math.sin(mprog * Math.PI) * (lakeY * 0.72) - 8;
-      var mg = ctx.createRadialGradient(celX, celY, 4, celX, celY, 38);
-      mg.addColorStop(0, "rgba(226,238,255," + ph.moonAlpha + ")");
-      mg.addColorStop(0.45, "rgba(186,214,255," + (ph.moonAlpha * 0.28) + ")");
-      mg.addColorStop(1, "rgba(186,214,255,0)");
+      var synodic = 29.53058867;
+      var refNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
+      var phase = (((Date.now() - refNewMoon) / 86400000) / synodic) % 1;
+      if (phase < 0) phase += 1;
+      var illum = 0.5 * (1 - Math.cos(phase * Math.PI * 2));
+      var rMoon = 13;
+
+      // Halo atmosfer lembut sesuai tingkat cahaya bulan
+      var haloR = 30 + illum * 22;
+      var mg = ctx.createRadialGradient(celX, celY, rMoon * 0.4, celX, celY, haloR);
+      mg.addColorStop(0, "rgba(220,236,255," + (ph.moonAlpha * (0.28 + illum * 0.45)) + ")");
+      mg.addColorStop(0.5, "rgba(165,200,255," + (ph.moonAlpha * (0.10 + illum * 0.16)) + ")");
+      mg.addColorStop(1, "rgba(165,200,255,0)");
       ctx.fillStyle = mg;
-      ctx.beginPath(); ctx.arc(celX, celY, 38, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "rgba(241,245,255," + ph.moonAlpha + ")";
-      ctx.beginPath(); ctx.arc(celX, celY, 12, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = ph.sky[0];
-      ctx.beginPath(); ctx.arc(celX + 5, celY - 3, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(celX, celY, haloR, 0, Math.PI * 2); ctx.fill();
+
+      // Render piringan bulan di offscreen canvas agar sabit/separuh/purnama tajam & rapi
+      var sz = Math.ceil(rMoon * 2 + 8);
+      var mc = document.createElement("canvas");
+      mc.width = sz; mc.height = sz;
+      var mx = mc.getContext("2d");
+      var cx = sz / 2, cy = sz / 2;
+
+      // Basis gelap (earthshine tipis pada sisi bayangan bulan)
+      mx.save();
+      mx.beginPath(); mx.arc(cx, cy, rMoon, 0, Math.PI * 2); mx.clip();
+      mx.fillStyle = "rgba(38,54,88,0.42)";
+      mx.fillRect(0, 0, sz, sz);
+
+      // Sisi terang bulan dengan gradasi lembut & kawah halus
+      var surf = mx.createRadialGradient(cx - rMoon * 0.25, cy - rMoon * 0.25, 1, cx, cy, rMoon);
+      surf.addColorStop(0, "#ffffff");
+      surf.addColorStop(0.7, "#e2ecff");
+      surf.addColorStop(1, "#b8c9e8");
+      mx.fillStyle = surf;
+      var waxing = phase <= 0.5;
+      mx.beginPath();
+      if (waxing) {
+        mx.arc(cx, cy, rMoon, -Math.PI / 2, Math.PI / 2, false);
+        var ex = rMoon * Math.cos(phase * Math.PI * 2);
+        mx.ellipse(cx, cy, Math.abs(ex), rMoon, 0, Math.PI / 2, -Math.PI / 2, ex < 0);
+      } else {
+        mx.arc(cx, cy, rMoon, Math.PI / 2, -Math.PI / 2, false);
+        var ex2 = rMoon * Math.cos(phase * Math.PI * 2);
+        mx.ellipse(cx, cy, Math.abs(ex2), rMoon, 0, -Math.PI / 2, Math.PI / 2, ex2 < 0);
+      }
+      mx.closePath();
+      mx.fill();
+
+      // Tekstur mare (bayangan permukaan bulan halus)
+      mx.globalCompositeOperation = "source-atop";
+      mx.fillStyle = "rgba(130,152,190,0.22)";
+      mx.beginPath(); mx.arc(cx - 4, cy - 3, 3.2, 0, Math.PI * 2); mx.fill();
+      mx.beginPath(); mx.arc(cx + 3.5, cy + 2.5, 2.4, 0, Math.PI * 2); mx.fill();
+      mx.beginPath(); mx.arc(cx - 1.5, cy + 4.5, 2.0, 0, Math.PI * 2); mx.fill();
+      mx.restore();
+
+      ctx.save();
+      ctx.globalAlpha = ph.moonAlpha;
+      ctx.translate(celX, celY);
+      ctx.rotate(waxing ? -0.28 : 0.28);
+      ctx.drawImage(mc, -cx, -cy);
+      ctx.restore();
     }
 
     // 4. Awan bergerak (kecepatan bervariasi per awan & mengikuti angin real-time)
