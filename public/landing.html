@@ -492,6 +492,68 @@
   </section>
 </main>
 
+<section id="tech-trust" style="max-width:1160px;margin:32px auto 12px;padding:0 20px;box-sizing:border-box;background:transparent">
+  <style>
+    .lnd-sec-h{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin:0 0 14px}
+    .lnd-sec-h h2{margin:0;font-size:18px;font-weight:800;color:var(--text,#eef2ff);letter-spacing:-.02em}
+    .lnd-sec-h span{font-size:12.5px;color:var(--muted,#94a3b8)}
+    .lnd-marquee{position:relative;overflow:hidden;width:100%;max-width:100%;padding:4px 0 10px;margin-bottom:28px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 3%,#000 97%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 3%,#000 97%,transparent 100%)}
+    .lnd-track{display:flex;align-items:center;width:max-content;animation:lndMarquee 36s linear infinite;will-change:transform}
+    @media(hover:hover){.lnd-marquee:hover .lnd-track{animation-play-state:paused}}
+    @keyframes lndMarquee{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
+    .lnd-group{display:flex;align-items:center;gap:10px;padding-right:10px;list-style:none;margin:0;flex-shrink:0}
+    .lnd-mitem{display:inline-flex;align-items:center;gap:8px;padding:8px 13px 8px 9px;border-radius:12px;background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));box-shadow:var(--su-raise-sm);white-space:nowrap;flex-shrink:0}
+    .lnd-mico{width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;flex-shrink:0}
+    .lnd-mico img{width:15px;height:15px;display:block;object-fit:contain}
+    .lnd-mlbl{font-size:12.5px;font-weight:700;color:var(--text,#eef2ff)}
+    .lnd-trust-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:100%;box-sizing:border-box}
+    @media(max-width:960px){.lnd-trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .lnd-tcard{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:var(--surface,#151c31);border:1px solid var(--border,rgba(255,255,255,.08));box-shadow:var(--su-raise-sm);text-decoration:none;color:inherit;min-width:0;box-sizing:border-box;transition:transform .15s,border-color .15s}
+    .lnd-tcard:hover{transform:translateY(-2px);border-color:rgba(99,102,241,.45)}
+    .lnd-tic{width:34px;height:34px;border-radius:10px;display:inline-grid;place-items:center;flex-shrink:0;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+    .lnd-tic img{width:22px;height:22px;object-fit:contain;border-radius:4px;display:block}
+    .lnd-ttx{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+    .lnd-tt{font-size:12.2px;font-weight:700;color:var(--text,#eef2ff);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .lnd-ts{font-size:10.8px;color:var(--muted,#94a3b8);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  </style>
+  <div class="lnd-sec-h"><h2>Engineer &amp; Teknologi</h2><span>Teknologi inti di balik arsitektur AyaSoft</span></div>
+  <div class="lnd-marquee" aria-label="Teknologi AyaSoft">
+    <div class="lnd-track" id="lndTechTrack"></div>
+  </div>
+  <div class="lnd-sec-h"><h2>Keamanan &amp; Trusted</h2><span>Verifikasi reputasi domain &amp; standar keamanan AyaSoft</span></div>
+  <div class="lnd-trust-grid" id="lndTrustGrid"></div>
+  <script>
+    (function(){
+      var techs = [
+        ["Node.js","nodedotjs","#339933"],["Express.js","express","#475569"],["Baileys MD","whatsapp","#25D366"],
+        ["Telegram API","telegram","#26A5E4"],["Discord.js","discord","#5865F2"],["Cloudflare","cloudflare","#F38020"],
+        ["Docker","docker","#2496ED"],["Pterodactyl","pterodactyl","#10529F"],["Puppeteer","puppeteer","#40B5A4"],
+        ["FFmpeg","ffmpeg","#007808"],["Sharp","sharp","#7CB342"],["SQLite","sqlite","#0284C7"],
+        ["WebSocket","socketdotio","#6366F1"],["Google OAuth","google","#4285F4"],["GitHub","github","#334155"],
+        ["JavaScript","javascript","#CA8A04"],["HTML5","html5","#E34F26"],["CSS3","css","#1572B6"],["Linux","linux","#374151"]
+      ];
+      var html = techs.map(function(t){
+        return '<li class="lnd-mitem"><span class="lnd-mico" style="background:'+t[2]+'"><img src="https://cdn.simpleicons.org/'+t[1]+'/ffffff" alt="" width="15" height="15" loading="lazy"/></span><span class="lnd-mlbl">'+t[0]+'</span></li>';
+      }).join("");
+      var track = document.getElementById("lndTechTrack");
+      if (track) track.innerHTML = '<ul class="lnd-group">'+html+'</ul><ul class="lnd-group" aria-hidden="true">'+html+'</ul>';
+      var trusts = [
+        ["Clean Reputation","Trust By URLVoid","https://www.urlvoid.com/scan/ayasoft.my.id/","urlvoid.com"],
+        ["Domain Health","Trust By Mxtoolbox","https://mxtoolbox.com/SuperTool.aspx?action=dns%3aayasoft.my.id","mxtoolbox.com"],
+        ["SSL Rank A","Trust By SSL Labs","https://www.ssllabs.com/ssltest/analyze.html?d=ayasoft.my.id","ssllabs.com"],
+        ["Not Blacklisted","Trust By Spamhaus","https://check.spamhaus.org/","spamhaus.org"],
+        ["No Fraud Found","Trust By ScamAdviser","https://www.scamadviser.com/check-website/ayasoft.my.id","scamadviser.com"],
+        ["Safe Browsing","Trust By Google","https://transparencyreport.google.com/safe-browsing/search?url=ayasoft.my.id","google.com"],
+        ["Malware Free","Trust By VirusTotal","https://www.virustotal.com/gui/domain/ayasoft.my.id","virustotal.com"],
+        ["Safe Domain","Trust By Norton","https://safeweb.norton.com/report/show?url=ayasoft.my.id","norton.com"]
+      ];
+      var grid = document.getElementById("lndTrustGrid");
+      if (grid) grid.innerHTML = trusts.map(function(c){
+        return '<a class="lnd-tcard" href="'+c[2]+'" target="_blank" rel="noopener noreferrer"><span class="lnd-tic"><img src="https://www.google.com/s2/favicons?domain='+c[3]+'&sz=64" alt="'+c[1]+'" width="22" height="22" loading="lazy"/></span><span class="lnd-ttx"><span class="lnd-tt">'+c[0]+'</span><span class="lnd-ts">'+c[1]+'</span></span></a>';
+      }).join("");
+    })();
+  </script>
+</section>
 <footer>
   <div class="wrap">
     <div class="footer-grid">
