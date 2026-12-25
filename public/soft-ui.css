@@ -33,7 +33,8 @@ body { background: var(--bg); }
   box-shadow: var(--su-raise); backdrop-filter: none; -webkit-backdrop-filter: none;
 }
 .card:hover { border-color: transparent; }
-.topbar { background: var(--bg); border: 0; border-bottom: 1px solid var(--border); box-shadow: 0 10px 22px -14px var(--su-line); backdrop-filter: none; -webkit-backdrop-filter: none; }
+html, body { overflow-x: clip; }
+.topbar { position: sticky !important; top: 0 !important; z-index: 35 !important; background: var(--bg); border: 0; border-bottom: 1px solid var(--border); box-shadow: 0 10px 22px -14px var(--su-line); backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 /* Tombol ikon & chip: timbul, ditekan jadi tenggelam */
 .icon-btn, .avatar-btn, .chip, .eye {
