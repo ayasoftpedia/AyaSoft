@@ -747,8 +747,10 @@ document.addEventListener("click", function (e) {
       <label class="field-label" for="tok">Token <span class="req">*</span></label>
       <div class="row2"><input class="input" id="tok" type="password" autocomplete="off" /><button class="btn-sm" id="saveTok">Simpan</button></div>
       <p class="hint2" id="tokHint" style="display:none"></p>
-      <label class="field-label" for="own">ID owner</label>
-      <div class="row2"><input class="input" id="own" type="text" inputmode="numeric" placeholder="ID angka, pisah dengan koma" /><button class="btn-sm" id="saveOwn">Simpan</button></div>
+      <div style="display:none">
+        <label class="field-label" for="own">ID owner</label>
+        <div class="row2"><input class="input" id="own" type="text" inputmode="numeric" placeholder="ID angka, pisah dengan koma" /><button class="btn-sm" id="saveOwn">Simpan</button></div>
+      </div>
       <div class="err-note" id="errNote" style="display:none"></div>
       <div class="controls"><button class="ctl ctl-start" id="startBtn">Start</button><button class="ctl ctl-stop" id="stopBtn" disabled>Stop</button><button class="ctl ctl-del" id="delBtn">Hapus Token</button></div>
     </div>
