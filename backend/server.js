@@ -755,7 +755,8 @@ class Bot {
             if (ts && Math.abs(nowSec - ts) > 30) continue;
           }
           if (this.metrics && !m.key?.fromMe) { this.metrics.msgIn++; this.metrics.lastMsgAt = Date.now(); }
-          Promise.resolve().then(() => (handleWabotMessage ? handleWabotMessage(sock, m) : onMessages(this, sock, { type: event.type, messages: [m] }))).catch((err) => {
+          const wSettings = U.getSettings(this.userId);
+          Promise.resolve().then(() => (handleWabotMessage ? handleWabotMessage(sock, m, { uid: this.userId, settings: wSettings, bot: this }) : onMessages(this, sock, { type: event.type, messages: [m] }))).catch((err) => {
             if (this.metrics) this.metrics.errors++;
             this.log(`Error pesan wabot: ${err?.message || err}`, "err");
           });

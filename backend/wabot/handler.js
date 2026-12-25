@@ -455,7 +455,23 @@ function isDuplicateMsg(id) {
   return false;
 }
 
-module.exports = async function handleMessage(sock, msg) {
+module.exports = async function handleMessage(sock, msg, webCtx = null) {
+  // Sinkronkan pengaturan live dari halaman /config dashboard web (per user)
+  if (webCtx?.settings) {
+    const ws = webCtx.settings;
+    if (ws.botName) config.botName = ws.botName;
+    if (ws.prefixMode) config.prefixMode = ws.prefixMode;
+    if (typeof ws.prefixChars === "string" && ws.prefixChars.length > 0) {
+      const chars = [...ws.prefixChars];
+      config.prefixes = chars;
+      config.singlePrefix = chars[0] || ".";
+    }
+    if (Array.isArray(ws.owners) && ws.owners.length > 0) {
+      const phones = ws.owners.map((o) => String(o?.phone || "").replace(/\D/g, "")).filter(Boolean);
+      if (phones.length) config.ownerNumbers = [...new Set([...(config.ownerNumbers || []), ...phones])];
+    }
+    if (typeof ws.anticall === "boolean") config.rejectCall = ws.anticall;
+  }
   const jid = msg.key.remoteJid;
   const senderJid = msg.key.fromMe
     ? (sock.user?.id?.replace(/:\d+@/, "@") || `${config.pairingNumber}@s.whatsapp.net`)
