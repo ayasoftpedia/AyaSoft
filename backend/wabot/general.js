@@ -4,7 +4,7 @@ const { downloadMediaMessage } = require("@whiskeysockets/baileys");
 const config = require("./config");
 const { ensureOwnerStore } = require("./owner");
 const { db, saveDB, touchPairStreak, getUserStreaks, dayKey } = require("./db");
-const pkg = require("./package.json");
+const pkg = require("../../package.json");
 
 function formatDuration(seconds) {
   const d = Math.floor(seconds / 86400);
