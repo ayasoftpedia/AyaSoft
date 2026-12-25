@@ -767,19 +767,7 @@ class Bot {
     sock.ev.on("contacts.upsert", (contacts) => {
       require("./waweb").onContactsUpsert(this.userId, contacts);
     });
-    // Welcome / goodbye saat anggota grup masuk atau keluar.
-    sock.ev.on("group-participants.update", (update) => {
-      onParticipants(this, sock, update).catch((err) => this.log(`Welcome: ${err.message}`, "warn"));
-    });
-    // Pemberitahuan promote / demote admin (hanya jika diaktifkan per grup).
-    sock.ev.on("group-participants.update", (update) => {
-      promotedetect.onParticipants({ sock, uid: this.userId, update, bot: this }).catch((err) => this.log(`Promote/demote: ${err.message}`, "warn"));
-    });
-    // Antikudeta: batalkan perubahan admin oleh pihak yang tidak sah (hanya jika diaktifkan per grup).
-    sock.ev.on("group-participants.update", (update) => {
-      const owners = U.getSettings(this.userId).owners.slice(0, auth.maxOwners(auth.findUserById(this.userId)));
-      antikudeta.onParticipants({ sock, uid: this.userId, update, owners, bot: this }).catch((err) => this.log(`Antikudeta: ${err.message}`, "warn"));
-    });
+    // Listener lama (welcome, promote/demote, antikudeta) dinonaktifkan agar tidak bentrok dengan backend/wabot/.
     // anticall: tolak panggilan masuk jika diaktifkan owner.
     // Saat fitur AI aktif, panggilan juga ditolak dan pengirim diarahkan ke voice note.
     sock.ev.on("call", (calls) => {
