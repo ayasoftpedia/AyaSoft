@@ -7,7 +7,7 @@ const CSP = [
   "style-src 'self' 'unsafe-inline' https://panelpediabot.com https://www.gstatic.com https://translate.googleapis.com",
   "img-src 'self' data: blob: https:",            // https: agar URL QRIS eksternal tetap bisa dipakai
   "font-src 'self' data: https://panelpediabot.com https://fonts.gstatic.com",
-  "connect-src 'self' https://panelpediabot.com wss://panelpediabot.com https://cloudflareinsights.com https://translate.googleapis.com https://translate-pa.googleapis.com https://translate.google.com",
+  "connect-src 'self' https://panelpediabot.com wss://panelpediabot.com https://cloudflareinsights.com https://ipwho.is https://api.open-meteo.com",
   "frame-src 'self' https://panelpediabot.com https://translate.google.com",
   "object-src 'none'",
   "base-uri 'self'",
