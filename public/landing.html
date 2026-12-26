@@ -492,9 +492,26 @@
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: .6; transform: scale(1.18); }
           }
+          @media (max-width: 380px) {
+            .hero-cta-custom .btn { font-size: 13.5px; padding: 11px 10px; }
+            .velzaria-showcase { min-height: 300px; }
+            .vz-mascot-wrap { width: 255px; height: 260px; }
+            .vz-pill { font-size: 11px; padding: 6px 11px 6px 8px; }
+            .vz-badge { padding: 8px 14px 8px 9px; gap: 10px; }
+            .vz-badge-ico { width: 34px; height: 34px; }
+            .vz-badge-title { font-size: 13.5px; }
+            .vz-stat-val { font-size: 20px; }
+          }
+          @media (min-width: 640px) and (max-width: 899px) {
+            .velzaria-showcase { max-width: 540px; min-height: 390px; }
+            .vz-mascot-wrap { width: 330px; height: 335px; }
+            .vz-stats-grid { max-width: 480px; }
+          }
           @media (min-width: 900px) {
+            .hero-grid { align-items: center; gap: 40px; }
             .velzaria-showcase { min-height: 410px; max-width: 500px; margin-top: 0; }
             .vz-mascot-wrap { width: 345px; height: 350px; }
+            .vz-stats-grid { max-width: 440px; }
           }
         </style>
 
