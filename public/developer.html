@@ -1137,14 +1137,22 @@ document.addEventListener("click", function (e) {
   // Cuaca real-time mengikuti lokasi pengunjung otomatis (Open-Meteo + IP geolocation, fallback Jakarta WIB)
   var weather = { target: 0, cur: 0, wind: 1.0, cloudCover: 0.4, lat: -6.2088, lon: 106.8456, located: false };
   function loadWeatherAt(lat, lon) {
-    fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=weather_code,wind_speed_10m,cloud_cover")
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=weather_code,precipitation,rain,wind_speed_10m,cloud_cover")
       .then(function (r) { return r.json(); })
       .then(function (d) {
         var cur = d && d.current;
         if (!cur) return;
         var code = Number(cur.weather_code || 0);
-        // WMO code >= 51 = gerimis/hujan/badai, <= 1 = cerah/kemarau
-        weather.target = code >= 61 ? 1 : (code >= 51 ? 0.55 : 0);
+        var precip = Number(cur.precipitation || 0);
+        var rainAmt = Number(cur.rain || 0);
+        // Hanya hujan bila benar-benar ada curah hujan atau kode WMO >= 61
+        if (rainAmt >= 0.5 || precip >= 0.5 || code >= 61) {
+          weather.target = 1;
+        } else if (rainAmt > 0 || precip > 0 || (code >= 51 && code <= 57)) {
+          weather.target = precip > 0 ? 0.45 : 0;
+        } else {
+          weather.target = 0;
+        }
         weather.wind = Math.max(0.4, Math.min(2.6, Number(cur.wind_speed_10m || 8) / 10));
         weather.cloudCover = Math.max(code <= 1 ? 0.12 : 0.3, Math.min(1, Number(cur.cloud_cover || 40) / 100));
       }).catch(function () {});
