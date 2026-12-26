@@ -302,7 +302,7 @@
         <span class="pill"><i></i>Bot live dalam hitungan menit</span>
         <h1>Bot WhatsApp, Telegram &amp; Discord <span class="grad">All-in-One, Zero Coding</span></h1>
         <p class="lead">AyaSoft membantu kamu menjalankan bot sendiri di tiga platform sekaligus. Atur perintah, proteksi grup, sambutan, stiker, dan toko dari satu dashboard, online 24 jam.</p>
-        <div class="cta hero-cta-custom">
+        <div class="hero-cta-custom cta">
           <a class="btn btn-primary btn-lg" href="/register">Mulai gratis &rarr;</a>
           <a class="btn btn-ghost btn-lg" href="#harga">Lihat harga</a>
           <a class="btn btn-ghost btn-lg cta-full" href="/bot-publik">Bot Publik</a>
@@ -325,22 +325,6 @@
             grid-column: 1 / -1;
           }
         </style>
-        <div id="realtime-stats" style="margin:18px 0 0;">
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left;">
-    <div>
-      <div id="stat-users" style="font-size:24px;font-weight:800;line-height:1.15;">...</div>
-      <div style="font-size:12px;opacity:.7;margin-top:4px;">User Terdaftar</div>
-    </div>
-    <div>
-      <div id="stat-uptime" style="font-size:24px;font-weight:800;line-height:1.15;">99.9%</div>
-      <div style="font-size:12px;opacity:.7;margin-top:4px;">Uptime</div>
-    </div>
-    <div>
-      <div id="stat-rating" style="font-size:24px;font-weight:800;line-height:1.15;">4.9/5 ★</div>
-      <div style="font-size:12px;opacity:.7;margin-top:4px;">Rating Pengguna</div>
-    </div>
-  </div>
-</div>
       </div>
 
       <div class="velzaria-showcase" aria-label="Maskot AyaSoft - Velzaria">
@@ -573,6 +557,62 @@
             <div class="vz-badge-sub">Maskot AyaSoft</div>
           </div>
           <span class="vz-online-dot" title="Online"></span>
+        </div>
+
+        <style>
+          .vz-stats-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 18px;
+            position: relative;
+            z-index: 3;
+          }
+          .vz-stat-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.85));
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 16px;
+            padding: 16px 14px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+          }
+          .vz-stat-card.full {
+            grid-column: 1 / -1;
+          }
+          .vz-stat-val {
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.15;
+            background: linear-gradient(135deg, #c4b5fd, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+          }
+          .vz-stat-lbl {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-top: 5px;
+            letter-spacing: 0.01em;
+          }
+        </style>
+        <div id="realtime-stats" class="vz-stats-grid">
+          <div class="vz-stat-card">
+            <div id="stat-users" class="vz-stat-val">...</div>
+            <div class="vz-stat-lbl">User Terdaftar</div>
+          </div>
+          <div class="vz-stat-card">
+            <div id="stat-uptime" class="vz-stat-val">99.9%</div>
+            <div class="vz-stat-lbl">Uptime</div>
+          </div>
+          <div class="vz-stat-card full">
+            <div id="stat-rating" class="vz-stat-val">4.9/5 ★</div>
+            <div class="vz-stat-lbl">Rating Pengguna</div>
+          </div>
         </div>
       </div>
     </div>
