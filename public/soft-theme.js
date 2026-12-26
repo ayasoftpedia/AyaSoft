@@ -90,7 +90,7 @@
   if (!/^\/(login|register|admin-login|landing|forgot|reset)(\.html)?$/i.test(location.pathname) && !document.getElementById("ayaI18nScript")) {
     var i18n = document.createElement("script");
     i18n.id = "ayaI18nScript";
-    i18n.src = "/i18n.js?v=10";
+    i18n.src = "/i18n.js?v=11";
     i18n.defer = true;
     document.head.appendChild(i18n);
   }

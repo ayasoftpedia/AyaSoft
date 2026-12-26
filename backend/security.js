@@ -3,11 +3,11 @@ const path = require("path");
 
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://panelpediabot.com https://static.cloudflareinsights.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com", // script inline + livechat CS + Google Translate
+  "script-src 'self' 'unsafe-inline' https://panelpediabot.com https://static.cloudflareinsights.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com", // script inline + livechat CS + Google Translate
   "style-src 'self' 'unsafe-inline' https://panelpediabot.com https://www.gstatic.com https://translate.googleapis.com",
   "img-src 'self' data: blob: https:",            // https: agar URL QRIS eksternal tetap bisa dipakai
   "font-src 'self' data: https://panelpediabot.com https://fonts.gstatic.com",
-  "connect-src 'self' https://panelpediabot.com wss://panelpediabot.com https://cloudflareinsights.com https://ipwho.is https://api.open-meteo.com",
+  "connect-src 'self' https://panelpediabot.com wss://panelpediabot.com https://cloudflareinsights.com https://ipwho.is https://api.open-meteo.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com",
   "frame-src 'self' https://panelpediabot.com https://translate.google.com",
   "object-src 'none'",
   "base-uri 'self'",

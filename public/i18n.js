@@ -183,13 +183,18 @@
 
   function mount() {
     if (!document.body || document.getElementById("ayaLangWrap")) return;
-    // Hanya pasang di dalam dashboard (.topbar .top-right yang punya tombol Notif & Tema), TIDAK di halaman login/publik.
+    const current = detectInitialLang();
+    if (current !== "id") {
+      injectStyle();
+      setGoogTransCookie(current);
+      loadGoogleTranslate(current);
+    }
+    // Tombol switcher dipasang di dalam dashboard (.topbar .top-right yang punya #themeBtn).
     const topRight = document.querySelector(".topbar .top-right");
     const themeBtn = topRight && topRight.querySelector("#themeBtn");
     if (!topRight || !themeBtn) return;
 
     injectStyle();
-    const current = detectInitialLang();
     const hit = LANGS.find(([c]) => c === current) || LANGS[0];
 
     const wrap = document.createElement("div");
