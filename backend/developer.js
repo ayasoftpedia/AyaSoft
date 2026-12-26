@@ -263,11 +263,15 @@ function load() {
     const raw = JSON.parse(fs.readFileSync(FILE, "utf8"));
     const def = defaultData();
     const contacts = { ...def.contacts, ...(raw.contacts || {}) };
+    if (String(contacts.whatsapp || "").replace(/\D/g, "") === "6283182359943") contacts.whatsapp = "";
+    if (String(contacts.whatsappChannel || "").includes("0029VbEFLqrA89MfVnQlnQ3M")) contacts.whatsappChannel = "";
+    const profile = { ...def.profile, ...(raw.profile || {}) };
+    if (String(profile.contactUrl || "").includes("6283182359943")) profile.contactUrl = "";
     if (!contacts.docsUrl || contacts.docsUrl === "/changelog") contacts.docsUrl = "/dokumentasi";
     return {
       ...def,
       ...raw,
-      profile: { ...def.profile, ...(raw.profile || {}) },
+      profile,
       stats: { ...def.stats, ...(raw.stats || {}) },
       contacts,
       publication: {

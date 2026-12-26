@@ -18,7 +18,7 @@ const { handleJadiBotCommand } = require("./jadibot");
 const { SEARCH_COMMANDS, handleSearchCommands } = require("./search");
 const { DOWNLOAD_COMMANDS, handleDownloadCommands } = require("./download");
 
-const OFFICIAL_CHANNEL_URL = "https://whatsapp.com/channel/0029VbEFLqrA89MfVnQlnQ3M";
+const OFFICIAL_CHANNEL_URL = "";
 const OFFICIAL_CHANNEL_JID = "120363415601880277@newsletter";
 const OFFICIAL_CHANNEL_NAME = "Ayasoft Official";
 const PROMO_COOLDOWN_MS = 20 * 60 * 1000; // muncul otomatis tiap 20 menit per chat
