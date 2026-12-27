@@ -1096,7 +1096,9 @@ document.addEventListener("click", function (e) {
 <style>
   .ch-pop-bg{position:fixed;inset:0;z-index:9999;background:rgba(10,12,24,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px}
   .ch-pop-bg.open{display:flex;animation:chFade .2s ease}
-  .ch-pop{width:100%;max-width:400px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--su-r,20px);padding:26px 22px 22px;text-align:center;box-shadow:var(--su-raise)}
+  .ch-pop{position:relative;width:100%;max-width:400px;margin-top:110px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--su-r,20px);padding:26px 22px 22px;text-align:center;box-shadow:var(--su-raise);overflow:visible}
+  .ch-pop-mascot{position:absolute;left:50%;top:-138px;transform:translateX(-50%);width:290px;max-width:86vw;height:142px;overflow:hidden;pointer-events:none;z-index:2;display:flex;justify-content:center;align-items:flex-start}
+  .ch-pop-mascot img{width:100%;height:auto;display:block;object-fit:cover;object-position:center top;user-select:none;-webkit-user-drag:none}
   .ch-pop-ic{width:60px;height:60px;margin:0 auto 14px;border-radius:18px;background:var(--surface-2);border:1px solid var(--border);box-shadow:var(--su-raise-sm);display:flex;align-items:center;justify-content:center}
   .ch-pop-ic svg{width:30px;height:30px;fill:#25D366}
   .ch-pop h3{margin:0 0 8px;font-size:17px;font-weight:700;color:var(--text)}
@@ -1111,6 +1113,7 @@ document.addEventListener("click", function (e) {
 </style>
 <div id="ch-pop-bg" class="ch-pop-bg" role="dialog" aria-modal="true" aria-labelledby="ch-pop-title">
   <div class="ch-pop">
+    <div class="ch-pop-mascot" aria-hidden="true"><img src="/assets/velzaria-popup.png" alt="" loading="eager" decoding="async" /></div>
     <div class="ch-pop-ic"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.2-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.46 9.48-9.46 2.53 0 4.9.99 6.69 2.78a9.4 9.4 0 0 1 2.77 6.69c0 5.22-4.25 9.46-9.46 9.46zm8.05-17.51A11.32 11.32 0 0 0 12.04.67C5.77.67.66 5.77.66 12.04c0 2 .52 3.96 1.52 5.69L.57 23.33l5.73-1.5a11.36 11.36 0 0 0 5.73 1.46h.01c6.27 0 11.37-5.1 11.38-11.37 0-3.04-1.18-5.9-3.33-8.05z"/></svg></div>
     <h3 id="ch-pop-title">Yuk, ikuti Saluran WhatsApp AyaSoft</h3>
     <p>Biar kamu nggak ketinggalan info update fitur, jadwal maintenance, dan promo, jangan lupa ikuti saluran WhatsApp resmi kami.</p>
