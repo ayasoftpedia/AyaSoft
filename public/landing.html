@@ -1020,6 +1020,17 @@
         <span class="eyebrow">FAQ &amp; Support</span>
         <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
       </div>
+      <style>
+        @media (min-width: 768px) {
+          #faq .faq {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 14px;
+            align-items: start;
+          }
+          #faq .faq details { margin: 0 !important; }
+        }
+      </style>
       <div class="faq">
         <details><summary>Perlu bisa coding?</summary><p>Tidak perlu. Semua pengaturan bisa dilakukan lewat dashboard.</p></details>
         <details><summary>Bisa menjalankan WhatsApp, Telegram, dan Discord sekaligus?</summary><p>Bisa. Setiap platform punya paket sendiri, jadi kamu bisa menyalakan ketiganya bersamaan. Paket satu platform tidak membuka platform lain.</p></details>
