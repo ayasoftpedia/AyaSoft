@@ -182,11 +182,17 @@
       "  }" +
       "  #overlay, .overlay, #backdrop, .drawer-backdrop { display: none !important; }" +
       "  body.aya-rail #drawer { width: 72px !important; padding-left: 8px !important; padding-right: 8px !important; }" +
-      "  body.aya-rail #drawer .nav-group-hd, body.aya-rail #drawer .nav-hd, body.aya-rail #drawer .drawer-who, body.aya-rail #drawer .nav-item span, body.aya-rail #drawer a span { display: none !important; }" +
+      "  body.aya-rail #drawer .drawer-logo { justify-content: center !important; padding: 10px 0 !important; gap: 0 !important; }" +
+      "  body.aya-rail #drawer .drawer-logo span { display: none !important; }" +
+      "  body.aya-rail #drawer .drawer-logo img { width: 36px !important; height: 36px !important; margin: 0 !important; display: block !important; }" +
+      "  body.aya-rail #drawer .nav-group-hd, body.aya-rail #drawer .nav-hd, body.aya-rail #drawer .nav-toggle, body.aya-rail #drawer .drawer-who, body.aya-rail #drawer .drawer-av, body.aya-rail #drawer .nav-item span, body.aya-rail #drawer a span { display: none !important; }" +
+      "  body.aya-rail #drawer .nav-group .nav-items { display: flex !important; }" +
       "  body.aya-rail #drawer a { justify-content: center !important; padding-left: 0 !important; padding-right: 0 !important; font-size: 0 !important; gap: 0 !important; }" +
       "  body.aya-rail #drawer a svg { width: 20px !important; height: 20px !important; margin: 0 !important; flex: none !important; }" +
       "  body.aya-rail #drawer .drawer-foot { justify-content: center !important; padding: 10px 4px !important; }" +
       "  body.aya-rail #drawer .drawer-out { margin: 0 !important; }" +
+      "  #drawer .nav-items a svg, #drawer nav.nav > a svg { width: 18px !important; height: 18px !important; flex: 0 0 18px !important; display: block !important; margin: 0 !important; }" +
+      "  #drawer .drawer-foot { display: flex !important; align-items: center !important; gap: 10px !important; margin-top: auto !important; }" +
       "}";
     document.head.appendChild(st);
     try { if (localStorage.getItem("aya-rail") === "1") document.body.classList.add("aya-rail"); } catch {}
