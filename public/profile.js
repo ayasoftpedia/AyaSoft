@@ -85,8 +85,43 @@
     function setOpen(w, on) {
       w.classList.toggle("open", on);
       w.querySelector(".nav-toggle").setAttribute("aria-expanded", on ? "true" : "false");
+      var body = w.querySelector(".nav-items");
+      if (body) body.style.display = on ? "flex" : "none";
     }
-    wraps.forEach(function (w) { setOpen(w, true); });
+    var curPath = (location.pathname || "/").replace(/\.html$/i, "");
+    var activeWrap = null;
+    wraps.forEach(function (w) {
+      var links = w.querySelectorAll(".nav-items a");
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        var href = (a.getAttribute("href") || "").replace(/\.html$/i, "");
+        if (a.classList.contains("active") || (href && href === curPath)) { activeWrap = w; break; }
+      }
+    });
+    if (!activeWrap && wraps.length) activeWrap = wraps[0];
+    wraps.forEach(function (w) { setOpen(w, w === activeWrap); });
+    wraps.forEach(function (w) {
+      var btn = w.querySelector(".nav-toggle");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var willOpen = !w.classList.contains("open");
+        wraps.forEach(function (other) { setOpen(other, other === w ? willOpen : false); });
+      });
+    });
+    if (!document.getElementById("ayaAccStyle")) {
+      var ast = document.createElement("style");
+      ast.id = "ayaAccStyle";
+      ast.textContent =
+        "#drawer .nav-group { width: 100%; margin: 2px 0; }" +
+        "#drawer .nav-toggle { display: flex !important; align-items: center !important; justify-content: space-between !important; width: 100% !important; text-align: left !important; padding: 9px 12px !important; border: 0 !important; background: transparent !important; color: inherit; cursor: pointer !important; border-radius: 10px !important; }" +
+        "#drawer .nav-toggle:hover { background: rgba(148,163,184,.10) !important; }" +
+        "#drawer .nav-toggle svg { width: 15px !important; height: 15px !important; flex: none !important; transition: transform .18s ease !important; }" +
+        "#drawer .nav-group.open .nav-toggle svg { transform: rotate(180deg) !important; }" +
+        "#drawer .nav-items { flex-direction: column !important; gap: 2px !important; padding: 2px 0 6px !important; }" +
+        "#drawer .nav-items a, #drawer nav.nav > a { display: flex !important; align-items: center !important; justify-content: flex-start !important; gap: 10px !important; text-align: left !important; width: 100% !important; padding: 9px 12px !important; border-radius: 10px !important; line-height: 1.3 !important; }" +
+        "#drawer .nav-items a svg, #drawer nav.nav > a svg { width: 18px !important; height: 18px !important; flex: none !important; margin: 0 !important; }";
+      document.head.appendChild(ast);
+    }
   }
 
   function buildDrawerFoot() {
