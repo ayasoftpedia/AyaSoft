@@ -283,15 +283,78 @@
       </button>
     </div>
   </div>
+  <style>
+    #drawer.drawer {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(20, 27, 46, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 18px;
+      padding: 10px 12px 14px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    #drawer.drawer a:not(.drawer-btn) {
+      display: flex;
+      align-items: center;
+      padding: 11px 12px;
+      border-radius: 11px;
+      color: #cbd5e1;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 0 !important;
+      transition: background .15s ease, color .15s ease;
+    }
+    #drawer.drawer a:not(.drawer-btn):hover {
+      background: rgba(148, 163, 184, 0.12);
+      color: #f8fafc;
+    }
+    #drawer .drawer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    #drawer .drawer-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      white-space: nowrap;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    #drawer .drawer-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    #drawer .drawer-btn.login {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, 0.45);
+    }
+    #drawer .drawer-btn.register {
+      background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 55%, #2563eb 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+    }
+  </style>
   <div class="wrap drawer" id="drawer">
     <a href="#fitur">Fitur</a>
     <a href="#cara-kerja">Cara kerja</a>
     <a href="#harga">Harga</a>
     <a href="#faq">FAQ</a>
     <a href="/bot-publik">Bot Publik</a>
-
-    <a href="/login">Masuk</a>
-    <a class="primary" href="/register">Daftar gratis</a>
+    <div class="drawer-actions">
+      <a class="drawer-btn login" href="/login">Masuk</a>
+      <a class="drawer-btn register" href="/register">Daftar gratis</a>
+    </div>
   </div>
 </header>
 
