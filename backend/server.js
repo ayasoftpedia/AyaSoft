@@ -448,6 +448,23 @@ function sendPublicPage(req, res, next) {
 app.get(["/login.html", "/landing.html", "/pricing.html", "/faq.html", "/changelog.html", "/dokumentasi.html", "/dokumentasi", "/register.html", "/privacy.html", "/terms.html", "/privacy", "/terms"], sendPublicPage);
 app.get("/docs", (_req, res) => res.redirect(301, "/dokumentasi"));
 
+const GLOBAL_MSG_STATS_FILE = path.join(DATA_DIR, "global-msg-stats.json");
+let __ayaStatsDirty = false;
+try {
+  if (fs.existsSync(GLOBAL_MSG_STATS_FILE)) {
+    const _gs = JSON.parse(fs.readFileSync(GLOBAL_MSG_STATS_FILE, "utf8"));
+    global.__ayaMsgIn = Number(_gs.messagesIn || 0);
+    global.__ayaMsgOut = Number(_gs.messagesOut || 0);
+  }
+} catch {}
+setInterval(() => {
+  if (!__ayaStatsDirty) return;
+  __ayaStatsDirty = false;
+  try {
+    fs.writeFileSync(GLOBAL_MSG_STATS_FILE, JSON.stringify({ messagesIn: Number(global.__ayaMsgIn || 0), messagesOut: Number(global.__ayaMsgOut || 0) }));
+  } catch {}
+}, 30000);
+
 app.get("/api/public/stats", (_req, res) => {
   try {
     const users = auth.listUsers ? auth.listUsers() : [];
@@ -745,6 +762,11 @@ class Bot {
       if (event.type === "notify") {
         const now = Date.now();
         for (const m of event.messages || []) {
+          if (m && m.key) {
+            if (m.key.fromMe) global.__ayaMsgOut = Number(global.__ayaMsgOut || 0) + 1;
+            else global.__ayaMsgIn = Number(global.__ayaMsgIn || 0) + 1;
+            __ayaStatsDirty = true;
+          }
           if (m.messageStubType === 2 && !this._healingSignal && now - (this._lastHealAt || 0) > 30 * 60_000) {
             this._decryptFails = (this._decryptFails || 0) + 1;
             if (this._decryptFails >= 15) {
