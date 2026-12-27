@@ -564,7 +564,10 @@ document.addEventListener("click", function (e) {
 
 <!-- ===== Main ===== -->
 <main class="wrap cl-wrap" id="main" tabindex="-1">
-  <header class="page-head">
+  <header class="page-head" style="text-align:center">
+    <div style="display:flex;justify-content:center;margin:0 auto 10px">
+      <img src="/assets/velzaria-changelog.png" alt="Velzaria" style="width:210px;max-width:65vw;height:auto;display:block;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(124,58,237,.32));user-select:none;-webkit-user-drag:none" loading="eager" decoding="async" />
+    </div>
     <h1>Changelog</h1>
     <p>Pembaruan terbaru, perbaikan bug, dan fitur baru AyaSoft.</p>
   </header>
@@ -860,8 +863,9 @@ document.addEventListener("click", function (e) {
   const CHECK = '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fmtDate = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${BULAN[m - 1]} ${y}`; };
-  const verKey = (v) => v.split(".").map(Number);
-  const cmpVer = (a, b) => { const x = verKey(a.version), y = verKey(b.version); for (let i = 0; i < 3; i++) if ((y[i] || 0) !== (x[i] || 0)) return (y[i] || 0) - (x[i] || 0); return 0; };
+  const verKey = (v) => String(v || "0.0.0").replace(/^v/i, "").split(".").map((n) => parseInt(n, 10) || 0);
+  const cmpVer = (a, b) => { const x = verKey(a && a.version ? a.version : a), y = verKey(b && b.version ? b.version : b); for (let i = 0; i < 3; i++) if ((y[i] || 0) !== (x[i] || 0)) return (y[i] || 0) - (x[i] || 0); return 0; };
+  const normType = (t) => String(t || "").trim().toLowerCase();
 
   const sorted = CHANGELOG.slice().sort(cmpVer);
   const latest = sorted[0] && sorted[0].version;
@@ -871,19 +875,20 @@ document.addEventListener("click", function (e) {
   const MAXSHOW = 3;
   function renderFilter() {
     const chips = [["all", "Semua"], ["fitur", "Fitur"], ["improvement", "Improvement"], ["fix", "Fix"]];
-    const count = (k) => (k === "all" ? CHANGELOG.length : CHANGELOG.filter((e) => e.type === k).length);
-    filterEl.innerHTML = chips.map(([k, l]) => `<button class="${k === activeType ? "on" : ""}" data-type="${k}" role="tab" aria-selected="${k === activeType}">${l}<span class="n">${count(k)}</span></button>`).join("");
+    const count = (k) => (k === "all" ? sorted.length : sorted.filter((e) => normType(e.type) === k).length);
+    filterEl.innerHTML = chips.map(([k, l]) => `<button type="button" class="${k === activeType ? "on" : ""}" data-type="${k}" role="tab" aria-selected="${k === activeType}">${l}<span class="n">${count(k)}</span></button>`).join("");
   }
   function render() {
     renderFilter();
-    const rows = sorted.filter((e) => activeType === "all" || e.type === activeType);
+    const rows = sorted.filter((e) => activeType === "all" || normType(e.type) === activeType);
     if (!rows.length) { listEl.innerHTML = '<div class="cl-empty">Belum ada pembaruan pada kategori ini.</div>'; return; }
     listEl.innerHTML = rows.map((e, i) => {
+      const t = normType(e.type);
       const items = e.items || [], hidden = Math.max(0, items.length - MAXSHOW);
       return `
       <article class="card cl-card" style="animation-delay:${Math.min(i, 8) * 0.04}s">
         <div class="cl-meta">
-          <span class="cl-badge ${esc(e.type)}">${esc(TYPE_LABEL[e.type] || e.type)}</span>
+          <span class="cl-badge ${esc(t)}">${esc(TYPE_LABEL[t] || e.type)}</span>
           <span class="cl-ver">v${esc(e.version)}</span>
           <span class="cl-date">${esc(fmtDate(e.date))}</span>
           ${e.version === latest ? '<span class="cl-new">Terbaru</span>' : ""}
@@ -924,7 +929,7 @@ document.addEventListener("click", function (e) {
     });
     if (changed) {
       sorted.length = 0;
-      sorted.push(...[...CHANGELOG].sort((a, b) => cmpVer(b.version, a.version)));
+      sorted.push(...[...CHANGELOG].sort(cmpVer));
       render();
     }
   }).catch(() => {});
