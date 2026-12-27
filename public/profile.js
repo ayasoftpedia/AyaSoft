@@ -123,7 +123,48 @@
     sync();
   }
 
-  function initDrawer() { groupDrawer(); buildDrawerFoot(); lockWhileDrawerOpen(); }
+  // Sidebar kiri permanen di desktop/laptop (>=1024px) yang bisa diciutkan jadi rail icon lewat tombol burger.
+  function initDesktopSidebar() {
+    var drawer = document.getElementById("drawer");
+    if (!drawer || document.getElementById("ayaDeskSideStyle")) return;
+    var st = document.createElement("style");
+    st.id = "ayaDeskSideStyle";
+    st.textContent =
+      "@media (min-width: 1024px) {" +
+      "  html.aya-lock, body { overflow-y: auto !important; }" +
+      "  body { padding-left: 252px !important; transition: padding-left .2s ease; }" +
+      "  body.aya-rail { padding-left: 70px !important; }" +
+      "  #drawer {" +
+      "    position: fixed !important; left: 0 !important; top: 64px !important;" +
+      "    width: 252px !important; height: calc(100vh - 64px) !important;" +
+      "    transform: none !important; visibility: visible !important; opacity: 1 !important;" +
+      "    pointer-events: auto !important; z-index: 35 !important;" +
+      "    border-right: 1px solid var(--border, rgba(255,255,255,.08)) !important;" +
+      "    transition: width .2s ease;" +
+      "  }" +
+      "  #backdrop, .drawer-backdrop { display: none !important; }" +
+      "  body.aya-rail #drawer { width: 70px !important; padding-left: 8px !important; padding-right: 8px !important; overflow-x: hidden !important; }" +
+      "  body.aya-rail #drawer .nav-group-hd, body.aya-rail #drawer .nav-hd, body.aya-rail #drawer .drawer-who, body.aya-rail #drawer .nav-item span, body.aya-rail #drawer a span { display: none !important; }" +
+      "  body.aya-rail #drawer a { justify-content: center !important; padding-left: 0 !important; padding-right: 0 !important; font-size: 0 !important; gap: 0 !important; }" +
+      "  body.aya-rail #drawer a svg { width: 20px !important; height: 20px !important; margin: 0 !important; flex: none !important; }" +
+      "  body.aya-rail #drawer .drawer-foot { justify-content: center !important; padding: 10px 4px !important; }" +
+      "  body.aya-rail #drawer .drawer-out { margin: 0 !important; }" +
+      "}";
+    document.head.appendChild(st);
+    try { if (localStorage.getItem("aya-rail") === "1") document.body.classList.add("aya-rail"); } catch {}
+    document.addEventListener("click", function (e) {
+      if (window.innerWidth < 1024) return;
+      var btn = e.target.closest("#menuBtn, #burger, .menu-btn, .burger");
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var on = document.body.classList.toggle("aya-rail");
+      drawer.classList.remove("open");
+      try { localStorage.setItem("aya-rail", on ? "1" : "0"); } catch {}
+    }, true);
+  }
+
+  function initDrawer() { groupDrawer(); buildDrawerFoot(); lockWhileDrawerOpen(); initDesktopSidebar(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initDrawer); else initDrawer();
 
   // Halaman Setting mengatur avatar-nya sendiri (ada kotak foto besar).
