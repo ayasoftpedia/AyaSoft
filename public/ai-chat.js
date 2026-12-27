@@ -9,16 +9,28 @@
     st.id = "ayaAiChatStyle";
     st.textContent = `
       #ayaAiFab {
-        position: fixed; right: 18px; bottom: 18px; z-index: 9990;
-        display: inline-flex; align-items: center; gap: 8px;
-        padding: 11px 16px; border-radius: 999px; border: 1px solid rgba(167,139,250,.45);
-        background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 60%, #2563eb 100%);
-        color: #fff; font: 700 13.5px/1 Inter, system-ui, sans-serif;
-        cursor: pointer; box-shadow: 0 12px 28px rgba(79,70,229,.42), inset 0 1px 0 rgba(255,255,255,.22);
-        transition: transform .16s ease, box-shadow .16s ease;
+        position: fixed; right: 18px; bottom: 16px; z-index: 9990;
+        display: flex; flex-direction: column; align-items: center;
+        padding: 0; border: 0; background: transparent; cursor: pointer;
+        transition: transform .16s ease;
       }
-      #ayaAiFab:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(79,70,229,.52); }
-      #ayaAiFab svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      #ayaAiFab:hover { transform: translateY(-2px); }
+      #ayaAiFab img {
+        width: 78px; height: auto; display: block;
+        margin-bottom: -10px; position: relative; z-index: 1;
+        filter: drop-shadow(0 8px 16px rgba(0,0,0,.38));
+        pointer-events: none; user-select: none; -webkit-user-drag: none;
+      }
+      #ayaAiFab span {
+        position: relative; z-index: 2;
+        display: inline-flex; align-items: center; justify-content: center;
+        padding: 9px 18px; border-radius: 999px;
+        border: 1px solid rgba(167,139,250,.48);
+        background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 60%, #2563eb 100%);
+        color: #fff; font: 700 13px/1 Inter, system-ui, sans-serif;
+        letter-spacing: 0.01em;
+        box-shadow: 0 10px 24px rgba(79,70,229,.45), inset 0 1px 0 rgba(255,255,255,.22);
+      }
 
       #ayaAiBox {
         position: fixed; right: 18px; bottom: 72px; z-index: 9991;
@@ -73,8 +85,10 @@
       }
       .aya-ai-form button:disabled { opacity: .6; cursor: wait; }
       @media (max-width: 430px) {
-        #ayaAiFab { right: 12px; bottom: 14px; padding: 10px 14px; font-size: 13px; }
-        #ayaAiBox { right: 12px; bottom: 64px; width: calc(100vw - 24px); height: 68vh; }
+        #ayaAiFab { right: 12px; bottom: 12px; }
+        #ayaAiFab img { width: 68px; margin-bottom: -9px; }
+        #ayaAiFab span { padding: 8px 15px; font-size: 12.5px; }
+        #ayaAiBox { right: 12px; bottom: 112px; width: calc(100vw - 24px); height: 64vh; }
       }
     `;
     document.head.appendChild(st);
@@ -83,7 +97,7 @@
     fab.type = "button";
     fab.id = "ayaAiFab";
     fab.setAttribute("aria-label", "Bantuan AI AyaSoft");
-    fab.innerHTML = '<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Bantuan</span>';
+    fab.innerHTML = '<img src="/assets/velzaria-cs.png" alt="Bantuan AyaSoft" loading="eager" decoding="async" /><span>Bantuan</span>';
 
     var box = document.createElement("div");
     box.id = "ayaAiBox";

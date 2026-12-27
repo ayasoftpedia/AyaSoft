@@ -95,7 +95,7 @@
     document.head.appendChild(i18n);
     var ai = document.createElement("script");
     ai.id = "ayaAiChatScript";
-    ai.src = "/ai-chat.js?v=1";
+    ai.src = "/ai-chat.js?v=2";
     ai.defer = true;
     document.head.appendChild(ai);
   }
