@@ -185,13 +185,14 @@
       "  body.aya-rail #drawer .drawer-logo { justify-content: center !important; padding: 8px 0 12px !important; gap: 0 !important; }" +
       "  body.aya-rail #drawer .drawer-logo span { display: none !important; }" +
       "  body.aya-rail #drawer .drawer-logo img { width: 34px !important; height: 34px !important; margin: 0 !important; display: block !important; }" +
-      "  body.aya-rail #drawer .nav-group-hd, body.aya-rail #drawer .nav-hd, body.aya-rail #drawer .nav-toggle, body.aya-rail #drawer .drawer-who, body.aya-rail #drawer .drawer-av, body.aya-rail #drawer .nav-item span, body.aya-rail #drawer a span { display: none !important; }" +
-      "  body.aya-rail #drawer .nav-group:not(.open) .nav-items { display: none !important; }" +
-      "  body.aya-rail #drawer .nav-group.open .nav-items { display: flex !important; align-items: center !important; gap: 4px !important; }" +
-      "  body.aya-rail #drawer a { justify-content: center !important; width: 44px !important; height: 44px !important; padding: 0 !important; margin: 0 auto !important; font-size: 0 !important; gap: 0 !important; }" +
-      "  body.aya-rail #drawer a svg { width: 20px !important; height: 20px !important; margin: 0 !important; flex: none !important; }" +
-      "  body.aya-rail #drawer .drawer-foot { justify-content: center !important; padding: 10px 0 !important; margin-top: auto !important; }" +
-      "  body.aya-rail #drawer .drawer-out { margin: 0 !important; width: 44px !important; height: 44px !important; display: flex !important; align-items: center !important; justify-content: center !important; }" +
+      "  body.aya-rail #drawer .nav-group-hd, body.aya-rail #drawer .nav-hd, body.aya-rail #drawer .nav-toggle, body.aya-rail #drawer .drawer-who, body.aya-rail #drawer .nav-item span, body.aya-rail #drawer a span { display: none !important; }" +
+      "  body.aya-rail #drawer .nav-group { margin: 0 !important; gap: 0 !important; }" +
+      "  body.aya-rail #drawer .nav-group .nav-items { display: flex !important; flex-direction: column !important; align-items: center !important; gap: 4px !important; padding: 2px 0 !important; }" +
+      "  body.aya-rail #drawer a { display: flex !important; justify-content: center !important; align-items: center !important; width: 44px !important; height: 44px !important; padding: 0 !important; margin: 0 auto !important; font-size: 0 !important; gap: 0 !important; }" +
+      "  body.aya-rail #drawer a svg { width: 20px !important; height: 20px !important; margin: 0 !important; flex: none !important; display: block !important; }" +
+      "  body.aya-rail #drawer .drawer-foot { flex-direction: column !important; justify-content: center !important; align-items: center !important; gap: 8px !important; padding: 10px 0 !important; margin-top: auto !important; }" +
+      "  body.aya-rail #drawer .drawer-av { display: flex !important; width: 38px !important; height: 38px !important; border-radius: 50% !important; overflow: hidden !important; flex: none !important; margin: 0 auto !important; }" +
+      "  body.aya-rail #drawer .drawer-out { margin: 0 !important; width: 40px !important; height: 40px !important; display: flex !important; align-items: center !important; justify-content: center !important; }" +
       "  #drawer .nav-items a svg, #drawer nav.nav > a svg { width: 18px !important; height: 18px !important; flex: 0 0 18px !important; display: block !important; margin: 0 !important; }" +
       "  #drawer .drawer-foot { display: flex !important; align-items: center !important; gap: 10px !important; margin-top: auto !important; }" +
       "}";
