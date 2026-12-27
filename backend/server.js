@@ -468,7 +468,14 @@ setInterval(() => {
 app.post("/api/public/ai-chat", async (req, res) => {
   try {
     const body = req.body || {};
-    const apiKey = process.env.GROQ_API_KEY || "gsk_7XEGUOUkzCTnqkHIJ4WGdyb3FY4apg5cVu3tOajeWWiqgNf1gM";
+    let apiKey = process.env.GROQ_API_KEY || "";
+    if (!apiKey) {
+      try {
+        const gcfg = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "groq-config.json"), "utf8"));
+        if (gcfg && gcfg.apiKey) apiKey = String(gcfg.apiKey).trim();
+      } catch {}
+    }
+    if (!apiKey) return res.status(503).json({ ok: false, error: "API Key AI belum dikonfigurasi." });
     const incoming = Array.isArray(body.messages)
       ? body.messages
       : (body.message ? [{ role: "user", content: String(body.message) }] : []);
@@ -493,8 +500,8 @@ app.post("/api/public/ai-chat", async (req, res) => {
       body: JSON.stringify({ model, messages: [sys, ...clean], temperature: 0.5, max_tokens: 450 }),
     });
 
-    let r = await callGroq("llama-3.3-70b-versatile");
-    if (!r.ok) r = await callGroq("llama-3.1-8b-instant");
+    let r = await callGroq("openai/gpt-oss-120b");
+    if (!r.ok) r = await callGroq("openai/gpt-oss-20b");
     const d = await r.json().catch(() => ({}));
     if (!r.ok) return res.status(502).json({ ok: false, error: d?.error?.message || "AI sedang sibuk, coba lagi sebentar." });
     const reply = d?.choices?.[0]?.message?.content?.trim();
