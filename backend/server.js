@@ -2711,6 +2711,12 @@ function applyAdminSetupFile() {
   console.log(`[AyaSoft] ${email} dijadikan admin lewat admin-setup.txt.`);
 }
 
+// Custom 404 handler (API returns JSON; web routes render public/404.html)
+app.use((req, res) => {
+  if (req.path.startsWith("/api/")) return res.status(404).json({ ok: false, error: "Endpoint tidak ditemukan." });
+  res.status(404).sendFile(path.join(PUBLIC_DIR, "404.html"));
+});
+
 app.listen(PORT, () => {
   console.log(`AyaSoft backend jalan di http://localhost:${PORT}`);
   applyAdminSetupFile();
