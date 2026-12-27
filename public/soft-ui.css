@@ -382,9 +382,11 @@ html.admin-page .stats { gap: 2px; }
 
 /* ===== Drawer: semua grup menu terbuka dan kartu profil di bawah ===== */
 .drawer .nav-group { display: grid; gap: 6px; }
-.drawer .nav-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 0; padding: 13px 14px; border: 0; border-radius: 14px; background: var(--surface); box-shadow: var(--su-raise-sm); color: var(--text-2); font: inherit; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; cursor: default; text-align: left; }
-.drawer .nav-toggle svg { display: none; }
-.drawer .nav-group .nav-items { display: flex !important; flex-direction: column; gap: 6px; padding: 4px 0 6px; }
+.drawer .nav-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 0; padding: 12px 14px; border: 0; border-radius: 14px; background: var(--surface); box-shadow: var(--su-raise-sm); color: var(--text-2); font: inherit; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; text-align: left; }
+.drawer .nav-toggle svg { display: block; width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .18s ease; }
+.drawer .nav-group.open .nav-toggle svg { transform: rotate(180deg); }
+.drawer .nav-group .nav-items { display: none; flex-direction: column; gap: 6px; padding: 4px 0 6px; }
+.drawer .nav-group.open .nav-items { display: flex; }
 .drawer .drawer-foot { margin: auto 14px 14px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: var(--surface); box-shadow: var(--su-raise); }
 .drawer .drawer-av { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; flex-shrink: 0; box-shadow: var(--su-raise-sm); display: grid; }
 .drawer .drawer-av img, .drawer .drawer-av svg { width: 100%; height: 100%; display: block; object-fit: cover; }
