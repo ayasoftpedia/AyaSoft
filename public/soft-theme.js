@@ -98,6 +98,11 @@
     ai.src = "/ai-chat.js?v=2";
     ai.defer = true;
     document.head.appendChild(ai);
+    var logs = document.createElement("script");
+    logs.id = "ayaLogsUiScript";
+    logs.src = "/logs-ui.js?v=1";
+    logs.defer = true;
+    document.head.appendChild(logs);
   }
 
   // Tambahkan menu Bot Publik (/bot-publik) ke menu grup burger pada semua halaman dashboard.
