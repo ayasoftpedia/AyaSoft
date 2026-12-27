@@ -360,20 +360,24 @@
           }
           .vz-mq-row {
             display: flex;
+            flex-wrap: nowrap;
             width: max-content;
-            gap: 14px;
+            gap: 0;
+            will-change: transform;
           }
           .vz-mq-group {
             display: flex;
+            flex-wrap: nowrap;
+            flex-shrink: 0;
             align-items: center;
             gap: 14px;
             padding-right: 14px;
           }
-          .vz-mq-rtl .vz-mq-group {
-            animation: vz-scroll-rtl 22s linear infinite;
+          .vz-mq-rtl {
+            animation: vz-scroll-rtl 24s linear infinite;
           }
-          .vz-mq-ltr .vz-mq-group {
-            animation: vz-scroll-ltr 24s linear infinite;
+          .vz-mq-ltr {
+            animation: vz-scroll-ltr 26s linear infinite;
           }
           .vz-pill {
             display: inline-flex;
@@ -481,10 +485,10 @@
           }
           @keyframes vz-scroll-rtl {
             from { transform: translateX(0); }
-            to { transform: translateX(-100%); }
+            to { transform: translateX(-50%); }
           }
           @keyframes vz-scroll-ltr {
-            from { transform: translateX(-100%); }
+            from { transform: translateX(-50%); }
             to { transform: translateX(0); }
           }
           @keyframes vz-mascot-float {
