@@ -259,17 +259,23 @@
   html, body { max-width: 100vw; overflow-x: clip !important; }
   main, section, .wrap { max-width: 100vw; overflow-x: clip; }
   @media (max-width: 430px) {
+    html, body { max-width: 100vw !important; overflow-x: hidden !important; }
+    main, section, .wrap { max-width: 100% !important; overflow-x: clip !important; }
     .wrap { padding-left: 14px !important; padding-right: 14px !important; }
-    .aya-carousel-wrap { padding: 0 18px !important; }
-    .aya-cnav { width: 34px !important; height: 34px !important; font-size: 20px !important; }
+    .hero-grid > *, .velzaria-showcase { min-width: 0 !important; max-width: 100% !important; overflow: hidden !important; }
+    .hero-cta-custom { max-width: 100% !important; }
+    .hero-cta-custom .btn { min-width: 0 !important; font-size: 13px !important; padding: 11px 8px !important; }
+    .aya-carousel-wrap { padding: 0 18px !important; max-width: 100% !important; overflow: hidden !important; }
+    .aya-cnav { width: 32px !important; height: 32px !important; font-size: 18px !important; }
     .aya-cnav.prev { left: 0 !important; }
     .aya-cnav.next { right: 0 !important; }
-    .hero h1 { font-size: clamp(26px, 7.2vw, 34px) !important; line-height: 1.18 !important; }
-    .vz-mascot-wrap { max-width: 100% !important; }
-    .vz-marquees { left: 0 !important; right: 0 !important; }
-    .vz-stat-card { padding: 12px 8px !important; }
-    .vz-stat-val { font-size: 19px !important; }
+    .hero h1 { font-size: clamp(24px, 7vw, 32px) !important; line-height: 1.18 !important; }
+    .vz-mascot-wrap { max-width: 100% !important; width: 300px !important; height: 295px !important; }
+    .vz-marquees { left: 0 !important; right: 0 !important; max-width: 100% !important; }
+    .vz-stat-card { padding: 12px 6px !important; min-width: 0 !important; }
+    .vz-stat-val { font-size: 18px !important; }
     .vz-stat-lbl { font-size: 11px !important; }
+    .aya-jstat-num { font-size: clamp(24px, 7.5vw, 34px) !important; word-break: break-all !important; }
   }
   /* Floating pill navbar */
   header {
