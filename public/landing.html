@@ -1055,12 +1055,16 @@
         #faq .faq { max-width: none !important; width: 100% !important; }
         @media (min-width: 768px) {
           #faq .faq {
-            display: grid !important;
-            grid-template-columns: repeat(2, 1fr) !important;
-            gap: 14px;
-            align-items: start;
+            display: block !important;
+            column-count: 2 !important;
+            column-gap: 14px !important;
           }
-          #faq .faq details { margin: 0 !important; width: 100% !important; }
+          #faq .faq details {
+            display: inline-block !important;
+            width: 100% !important;
+            margin: 0 0 14px !important;
+            break-inside: avoid !important;
+          }
         }
       </style>
       <div class="faq">
