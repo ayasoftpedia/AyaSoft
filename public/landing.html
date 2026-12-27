@@ -530,17 +530,20 @@
             .vz-stat-val { font-size: 20px; }
           }
           @media (min-width: 640px) and (max-width: 899px) {
-            .velzaria-showcase { max-width: 600px; min-height: 460px; }
+            .velzaria-showcase { max-width: 100%; min-height: 460px; }
             .vz-marquees { top: 74px; height: 275px; }
-            .vz-mascot-wrap { width: 430px; height: 425px; }
-            .vz-stats-grid { max-width: 480px; }
+            .vz-mascot-wrap { width: 410px; height: 405px; }
+            .vz-stats-grid { grid-template-columns: repeat(3, 1fr); max-width: 860px; }
+            .vz-stat-card.full { grid-column: auto; }
           }
           @media (min-width: 900px) {
-            .hero-grid { align-items: center; gap: 40px; }
-            .velzaria-showcase { min-height: 495px; max-width: 560px; margin-top: 0; }
-            .vz-marquees { top: 78px; height: 295px; }
-            .vz-mascot-wrap { width: 455px; height: 445px; }
-            .vz-stats-grid { max-width: 440px; }
+            .hero-grid { grid-template-columns: 1fr !important; text-align: center; gap: 18px; }
+            .hero-cta-custom { max-width: 480px; margin-left: auto; margin-right: auto; }
+            .velzaria-showcase { min-height: 495px; max-width: 100%; width: 100%; margin-top: 0; }
+            .vz-marquees { top: 78px; height: 295px; left: -24px; right: -24px; }
+            .vz-mascot-wrap { width: 440px; height: 430px; }
+            .vz-stats-grid { grid-template-columns: repeat(3, 1fr); max-width: 960px; gap: 16px; }
+            .vz-stat-card.full { grid-column: auto; }
           }
         </style>
 
@@ -711,6 +714,158 @@
     </div>
   </section>
 
+  <section id="harga" style="padding-top:16px">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center;max-width:700px;margin:0 auto 28px">
+        <span class="eyebrow">Paket Sewa</span>
+        <h2 class="section-title">Harga Jelas, <span class="grad">Tanpa Ribet</span></h2>
+        <p class="section-sub">Coba gratis 10 hari di tiap platform. Setelah itu, perpanjang paket platform yang kamu pakai.</p>
+      </div>
+      <style>
+        .aya-blue-plans {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+          gap: 18px;
+          align-items: stretch;
+        }
+        .aya-bplan {
+          display: flex;
+          flex-direction: column;
+          padding: 24px 22px 22px;
+          border-radius: 22px;
+          background: linear-gradient(160deg, #2563eb 0%, #1d4ed8 48%, #0284c7 100%);
+          color: #ffffff;
+          border: 1px solid rgba(255, 255, 255, 0.22);
+          box-shadow: 0 18px 40px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .aya-bplan-pill {
+          display: inline-block;
+          align-self: flex-start;
+          padding: 5px 12px;
+          border-radius: 999px;
+          background: #ffffff;
+          color: #1d4ed8;
+          font-size: 11px;
+          font-weight: 800;
+          letter-spacing: 0.03em;
+          text-transform: uppercase;
+          margin-bottom: 14px;
+        }
+        .aya-bplan h3 {
+          margin: 0 0 8px;
+          font-size: 20px;
+          font-weight: 800;
+          color: #ffffff;
+        }
+        .aya-bplan-price {
+          display: flex;
+          align-items: baseline;
+          gap: 6px;
+          margin-bottom: 16px;
+        }
+        .aya-bplan-price strong {
+          font-size: 32px;
+          font-weight: 900;
+          letter-spacing: -0.02em;
+          color: #ffffff;
+        }
+        .aya-bplan-price span {
+          font-size: 13px;
+          font-weight: 600;
+          color: rgba(255, 255, 255, 0.85);
+        }
+        .aya-bplan ul {
+          list-style: none;
+          padding: 0;
+          margin: 0 0 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          font-size: 13.5px;
+          color: rgba(255, 255, 255, 0.94);
+          flex: 1;
+        }
+        .aya-bplan ul li {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .aya-bplan ul li::before {
+          content: "✓";
+          font-weight: 900;
+          color: #bae6fd;
+          flex-shrink: 0;
+        }
+        .aya-bplan ul li b {
+          margin-left: auto;
+          font-weight: 700;
+          color: #ffffff;
+        }
+        .aya-bplan-cta {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          padding: 13px 16px;
+          border-radius: 12px;
+          background: #ffffff;
+          color: #0f172a;
+          font-weight: 800;
+          font-size: 14px;
+          text-decoration: none;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+          transition: transform .15s ease, opacity .15s ease;
+        }
+        .aya-bplan-cta:hover { transform: translateY(-2px); opacity: 0.96; }
+      </style>
+      <div class="aya-blue-plans">
+        <div class="aya-bplan">
+          <span class="aya-bplan-pill">Semua Fitur Termasuk</span>
+          <h3>WhatsApp</h3>
+          <div class="aya-bplan-price"><strong data-plan="whatsapp" data-days="30">Rp85.000</strong><span>/ 30 hari</span></div>
+          <ul>
+            <li>Nitro 15 hari <b data-plan="whatsapp" data-days="15">Rp50.000</b></li>
+            <li>Nitro 30 hari <b data-plan="whatsapp" data-days="30">Rp85.000</b></li>
+            <li>Trial gratis <b>10 hari</b></li>
+            <li>Scan QR langsung dari dashboard</li>
+            <li>Online 24 jam tanpa coding</li>
+            <li>Akses seluruh fitur bot</li>
+          </ul>
+          <a class="aya-bplan-cta" href="/pricing?platform=whatsapp">Beli Paket WhatsApp</a>
+        </div>
+        <div class="aya-bplan">
+          <span class="aya-bplan-pill">Semua Fitur Termasuk</span>
+          <h3>Telegram</h3>
+          <div class="aya-bplan-price"><strong data-plan="telegram" data-days="30">Rp85.000</strong><span>/ 30 hari</span></div>
+          <ul>
+            <li>Nitro 15 hari <b data-plan="telegram" data-days="15">Rp50.000</b></li>
+            <li>Nitro 30 hari <b data-plan="telegram" data-days="30">Rp85.000</b></li>
+            <li>Trial gratis <b>10 hari</b></li>
+            <li>Cukup tempel token @BotFather</li>
+            <li>Online 24 jam tanpa coding</li>
+            <li>Akses seluruh fitur bot</li>
+          </ul>
+          <a class="aya-bplan-cta" href="/pricing?platform=telegram">Beli Paket Telegram</a>
+        </div>
+        <div class="aya-bplan">
+          <span class="aya-bplan-pill">Semua Fitur Termasuk</span>
+          <h3>Discord</h3>
+          <div class="aya-bplan-price"><strong data-plan="discord" data-days="30">Rp85.000</strong><span>/ 30 hari</span></div>
+          <ul>
+            <li>Nitro 15 hari <b data-plan="discord" data-days="15">Rp50.000</b></li>
+            <li>Nitro 30 hari <b data-plan="discord" data-days="30">Rp85.000</b></li>
+            <li>Trial gratis <b>10 hari</b></li>
+            <li>Integrasi Discord Developer Portal</li>
+            <li>Online 24 jam tanpa coding</li>
+            <li>Akses seluruh fitur bot</li>
+          </ul>
+          <a class="aya-bplan-cta" href="/pricing?platform=discord">Beli Paket Discord</a>
+        </div>
+      </div>
+      <p class="plan-note" style="margin-top:18px;text-align:center">Harga bisa berubah. Harga terbaru selalu tampil di halaman <a href="/pricing">Harga</a>. Pembayaran lewat QRIS, dan paket aktif setelah pembayaran terkonfirmasi.</p>
+    </div>
+  </section>
+
   <section id="fitur" style="padding-top:0">
     <div class="wrap">
       <div class="section-head">
@@ -744,49 +899,6 @@
         <div class="card"><div class="num">2</div><h3>Sambungkan bot</h3><p>WhatsApp: scan QR dari dashboard. Telegram dan Discord: tempel token bot di Config, lalu simpan.</p></div>
         <div class="card"><div class="num">3</div><h3>Nyalakan &amp; undang</h3><p>Klik Nyalakan bot, kirim perintah menu untuk melihat daftar command, lalu undang bot ke grup.</p></div>
       </div>
-    </div>
-  </section>
-
-  <section id="harga" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Flexible Pricing</span>
-        <h2 class="section-title">Paket Berlangganan per Platform</h2>
-        <p class="section-sub">Coba gratis 10 hari di tiap platform. Setelah itu, perpanjang paket platform yang kamu pakai.</p>
-      </div>
-      <div class="plans">
-        <div class="plan">
-          <h3>WhatsApp</h3>
-          <div class="well"><div class="desc">Bot WhatsApp aktif sesuai masa paket.</div></div>
-          <ul>
-            <li>Nitro 15 hari <span data-plan="whatsapp" data-days="15">Rp50.000</span></li>
-            <li>Nitro 30 hari <span data-plan="whatsapp" data-days="30">Rp85.000</span></li>
-            <li>Trial gratis <span>10 hari</span></li>
-          </ul>
-          <a class="btn btn-ghost btn-block" href="/pricing?platform=whatsapp">Beli paket WhatsApp</a>
-        </div>
-        <div class="plan">
-          <h3>Telegram</h3>
-          <div class="well"><div class="desc">Bot Telegram aktif sesuai masa paket.</div></div>
-          <ul>
-            <li>Nitro 15 hari <span data-plan="telegram" data-days="15">Rp50.000</span></li>
-            <li>Nitro 30 hari <span data-plan="telegram" data-days="30">Rp85.000</span></li>
-            <li>Trial gratis <span>10 hari</span></li>
-          </ul>
-          <a class="btn btn-ghost btn-block" href="/pricing?platform=telegram">Beli paket Telegram</a>
-        </div>
-        <div class="plan">
-          <h3>Discord</h3>
-          <div class="well"><div class="desc">Bot Discord aktif sesuai masa paket.</div></div>
-          <ul>
-            <li>Nitro 15 hari <span data-plan="discord" data-days="15">Rp50.000</span></li>
-            <li>Nitro 30 hari <span data-plan="discord" data-days="30">Rp85.000</span></li>
-            <li>Trial gratis <span>10 hari</span></li>
-          </ul>
-          <a class="btn btn-ghost btn-block" href="/pricing?platform=discord">Beli paket Discord</a>
-        </div>
-      </div>
-      <p class="plan-note" style="margin-top:18px">Harga bisa berubah. Harga terbaru selalu tampil di halaman <a href="/pricing">Harga</a>. Pembayaran lewat QRIS, dan paket aktif setelah pembayaran terkonfirmasi.</p>
     </div>
   </section>
 
