@@ -423,7 +423,7 @@
             object-fit: cover;
             object-position: center top;
             transform-origin: 50% 82%;
-            animation: vz-mascot-breathe 3.8s ease-in-out infinite;
+            animation: vz-mascot-breathe 2.6s ease-in-out infinite !important;
             will-change: transform;
             user-select: none;
             -webkit-user-drag: none;
@@ -497,8 +497,8 @@
             75% { transform: translateY(-6px) rotate(1.5deg); }
           }
           @keyframes vz-mascot-breathe {
-            0%, 100% { transform: scale(1, 1); }
-            50% { transform: scale(1.022, 1.038); }
+            0%, 100% { transform: scale(1, 1) translateY(0px); }
+            50% { transform: scale(1.032, 1.055) translateY(-5px); }
           }
           .vz-sparkle {
             position: absolute;
