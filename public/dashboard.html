@@ -1096,8 +1096,8 @@ document.addEventListener("click", function (e) {
 <style>
   .ch-pop-bg{position:fixed;inset:0;z-index:9999;background:rgba(10,12,24,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px}
   .ch-pop-bg.open{display:flex;animation:chFade .2s ease}
-  .ch-pop{position:relative;width:100%;max-width:400px;margin-top:140px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--su-r,20px);padding:26px 22px 22px;text-align:center;box-shadow:var(--su-raise);overflow:visible}
-  .ch-pop-mascot{position:absolute;left:50%;top:-158px;transform:translateX(-50%);width:290px;max-width:86vw;height:162px;overflow:hidden;pointer-events:none;z-index:2;display:flex;justify-content:center;align-items:flex-start}
+  .ch-pop{position:relative;z-index:1;width:100%;max-width:400px;margin-top:140px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--su-r,20px);padding:26px 22px 22px;text-align:center;box-shadow:var(--su-raise);overflow:visible}
+  .ch-pop-mascot{position:absolute;left:50%;top:-158px;transform:translateX(-50%);width:290px;max-width:86vw;height:168px;overflow:hidden;pointer-events:none;z-index:-1;display:flex;justify-content:center;align-items:flex-start}
   .ch-pop-mascot img{width:100%;height:auto;display:block;object-fit:cover;object-position:center top;user-select:none;-webkit-user-drag:none}
   .ch-pop-ic{width:60px;height:60px;margin:0 auto 14px;border-radius:18px;background:var(--surface-2);border:1px solid var(--border);box-shadow:var(--su-raise-sm);display:flex;align-items:center;justify-content:center}
   .ch-pop-ic svg{width:30px;height:30px;fill:#25D366}
