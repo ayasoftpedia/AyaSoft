@@ -465,6 +465,46 @@ setInterval(() => {
   } catch {}
 }, 30000);
 
+app.post("/api/public/ai-chat", async (req, res) => {
+  try {
+    const body = req.body || {};
+    const apiKey = process.env.GROQ_API_KEY || "gsk_7XEGUOUkzCTnqkHIJ4WGdyb3FY4apg5cVu3tOajeWWiqgNf1gM";
+    const incoming = Array.isArray(body.messages)
+      ? body.messages
+      : (body.message ? [{ role: "user", content: String(body.message) }] : []);
+    const clean = incoming
+      .filter((m) => m && (m.role === "user" || m.role === "assistant") && String(m.content || "").trim())
+      .slice(-10)
+      .map((m) => ({ role: m.role, content: String(m.content).slice(0, 1000) }));
+    if (!clean.length) return res.status(400).json({ ok: false, error: "Pesan tidak boleh kosong." });
+
+    const sys = {
+      role: "system",
+      content: "Kamu adalah Asisten Bantuan resmi AyaSoft (platform hosting bot WhatsApp, Telegram, dan Discord tanpa coding). Jawab singkat, jelas, ramah, dan langsung ke inti dalam Bahasa Indonesia. Info penting AyaSoft: tersedia Trial gratis 10 hari di tiap platform; paket berbayar Nitro 15 hari & 30 hari terpisah per platform (harga terbaru tampil di halaman /pricing, bayar via QRIS); koneksi WhatsApp pakai Scan QR/Pairing Code di dashboard; Telegram pakai token @BotFather; Discord pakai token dari Discord Developer Portal; tersedia 800+ fitur/command (AI, downloader, game, proteksi grup, stiker, store, analitik) yang online 24 jam tanpa menyalakan HP/PC. Jika pertanyaan di luar AyaSoft atau butuh tindakan admin langsung, arahkan pengguna ke halaman /faq, /dokumentasi, atau /pricing."
+    };
+
+    const callGroq = (model) => fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      signal: AbortSignal.timeout(15000),
+      body: JSON.stringify({ model, messages: [sys, ...clean], temperature: 0.5, max_tokens: 450 }),
+    });
+
+    let r = await callGroq("llama-3.3-70b-versatile");
+    if (!r.ok) r = await callGroq("llama-3.1-8b-instant");
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) return res.status(502).json({ ok: false, error: d?.error?.message || "AI sedang sibuk, coba lagi sebentar." });
+    const reply = d?.choices?.[0]?.message?.content?.trim();
+    if (!reply) return res.status(502).json({ ok: false, error: "Tidak ada balasan dari AI." });
+    res.json({ ok: true, reply });
+  } catch (err) {
+    res.status(502).json({ ok: false, error: "Gagal menghubungi AI. Coba lagi sebentar." });
+  }
+});
+
 app.get("/api/public/stats", (_req, res) => {
   try {
     const users = auth.listUsers ? auth.listUsers() : [];

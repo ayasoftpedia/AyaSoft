@@ -93,6 +93,11 @@
     i18n.src = "/i18n.js?v=11";
     i18n.defer = true;
     document.head.appendChild(i18n);
+    var ai = document.createElement("script");
+    ai.id = "ayaAiChatScript";
+    ai.src = "/ai-chat.js?v=1";
+    ai.defer = true;
+    document.head.appendChild(ai);
   }
 
   // Tambahkan menu Bot Publik (/bot-publik) ke menu grup burger pada semua halaman dashboard.
