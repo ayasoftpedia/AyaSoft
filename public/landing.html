@@ -843,81 +843,71 @@
 })();
 </script>
 
-<section id="journey-stats" style="padding:36px 0 44px">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" />
+<section id="journey-stats" style="padding:40px 0 48px">
   <div class="wrap">
     <style>
       .aya-jstats-open {
-        text-align: center;
+        max-width: 720px;
+        margin: 0 auto;
         padding: 8px 0;
         background: transparent;
         border: 0;
         box-shadow: none;
       }
       .aya-jstats-title {
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: #94a3b8;
+        font-size: clamp(24px, 5.2vw, 34px);
+        font-weight: 800;
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+        color: #f8fafc;
+        text-align: left;
         margin: 0 0 28px;
       }
       .aya-jstats-list {
         display: flex;
         flex-direction: column;
-        gap: 26px;
-        align-items: center;
-        justify-content: center;
-      }
-      @media (min-width: 768px) {
-        .aya-jstats-list {
-          flex-direction: row;
-          flex-wrap: wrap;
-          gap: 36px 52px;
-        }
+        gap: 28px;
       }
       .aya-jstat-line {
         display: flex;
         flex-direction: column;
-        align-items: center;
         gap: 6px;
         background: transparent;
         border: 0;
         padding: 0;
       }
+      .aya-jstat-line.left { align-items: flex-start; text-align: left; }
+      .aya-jstat-line.right { align-items: flex-end; text-align: right; }
       .aya-jstat-num {
-        font-family: "Courier New", Courier, ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: clamp(26px, 4.2vw, 38px);
-        font-weight: 900;
-        letter-spacing: 0.06em;
-        line-height: 1.1;
-        color: #e2e8f0;
-        text-shadow: 0 0 14px rgba(139, 92, 246, 0.55), 0 2px 0 rgba(79, 70, 229, 0.65);
+        font-family: "Silkscreen", "Courier New", ui-monospace, monospace;
+        font-size: clamp(32px, 7.5vw, 56px);
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        line-height: 1.05;
         font-variant-numeric: tabular-nums;
       }
+      .aya-jstat-num.yellow { color: #facc15; }
+      .aya-jstat-num.lav { color: #c4b5fd; }
       .aya-jstat-lbl {
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 600;
-        letter-spacing: 0.04em;
-        color: #94a3b8;
+        color: #e2e8f0;
       }
     </style>
     <div class="aya-jstats-open">
-      <div class="aya-jstats-title">Jalan terus sejak 2026</div>
+      <h2 class="aya-jstats-title">Jalan terus sejak<br>2026</h2>
       <div class="aya-jstats-list">
-        <div class="aya-jstat-line">
-          <div class="aya-jstat-num" id="js-msg-in">0</div>
+        <div class="aya-jstat-line left">
+          <div class="aya-jstat-num yellow" id="js-msg-in">0</div>
           <div class="aya-jstat-lbl">pesan diterima</div>
         </div>
-        <div class="aya-jstat-line">
-          <div class="aya-jstat-num" id="js-msg-out">0</div>
+        <div class="aya-jstat-line right">
+          <div class="aya-jstat-num lav" id="js-msg-out">0</div>
           <div class="aya-jstat-lbl">pesan dikirim</div>
         </div>
-        <div class="aya-jstat-line">
-          <div class="aya-jstat-num" id="js-users">0</div>
-          <div class="aya-jstat-lbl">user terdaftar</div>
-        </div>
-        <div class="aya-jstat-line">
-          <div class="aya-jstat-num" id="js-features">818</div>
+        <div class="aya-jstat-line left">
+          <div class="aya-jstat-num yellow" id="js-features">818</div>
           <div class="aya-jstat-lbl">fitur di dalam bot</div>
         </div>
       </div>
@@ -945,7 +935,6 @@
             if(!d || !d.ok) return;
             animatePixel(document.getElementById("js-msg-in"), d.messagesIn || 0);
             animatePixel(document.getElementById("js-msg-out"), d.messagesOut || 0);
-            animatePixel(document.getElementById("js-users"), d.users || 0);
             animatePixel(document.getElementById("js-features"), d.features || 818);
           }).catch(function(){});
         }
