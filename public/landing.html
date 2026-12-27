@@ -592,7 +592,163 @@
         </div>
 
         <div class="vz-mascot-wrap">
-          <img class="vz-mascot-img" src="/assets/velzaria-mascot.png" alt="Velzaria, Maskot AyaSoft" loading="eager" decoding="async" />
+          <div class="vz-rig" aria-label="Velzaria, Maskot AyaSoft">
+            <img class="vzr vzr-tail" src="/assets/vz/tail.png" alt="" aria-hidden="true" />
+            <img class="vzr vzr-backhair" src="/assets/vz/back-hair.png" alt="" aria-hidden="true" />
+            <img class="vzr vzr-legs" src="/assets/vz/legs.png" alt="" aria-hidden="true" />
+            <img class="vzr vzr-torso" src="/assets/vz/torso.png" alt="" aria-hidden="true" />
+            <div class="vzr vzr-headgrp">
+              <img class="vzr vzr-ear-l" src="/assets/vz/ear-l.png" alt="" aria-hidden="true" />
+              <img class="vzr vzr-ear-r" src="/assets/vz/ear-r.png" alt="" aria-hidden="true" />
+              <img class="vzr vzr-head" src="/assets/vz/head.png" alt="" aria-hidden="true" />
+              <img class="vzr vzr-eyes vzr-eyes-open" src="/assets/vz/eyes-open.png" alt="" aria-hidden="true" />
+              <img class="vzr vzr-eyes vzr-eyes-closed" src="/assets/vz/eyes-closed.png" alt="" aria-hidden="true" />
+              <img class="vzr vzr-mouth" src="/assets/vz/mouth-open.png" alt="" aria-hidden="true" />
+              <img class="vzr vzr-fronthair" src="/assets/vz/front-hair.png" alt="" aria-hidden="true" />
+              <img class="vzr vzr-headband" src="/assets/vz/headband.png" alt="" aria-hidden="true" />
+            </div>
+          </div>
+          <style>
+            .vz-rig {
+              position: relative;
+              width: 100%;
+              height: 100%;
+              user-select: none;
+              -webkit-user-drag: none;
+              pointer-events: none;
+            }
+            .vzr {
+              position: absolute;
+              display: block;
+              pointer-events: none;
+              will-change: transform;
+            }
+            .vzr-tail {
+              width: 48%;
+              right: 2%;
+              top: 34%;
+              transform-origin: 22% 72%;
+              transform: scaleX(-1);
+              animation: vzr-tail-wag 3.2s ease-in-out infinite;
+            }
+            .vzr-backhair {
+              width: 62%;
+              left: 19%;
+              top: 12%;
+              transform-origin: 50% 10%;
+              animation: vzr-hair-sway 4.4s ease-in-out infinite;
+            }
+            .vzr-legs {
+              width: 58%;
+              left: 22%;
+              top: 72%;
+              transform-origin: 50% 0%;
+              animation: vzr-legs-sway 4s ease-in-out infinite;
+            }
+            .vzr-torso {
+              width: 78%;
+              left: 11%;
+              top: 32%;
+              transform-origin: 50% 85%;
+              animation: vzr-torso-breathe 3.4s ease-in-out infinite;
+            }
+            .vzr-headgrp {
+              position: absolute;
+              width: 42%;
+              height: 40%;
+              left: 29%;
+              top: 3%;
+              transform-origin: 50% 85%;
+              animation: vzr-head-tilt 4.8s ease-in-out infinite;
+            }
+            .vzr-ear-l {
+              width: 40%;
+              left: 2%;
+              top: 0%;
+              transform-origin: 65% 88%;
+              animation: vzr-ear-l 4.2s ease-in-out infinite;
+            }
+            .vzr-ear-r {
+              width: 41%;
+              right: 2%;
+              top: 0%;
+              transform-origin: 35% 88%;
+              animation: vzr-ear-r 4.6s ease-in-out infinite;
+            }
+            .vzr-head {
+              width: 72%;
+              left: 14%;
+              top: 24%;
+            }
+            .vzr-eyes {
+              width: 58%;
+              left: 21%;
+              top: 44%;
+            }
+            .vzr-eyes-open { animation: vzr-blink-open 3.8s infinite; }
+            .vzr-eyes-closed { opacity: 0; animation: vzr-blink-closed 3.8s infinite; }
+            .vzr-mouth {
+              width: 22%;
+              left: 39%;
+              top: 63%;
+            }
+            .vzr-fronthair {
+              width: 88%;
+              left: 6%;
+              top: 12%;
+              transform-origin: 50% 10%;
+              animation: vzr-bangs-sway 3.6s ease-in-out infinite;
+            }
+            .vzr-headband {
+              width: 96%;
+              left: 2%;
+              top: 4%;
+            }
+            @keyframes vzr-tail-wag {
+              0%, 100% { transform: scaleX(-1) rotate(-4deg); }
+              50% { transform: scaleX(-1) rotate(5deg); }
+            }
+            @keyframes vzr-hair-sway {
+              0%, 100% { transform: rotate(-1.6deg); }
+              50% { transform: rotate(1.6deg); }
+            }
+            @keyframes vzr-bangs-sway {
+              0%, 100% { transform: rotate(-1deg); }
+              50% { transform: rotate(1.2deg); }
+            }
+            @keyframes vzr-legs-sway {
+              0%, 100% { transform: rotate(-0.8deg); }
+              50% { transform: rotate(0.8deg); }
+            }
+            @keyframes vzr-torso-breathe {
+              0%, 100% { transform: translateY(0px); }
+              50% { transform: translateY(-4px); }
+            }
+            @keyframes vzr-head-tilt {
+              0%, 100% { transform: rotate(-2deg) translateY(0px); }
+              50% { transform: rotate(2.2deg) translateY(-3px); }
+            }
+            @keyframes vzr-ear-l {
+              0%, 84%, 100% { transform: rotate(0deg); }
+              88% { transform: rotate(-10deg); }
+              92% { transform: rotate(4deg); }
+              96% { transform: rotate(-5deg); }
+            }
+            @keyframes vzr-ear-r {
+              0%, 72%, 100% { transform: rotate(0deg); }
+              76% { transform: rotate(10deg); }
+              80% { transform: rotate(-4deg); }
+              84% { transform: rotate(5deg); }
+            }
+            @keyframes vzr-blink-open {
+              0%, 92%, 100% { opacity: 1; }
+              94%, 97% { opacity: 0; }
+            }
+            @keyframes vzr-blink-closed {
+              0%, 92%, 100% { opacity: 0; }
+              94%, 97% { opacity: 1; }
+            }
+          </style>
           <svg class="vz-sparkle s1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>
           <svg class="vz-sparkle s2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>
           <svg class="vz-sparkle s3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>
