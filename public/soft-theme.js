@@ -100,7 +100,7 @@
     document.head.appendChild(ai);
     var logs = document.createElement("script");
     logs.id = "ayaLogsUiScript";
-    logs.src = "/logs-ui.js?v=1";
+    logs.src = "/logs-ui.js?v=2";
     logs.defer = true;
     document.head.appendChild(logs);
   }
