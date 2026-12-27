@@ -451,16 +451,24 @@ app.get("/docs", (_req, res) => res.redirect(301, "/dokumentasi"));
 app.get("/api/public/stats", (_req, res) => {
   try {
     const users = auth.listUsers ? auth.listUsers() : [];
+    let features = 818;
+    try {
+      const defs = JSON.parse(fs.readFileSync(path.join(__dirname, "defaults.json"), "utf8"));
+      if (defs && Array.isArray(defs.commands) && defs.commands.length) features = defs.commands.length;
+    } catch {}
     res.json({
       ok: true,
       users: Array.isArray(users) ? users.length : 0,
+      messagesIn: Number(global.__ayaMsgIn || 0),
+      messagesOut: Number(global.__ayaMsgOut || 0),
+      features,
       uptimeSeconds: Math.floor(process.uptime()),
       rating: "4.9/5",
       uptimePercent: "99.9%",
       trialDays: auth.getTrialDays ? auth.getTrialDays() : 10,
     });
   } catch {
-    res.json({ ok: true, users: 0, uptimeSeconds: Math.floor(process.uptime()), rating: "4.9/5", uptimePercent: "99.9%" });
+    res.json({ ok: true, users: 0, messagesIn: 0, messagesOut: 0, features: 818, uptimeSeconds: Math.floor(process.uptime()), rating: "4.9/5", uptimePercent: "99.9%" });
   }
 });
 
