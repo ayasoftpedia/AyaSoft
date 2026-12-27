@@ -130,7 +130,7 @@
     var st = document.createElement("style");
     st.id = "ayaDeskSideStyle";
     st.textContent =
-      "@media (min-width: 1024px) {" +
+      "@media (min-width: 900px) {" +
       "  html.aya-lock, body { overflow-y: auto !important; }" +
       "  body { padding-left: 278px !important; transition: padding-left .22s ease; }" +
       "  body.aya-rail { padding-left: 96px !important; }" +
@@ -145,7 +145,7 @@
       "    overflow-y: auto !important; overflow-x: hidden !important;" +
       "    transition: width .22s ease;" +
       "  }" +
-      "  #backdrop, .drawer-backdrop { display: none !important; }" +
+      "  #overlay, .overlay, #backdrop, .drawer-backdrop { display: none !important; }" +
       "  body.aya-rail #drawer { width: 72px !important; padding-left: 8px !important; padding-right: 8px !important; }" +
       "  body.aya-rail #drawer .nav-group-hd, body.aya-rail #drawer .nav-hd, body.aya-rail #drawer .drawer-who, body.aya-rail #drawer .nav-item span, body.aya-rail #drawer a span { display: none !important; }" +
       "  body.aya-rail #drawer a { justify-content: center !important; padding-left: 0 !important; padding-right: 0 !important; font-size: 0 !important; gap: 0 !important; }" +
@@ -156,7 +156,7 @@
     document.head.appendChild(st);
     try { if (localStorage.getItem("aya-rail") === "1") document.body.classList.add("aya-rail"); } catch {}
     document.addEventListener("click", function (e) {
-      if (window.innerWidth < 1024) return;
+      if (window.innerWidth < 900) return;
       var btn = e.target.closest("#menuBtn, #burger, .menu-btn, .burger");
       if (!btn) return;
       e.preventDefault();
