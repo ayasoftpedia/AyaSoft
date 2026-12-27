@@ -123,7 +123,7 @@
     sync();
   }
 
-  // Sidebar kiri permanen di desktop/laptop (>=1024px) yang bisa diciutkan jadi rail icon lewat tombol burger.
+  // Sidebar split kiri permanen di desktop/laptop (>=1024px) yang bisa diciutkan jadi rail icon lewat tombol burger.
   function initDesktopSidebar() {
     var drawer = document.getElementById("drawer");
     if (!drawer || document.getElementById("ayaDeskSideStyle")) return;
@@ -132,18 +132,21 @@
     st.textContent =
       "@media (min-width: 1024px) {" +
       "  html.aya-lock, body { overflow-y: auto !important; }" +
-      "  body { padding-left: 252px !important; transition: padding-left .2s ease; }" +
-      "  body.aya-rail { padding-left: 70px !important; }" +
+      "  body { padding-left: 278px !important; transition: padding-left .22s ease; }" +
+      "  body.aya-rail { padding-left: 96px !important; }" +
       "  #drawer {" +
-      "    position: fixed !important; left: 0 !important; top: 64px !important;" +
-      "    width: 252px !important; height: calc(100vh - 64px) !important;" +
+      "    position: fixed !important; left: 12px !important; top: 76px !important;" +
+      "    width: 254px !important; height: calc(100vh - 88px) !important;" +
+      "    border-radius: 18px !important;" +
       "    transform: none !important; visibility: visible !important; opacity: 1 !important;" +
       "    pointer-events: auto !important; z-index: 35 !important;" +
-      "    border-right: 1px solid var(--border, rgba(255,255,255,.08)) !important;" +
-      "    transition: width .2s ease;" +
+      "    border: 1px solid var(--border, rgba(255,255,255,.10)) !important;" +
+      "    box-shadow: 0 16px 38px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.05) !important;" +
+      "    overflow-y: auto !important; overflow-x: hidden !important;" +
+      "    transition: width .22s ease;" +
       "  }" +
       "  #backdrop, .drawer-backdrop { display: none !important; }" +
-      "  body.aya-rail #drawer { width: 70px !important; padding-left: 8px !important; padding-right: 8px !important; overflow-x: hidden !important; }" +
+      "  body.aya-rail #drawer { width: 72px !important; padding-left: 8px !important; padding-right: 8px !important; }" +
       "  body.aya-rail #drawer .nav-group-hd, body.aya-rail #drawer .nav-hd, body.aya-rail #drawer .drawer-who, body.aya-rail #drawer .nav-item span, body.aya-rail #drawer a span { display: none !important; }" +
       "  body.aya-rail #drawer a { justify-content: center !important; padding-left: 0 !important; padding-right: 0 !important; font-size: 0 !important; gap: 0 !important; }" +
       "  body.aya-rail #drawer a svg { width: 20px !important; height: 20px !important; margin: 0 !important; flex: none !important; }" +
