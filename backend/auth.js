@@ -369,12 +369,8 @@ function createSession(userId, meta = {}) {
   const now = Date.now();
   const ip = normIp(meta.ip);
   const scope = meta.scope === "admin" ? "admin" : "public";
-  // Maksimal 1 sesi per IP per scope agar sesi admin dan dashboard publik tidak saling menimpa.
-  if (ip) {
-    for (const [t, s] of Object.entries(sessions)) {
-      if (s.userId === userId && normIp(s.ip) === ip && (s.scope || "public") === scope) delete sessions[t];
-    }
-  }
+  // Izinkan banyak sesi aktif dari IP yang sama (HP, Desktop mode, PWA, tab berbeda).
+  // Batas total sesi tetap dijaga oleh MAX_SESSIONS di bawah.
   const active = Object.entries(sessions)
     .filter(([, s]) => s.userId === userId && (s.scope || "public") === scope && s.expires > now)
     .sort((a, b) => a[1].lastActive - b[1].lastActive);
