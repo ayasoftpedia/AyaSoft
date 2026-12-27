@@ -746,17 +746,46 @@
         <p class="section-sub">Coba gratis 10 hari di tiap platform. Setelah itu, perpanjang paket platform yang kamu pakai.</p>
       </div>
       <style>
+        .aya-carousel-wrap {
+          position: relative;
+        }
         .aya-blue-plans {
           display: flex;
           flex-wrap: nowrap;
           overflow-x: auto;
           scroll-snap-type: x mandatory;
+          scroll-behavior: smooth;
           -webkit-overflow-scrolling: touch;
           gap: 16px;
           padding: 4px 2px 14px;
           scrollbar-width: none;
         }
         .aya-blue-plans::-webkit-scrollbar { display: none; }
+        .aya-cnav {
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          z-index: 5;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          border: 1px solid rgba(148, 163, 184, 0.35);
+          background: rgba(15, 23, 42, 0.85);
+          color: #f8fafc;
+          font-size: 22px;
+          line-height: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+          transition: transform .15s ease, background .15s ease;
+        }
+        .aya-cnav:hover { background: rgba(37, 99, 235, 0.9); transform: translateY(-50%) scale(1.06); }
+        .aya-cnav.prev { left: -10px; }
+        .aya-cnav.next { right: -10px; }
         .aya-bplan {
           flex: 0 0 88%;
           scroll-snap-align: center;
@@ -771,6 +800,8 @@
         }
         @media (min-width: 640px) {
           .aya-bplan { flex: 0 0 46%; scroll-snap-align: start; }
+          .aya-cnav.prev { left: -18px; }
+          .aya-cnav.next { right: -18px; }
         }
         .aya-bplan-pill {
           display: inline-block;
@@ -852,49 +883,50 @@
         }
         .aya-bplan-cta:hover { transform: translateY(-2px); opacity: 0.96; }
       </style>
-      <div class="aya-blue-plans">
-        <div class="aya-bplan">
-          <span class="aya-bplan-pill">Semua Fitur Termasuk</span>
-          <h3>WhatsApp</h3>
-          <div class="aya-bplan-price"><strong data-plan="whatsapp" data-days="30">Rp85.000</strong><span>/ 30 hari</span></div>
-          <ul>
-            <li>Nitro 15 hari <b data-plan="whatsapp" data-days="15">Rp50.000</b></li>
-            <li>Nitro 30 hari <b data-plan="whatsapp" data-days="30">Rp85.000</b></li>
-            <li>Trial gratis <b>10 hari</b></li>
-            <li>Scan QR langsung dari dashboard</li>
-            <li>Online 24 jam tanpa coding</li>
-            <li>Akses seluruh fitur bot</li>
-          </ul>
-          <a class="aya-bplan-cta" href="/pricing?platform=whatsapp">Beli Paket WhatsApp</a>
+      <div class="aya-carousel-wrap">
+        <button type="button" class="aya-cnav prev" aria-label="Paket sebelumnya" onclick="(function(){var c=document.getElementById('ayaPriceTrack');if(c)c.scrollBy({left:-Math.round(c.clientWidth*0.85),behavior:'smooth'});})()">&#8249;</button>
+        <div class="aya-blue-plans" id="ayaPriceTrack">
+          <div class="aya-bplan">
+            <span class="aya-bplan-pill">Khusus Landing</span>
+            <h3>Free Trial 10 Hari</h3>
+            <div class="aya-bplan-price"><strong>Rp0</strong><span>/ 10 hari</span></div>
+            <ul>
+              <li>Coba gratis semua platform</li>
+              <li>WhatsApp, Telegram &amp; Discord</li>
+              <li>Tanpa kartu kredit</li>
+              <li>Online 24 jam tanpa coding</li>
+              <li>Akses seluruh fitur dasar</li>
+            </ul>
+            <a class="aya-bplan-cta" href="/register">Mulai Trial Gratis</a>
+          </div>
+          <div class="aya-bplan">
+            <span class="aya-bplan-pill">Semua Fitur Termasuk</span>
+            <h3>Nitro 15 Hari</h3>
+            <div class="aya-bplan-price"><strong data-plan="whatsapp" data-days="15">Rp50.000</strong><span>/ 15 hari</span></div>
+            <ul>
+              <li>WhatsApp <b data-plan="whatsapp" data-days="15">Rp50.000</b></li>
+              <li>Telegram <b data-plan="telegram" data-days="15">Rp50.000</b></li>
+              <li>Discord <b data-plan="discord" data-days="15">Rp50.000</b></li>
+              <li>Online 24 jam tanpa coding</li>
+              <li>Akses seluruh fitur bot</li>
+            </ul>
+            <a class="aya-bplan-cta" href="/pricing">Pilih Paket 15 Hari</a>
+          </div>
+          <div class="aya-bplan">
+            <span class="aya-bplan-pill">Semua Fitur Termasuk</span>
+            <h3>Nitro 30 Hari</h3>
+            <div class="aya-bplan-price"><strong data-plan="whatsapp" data-days="30">Rp85.000</strong><span>/ 30 hari</span></div>
+            <ul>
+              <li>WhatsApp <b data-plan="whatsapp" data-days="30">Rp85.000</b></li>
+              <li>Telegram <b data-plan="telegram" data-days="30">Rp85.000</b></li>
+              <li>Discord <b data-plan="discord" data-days="30">Rp85.000</b></li>
+              <li>Online 24 jam tanpa coding</li>
+              <li>Akses seluruh fitur bot</li>
+            </ul>
+            <a class="aya-bplan-cta" href="/pricing">Pilih Paket 30 Hari</a>
+          </div>
         </div>
-        <div class="aya-bplan">
-          <span class="aya-bplan-pill">Semua Fitur Termasuk</span>
-          <h3>Telegram</h3>
-          <div class="aya-bplan-price"><strong data-plan="telegram" data-days="30">Rp85.000</strong><span>/ 30 hari</span></div>
-          <ul>
-            <li>Nitro 15 hari <b data-plan="telegram" data-days="15">Rp50.000</b></li>
-            <li>Nitro 30 hari <b data-plan="telegram" data-days="30">Rp85.000</b></li>
-            <li>Trial gratis <b>10 hari</b></li>
-            <li>Cukup tempel token @BotFather</li>
-            <li>Online 24 jam tanpa coding</li>
-            <li>Akses seluruh fitur bot</li>
-          </ul>
-          <a class="aya-bplan-cta" href="/pricing?platform=telegram">Beli Paket Telegram</a>
-        </div>
-        <div class="aya-bplan">
-          <span class="aya-bplan-pill">Semua Fitur Termasuk</span>
-          <h3>Discord</h3>
-          <div class="aya-bplan-price"><strong data-plan="discord" data-days="30">Rp85.000</strong><span>/ 30 hari</span></div>
-          <ul>
-            <li>Nitro 15 hari <b data-plan="discord" data-days="15">Rp50.000</b></li>
-            <li>Nitro 30 hari <b data-plan="discord" data-days="30">Rp85.000</b></li>
-            <li>Trial gratis <b>10 hari</b></li>
-            <li>Integrasi Discord Developer Portal</li>
-            <li>Online 24 jam tanpa coding</li>
-            <li>Akses seluruh fitur bot</li>
-          </ul>
-          <a class="aya-bplan-cta" href="/pricing?platform=discord">Beli Paket Discord</a>
-        </div>
+        <button type="button" class="aya-cnav next" aria-label="Paket berikutnya" onclick="(function(){var c=document.getElementById('ayaPriceTrack');if(c)c.scrollBy({left:Math.round(c.clientWidth*0.85),behavior:'smooth'});})()">&#8250;</button>
       </div>
       <p class="plan-note" style="margin-top:18px;text-align:center">Harga bisa berubah. Harga terbaru selalu tampil di halaman <a href="/pricing">Harga</a>. Pembayaran lewat QRIS, dan paket aktif setelah pembayaran terkonfirmasi.</p>
     </div>
