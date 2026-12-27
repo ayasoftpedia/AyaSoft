@@ -308,8 +308,9 @@ app.get("/api/auth/google", (req, res) => {
   const ref = String(req.query.ref || "").trim().toUpperCase().slice(0, 24);
   const state = require("crypto").randomBytes(24).toString("hex");
   googleStates.set(state, { ref, createdAt: Date.now() });
-  const secure = process.env.COOKIE_SECURE === "1" || !!req.secure ? "; Secure" : "";
-  res.setHeader("Set-Cookie", `aya_gstate=${state}; Path=/; HttpOnly; SameSite=Lax; Max-Age=600${secure}`);
+  const xfProto = String(req.headers["x-forwarded-proto"] || "").toLowerCase();
+  const secure = process.env.COOKIE_SECURE === "1" || !!req.secure || xfProto === "https" ? "; Secure" : "";
+  res.append("Set-Cookie", `aya_gstate=${state}; Path=/; HttpOnly; SameSite=Lax; Max-Age=600${secure}`);
   const params = new URLSearchParams({
     client_id: clientId,
     redirect_uri: redirectUri,
@@ -332,8 +333,9 @@ app.get("/api/auth/google/callback", async (req, res) => {
   const cookieState = m ? m[1] : "";
   const st = state && (!cookieState || state === cookieState) ? googleStates.get(state) : null;
   googleStates.delete(state);
-  const secure = process.env.COOKIE_SECURE === "1" || !!req.secure ? "; Secure" : "";
-  res.setHeader("Set-Cookie", `aya_gstate=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`);
+  const xfProto = String(req.headers["x-forwarded-proto"] || "").toLowerCase();
+  const secure = process.env.COOKIE_SECURE === "1" || !!req.secure || xfProto === "https" ? "; Secure" : "";
+  res.append("Set-Cookie", `aya_gstate=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`);
   if (!code || !st) return res.redirect("/login?err=google_state");
 
   try {

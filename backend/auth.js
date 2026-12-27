@@ -498,17 +498,18 @@ function adminUserIdFromRequest(req) {
 }
 
 function isSecure(req) {
-  return process.env.COOKIE_SECURE === "1" || !!req.secure;
+  const xf = String((req && req.headers && req.headers["x-forwarded-proto"]) || "").toLowerCase();
+  return process.env.COOKIE_SECURE === "1" || !!(req && req.secure) || xf === "https";
 }
 function setNamedCookie(req, res, name, token) {
   const parts = [`${name}=${token}`, "Path=/", "HttpOnly", "SameSite=Lax", `Max-Age=${Math.floor(SESSION_TTL / 1000)}`];
   if (isSecure(req)) parts.push("Secure");
-  res.setHeader("Set-Cookie", parts.join("; "));
+  res.append("Set-Cookie", parts.join("; "));
 }
 function clearNamedCookie(req, res, name) {
   const parts = [`${name}=`, "Path=/", "HttpOnly", "SameSite=Lax", "Max-Age=0"];
   if (isSecure(req)) parts.push("Secure");
-  res.setHeader("Set-Cookie", parts.join("; "));
+  res.append("Set-Cookie", parts.join("; "));
 }
 function setCookie(req, res, token) {
   setNamedCookie(req, res, COOKIE, token);
