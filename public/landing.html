@@ -417,9 +417,9 @@
           }
           .vz-mascot-img {
             width: 100%;
-            height: auto;
+            height: 100%;
             display: block;
-            object-fit: cover;
+            object-fit: contain;
             object-position: center top;
             transform-origin: 50% 82%;
             animation: vz-mascot-breathe 3.8s ease-in-out infinite;
@@ -577,10 +577,7 @@
         </div>
 
         <div class="vz-mascot-wrap">
-          <video class="vz-mascot-img" autoplay loop muted playsinline preload="auto" poster="/assets/velzaria-mascot.png" aria-label="Velzaria, Maskot AyaSoft">
-            <source src="/assets/velzaria-mascot.webm" type="video/webm" />
-            <img class="vz-mascot-img" src="/assets/velzaria-mascot.png" alt="Velzaria, Maskot AyaSoft" loading="eager" decoding="async" />
-          </video>
+          <img class="vz-mascot-img" src="/assets/velzaria-mascot.png" alt="Velzaria, Maskot AyaSoft" loading="eager" decoding="async" />
         </div>
         <div class="vz-badge">
           <span class="vz-badge-ico" aria-hidden="true">
