@@ -885,7 +885,7 @@
         .aya-bplan-cta:hover { transform: translateY(-2px); opacity: 0.96; }
       </style>
       <div class="aya-carousel-wrap">
-        <button type="button" class="aya-cnav prev" aria-label="Paket sebelumnya" onclick="(function(){var c=document.getElementById('ayaPriceTrack');if(c)c.scrollBy({left:-Math.round(c.clientWidth*0.85),behavior:'smooth'});})()">&#8249;</button>
+        <button type="button" class="aya-cnav prev" aria-label="Paket sebelumnya" onclick="(function(){var c=document.getElementById('ayaPriceTrack');if(!c)return;var card=c.querySelector('.aya-bplan');var step=card?card.offsetWidth+16:c.clientWidth;c.scrollBy({left:-step,behavior:'smooth'});})()">&#8249;</button>
         <div class="aya-blue-plans" id="ayaPriceTrack">
           <div class="aya-bplan">
             <span class="aya-bplan-pill">Gratis · Uji Coba</span>
@@ -1003,7 +1003,7 @@
             <a class="aya-bplan-cta" href="/pricing?platform=discord">Beli Discord 30 Hari</a>
           </div>
         </div>
-        <button type="button" class="aya-cnav next" aria-label="Paket berikutnya" onclick="(function(){var c=document.getElementById('ayaPriceTrack');if(c)c.scrollBy({left:Math.round(c.clientWidth*0.85),behavior:'smooth'});})()">&#8250;</button>
+        <button type="button" class="aya-cnav next" aria-label="Paket berikutnya" onclick="(function(){var c=document.getElementById('ayaPriceTrack');if(!c)return;var card=c.querySelector('.aya-bplan');var step=card?card.offsetWidth+16:c.clientWidth;c.scrollBy({left:step,behavior:'smooth'});})()">&#8250;</button>
       </div>
       <p class="plan-note" style="margin-top:18px;text-align:center">Harga bisa berubah. Harga terbaru selalu tampil di halaman <a href="/pricing">Harga</a>. Pembayaran lewat QRIS, dan paket aktif setelah pembayaran terkonfirmasi.</p>
     </div>
