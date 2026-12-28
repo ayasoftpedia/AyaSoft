@@ -1497,10 +1497,78 @@
         <button type="button" class="qs-auto-btn" id="qsAutoBtn">Scan otomatis</button>
         <span class="qs-status" id="qsStatus"></span>
       </div>
-      <div class="grid">
-        <div class="card"><div class="num">1</div><h3>Daftar &amp; pilih platform</h3><p>Daftar gratis dan pilih platform. Trial WhatsApp 10 hari langsung berjalan sejak akun dibuat.</p></div>
-        <div class="card"><div class="num">2</div><h3>Sambungkan bot</h3><p>WhatsApp: scan QR dari dashboard. Telegram dan Discord: tempel token bot di Config, lalu simpan.</p></div>
-        <div class="card"><div class="num">3</div><h3>Nyalakan &amp; undang</h3><p>Klik Nyalakan bot, kirim perintah menu untuk melihat daftar command, lalu undang bot ke grup.</p></div>
+      <style>
+        .qs-steps {
+          max-width: 680px;
+          margin: 0 auto;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .qs-step {
+          display: flex;
+          align-items: flex-start;
+          gap: 20px;
+          padding: 18px 20px;
+          border-radius: 18px;
+          background: transparent;
+          border: 1px solid transparent;
+          transition: background .2s ease, border-color .2s ease;
+        }
+        .qs-step:hover,
+        .qs-step.active {
+          background: rgba(30, 27, 75, 0.52);
+          border-color: rgba(148, 163, 184, 0.14);
+        }
+        .qs-step-num {
+          font-family: "Silkscreen", "Courier New", ui-monospace, monospace;
+          font-size: 32px;
+          font-weight: 700;
+          line-height: 1;
+          color: #a5b4fc;
+          flex: 0 0 36px;
+          text-align: center;
+          padding-top: 2px;
+        }
+        .qs-step-body h3 {
+          margin: 0 0 6px;
+          font-size: 16.5px;
+          font-weight: 800;
+          color: #f8fafc;
+        }
+        .qs-step-body p {
+          margin: 0;
+          font-size: 14px;
+          line-height: 1.6;
+          color: #cbd5e1;
+        }
+        @media (max-width: 430px) {
+          .qs-step { gap: 14px; padding: 14px 14px; }
+          .qs-step-num { font-size: 28px; flex: 0 0 30px; }
+        }
+      </style>
+      <div class="qs-steps">
+        <div class="qs-step">
+          <div class="qs-step-num">1</div>
+          <div class="qs-step-body">
+            <h3>Daftar &amp; pilih platform</h3>
+            <p>Daftar gratis dan pilih platform. Trial WhatsApp 10 hari langsung berjalan sejak akun dibuat.</p>
+          </div>
+        </div>
+        <div class="qs-step active">
+          <div class="qs-step-num">2</div>
+          <div class="qs-step-body">
+            <h3>Scan QR seperti WA Web</h3>
+            <p>Buka WhatsApp, masuk ke Perangkat Tertaut, lalu scan QR dari dashboard. Telegram dan Discord cukup tempel token bot di Config.</p>
+          </div>
+        </div>
+        <div class="qs-step">
+          <div class="qs-step-num">3</div>
+          <div class="qs-step-body">
+            <h3>Bot kamu online</h3>
+            <p>Kirim perintah &ldquo;.menu&rdquo; untuk melihat semua command. Undang ke grup, atau pakai sebagai asisten pribadi.</p>
+          </div>
+        </div>
       </div>
       <script>
         (function () {
