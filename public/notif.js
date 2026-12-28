@@ -4,8 +4,21 @@
   var bell = document.getElementById("bellBtn"), pop = document.getElementById("notifPop");
   if (!bell || !pop) return;
   var st = document.createElement("style");
-  st.textContent = "#bellBtn{position:relative}#bellBtn .tk-dot{position:absolute;top:5px;right:5px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#f0566a;color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center;box-shadow:0 0 0 2px var(--bg,#fff)}#notifPop .tk-n{display:block;text-decoration:none;color:inherit}#notifPop .tk-n h4{display:flex;align-items:center;gap:6px}#notifPop .tk-n h4::before{content:'';width:8px;height:8px;border-radius:50%;background:#f0566a;flex:none}";
+  st.textContent =
+    "#bellBtn{position:relative}#bellBtn .tk-dot{position:absolute;top:5px;right:5px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#f0566a;color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center;box-shadow:0 0 0 2px var(--bg,#fff)}" +
+    "#notifPop{overflow:visible!important;margin-top:86px!important}" +
+    "#notifPop .vz-notif-peek{position:absolute;left:50%;top:-118px;transform:translateX(-50%);width:154px;max-width:66%;height:auto;pointer-events:none;z-index:5;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.38));user-select:none;-webkit-user-drag:none}" +
+    "#notifPop .tk-n{display:block;text-decoration:none;color:inherit}#notifPop .tk-n h4{display:flex;align-items:center;gap:6px}#notifPop .tk-n h4::before{content:'';width:8px;height:8px;border-radius:50%;background:#f0566a;flex:none}";
   document.head.appendChild(st);
+  if (!pop.querySelector(".vz-notif-peek")) {
+    var peek = document.createElement("img");
+    peek.className = "vz-notif-peek";
+    peek.src = "/assets/velzaria-notif.png";
+    peek.alt = "";
+    peek.setAttribute("aria-hidden", "true");
+    peek.decoding = "async";
+    pop.appendChild(peek);
+  }
   var dot = document.createElement("span");
   dot.className = "tk-dot"; dot.hidden = true; bell.appendChild(dot);
   var holder = document.createElement("div");
