@@ -1260,200 +1260,242 @@
 
   <section id="cara-kerja" style="padding-top:0">
     <div class="wrap">
-      <div class="section-head" style="text-align:center;max-width:680px;margin:0 auto 28px">
+      <div class="section-head" style="text-align:left;max-width:680px;margin:0 auto 22px">
         <span class="eyebrow">Quick Start</span>
-        <h2 class="section-title">Geser HP ke QR, <span class="grad">Bot Langsung Online</span></h2>
-        <p class="section-sub">Tidak perlu setup rumit. Geser slider di bawah untuk melihat betapa cepatnya menghubungkan bot AyaSoft.</p>
+        <h2 class="section-title">Geser HP ke QR</h2>
+        <p class="section-sub">Memasang bot aslinya juga sesingkat ini. Tidak ada setup server, tidak ada coding.</p>
       </div>
       <style>
         .qs-stage {
-          border-radius: 22px;
-          padding: 26px 20px;
-          background: linear-gradient(155deg, rgba(15, 23, 42, 0.9), rgba(20, 14, 42, 0.88));
-          border: 1px solid rgba(139, 92, 246, 0.28);
-          box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-          max-width: 820px;
-          margin: 0 auto 22px;
+          border-radius: 26px;
+          padding: 24px 18px 20px;
+          background: linear-gradient(155deg, #2b2784 0%, #1d1b63 55%, #16144a 100%);
+          border: 1px solid rgba(167, 139, 250, 0.28);
+          box-shadow: 0 20px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+          max-width: 680px;
+          margin: 0 auto 18px;
           overflow: hidden;
+          position: relative;
         }
         .qs-arena {
           position: relative;
-          height: 196px;
-          max-width: 520px;
-          margin: 0 auto 18px;
+          height: 290px;
+          max-width: 480px;
+          margin: 0 auto;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: 0 8px;
+          padding: 0 6px;
         }
-        .qs-track-line {
-          position: absolute;
-          left: 60px;
-          right: 60px;
-          top: 50%;
-          height: 2px;
-          transform: translateY(-50%);
-          background: repeating-linear-gradient(90deg, rgba(148,163,184,0.35) 0 8px, transparent 8px 16px);
-          z-index: 0;
-        }
-        .qs-phone {
-          position: relative;
-          z-index: 2;
-          width: 96px;
-          height: 168px;
-          border-radius: 18px;
-          background: #0f172a;
-          border: 2.5px solid #64748b;
-          box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
-          padding: 10px 8px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: space-between;
-          will-change: transform;
-          transition: border-color .2s ease, box-shadow .2s ease;
-        }
-        .qs-phone::before {
-          content: "";
-          width: 30px;
-          height: 4px;
-          border-radius: 999px;
-          background: #334155;
-        }
-        .qs-phone-scr {
-          width: 100%;
-          flex: 1;
-          margin: 6px 0;
-          border-radius: 10px;
-          background: linear-gradient(160deg, #1e293b, #0f172a);
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          gap: 6px;
-          padding: 6px;
-          text-align: center;
-        }
-        .qs-phone-scr svg { width: 30px; height: 30px; color: #a78bfa; }
-        .qs-phone-scr span { font-size: 9.5px; font-weight: 700; color: #cbd5e1; line-height: 1.2; }
-        .qs-qr {
+        .qs-left {
           position: relative;
           z-index: 1;
-          width: 128px;
-          height: 128px;
-          border-radius: 18px;
-          background: #ffffff;
-          padding: 10px;
           display: flex;
+          flex-direction: column;
           align-items: center;
-          justify-content: center;
-          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+          width: 196px;
+          flex-shrink: 0;
+        }
+        .qs-qr {
+          position: relative;
+          z-index: 2;
+          width: 186px;
+          height: 206px;
+          border-radius: 24px;
+          background: #ffffff;
+          padding: 14px 14px 10px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: space-between;
+          box-shadow: 0 16px 34px rgba(0, 0, 0, 0.4);
           transition: box-shadow .25s ease, transform .25s ease;
         }
+        .qs-qr-cap {
+          font-size: 12px;
+          font-weight: 700;
+          color: #1e293b;
+          margin-top: 4px;
+        }
         .qs-qr.done {
-          box-shadow: 0 0 0 3px #22c55e, 0 0 28px rgba(34, 197, 94, 0.55);
-          transform: scale(1.04);
+          box-shadow: 0 0 0 4px #22c55e, 0 0 32px rgba(34, 197, 94, 0.6);
+          transform: scale(1.03);
         }
         .qs-qr-ok {
           position: absolute;
           inset: 0;
-          border-radius: 18px;
-          background: rgba(15, 23, 42, 0.9);
+          border-radius: 24px;
+          background: rgba(15, 23, 42, 0.92);
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          gap: 6px;
+          gap: 8px;
           color: #4ade80;
-          font-size: 11px;
+          font-size: 13px;
           font-weight: 800;
           opacity: 0;
           pointer-events: none;
           transition: opacity .25s ease;
         }
         .qs-qr.done .qs-qr-ok { opacity: 1; }
-        .qs-slider-wrap {
-          max-width: 460px;
-          margin: 0 auto;
-          text-align: center;
+        .qs-mascot {
+          width: 96px;
+          height: 76px;
+          margin-top: -12px;
+          position: relative;
+          z-index: 3;
+          overflow: hidden;
+          pointer-events: none;
         }
-        .qs-range {
+        .qs-mascot img {
           width: 100%;
-          height: 8px;
+          height: auto;
+          display: block;
+          object-fit: cover;
+          object-position: center top;
+        }
+        .qs-phone {
+          position: relative;
+          z-index: 4;
+          width: 142px;
+          height: 256px;
+          border-radius: 28px;
+          background: linear-gradient(155deg, #cbd5e1 0%, #94a3b8 45%, #475569 100%);
+          padding: 5px;
+          box-shadow: -10px 18px 34px rgba(0, 0, 0, 0.52);
+          cursor: grab;
+          touch-action: pan-y;
+          user-select: none;
+          -webkit-user-select: none;
+          transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .25s ease;
+          will-change: transform;
+        }
+        .qs-phone:active { cursor: grabbing; }
+        .qs-phone.dragging { transition: none; }
+        .qs-phone-inner {
+          width: 100%;
+          height: 100%;
+          border-radius: 23px;
+          background: linear-gradient(170deg, #3730a3 0%, #1e1b4b 100%);
+          padding: 16px 12px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 14px;
+          text-align: center;
+          position: relative;
+          overflow: hidden;
+        }
+        .qs-phone-inner::before {
+          content: "";
+          position: absolute;
+          top: 9px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 44px;
+          height: 6px;
           border-radius: 999px;
-          background: rgba(148, 163, 184, 0.25);
-          outline: none;
-          -webkit-appearance: none;
-          appearance: none;
-          cursor: pointer;
+          background: rgba(15, 23, 42, 0.8);
         }
-        .qs-range::-webkit-slider-thumb {
-          -webkit-appearance: none;
-          appearance: none;
-          width: 24px;
-          height: 24px;
-          border-radius: 50%;
-          background: linear-gradient(135deg, #7c3aed, #2563eb);
-          border: 2px solid #ffffff;
-          box-shadow: 0 4px 14px rgba(99, 102, 241, 0.6);
-          cursor: pointer;
+        .qs-phone-lbl {
+          font-size: 12px;
+          font-weight: 800;
+          color: #f8fafc;
+          letter-spacing: 0.01em;
         }
-        .qs-range::-moz-range-thumb {
-          width: 24px;
-          height: 24px;
-          border-radius: 50%;
-          background: linear-gradient(135deg, #7c3aed, #2563eb);
-          border: 2px solid #ffffff;
-          box-shadow: 0 4px 14px rgba(99, 102, 241, 0.6);
-          cursor: pointer;
+        .qs-phone-box {
+          width: 88px;
+          height: 88px;
+          border-radius: 18px;
+          border: 3px solid rgba(255, 255, 255, 0.9);
+          background: rgba(79, 70, 229, 0.35);
+          box-shadow: 0 0 18px rgba(129, 140, 248, 0.4) inset;
+          transition: border-color .25s ease, background .25s ease;
         }
+        .qs-phone.done .qs-phone-box {
+          border-color: #4ade80;
+          background: rgba(34, 197, 94, 0.28);
+        }
+        .qs-controls {
+          max-width: 680px;
+          margin: 0 auto 24px;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          flex-wrap: wrap;
+        }
+        .qs-auto-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 12px 22px;
+          border-radius: 14px;
+          border: 0;
+          background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+          color: #ffffff;
+          font: 700 14px Inter, system-ui, sans-serif;
+          cursor: pointer;
+          box-shadow: 0 10px 24px rgba(79, 70, 229, 0.45);
+          transition: transform .15s ease, filter .15s ease;
+        }
+        .qs-auto-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
         .qs-status {
-          margin-top: 10px;
           font-size: 13px;
           font-weight: 700;
           color: #c4b5fd;
         }
         .qs-status.ok { color: #4ade80; }
         @media (max-width: 430px) {
-          .qs-stage { padding: 20px 14px; }
-          .qs-arena { height: 170px; padding: 0 2px; }
-          .qs-phone { width: 82px; height: 146px; }
-          .qs-qr { width: 108px; height: 108px; }
+          .qs-stage { padding: 18px 12px 14px; border-radius: 22px; }
+          .qs-arena { height: 248px; }
+          .qs-left { width: 158px; }
+          .qs-qr { width: 150px; height: 170px; padding: 10px; border-radius: 20px; }
+          .qs-mascot { width: 80px; height: 64px; }
+          .qs-phone { width: 118px; height: 214px; border-radius: 22px; }
+          .qs-phone-inner { border-radius: 18px; padding: 14px 8px; gap: 10px; }
+          .qs-phone-box { width: 70px; height: 70px; }
         }
       </style>
       <div class="qs-stage">
         <div class="qs-arena" id="qsArena">
-          <div class="qs-track-line" aria-hidden="true"></div>
-          <div class="qs-phone" id="qsPhone">
-            <div class="qs-phone-scr">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
-              <span id="qsPhoneTxt">Scan QR<br>WhatsApp</span>
+          <div class="qs-left">
+            <div class="qs-qr" id="qsQr" aria-label="QR Code Bot">
+              <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
+                <rect x="4" y="4" width="28" height="28" rx="4" fill="#0f172a"/><rect x="10" y="10" width="16" height="16" rx="2" fill="#fff"/><rect x="14" y="14" width="8" height="8" fill="#0f172a"/>
+                <rect x="68" y="4" width="28" height="28" rx="4" fill="#0f172a"/><rect x="74" y="10" width="16" height="16" rx="2" fill="#fff"/><rect x="78" y="14" width="8" height="8" fill="#0f172a"/>
+                <rect x="4" y="68" width="28" height="28" rx="4" fill="#0f172a"/><rect x="10" y="74" width="16" height="16" rx="2" fill="#fff"/><rect x="14" y="78" width="8" height="8" fill="#0f172a"/>
+                <rect x="40" y="8" width="8" height="8" fill="#0f172a"/><rect x="52" y="16" width="8" height="8" fill="#0f172a"/>
+                <rect x="40" y="28" width="8" height="8" fill="#0f172a"/><rect x="56" y="32" width="8" height="8" fill="#0f172a"/>
+                <rect x="8" y="42" width="8" height="8" fill="#0f172a"/><rect x="24" y="42" width="12" height="8" fill="#0f172a"/>
+                <rect x="42" y="42" width="16" height="16" rx="3" fill="#4f46e5"/>
+                <rect x="66" y="42" width="10" height="8" fill="#0f172a"/><rect x="82" y="42" width="12" height="12" fill="#0f172a"/>
+                <rect x="40" y="66" width="8" height="8" fill="#0f172a"/><rect x="56" y="66" width="12" height="8" fill="#0f172a"/>
+                <rect x="74" y="66" width="8" height="14" fill="#0f172a"/><rect x="86" y="72" width="8" height="20" fill="#0f172a"/>
+                <rect x="42" y="82" width="14" height="12" fill="#0f172a"/><rect x="64" y="84" width="14" height="10" fill="#0f172a"/>
+              </svg>
+              <span class="qs-qr-cap">Scan pakai WhatsApp</span>
+              <div class="qs-qr-ok">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Terhubung!</span>
+              </div>
+            </div>
+            <div class="qs-mascot" aria-hidden="true">
+              <img src="/assets/velzaria-mascot.png" alt="" loading="lazy" decoding="async" />
             </div>
           </div>
-          <div class="qs-qr" id="qsQr" aria-label="QR Code Bot">
-            <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
-              <rect x="4" y="4" width="28" height="28" rx="4" fill="#0f172a"/><rect x="10" y="10" width="16" height="16" rx="2" fill="#fff"/><rect x="14" y="14" width="8" height="8" fill="#0f172a"/>
-              <rect x="68" y="4" width="28" height="28" rx="4" fill="#0f172a"/><rect x="74" y="10" width="16" height="16" rx="2" fill="#fff"/><rect x="78" y="14" width="8" height="8" fill="#0f172a"/>
-              <rect x="4" y="68" width="28" height="28" rx="4" fill="#0f172a"/><rect x="10" y="74" width="16" height="16" rx="2" fill="#fff"/><rect x="14" y="78" width="8" height="8" fill="#0f172a"/>
-              <rect x="40" y="8" width="8" height="8" fill="#0f172a"/><rect x="52" y="16" width="8" height="8" fill="#0f172a"/>
-              <rect x="40" y="28" width="8" height="8" fill="#0f172a"/><rect x="56" y="32" width="8" height="8" fill="#0f172a"/>
-              <rect x="8" y="42" width="8" height="8" fill="#0f172a"/><rect x="24" y="42" width="12" height="8" fill="#0f172a"/>
-              <rect x="42" y="42" width="16" height="16" rx="3" fill="#6d28d9"/>
-              <rect x="66" y="42" width="10" height="8" fill="#0f172a"/><rect x="82" y="42" width="12" height="12" fill="#0f172a"/>
-              <rect x="40" y="66" width="8" height="8" fill="#0f172a"/><rect x="56" y="66" width="12" height="8" fill="#0f172a"/>
-              <rect x="74" y="66" width="8" height="14" fill="#0f172a"/><rect x="86" y="72" width="8" height="20" fill="#0f172a"/>
-              <rect x="42" y="82" width="14" height="12" fill="#0f172a"/><rect x="64" y="84" width="14" height="10" fill="#0f172a"/>
-            </svg>
-            <div class="qs-qr-ok">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span>Terhubung!</span>
+          <div class="qs-phone" id="qsPhone" role="button" tabindex="0" aria-label="Geser HP ke QR">
+            <div class="qs-phone-inner">
+              <div class="qs-phone-lbl" id="qsPhoneTxt">Arahkan ke QR</div>
+              <div class="qs-phone-box"></div>
             </div>
           </div>
         </div>
-        <div class="qs-slider-wrap">
-          <input type="range" min="0" max="100" value="0" id="qsRange" class="qs-range" aria-label="Geser HP ke QR" />
-          <div class="qs-status" id="qsStatus">Geser slider ke kanan untuk memindai QR &rarr;</div>
-        </div>
+      </div>
+      <div class="qs-controls">
+        <button type="button" class="qs-auto-btn" id="qsAutoBtn">Scan otomatis</button>
+        <span class="qs-status" id="qsStatus"></span>
       </div>
       <div class="grid">
         <div class="card"><div class="num">1</div><h3>Daftar &amp; pilih platform</h3><p>Daftar gratis dan pilih platform. Trial WhatsApp 10 hari langsung berjalan sejak akun dibuat.</p></div>
@@ -1462,35 +1504,67 @@
       </div>
       <script>
         (function () {
-          var range = document.getElementById("qsRange");
           var phone = document.getElementById("qsPhone");
           var qr = document.getElementById("qsQr");
           var arena = document.getElementById("qsArena");
+          var btn = document.getElementById("qsAutoBtn");
           var st = document.getElementById("qsStatus");
           var pt = document.getElementById("qsPhoneTxt");
-          if (!range || !phone || !qr || !arena) return;
-          function update() {
-            var v = Number(range.value) || 0;
-            var maxMove = Math.max(0, arena.clientWidth - phone.offsetWidth - qr.offsetWidth - 18);
-            var tx = (v / 100) * maxMove;
-            phone.style.transform = "translateX(" + tx.toFixed(1) + "px)";
-            var done = v >= 88;
-            qr.classList.toggle("done", done);
-            phone.style.borderColor = done ? "#22c55e" : "#64748b";
-            phone.style.boxShadow = done ? "0 0 24px rgba(34,197,94,.45)" : "0 14px 28px rgba(0,0,0,.5)";
-            if (done) {
-              st.textContent = "✓ Berhasil! Bot WhatsApp langsung online 24 jam.";
+          if (!phone || !qr || !arena || !btn) return;
+          var done = false;
+          function maxShift() {
+            return Math.max(40, arena.clientWidth - phone.offsetWidth - 26);
+          }
+          function setDone(on) {
+            done = on;
+            qr.classList.toggle("done", on);
+            phone.classList.toggle("done", on);
+            if (on) {
+              phone.style.transform = "translateX(-" + maxShift() + "px)";
+              pt.textContent = "Terhubung!";
+              st.textContent = "✓ Bot WhatsApp langsung online 24 jam.";
               st.classList.add("ok");
-              pt.innerHTML = "Bot<br>Online!";
+              btn.textContent = "Ulangi simulasi";
             } else {
-              st.textContent = v > 35 ? "Dekatkan lagi ke kode QR →" : "Geser slider ke kanan untuk memindai QR →";
+              phone.style.transform = "translateX(0px)";
+              pt.textContent = "Arahkan ke QR";
+              st.textContent = "";
               st.classList.remove("ok");
-              pt.innerHTML = "Scan QR<br>WhatsApp";
+              btn.textContent = "Scan otomatis";
             }
           }
-          range.addEventListener("input", update);
-          window.addEventListener("resize", update);
-          update();
+          btn.addEventListener("click", function () { setDone(!done); });
+          var startX = 0, dragging = false;
+          phone.addEventListener("pointerdown", function (e) {
+            dragging = true;
+            startX = e.clientX;
+            phone.classList.add("dragging");
+            phone.setPointerCapture(e.pointerId);
+          });
+          phone.addEventListener("pointermove", function (e) {
+            if (!dragging) return;
+            var dx = e.clientX - startX;
+            var ms = maxShift();
+            var cur = Math.max(-ms, Math.min(0, (done ? -ms : 0) + dx));
+            phone.style.transform = "translateX(" + cur + "px)";
+            if (Math.abs(cur) >= ms * 0.55) {
+              qr.classList.add("done");
+              phone.classList.add("done");
+            } else {
+              qr.classList.remove("done");
+              phone.classList.remove("done");
+            }
+          });
+          function endDrag(e) {
+            if (!dragging) return;
+            dragging = false;
+            phone.classList.remove("dragging");
+            var m = phone.style.transform.match(/-?[\d.]+/);
+            var cur = m ? Number(m[0]) : 0;
+            setDone(Math.abs(cur) >= maxShift() * 0.5);
+          }
+          phone.addEventListener("pointerup", endDrag);
+          phone.addEventListener("pointercancel", endDrag);
         })();
       </script>
     </div>
