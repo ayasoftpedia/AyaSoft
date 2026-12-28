@@ -927,24 +927,74 @@ document.addEventListener("click", function (e) {
       </label>
 
       <div class="scr-field-group">
+        <div style="margin-bottom:10px;padding:12px;border-radius:14px;border:1px solid rgba(139,92,246,.32);background:linear-gradient(145deg,rgba(30,27,75,.55),rgba(15,23,42,.65))">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+            <strong style="font-size:13px;color:#e2e8f0">✨ AI Coding Script (Groq)</strong>
+            <span style="font-size:11px;color:#a5b4fc">Otomatis pakai API <code>bot.*</code> v1.8.0</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input type="text" id="aiCodePrompt" class="scr-input" style="flex:1 1 200px;min-width:0" placeholder="Contoh: buat command cek cuaca pakai API publik dan simpan hit ke bot.store" />
+            <button type="button" id="aiCodeBtn" class="scr-btn accent" style="flex:0 0 auto;white-space:nowrap">Buat Kode</button>
+          </div>
+          <div id="aiCodeStatus" style="font-size:11.5px;color:#94a3b8;margin-top:6px;min-height:14px"></div>
+        </div>
+        <script>
+          (function(){
+            var btn = document.getElementById("aiCodeBtn");
+            var inp = document.getElementById("aiCodePrompt");
+            var st = document.getElementById("aiCodeStatus");
+            var area = document.getElementById("fCode");
+            if (!btn || !inp || !area) return;
+            function stripFence(s) {
+              s = String(s || "").trim();
+              var m = s.match(/```(?:javascript|js)?\s*([\s\S]*?)```/i);
+              return m ? m[1].trim() : s;
+            }
+            btn.addEventListener("click", function () {
+              var q = inp.value.trim();
+              if (!q) { st.textContent = "Tulis dulu instruksi script yang ingin dibuat."; return; }
+              btn.disabled = true;
+              st.textContent = "AI sedang menulis kode...";
+              fetch("/api/public/ai-chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ mode: "code", message: q }),
+              })
+                .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+                .then(function (res) {
+                  if (!res.ok || !res.d || !res.d.reply) {
+                    st.textContent = (res.d && res.d.error) || "Gagal membuat kode. Coba lagi.";
+                    return;
+                  }
+                  area.value = stripFence(res.d.reply);
+                  area.dispatchEvent(new Event("input", { bubbles: true }));
+                  st.textContent = "✓ Kode berhasil dibuat dan dimasukkan ke editor!";
+                })
+                .catch(function () { st.textContent = "Koneksi gagal. Coba lagi sebentar."; })
+                .finally(function () { btn.disabled = false; });
+            });
+          })();
+        </script>
         <label class="scr-lab" for="fCode">Kode <span class="req" aria-hidden="true">*</span></label>
         <div class="scr-codebox">
           <div class="scr-gutter" id="gutter" aria-hidden="true">1</div>
-          <textarea class="scr-code" id="fCode" spellcheck="false" placeholder="return &quot;Halo &quot; + ctx.pushName;"></textarea>
+          <textarea class="scr-code" id="fCode" spellcheck="false" placeholder="bot.reply(&quot;Halo &quot; + bot.msg.pushName + &quot;!&quot;);"></textarea>
         </div>
         <p class="scr-count" id="codeCount">0 / 102400 byte</p>
         <details class="scr-doc">
-          <summary>Referensi API script</summary>
-          <p>Kode dijalankan sebagai fungsi <code>async</code>. Tidak ada <code>require</code>, <code>process</code>, berkas, atau akses jaringan. Batas waktu 3 detik.</p>
+          <summary>Referensi API script (bot.* v1.8.0)</summary>
+          <p>JavaScript <code>async/await</code> dalam sandbox aman (tanpa <code>require</code>, <code>fs</code>, <code>process</code>, <code>setTimeout</code>/<code>setInterval</code>). Gunakan <code>await bot.sleep(ms)</code> untuk jeda (maks 30 detik).</p>
           <ul>
-            <li><code>ctx.text</code>, <code>ctx.args</code>: teks setelah perintah dan daftar kata</li>
-            <li><code>ctx.sender</code>, <code>ctx.pushName</code>, <code>ctx.command</code>, <code>ctx.prefix</code></li>
-            <li><code>ctx.isGroup</code>, <code>ctx.groupId</code>, <code>ctx.isOwner</code>, <code>ctx.isPremium</code>, <code>ctx.botName</code></li>
-            <li><code>reply(teks)</code> membalas pesan, <code>send(teks)</code> mengirim tanpa membalas, <code>react(emoji)</code></li>
-            <li><code>random(min, max)</code>, <code>pick(array)</code>, dan fungsi bawaan JavaScript seperti <code>Math</code>, <code>Date</code>, <code>JSON</code></li>
-            <li>Nilai <code>return</code> berupa teks otomatis dibalas. Maksimal 5 pesan per eksekusi.</li>
+            <li><b>Pesan &amp; pengirim:</b> <code>bot.msg</code> (<code>text</code>, <code>command</code>, <code>isCommand</code>, <code>prefix</code>, <code>arg</code>, <code>args</code>, <code>sender</code>, <code>chat</code>, <code>pushName</code>, <code>isGroup</code>, <code>isOwner</code>, <code>isGroupAdmin</code>, <code>mentions</code>, <code>mediaType</code>, <code>hasMedia</code>, <code>isReply</code>, <code>quotedText</code>, <code>quotedSender</code>, <code>quotedMediaType</code>)</li>
+            <li><b>Media:</b> <code>bot.msg.download()</code> / <code>quotedDownload()</code>, <code>bot.msg.upload()</code> / <code>quotedUpload()</code>, <code>bot.msg.rawMsg()</code>, <code>bot.createSticker(base64, opts?)</code>, <code>bot.convertSticker(base64, opts?)</code></li>
+            <li><b>Kirim &amp; edit pesan:</b> <code>bot.reply(x)</code>, <code>bot.send(x)</code>, <code>bot.react(emoji)</code>, <code>bot.sendHtml(html, fallback?, opts?)</code>, <code>bot.editMsg(id, text)</code>, <code>bot.deleteMsg(id, sender?)</code>, <code>bot.profilePic(jid, opts?)</code></li>
+            <li><b>MessageBuilder (<code>bot.MB</code>):</b> <code>Button</code>, <code>ButtonV2</code>, <code>Carousel</code>, <code>AIRich</code>, <code>sendHtmlApp</code>, <code>sendA2UI</code>, <code>sendBloksWidget</code>, <code>readRichMessage</code></li>
+            <li><b>HTTP &amp; HTML:</b> <code>bot.http.get/post</code>, <code>fetch</code>, <code>bot.html.select/attr/text</code></li>
+            <li><b>Data &amp; state:</b> <code>bot.store.get/set/del</code>, <code>bot.secret.get(key)</code>, <code>bot.session.start/get/set/end</code></li>
+            <li><b>User, grup &amp; moderasi:</b> <code>bot.user</code>, <code>bot.users.get(jid)</code>, <code>bot.group</code> (<code>id</code>, <code>isSewa</code>, <code>metadata</code>, <code>kick(jid)</code>, <code>warn.add/get/reset</code>), <code>bot.groups.fromLink/join</code>, <code>bot.owner.addPremium/delPremium/addSewa/delSewa/isPremium/isSewa</code></li>
+            <li><b>Lainnya:</b> <code>bot.config</code>, <code>bot.mess</code>, <code>bot.handled()</code>, <code>console.log/warn/error</code></li>
           </ul>
-          <pre>return "Halo " + ctx.pushName + "! Kamu menulis: " + ctx.text;</pre>
+          <pre>bot.reply("Halo " + bot.msg.pushName + "! Arg: " + bot.msg.arg);</pre>
         </details>
       </div>
 
