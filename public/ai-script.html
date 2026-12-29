@@ -531,13 +531,8 @@
     <div id="shViewModels">
       <div class="as-sh-hd"><button type="button" disabled>Model</button><button type="button" id="shClose" aria-label="Tutup">&times;</button></div>
       <div id="shModelList"></div>
-      <div class="as-sh-sep">Available on paid plans. Not included with your current plan.</div>
-      <a class="as-sh-row" href="/pricing"><span>Gemini Helium</span><span class="paid">Paid plan &#8599;</span></a>
-      <a class="as-sh-row" href="/pricing"><span>Gemini Hydrogen</span><span class="paid">Paid plan &#8599;</span></a>
-      <a class="as-sh-row" href="/pricing"><span>Gemini Carbon</span><span class="paid">Paid plan &#8599;</span></a>
-      <a class="as-sh-row" href="/pricing"><span>Gemini Neon</span><span class="paid">Paid plan &#8599;</span></a>
-      <a class="as-sh-row" href="/pricing"><span>Claude Opus 5.5</span><span class="paid">Paid plan &#8599;</span></a>
-      <a class="as-sh-row" href="/pricing"><span>Claude Sonnet 5.5</span><span class="paid">Paid plan &#8599;</span></a>
+      <div class="as-sh-sep" id="shProSep">Pro models — unlock with AI Pro / Nitro</div>
+      <div id="shProList"></div>
       <div class="as-sh-sep" style="padding-bottom:0;margin-top:6px"></div>
       <button type="button" class="as-sh-row" id="shOpenUsage"><span>View Usage</span><span>&rsaquo;</span></button>
       <div class="as-sh-foot">
@@ -573,9 +568,9 @@
   var QKEY = "aya_ai_script_weekly_quota_v1";
   var QKEY_5H = "aya_ai_script_5h_quota_v1";
   var MODELS = [
-    { id: "qwen/qwen3.8-27b", name: "Qwen 3.8 27B", tag: "New" },
-    { id: "openai/gpt-oss-120b", name: "GPT-OSS 120B", tag: "" },
-    { id: "openai/gpt-oss-20b", name: "GPT-OSS 20B", tag: "Fast" }
+    { id: "openai/gpt-oss-20b", name: "GPT-OSS 20B", tag: "Fast", pro: false },
+    { id: "qwen/qwen3.8-27b", name: "Qwen 3.8 27B", tag: "Pro", pro: true },
+    { id: "openai/gpt-oss-120b", name: "GPT-OSS 120B", tag: "Pro", pro: true }
   ];
   var EFFORTS = ["Low", "Medium", "High", "Extra High"];
   var activeModel = MODELS[0].id;
@@ -706,6 +701,8 @@
   var shEffort = document.getElementById("shViewEffort");
   var shUsage = document.getElementById("shViewUsage");
   var shModelList = document.getElementById("shModelList");
+  var shProList = document.getElementById("shProList");
+  var shProSep = document.getElementById("shProSep");
   var shEffortList = document.getElementById("shEffortList");
   var shEffortTitle = document.getElementById("shEffortTitle");
   var shUsagePct = document.getElementById("shUsagePct");
@@ -719,12 +716,21 @@
     shUsage.hidden = v !== "usage";
   }
   function renderSheetModels() {
-    shModelList.innerHTML = MODELS.map(function (m) {
+    var freeModels = MODELS.filter(function (m) { return !m.pro || isPro; });
+    var lockedModels = MODELS.filter(function (m) { return m.pro && !isPro; });
+    shModelList.innerHTML = freeModels.map(function (m) {
       var on = m.id === activeModel;
       return '<button type="button" class="as-sh-row" data-mid="' + m.id + '">' +
         '<span>' + m.name + (on ? ' <span class="sub">' + activeEffort + '</span>' : '') + (m.tag ? '<span class="tag">' + m.tag + '</span>' : '') + '</span>' +
         '<span>' + (on ? '&#10003; ' : '') + '&rsaquo;</span></button>';
     }).join("");
+    if (shProSep) shProSep.hidden = !lockedModels.length;
+    if (shProList) {
+      shProList.hidden = !lockedModels.length;
+      shProList.innerHTML = lockedModels.map(function (m) {
+        return '<a class="as-sh-row" href="/pricing"><span>' + m.name + '</span><span class="paid">AI Pro &#8599;</span></a>';
+      }).join("");
+    }
     shModelList.querySelectorAll("[data-mid]").forEach(function (b) {
       b.addEventListener("click", function () {
         activeModel = b.getAttribute("data-mid");
