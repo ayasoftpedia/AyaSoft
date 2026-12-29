@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AI · AYASOFT</title>
 <link rel="icon" type="image/png" href="/assets/logo-ayasoft.png" />
+<link rel="stylesheet" href="soft-ui.css?v=7" />
+<script src="soft-theme.js?v=17" defer></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html, body {
@@ -20,7 +22,7 @@
   .as-app {
     display: flex;
     flex-direction: column;
-    height: 100dvh;
+    height: calc(100dvh - 58px);
     width: 100%;
     max-width: 100vw;
     overflow: hidden;
@@ -515,26 +517,59 @@
 </style>
 </head>
 <body>
+<header class="topbar">
+  <button class="icon-btn plain" id="menuBtn" aria-label="Menu" aria-controls="drawer" aria-expanded="false">
+    <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <div class="top-right">
+    <button type="button" class="as-new-btn" id="newChatBtn">+ Chat Baru</button>
+    <span class="as-quota" id="quotaBadge">Starter · 100%</span>
+    <button class="icon-btn" id="bellBtn" aria-label="Notifikasi" aria-haspopup="true" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+    </button>
+    <div class="popover" id="notifPop">
+      <div class="pop-head"><strong>Notifikasi</strong><div class="head-actions"><button class="mark-read" id="markRead">Tandai sudah dibaca</button><button class="close" id="closeNotif" aria-label="Tutup">×</button></div></div>
+      <div class="notif"><h4>AYASOFT AI</h4><p>Selamat datang di AYASOFT AI. Pilih model dan mulai percakapan kapan saja.</p><span class="time" id="notifTime">baru</span></div>
+    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="Ganti tema">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+    <button class="avatar-btn" id="avatarBtn" aria-label="Profil" aria-haspopup="true" aria-expanded="false">
+      <img src="/assets/logo-ayasoft.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;background:#fff" />
+    </button>
+    <div class="popover profile-menu" id="profilePop">
+      <div class="who"><b>AyaSoft</b><span>email@kamu.com</span></div>
+      <button class="pm-item" onclick="location.href='setting'"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</button>
+      <button class="pm-item" onclick="location.href='pricing'"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Pricing</button>
+      <button class="pm-item" onclick="location.href='faq'"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>FAQ</button>
+      <button class="pm-item danger" onclick="location.href='/login'"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Keluar</button>
+    </div>
+  </div>
+</header>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-logo"><img src="/assets/logo-ayasoft.png" alt="" width="52" height="52" /><span>Aya<em>soft.</em></span></div>
+  <nav class="nav" aria-label="Menu utama">
+    <div class="nav-section">Utama</div>
+    <a class="nav-link" href="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+    <a class="nav-link" href="pricing"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Pricing</a>
+    <a class="nav-link" href="faq"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>FAQ's</a>
+    <a class="nav-link" href="changelog"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Changelog</a>
+    <div class="nav-section">Bot WhatsApp</div>
+    <a class="nav-link" href="config"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>Config</a>
+    <a class="nav-link" href="command"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Command</a>
+    <a class="nav-link" href="script"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Script</a>
+    <a class="nav-link" href="galeri"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Galeri Script</a>
+    <div class="nav-section">Akun</div>
+    <a class="nav-link" href="setting"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg>Setting</a>
+    <a class="nav-link" href="ticket"><svg viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/></svg>Ticket</a>
+    <a class="nav-link" href="invoices"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"/></svg>Invoice</a>
+    <div class="nav-section">Developer</div>
+    <a class="nav-link active" href="ai-script"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>AI</a>
+    <a class="nav-link" href="developer"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Tentang Developer</a>
+  </nav>
+</aside>
 <div class="as-app">
-  <header class="as-top">
-    <div style="display:flex;align-items:center;min-width:0">
-      <a class="as-brand" href="/dashboard">
-        <img src="/assets/logo-ayasoft.png" alt="AyaSoft" />
-        <span>AI</span>
-      </a>
-      <nav class="as-nav-links" aria-label="Navigasi AYASOFT">
-        <a href="/dashboard">Dashboard</a>
-        <a href="/script">Script</a>
-        <a href="/referensi-api">Referensi API</a>
-        <a href="/ai-script" class="active">AI</a>
-      </nav>
-    </div>
-    <div class="as-top-r">
-      <button type="button" class="as-new-btn" id="newChatBtn">+ Chat Baru</button>
-      <span class="as-quota" id="quotaBadge">Starter · 100%</span>
-      <a class="as-back" href="/dashboard">&lsaquo; Dashboard</a>
-    </div>
-  </header>
 
   <main class="as-main" id="chatMain">
     <div class="as-empty" id="emptyState">
@@ -1101,5 +1136,21 @@
   form.addEventListener("submit", function (e) { e.preventDefault(); submitPrompt(inp.value); });
 })();
 </script>
+<script>
+(function () {
+  var mb = document.getElementById("menuBtn");
+  var dr = document.getElementById("drawer");
+  var ov = document.getElementById("overlay");
+  function setDr(open) {
+    if (dr) dr.classList.toggle("open", open);
+    if (ov) ov.classList.toggle("open", open);
+    if (mb) mb.setAttribute("aria-expanded", String(open));
+  }
+  if (mb) mb.addEventListener("click", function () { setDr(true); });
+  if (ov) ov.addEventListener("click", function () { setDr(false); });
+})();
+</script>
+<script src="profile.js?v=9"></script>
+<script src="notif.js?v=3" defer></script>
 </body>
 </html>
