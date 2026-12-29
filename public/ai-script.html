@@ -140,30 +140,56 @@
     0%, 100% { opacity: 0.8; transform: scale(0.96); }
     50% { opacity: 1; transform: scale(1.06); }
   }
+  .as-mascot-intro {
+    margin: 0 auto 12px;
+    max-width: 480px;
+  }
+  .as-mascot-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .as-mascot-name .as-brand-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #a5b4fc;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(99,102,241,0.14);
+    border: 1px solid rgba(129,140,248,0.28);
+  }
+  .as-mascot-bio {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #94a3b8;
+  }
   .as-empty h1 {
-    margin: 0 0 8px;
-    font-size: clamp(22px, 5vw, 30px);
-    font-weight: 800;
+    margin: 0 0 6px;
+    font-size: clamp(21px, 4.6vw, 27px);
+    font-weight: 700;
     letter-spacing: -0.025em;
-    background: linear-gradient(135deg, #f8fafc 0%, #c7d2fe 55%, #a78bfa 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    transition: opacity .35s ease, transform .35s ease;
+    color: #f8fafc;
+    transition: opacity .38s ease, transform .38s ease;
     min-height: 1.25em;
   }
-  .as-empty p {
+  .as-empty p.as-welcome-sub {
     margin: 0 auto 16px;
-    max-width: 470px;
+    max-width: 460px;
     font-size: 13.5px;
-    line-height: 1.6;
+    line-height: 1.55;
     color: #94a3b8;
-    transition: opacity .35s ease, transform .35s ease;
-    min-height: 2.2em;
+    transition: opacity .38s ease, transform .38s ease;
+    min-height: 1.8em;
   }
-  .as-empty h1.is-fade, .as-empty p.is-fade {
+  .as-empty h1.is-fade, .as-empty p.as-welcome-sub.is-fade {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(5px);
   }
   .as-new-btn {
     padding: 6px 11px;
@@ -432,10 +458,14 @@
     <div class="as-empty" id="emptyState">
       <div class="as-hero-wrap">
         <div class="as-hero-glow" aria-hidden="true"></div>
-        <img class="as-hero-mascot" src="/assets/velzaria-ai-script.png" alt="AYASOFT Mascot" />
+        <img class="as-hero-mascot" src="/assets/velzaria-ai-script.png" alt="Velza — AYASOFT AI Assistant" />
       </div>
-      <h1 id="welcomeHeading">Halo, ada yang bisa kami bantu?</h1>
-      <p id="welcomeSub">Tulis ide command bot WhatsApp kamu. AI AYASOFT akan menghasilkan kode JavaScript siap pakai sesuai API <code>bot.*</code> v1.8.0.</p>
+      <div class="as-mascot-intro">
+        <div class="as-mascot-name"><span id="mascotGreeting">Halo! Aku Velza</span> <span class="as-brand-tag" id="mascotBrandTag">AYASOFT</span></div>
+        <p class="as-mascot-bio" id="mascotBio">Asisten AI dari AYASOFT yang siap menemani kamu menjawab pertanyaan, menulis kode, dan mengembangkan ide kreatif.</p>
+      </div>
+      <h1 id="welcomeHeading">Ada yang bisa aku bantu hari ini?</h1>
+      <p class="as-welcome-sub" id="welcomeSub">Mulai dari ide sederhana sampai script bot WhatsApp siap pakai.</p>
       <div class="as-chips">
         <button type="button" data-q="Buat command cek cuaca via bot.http.get dan simpan counter ke bot.store">Cek cuaca + counter</button>
         <button type="button" data-q="Buat game tebak angka 1-50 pakai bot.session per chat">Game tebak angka</button>
@@ -539,26 +569,38 @@
   var attachList = document.getElementById("attachList");
   var attachedFiles = [];
 
+  var MASCOT_CONFIG = {
+    name: "Velza",
+    brand: "AYASOFT",
+    bio: "Senang bertemu denganmu! Aku bisa membantu menjawab pertanyaan, menulis kode, membuat ide kreatif, dan banyak hal lainnya."
+  };
+  var mascotGreetingEl = document.getElementById("mascotGreeting");
+  var mascotBrandTagEl = document.getElementById("mascotBrandTag");
+  var mascotBioEl = document.getElementById("mascotBio");
+  if (mascotGreetingEl) mascotGreetingEl.textContent = "Halo! Aku " + MASCOT_CONFIG.name;
+  if (mascotBrandTagEl) mascotBrandTagEl.textContent = MASCOT_CONFIG.brand;
+  if (mascotBioEl) mascotBioEl.textContent = MASCOT_CONFIG.bio;
+
   var WELCOME_SLIDES = [
     {
-      h: "Halo, ada yang bisa kami bantu?",
-      s: "Tulis ide command bot WhatsApp kamu. AI AYASOFT akan menghasilkan kode JavaScript siap pakai sesuai API bot.* v1.8.0."
+      h: "Ada yang bisa aku bantu hari ini?",
+      s: "Mulai dari ide sederhana sampai script bot WhatsApp siap pakai."
     },
     {
-      h: "Mau membuat sesuatu hari ini?",
-      s: "Dari auto-respon cerdas hingga mini-game interaktif, mulai dengan satu kalimat singkat."
+      h: "Punya ide menarik yang ingin diwujudkan?",
+      s: "Ceritakan saja, nanti aku bantu susun logika dan kodenya."
     },
     {
-      h: "Apa yang ingin kamu ketahui?",
-      s: "Tanyakan seputar custom script, webhook, session, atau optimasi fitur bot kamu."
+      h: "Butuh bantuan mengerjakan sesuatu?",
+      s: "Tanyakan tentang fitur, API, webhook, atau optimasi script kamu."
     },
     {
-      h: "Mari ciptakan sesuatu yang luar biasa.",
-      s: "Rancang script rapi, cepat, dan siap langsung dijalankan di dashboard AYASOFT."
+      h: "Yuk, kita buat sesuatu yang luar biasa!",
+      s: "Rancang command rapi dan siap langsung dipakai di dashboard."
     },
     {
-      h: "Siap membantu ide kreatifmu!",
-      s: "Unggah referensi atau ketik instruksi — biarkan AI menyusun kodenya untukmu."
+      h: "Aku siap membantu pekerjaanmu.",
+      s: "Unggah referensi atau ketik instruksi kapan saja."
     }
   ];
   var slideIdx = 0;
@@ -572,9 +614,9 @@
       welcomeSub.textContent = WELCOME_SLIDES[slideIdx].s;
       welcomeHeading.classList.remove("is-fade");
       welcomeSub.classList.remove("is-fade");
-    }, 320);
+    }, 360);
   }
-  setInterval(rotateWelcome, 4500);
+  var welcomeTimer = setInterval(rotateWelcome, 4500);
 
   function renderAttachments() {
     if (!attachedFiles.length) {
@@ -611,6 +653,11 @@
         empty.classList.remove("is-hiding");
         empty.style.display = "";
       }
+      slideIdx = 0;
+      if (welcomeHeading) welcomeHeading.textContent = WELCOME_SLIDES[0].h;
+      if (welcomeSub) welcomeSub.textContent = WELCOME_SLIDES[0].s;
+      clearInterval(welcomeTimer);
+      welcomeTimer = setInterval(rotateWelcome, 4500);
       attachedFiles = [];
       renderAttachments();
       inp.value = "";
