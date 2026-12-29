@@ -448,6 +448,7 @@ function sendPublicPage(req, res, next) {
 }
 app.get(["/login.html", "/landing.html", "/pricing.html", "/faq.html", "/changelog.html", "/dokumentasi.html", "/dokumentasi", "/register.html", "/privacy.html", "/terms.html", "/privacy", "/terms"], sendPublicPage);
 app.get("/docs", (_req, res) => res.redirect(301, "/dokumentasi"));
+app.get(["/ai-script", "/ai-script.html"], (_req, res) => res.redirect(301, "/ai"));
 
 const GLOBAL_MSG_STATS_FILE = path.join(DATA_DIR, "global-msg-stats.json");
 let __ayaStatsDirty = false;
