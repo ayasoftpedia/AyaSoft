@@ -819,11 +819,11 @@
   var QKEY = "aya_ai_script_weekly_quota_v1";
   var QKEY_5H = "aya_ai_script_5h_quota_v1";
   var MODEL_LOGOS = {
-    openai: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:#10a37f"><path d="M22.28 9.82a5.98 5.98 0 0 0-.52-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.52 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.79.79 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zM3.6 18.3a4.47 4.47 0 0 1-.53-3.01l.14.09 4.78 2.75a.78.78 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.85-5.84-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.4-.68zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08L8.7 5.46a.79.79 0 0 0-.39.68zm1.1-2.36 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"/></svg>',
-    qwen: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:#615ced"><path d="M12 2L3.5 6.9v10.2L12 22l8.5-4.9V6.9L12 2zm0 2.3l6.1 3.5-2.6 1.5L12 7.3 8.5 9.3 5.9 7.8 12 4.3zm-6.5 5.2L8.2 11v4.2l-2.7-1.6V9.5zm6.5 10.2l-6.1-3.5 2.6-1.5 3.5 2 3.5-2 2.6 1.5-6.1 3.5zm6.5-6.1l-2.7 1.6V11l2.7-1.5v4.1zM12 9.4l2.2 1.3v2.6L12 14.6l-2.2-1.3v-2.6L12 9.4z"/></svg>',
-    google: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:#4285f4"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>',
-    nvidia: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:#76b900"><path d="M2 12c2.5-4.5 6.5-7 10.5-7 3.8 0 7.1 2.1 9.5 6-2.4 3.9-5.7 6-9.5 6-4 0-8-2.5-10.5-5zm10.5 3.2c2.4 0 4.5-1.2 6.2-3.2-1.7-2-3.8-3.2-6.2-3.2-2.4 0-4.5 1.2-6.2 3.2 1.7 2 3.8 3.2 6.2 3.2zm0-1.6a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2z"/></svg>',
-    openrouter: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 8l4 4-4 4"/></svg>'
+    openai: '<img src="https://cdn.simpleicons.org/openai/10a37f" width="16" height="16" alt="OpenAI" style="display:block;flex:none;border-radius:3px" />',
+    qwen: '<img src="https://www.google.com/s2/favicons?domain=qwen.ai&sz=64" width="16" height="16" alt="Qwen" style="display:block;flex:none;border-radius:3px" />',
+    google: '<img src="https://cdn.simpleicons.org/googlegemini/4285f4" width="16" height="16" alt="Google" style="display:block;flex:none;border-radius:3px" />',
+    nvidia: '<img src="https://cdn.simpleicons.org/nvidia/76b900" width="16" height="16" alt="NVIDIA" style="display:block;flex:none;border-radius:3px" />',
+    openrouter: '<img src="https://cdn.simpleicons.org/openrouter/a855f7" width="16" height="16" alt="OpenRouter" style="display:block;flex:none;border-radius:3px" />'
   };
   var MODELS = [
     { id: "openai/gpt-oss-20b", name: "GPT-OSS 20B", tag: "Fast", pro: false, logo: "openai", cost: 1 },
@@ -1126,7 +1126,7 @@
       var on = m.id === activeModel;
       var logo = MODEL_LOGOS[m.logo] || "";
       return '<button type="button" class="as-sh-row" data-mid="' + m.id + '">' +
-        '<span style="display:inline-flex;align-items:center;gap:9px">' + logo + '<span>' + m.name + (on ? ' <span class="sub">' + activeEffort + '</span>' : '') + (m.tag ? '<span class="tag">' + m.tag + '</span>' : '') + '<span class="sub">' + (m.cost || 1) + 'x</span></span></span>' +
+        '<span style="display:inline-flex;align-items:center;gap:9px">' + logo + '<span>' + m.name + (on ? ' <span class="sub">' + activeEffort + '</span>' : '') + (m.tag ? '<span class="tag">' + m.tag + '</span>' : '') + '</span></span>' +
         '<span>' + (on ? '&#10003; ' : '') + '&rsaquo;</span></button>';
     }).join("");
     if (shProSep) shProSep.hidden = !lockedModels.length;
@@ -1134,7 +1134,7 @@
       shProList.hidden = !lockedModels.length;
       shProList.innerHTML = lockedModels.map(function (m) {
         var logo = MODEL_LOGOS[m.logo] || "";
-        return '<a class="as-sh-row" href="/pricing"><span style="display:inline-flex;align-items:center;gap:9px">' + logo + '<span>' + m.name + ' <span class="sub">' + (m.cost || 1) + 'x</span></span></span><span class="paid">AI Pro &#8599;</span></a>';
+        return '<a class="as-sh-row" href="/pricing"><span style="display:inline-flex;align-items:center;gap:9px">' + logo + '<span>' + m.name + '</span></span><span class="paid">AI Pro &#8599;</span></a>';
       }).join("");
     }
     shModelList.querySelectorAll("[data-mid]").forEach(function (b) {
@@ -1151,8 +1151,7 @@
   function renderSheetEffort() {
     shEffortList.innerHTML = EFFORTS.map(function (ef) {
       var on = ef === activeEffort;
-      var cost = EFFORT_COST[ef] || 1;
-      return '<button type="button" class="as-sh-row" data-ef="' + ef + '"><span>' + ef + ' <span class="sub">' + cost + 'x quota</span></span><span>' + (on ? '&#10003;' : '') + '</span></button>';
+      return '<button type="button" class="as-sh-row" data-ef="' + ef + '"><span>' + ef + '</span><span>' + (on ? '&#10003;' : '') + '</span></button>';
     }).join("");
     shEffortList.querySelectorAll("[data-ef]").forEach(function (b) {
       b.addEventListener("click", function () {
