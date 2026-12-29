@@ -456,7 +456,16 @@ async function handleGroupParticipantsUpdate(sock, update) {
         continue;
       }
       if (s.welcome) {
-        await sock.sendMessage(jid, { text: `Selamat datang @${num} di grup ini.`, mentions: [pJid] }).catch(() => {});
+        let groupName = "grup ini";
+        try {
+          const meta = await sock.groupMetadata(jid);
+          if (meta && meta.subject) groupName = meta.subject;
+        } catch {}
+        const tpl = g.welcomeText || `Selamat datang @{user} di ${groupName}.`;
+        const msgText = tpl
+          .replace(/\{user\}/gi, num)
+          .replace(/\{group\}/gi, groupName);
+        await sock.sendMessage(jid, { text: msgText, mentions: [pJid] }).catch(() => {});
       }
     } else if (action === "remove") {
       if (g.messageCounts && num in g.messageCounts) {
@@ -1212,6 +1221,29 @@ async function handleGroupCommands(sock, msg, command, args, ctxInfo) {
         }
       });
       await reply(fb.success);
+      return true;
+    }
+
+    // --- SETWELCOME ---
+    case "setwelcome": {
+      if (!isGroup) { await reply("Perintah ini hanya bisa digunakan di grup."); return true; }
+      const text = args.join(" ").trim();
+      if (!text) {
+        await reply(
+          `Pesan welcome saat ini:\n${g.welcomeText || "(default) Selamat datang @{user} di {group}."}\n\n` +
+          `Pakai: ${p}setwelcome <teks>\nVariabel: {user} dan {group}\nReset: ${p}setwelcome reset`
+        );
+        return true;
+      }
+      if (text.toLowerCase() === "reset") {
+        delete g.welcomeText;
+        saveGroupData(jid, g);
+        await reply("Pesan welcome dikembalikan ke bawaan.");
+        return true;
+      }
+      g.welcomeText = text.slice(0, 500);
+      saveGroupData(jid, g);
+      await reply("Pesan welcome berhasil diperbarui." + (g.settings?.welcome ? "" : `\nWelcome masih mati, aktifkan dengan ${p}welcome enable`));
       return true;
     }
 

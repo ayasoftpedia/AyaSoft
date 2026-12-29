@@ -815,6 +815,83 @@ document.addEventListener("click", function (e) {
     </div>
     </div>
 
+    <div class="scr-card" id="aiCodingPanel" style="margin-top:14px;padding:16px;border-radius:16px;border:1px solid rgba(139,92,246,.32);background:linear-gradient(145deg,rgba(30,27,75,.55),rgba(15,23,42,.65))">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <strong style="font-size:14px;color:#e2e8f0">✨ AI Coding Script (Groq)</strong>
+        <span style="font-size:11.5px;color:#a5b4fc">Otomatis pakai API <code>bot.*</code> v1.8.0</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input type="text" id="aiCodePrompt" class="scr-input" style="flex:1 1 220px;min-width:0" placeholder="Contoh: buat command cek cuaca pakai API publik dan simpan hit ke bot.store" />
+        <button type="button" id="aiCodeBtn" class="scr-btn accent" style="flex:0 0 auto;white-space:nowrap">Buat Kode</button>
+      </div>
+      <div id="aiCodeStatus" style="font-size:12px;color:#94a3b8;margin-top:8px;min-height:16px"></div>
+      <div id="aiCodeResultWrap" hidden style="margin-top:10px">
+        <pre id="aiCodeResult" style="margin:0;padding:12px;border-radius:12px;background:rgba(2,6,23,.72);border:1px solid rgba(148,163,184,.2);color:#e2e8f0;font-size:12px;line-height:1.5;overflow-x:auto;white-space:pre-wrap"></pre>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <button type="button" id="aiCodeCopy" class="scr-btn sm">Salin Kode</button>
+          <button type="button" id="aiCodeUse" class="scr-btn primary sm">Pakai di Script Baru</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function(){
+        var btn = document.getElementById("aiCodeBtn");
+        var inp = document.getElementById("aiCodePrompt");
+        var st = document.getElementById("aiCodeStatus");
+        var wrap = document.getElementById("aiCodeResultWrap");
+        var out = document.getElementById("aiCodeResult");
+        var copyBtn = document.getElementById("aiCodeCopy");
+        var useBtn = document.getElementById("aiCodeUse");
+        if (!btn || !inp || !out) return;
+        var lastCode = "";
+        function stripFence(s) {
+          s = String(s || "").trim();
+          var m = s.match(/```(?:javascript|js)?\s*([\s\S]*?)```/i);
+          return m ? m[1].trim() : s;
+        }
+        btn.addEventListener("click", function () {
+          var q = inp.value.trim();
+          if (!q) { st.textContent = "Tulis dulu instruksi script yang ingin dibuat."; return; }
+          btn.disabled = true;
+          st.textContent = "AI sedang menulis kode...";
+          fetch("/api/public/ai-chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ mode: "code", message: q }),
+          })
+            .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+            .then(function (res) {
+              if (!res.ok || !res.d || !res.d.reply) {
+                st.textContent = (res.d && res.d.error) || "Gagal membuat kode. Coba lagi.";
+                return;
+              }
+              lastCode = stripFence(res.d.reply);
+              out.textContent = lastCode;
+              wrap.hidden = false;
+              st.textContent = "✓ Kode berhasil dibuat!";
+            })
+            .catch(function () { st.textContent = "Koneksi gagal. Coba lagi sebentar."; })
+            .finally(function () { btn.disabled = false; });
+        });
+        copyBtn.addEventListener("click", function () {
+          if (!lastCode) return;
+          if (navigator.clipboard) navigator.clipboard.writeText(lastCode).then(function () { st.textContent = "✓ Kode disalin ke clipboard!"; }).catch(function () {});
+        });
+        useBtn.addEventListener("click", function () {
+          if (!lastCode) return;
+          var nb = document.getElementById("newBtn");
+          if (nb) nb.click();
+          setTimeout(function () {
+            var area = document.getElementById("fCode");
+            if (area) {
+              area.value = lastCode;
+              area.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+          }, 80);
+        });
+      })();
+    </script>
+
     <div class="scr-warn hidden" id="nitroWarn" role="alert">
       <b>Fitur Script khusus member Nitro.</b> Upgrade paket Nitro (WhatsApp, Telegram, atau Discord) di <a href="pricing" style="color:inherit;text-decoration:underline;font-weight:700">halaman Pricing</a> untuk membuat, mengedit, dan menjalankan custom script.
     </div>
@@ -927,54 +1004,6 @@ document.addEventListener("click", function (e) {
       </label>
 
       <div class="scr-field-group">
-        <div style="margin-bottom:10px;padding:12px;border-radius:14px;border:1px solid rgba(139,92,246,.32);background:linear-gradient(145deg,rgba(30,27,75,.55),rgba(15,23,42,.65))">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap">
-            <strong style="font-size:13px;color:#e2e8f0">✨ AI Coding Script (Groq)</strong>
-            <span style="font-size:11px;color:#a5b4fc">Otomatis pakai API <code>bot.*</code> v1.8.0</span>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <input type="text" id="aiCodePrompt" class="scr-input" style="flex:1 1 200px;min-width:0" placeholder="Contoh: buat command cek cuaca pakai API publik dan simpan hit ke bot.store" />
-            <button type="button" id="aiCodeBtn" class="scr-btn accent" style="flex:0 0 auto;white-space:nowrap">Buat Kode</button>
-          </div>
-          <div id="aiCodeStatus" style="font-size:11.5px;color:#94a3b8;margin-top:6px;min-height:14px"></div>
-        </div>
-        <script>
-          (function(){
-            var btn = document.getElementById("aiCodeBtn");
-            var inp = document.getElementById("aiCodePrompt");
-            var st = document.getElementById("aiCodeStatus");
-            var area = document.getElementById("fCode");
-            if (!btn || !inp || !area) return;
-            function stripFence(s) {
-              s = String(s || "").trim();
-              var m = s.match(/```(?:javascript|js)?\s*([\s\S]*?)```/i);
-              return m ? m[1].trim() : s;
-            }
-            btn.addEventListener("click", function () {
-              var q = inp.value.trim();
-              if (!q) { st.textContent = "Tulis dulu instruksi script yang ingin dibuat."; return; }
-              btn.disabled = true;
-              st.textContent = "AI sedang menulis kode...";
-              fetch("/api/public/ai-chat", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ mode: "code", message: q }),
-              })
-                .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-                .then(function (res) {
-                  if (!res.ok || !res.d || !res.d.reply) {
-                    st.textContent = (res.d && res.d.error) || "Gagal membuat kode. Coba lagi.";
-                    return;
-                  }
-                  area.value = stripFence(res.d.reply);
-                  area.dispatchEvent(new Event("input", { bubbles: true }));
-                  st.textContent = "✓ Kode berhasil dibuat dan dimasukkan ke editor!";
-                })
-                .catch(function () { st.textContent = "Koneksi gagal. Coba lagi sebentar."; })
-                .finally(function () { btn.disabled = false; });
-            });
-          })();
-        </script>
         <label class="scr-lab" for="fCode">Kode <span class="req" aria-hidden="true">*</span></label>
         <div class="scr-codebox">
           <div class="scr-gutter" id="gutter" aria-hidden="true">1</div>
