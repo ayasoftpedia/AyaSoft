@@ -463,9 +463,13 @@
   }
   .as-mic-btn svg { width: 16px; height: 16px; }
   .as-mic-btn .as-wave { display: none; align-items: center; justify-content: center; gap: 2.5px; height: 16px; }
-  .as-mic-btn .as-wave i { display: block; width: 3px; height: 6px; border-radius: 999px; background: currentColor; transition: height .06s linear; }
+  .as-mic-btn .as-wave i { display: block; width: 3px; height: 6px; border-radius: 999px; background: currentColor; }
   .as-mic-btn.is-listening svg { display: none; }
   .as-mic-btn.is-listening .as-wave { display: inline-flex; }
+  .as-mic-btn.is-listening .as-wave i:nth-child(1) { animation: asWaveBar .65s ease-in-out infinite; }
+  .as-mic-btn.is-listening .as-wave i:nth-child(2) { animation: asWaveBar .65s ease-in-out .15s infinite; }
+  .as-mic-btn.is-listening .as-wave i:nth-child(3) { animation: asWaveBar .65s ease-in-out .3s infinite; }
+  @keyframes asWaveBar { 0%, 100% { height: 5px; } 50% { height: 16px; } }
   .as-icon-btn {
     width: 32px;
     height: 32px;
@@ -850,39 +854,6 @@
   var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   var recognition = null;
   var isListening = false;
-  var waveStream = null, waveCtx = null, waveRaf = 0;
-  function stopWave() {
-    if (waveRaf) { cancelAnimationFrame(waveRaf); waveRaf = 0; }
-    if (waveStream) { try { waveStream.getTracks().forEach(function (t) { t.stop(); }); } catch (_) {} waveStream = null; }
-    if (waveCtx) { try { waveCtx.close(); } catch (_) {} waveCtx = null; }
-  }
-  function startWave() {
-    var bars = voiceBtn ? voiceBtn.querySelectorAll(".as-wave i") : [];
-    if (!bars.length || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-      if (!isListening) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
-      waveStream = stream;
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      waveCtx = new AC();
-      var src = waveCtx.createMediaStreamSource(stream);
-      var analyser = waveCtx.createAnalyser();
-      analyser.fftSize = 64;
-      src.connect(analyser);
-      var data = new Uint8Array(analyser.frequencyBinCount);
-      function tick() {
-        if (!isListening) return;
-        analyser.getByteFrequencyData(data);
-        var vals = [data[2] || 0, data[5] || 0, data[9] || 0];
-        bars.forEach(function (b, idx) {
-          var h = Math.max(4, Math.min(16, Math.round((vals[idx] / 255) * 16) + 3));
-          b.style.height = h + "px";
-        });
-        waveRaf = requestAnimationFrame(tick);
-      }
-      tick();
-    }).catch(function () {});
-  }
   if (voiceBtn) {
     voiceBtn.addEventListener("click", function () {
       if (!SpeechRec) {
@@ -901,11 +872,9 @@
           if ("speechSynthesis" in window) try { window.speechSynthesis.cancel(); } catch (_) {}
           voiceBtn.classList.add("is-listening");
           inp.placeholder = "Mendengarkan suara...";
-          startWave();
         };
         recognition.onend = function () {
           isListening = false;
-          stopWave();
           voiceBtn.classList.remove("is-listening");
           inp.placeholder = "Ketik pesan atau minta sesuatu...";
           lastVoiceTranscript = "";
@@ -913,7 +882,6 @@
         };
         recognition.onerror = function (ev) {
           isListening = false;
-          stopWave();
           lastVoiceTranscript = "";
           voiceBtn.classList.remove("is-listening");
           inp.placeholder = (ev && ev.error === "not-allowed")
@@ -925,6 +893,7 @@
           for (var i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript;
           lastVoiceTranscript = txt;
           inp.value = txt;
+          inp.dispatchEvent(new Event("input", { bubbles: true }));
         };
       }
       try {
