@@ -388,7 +388,7 @@ app.use((req, res, next) => {
 });
 
 // Semua halaman aplikasi hanya boleh dibuka jika sudah login (login & register tetap publik).
-const PROTECTED_PAGES = /^\/(dashboard|config|config-telegram|config-discord|mess|command|command-telegram|command-discord|menu|menu-telegram|menu-discord|statistik|setting|script|ai-script|galeri|galeri-kode|platform|telegram|discord|sites|ticket|affiliate)\.html$/;
+const PROTECTED_PAGES = /^\/(dashboard|config|config-telegram|config-discord|mess|command|command-telegram|command-discord|menu|menu-telegram|menu-discord|statistik|setting|script|ai|galeri|galeri-kode|platform|telegram|discord|sites|ticket|affiliate)\.html$/;
 app.use((req, res, next) => {
   // Halaman admin hanya untuk sesi admin khusus (terpisah dari login dashboard publik).
   if (req.path === "/admin.html" || req.path === "/admin-baru.html") {
