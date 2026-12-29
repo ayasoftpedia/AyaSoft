@@ -482,14 +482,14 @@ app.post("/api/public/ai-chat", async (req, res) => {
       : (body.message ? [{ role: "user", content: String(body.message) }] : []);
     const clean = incoming
       .filter((m) => m && (m.role === "user" || m.role === "assistant") && String(m.content || "").trim())
-      .slice(-10)
-      .map((m) => ({ role: m.role, content: String(m.content).slice(0, 1000) }));
+      .slice(-20)
+      .map((m) => ({ role: m.role, content: String(m.content).slice(0, 4000) }));
     if (!clean.length) return res.status(400).json({ ok: false, error: "Pesan tidak boleh kosong." });
 
     const sys = body.mode === "code"
       ? {
           role: "system",
-          content: "Kamu adalah AI Coding Assistant khusus Custom Script bot WhatsApp AyaSoft (JavaScript async sandbox). Tugasmu: tulis HANYA kode JavaScript siap pakai yang rapi, aman, tanpa require/import/fs/process/setTimeout/setInterval. Utamakan API bot.* v1.8.0: bot.msg (text, command, isCommand, prefix, arg, args, sender, chat, pushName, isGroup, isOwner, isGroupAdmin, mentions, mediaType, hasMedia, isReply, quotedText, quotedSender, quotedMediaType, download(), quotedDownload(), upload(), quotedUpload(), rawMsg(), delete(), deleteQuoted()), bot.reply(x), bot.send(x), bot.react(emoji), bot.sendHtml(html, fallback?, opts?), bot.editMsg(id, text), bot.deleteMsg(id, sender?), bot.sleep(ms), bot.createSticker(base64, opts?), bot.convertSticker(base64, opts?), bot.profilePic(jid, opts?), bot.MessageBuilder/bot.MB (Button, ButtonV2, Carousel, AIRich, sendHtmlApp), bot.http.get/post & fetch, bot.store.get/set/del, bot.secret.get, bot.session.start/get/set/end, bot.user & bot.users.get(jid), bot.group (id, isSewa, metadata, kick, warn.add/get/reset), bot.groups.fromLink/join, bot.html.select/attr/text, bot.owner.addPremium/delPremium/addSewa/delSewa/isPremium/isSewa, bot.config, bot.mess, bot.handled(). Balas hanya dengan blok kode JavaScript tanpa penjelasan panjang."
+          content: "Kamu adalah Velza, asisten AI serba bisa dari AYASOFT (setara dengan Antigravity, Claude, Gemini, dan GPT). Kamu bebas menjawab APA PUN dalam Bahasa Indonesia yang jelas, rapi, dan natural: pertanyaan umum, coding berbagai bahasa (JS, Python, HTML/CSS, Node, dll), debugging, ide kreatif, penulisan, analisis, dan otomasi — tidak terbatas pada AyaSoft. Jika pengguna meminta membuat fitur/script bot WhatsApp DAN menyebut atau meminta memakai referensi API Custom Script AyaSoft, gunakan API bot.* v1.8.0 (bot.msg, bot.reply, bot.send, bot.react, bot.sendHtml, bot.editMsg, bot.deleteMsg, bot.sleep, bot.createSticker, bot.convertSticker, bot.profilePic, bot.MessageBuilder/bot.MB, bot.http.get/post & fetch, bot.store, bot.secret, bot.session, bot.user, bot.users.get, bot.group/warn, bot.groups.fromLink/join, bot.html, bot.owner, bot.config, bot.mess, bot.handled) tanpa require/import/fs/process/setTimeout/setInterval. Jika pengguna tidak meminta referensi tertentu, bebas berkreasi dengan ide dan solusi terbaikmu sendiri."
         }
       : {
           role: "system",
@@ -502,8 +502,8 @@ app.post("/api/public/ai-chat", async (req, res) => {
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`,
       },
-      signal: AbortSignal.timeout(25000),
-      body: JSON.stringify({ model, messages: [sys, ...clean], temperature: body.mode === "code" ? 0.3 : 0.5, max_tokens: body.mode === "code" ? 1500 : 450 }),
+      signal: AbortSignal.timeout(30000),
+      body: JSON.stringify({ model, messages: [sys, ...clean], temperature: body.mode === "code" ? 0.5 : 0.5, max_tokens: body.mode === "code" ? 2048 : 450 }),
     });
 
     const allowedModels = new Set(["qwen/qwen3.8-27b", "openai/gpt-oss-120b", "openai/gpt-oss-20b"]);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI Script Builder · AyaSoft</title>
+<title>AI · AYASOFT</title>
 <link rel="icon" type="image/png" href="/assets/logo-ayasoft.png" />
 <style>
   *, *::before, *::after { box-sizing: border-box; }
@@ -445,12 +445,12 @@
   <header class="as-top">
     <a class="as-brand" href="/script">
       <img src="/assets/logo-ayasoft.png" alt="AyaSoft" />
-      <span>AI Script Builder</span>
+      <span>AI</span>
     </a>
     <div class="as-top-r">
       <button type="button" class="as-new-btn" id="newChatBtn">+ Chat Baru</button>
       <span class="as-quota" id="quotaBadge">Starter · 100%</span>
-      <a class="as-back" href="/script">&lsaquo; Script</a>
+      <a class="as-back" href="/dashboard">&lsaquo; Dashboard</a>
     </div>
   </header>
 
@@ -849,28 +849,53 @@
       el.textContent = raw;
       return;
     }
-    var code = stripFence(raw);
+    var txt = String(raw || "").trim();
     el.innerHTML = "";
-    var pre = document.createElement("pre");
-    pre.className = "as-code";
-    pre.textContent = code;
-    var acts = document.createElement("div");
-    acts.className = "as-code-actions";
-    var copyBtn = document.createElement("button");
-    copyBtn.type = "button";
-    copyBtn.className = "as-act";
-    copyBtn.textContent = "Salin Kode";
-    copyBtn.addEventListener("click", function () {
-      if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { copyBtn.textContent = "✓ Disalin"; setTimeout(function () { copyBtn.textContent = "Salin Kode"; }, 1800); }).catch(function () {});
-    });
-    var useLink = document.createElement("a");
-    useLink.className = "as-act pri";
-    useLink.href = "/script";
-    useLink.textContent = "Buka Halaman Script";
-    acts.appendChild(copyBtn);
-    acts.appendChild(useLink);
-    el.appendChild(pre);
-    el.appendChild(acts);
+    var re = /```(?:javascript|js|[a-z0-9_-]+)?\s*([\s\S]*?)```/gi;
+    var last = 0, m, hasCode = false;
+    while ((m = re.exec(txt)) !== null) {
+      hasCode = true;
+      var before = txt.slice(last, m.index).trim();
+      if (before) {
+        var p = document.createElement("div");
+        p.style.whiteSpace = "pre-wrap";
+        p.style.marginBottom = "8px";
+        p.textContent = before;
+        el.appendChild(p);
+      }
+      var code = m[1].trim();
+      var pre = document.createElement("pre");
+      pre.className = "as-code";
+      pre.textContent = code;
+      var acts = document.createElement("div");
+      acts.className = "as-code-actions";
+      var copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "as-act";
+      copyBtn.textContent = "Salin Kode";
+      (function (c, b) {
+        b.addEventListener("click", function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(c).then(function () { b.textContent = "✓ Disalin"; setTimeout(function () { b.textContent = "Salin Kode"; }, 1800); }).catch(function () {});
+        });
+      })(code, copyBtn);
+      var useLink = document.createElement("a");
+      useLink.className = "as-act pri";
+      useLink.href = "/script";
+      useLink.textContent = "Buka Halaman Script";
+      acts.appendChild(copyBtn);
+      acts.appendChild(useLink);
+      el.appendChild(pre);
+      el.appendChild(acts);
+      last = re.lastIndex;
+    }
+    var after = txt.slice(last).trim();
+    if (after || !hasCode) {
+      var tail = document.createElement("div");
+      tail.style.whiteSpace = "pre-wrap";
+      if (hasCode) tail.style.marginTop = "8px";
+      tail.textContent = after || txt;
+      el.appendChild(tail);
+    }
     main.scrollTop = main.scrollHeight;
   }
 
