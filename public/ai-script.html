@@ -335,7 +335,6 @@
       <div class="as-bar">
         <div class="as-bar-l">
           <button type="button" id="modelBtn" class="as-model-btn" aria-label="Pilih Model AI">✨ <span id="modelBtnTxt">Qwen 3.8 27B · Low</span> ▾</button>
-          <span class="as-limit-note" id="limitNote">Kuota harian: 5/5</span>
         </div>
         <button type="submit" id="sendBtn" class="as-send" aria-label="Kirim">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
@@ -381,9 +380,9 @@
 
 <script>
 (function () {
-  var DAILY_LIMIT = 5;
-  var today = new Date().toISOString().slice(0, 10);
-  var QKEY = "aya_ai_script_quota_" + today;
+  var WEEKLY_LIMIT = 20;
+  var WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+  var QKEY = "aya_ai_script_weekly_quota_v1";
   var MODELS = [
     { id: "qwen/qwen3.8-27b", name: "Qwen 3.8 27B", tag: "New" },
     { id: "openai/gpt-oss-120b", name: "GPT-OSS 120B", tag: "" },
@@ -401,7 +400,7 @@
   var modelBtnTxt = document.getElementById("modelBtnTxt");
   var sendBtn = document.getElementById("sendBtn");
   var quotaBadge = document.getElementById("quotaBadge");
-  var limitNote = document.getElementById("limitNote");
+  var shUsageSub = document.getElementById("shUsageSub");
 
   var sheetBg = document.getElementById("sheetBg");
   var shModels = document.getElementById("shViewModels");
@@ -461,25 +460,43 @@
   sheetBg.addEventListener("click", function (e) { if (e.target === sheetBg) sheetBg.classList.remove("open"); });
   renderModelBtn();
 
-  function getUsed() {
-    try { return parseInt(localStorage.getItem(QKEY) || "0", 10) || 0; } catch (_) { return 0; }
+  function readQuota() {
+    var now = Date.now();
+    try {
+      var obj = JSON.parse(localStorage.getItem(QKEY) || "null");
+      if (obj && obj.resetAt && now < obj.resetAt) return obj;
+    } catch (_) {}
+    var fresh = { used: 0, resetAt: now + WEEK_MS };
+    try { localStorage.setItem(QKEY, JSON.stringify(fresh)); } catch (_) {}
+    return fresh;
   }
+  function getUsed() { return Number(readQuota().used) || 0; }
   function incUsed() {
-    var n = getUsed() + 1;
-    try { localStorage.setItem(QKEY, String(n)); } catch (_) {}
+    var q = readQuota();
+    q.used = (Number(q.used) || 0) + 1;
+    try { localStorage.setItem(QKEY, JSON.stringify(q)); } catch (_) {}
     renderQuota();
   }
+  function fmtReset(ms) {
+    var diff = Math.max(0, ms - Date.now());
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
+    return (d > 0 ? d + "d " : "") + h + "h";
+  }
   function renderQuota() {
-    var rem = Math.max(0, DAILY_LIMIT - getUsed());
-    var pct = Math.round((rem / DAILY_LIMIT) * 100);
-    quotaBadge.textContent = "Starter · " + rem + "/" + DAILY_LIMIT;
-    limitNote.textContent = "Kuota harian: " + rem + "/" + DAILY_LIMIT;
+    var q = readQuota();
+    var rem = Math.max(0, WEEKLY_LIMIT - (Number(q.used) || 0));
+    var pct = Math.round((rem / WEEKLY_LIMIT) * 100);
+    quotaBadge.textContent = "Starter · " + pct + "%";
     if (shUsagePct) shUsagePct.textContent = pct + "% left";
+    if (shUsageSub) shUsageSub.textContent = "Weekly limit, resets in " + fmtReset(q.resetAt);
     if (shUsageRing) shUsageRing.style.background = "conic-gradient(#7c3aed " + pct + "%, rgba(148,163,184,0.22) 0)";
     if (rem <= 0) {
       quotaBadge.style.borderColor = "rgba(248,113,113,.5)";
       quotaBadge.style.color = "#fecaca";
-      limitNote.textContent = "Kuota harian habis (reset besok).";
+    } else {
+      quotaBadge.style.borderColor = "rgba(167,139,250,0.35)";
+      quotaBadge.style.color = "#ddd6fe";
     }
   }
   renderQuota();
@@ -541,10 +558,10 @@
   function submitPrompt(q) {
     q = String(q || "").trim();
     if (!q || sendBtn.disabled) return;
-    if (getUsed() >= DAILY_LIMIT) {
+    if (getUsed() >= WEEKLY_LIMIT) {
       addUser(q);
       var b = addBotLoading();
-      fillBotCode(b, "Kuota Starter harian kamu (5/5) sudah habis. Coba lagi besok.", true);
+      fillBotCode(b, "Kuota mingguan Starter kamu sudah habis. Reset otomatis dalam " + fmtReset(readQuota().resetAt) + ".", true);
       return;
     }
     addUser(q);
