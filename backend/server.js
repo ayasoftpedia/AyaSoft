@@ -501,11 +501,11 @@ app.post("/api/public/ai-chat", async (req, res) => {
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`,
       },
-      signal: AbortSignal.timeout(15000),
-      body: JSON.stringify({ model, messages: [sys, ...clean], temperature: 0.5, max_tokens: 450 }),
+      signal: AbortSignal.timeout(25000),
+      body: JSON.stringify({ model, messages: [sys, ...clean], temperature: body.mode === "code" ? 0.3 : 0.5, max_tokens: body.mode === "code" ? 1500 : 450 }),
     });
 
-    let r = await callGroq("openai/gpt-oss-120b");
+    let r = body.mode === "code" ? await callGroq("qwen/qwen3.8-27b") : await callGroq("openai/gpt-oss-120b");
     if (!r.ok) r = await callGroq("openai/gpt-oss-20b");
     const d = await r.json().catch(() => ({}));
     if (!r.ok) return res.status(502).json({ ok: false, error: d?.error?.message || "AI sedang sibuk, coba lagi sebentar." });
