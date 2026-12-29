@@ -3,7 +3,7 @@
   window.__ayaAiChatLoaded = true;
 
   function mount() {
-    if (/^\/(404|403|splash|admin-login)(\.html)?$/i.test(location.pathname || "")) return;
+    if (/^\/(404|403|splash|admin-login|ai|ai-script)(\.html)?$/i.test(location.pathname || "")) return;
     if (!document.body || document.getElementById("ayaAiFab")) return;
 
     var st = document.createElement("style");
