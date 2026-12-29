@@ -393,6 +393,7 @@ app.use((req, res, next) => {
   // Halaman admin hanya untuk sesi admin khusus (terpisah dari login dashboard publik).
   if (req.path === "/admin.html" || req.path === "/admin-baru.html") {
     if (auth.isAdminRequest(req)) return next();
+    if (auth.userIdFromRequest(req)) return res.status(403).sendFile(path.join(PUBLIC_DIR, "403.html"));
     return res.redirect("/admin-login");
   }
   if (req.path === "/admin-login.html") {
