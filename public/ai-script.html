@@ -5,103 +5,340 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AI Script Builder · AyaSoft</title>
 <link rel="icon" type="image/png" href="/assets/logo-ayasoft.png" />
-<link rel="stylesheet" href="soft-ui.css?v=7" />
-<script src="soft-theme.js?v=17" defer></script>
 <style>
-  .ais-wrap { max-width: 900px; margin: 0 auto; padding: 20px 16px 64px; width: 100%; box-sizing: border-box; }
-  .ais-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-  .ais-head h1 { margin: 0; font-size: clamp(22px, 4.5vw, 28px); font-weight: 800; letter-spacing: -0.02em; }
-  .ais-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted, #94a3b8); }
-  .ais-card {
-    background: var(--surface, #15192e);
-    border: 1px solid var(--border, rgba(148,163,184,.18));
-    border-radius: 18px;
-    padding: 18px;
-    box-shadow: var(--su-raise-sm, 0 12px 30px rgba(0,0,0,.32));
-    margin-bottom: 16px;
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    max-width: 100vw;
+    overflow: hidden;
+    background: #0a0b10;
+    color: #f3f4f6;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
-  .ais-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
-  .ais-chips button {
-    padding: 6px 12px; border-radius: 999px;
-    border: 1px solid rgba(129,140,248,.35);
-    background: rgba(79,70,229,.14); color: #c7d2fe;
-    font: 600 12px Inter, system-ui, sans-serif; cursor: pointer;
+  .as-app {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    width: 100%;
+    max-width: 100vw;
+    overflow: hidden;
   }
-  .ais-input {
-    width: 100%; min-height: 110px; padding: 12px 14px; border-radius: 14px;
-    border: 1px solid var(--border, rgba(148,163,184,.25));
-    background: var(--field, #0f1324); color: var(--text, #f8fafc);
-    font: 14px/1.55 Inter, system-ui, sans-serif; resize: vertical; outline: none; box-sizing: border-box;
+  /* Topbar */
+  .as-top {
+    flex: 0 0 auto;
+    height: 58px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #0d0f17;
+    border-bottom: 1px solid rgba(148,163,184,0.14);
   }
-  .ais-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-  .ais-btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 10px 18px; border-radius: 12px; border: 1px solid var(--border, rgba(148,163,184,.22));
-    background: var(--surface-2, #1f2544); color: var(--text, #f8fafc);
-    font: 700 13.5px Inter, system-ui, sans-serif; cursor: pointer; text-decoration: none;
+  .as-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #f8fafc;
+    font-weight: 800;
+    font-size: 15px;
+    min-width: 0;
   }
-  .ais-btn.primary {
-    background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 55%, #2563eb 100%);
-    color: #fff; border-color: transparent; box-shadow: 0 8px 22px rgba(79,70,229,.35);
+  .as-brand img { width: 26px; height: 26px; border-radius: 7px; display: block; flex: none; }
+  .as-brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .as-top-r {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
   }
-  .ais-btn:disabled { opacity: .6; cursor: wait; }
-  .ais-status { font-size: 12.5px; color: var(--muted, #94a3b8); }
-  .ais-code {
-    margin: 0; padding: 14px; border-radius: 14px;
-    background: #0b0e1a; border: 1px solid rgba(148,163,184,.2);
-    color: #e2e8f0; font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    overflow-x: auto; white-space: pre-wrap; word-break: break-word; min-height: 160px;
+  .as-quota {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(124,58,237,0.16);
+    border: 1px solid rgba(167,139,250,0.35);
+    color: #ddd6fe;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .as-back {
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(148,163,184,0.22);
+    background: rgba(30,41,59,0.55);
+    color: #e2e8f0;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  /* Chat Thread */
+  .as-main {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 18px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .as-empty {
+    margin: auto 0;
+    text-align: center;
+    padding: 20px 8px;
+  }
+  .as-empty h1 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 5vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #f8fafc;
+  }
+  .as-empty p {
+    margin: 0 auto 18px;
+    max-width: 460px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #94a3b8;
+  }
+  .as-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .as-chips button {
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(148,163,184,0.22);
+    background: #141722;
+    color: #cbd5e1;
+    font: 600 12.5px Inter, system-ui, sans-serif;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .as-chips button:hover { border-color: rgba(167,139,250,0.5); background: #1a1e2e; color: #f8fafc; }
+
+  .as-msg {
+    max-width: 92%;
+    border-radius: 16px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    word-wrap: break-word;
+  }
+  .as-msg.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #6d28d9, #4f46e5);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+    white-space: pre-wrap;
+  }
+  .as-msg.bot {
+    align-self: flex-start;
+    width: 100%;
+    max-width: 100%;
+    background: #131620;
+    border: 1px solid rgba(148,163,184,0.16);
+    color: #e2e8f0;
+    border-bottom-left-radius: 4px;
+  }
+  .as-code {
+    margin: 8px 0 0;
+    padding: 12px;
+    border-radius: 12px;
+    background: #090b10;
+    border: 1px solid rgba(148,163,184,0.18);
+    color: #e2e8f0;
+    font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .as-code-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .as-act {
+    padding: 6px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(148,163,184,0.24);
+    background: rgba(30,41,59,0.7);
+    color: #e2e8f0;
+    font: 600 12px Inter, system-ui, sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .as-act.pri { background: #6d28d9; border-color: transparent; color: #fff; }
+
+  /* Bottom Floating Composer */
+  .as-dock-wrap {
+    flex: 0 0 auto;
+    padding: 10px 12px 14px;
+    background: #0a0b10;
+    border-top: 1px solid rgba(148,163,184,0.1);
+  }
+  .as-dock {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #141720;
+    border: 1px solid rgba(148,163,184,0.22);
+    border-radius: 20px;
+    padding: 10px 12px 8px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  }
+  .as-input {
+    width: 100%;
+    min-height: 44px;
+    max-height: 140px;
+    background: transparent;
+    border: 0;
+    outline: none;
+    resize: none;
+    color: #f8fafc;
+    font: 14px/1.5 Inter, system-ui, sans-serif;
+    padding: 2px 4px;
+  }
+  .as-input::placeholder { color: #64748b; }
+  .as-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(148,163,184,0.12);
+    flex-wrap: wrap;
+  }
+  .as-bar-l { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+  .as-select {
+    background: rgba(30,41,59,0.75);
+    color: #e2e8f0;
+    border: 1px solid rgba(148,163,184,0.22);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font: 600 12px Inter, system-ui, sans-serif;
+    outline: none;
+    cursor: pointer;
+    max-width: 210px;
+  }
+  .as-send {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 0;
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex: none;
+    transition: opacity .15s, transform .12s;
+  }
+  .as-send:hover { transform: scale(1.05); }
+  .as-send:disabled { opacity: .5; cursor: wait; }
+  .as-send svg { width: 17px; height: 17px; }
+  .as-limit-note { font-size: 11.5px; color: #94a3b8; }
+  @media (max-width: 430px) {
+    .as-quota { font-size: 10.5px; padding: 4px 8px; }
+    .as-select { max-width: 170px; font-size: 11.5px; }
   }
 </style>
 </head>
 <body>
-<main class="ais-wrap" id="main">
-  <div class="ais-head">
-    <div>
-      <h1>✨ AI Script Builder</h1>
-      <p>Buat custom script bot WhatsApp otomatis dengan Groq AI &amp; API <code>bot.*</code> v1.8.0.</p>
+<div class="as-app">
+  <header class="as-top">
+    <a class="as-brand" href="/script">
+      <img src="/assets/logo-ayasoft.png" alt="AyaSoft" />
+      <span>AI Script Builder</span>
+    </a>
+    <div class="as-top-r">
+      <span class="as-quota" id="quotaBadge">Starter · 5/5</span>
+      <a class="as-back" href="/script">&lsaquo; Script</a>
     </div>
-    <div class="ais-row" style="margin-top:0">
-      <a class="ais-btn" href="referensi-api">Referensi API</a>
-      <a class="ais-btn" href="script">‹ Kembali ke Script</a>
-    </div>
-  </div>
+  </header>
 
-  <section class="ais-card">
-    <label for="aiPrompt" style="font-size:13.5px;font-weight:700;display:block">Jelaskan script yang ingin kamu buat</label>
-    <div class="ais-chips">
-      <button type="button" data-q="Buat command cek cuaca menggunakan API publik via bot.http.get dan simpan jumlah pemakaian ke bot.store">Cek cuaca + counter</button>
-      <button type="button" data-q="Buat game tebak angka 1-50 pakai bot.session per chat">Game tebak angka</button>
-      <button type="button" data-q="Buat command warn member grup dengan bot.group.warn.add dan otomatis kick jika reached">Auto warn &amp; kick</button>
-      <button type="button" data-q="Buat command jadikan gambar reply sebagai stiker dengan bot.msg.quotedDownload dan bot.createSticker">Gambar ke stiker</button>
-    </div>
-    <textarea id="aiPrompt" class="ais-input" placeholder="Contoh: Buat command .saldo yang menampilkan saldo, level, dan status premium user memakai bot.user."></textarea>
-    <div class="ais-row">
-      <button type="button" id="aiGenBtn" class="ais-btn primary">Buat Kode</button>
-      <span id="aiStatus" class="ais-status"></span>
-    </div>
-  </section>
-
-  <section class="ais-card" id="aiResultCard" hidden>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-      <strong style="font-size:14px">Hasil Kode JavaScript</strong>
-      <div class="ais-row" style="margin-top:0">
-        <button type="button" id="aiCopyBtn" class="ais-btn">Salin Kode</button>
-        <a class="ais-btn primary" href="script">Tempel di Script</a>
+  <main class="as-main" id="chatMain">
+    <div class="as-empty" id="emptyState">
+      <h1>Mau buat script apa?</h1>
+      <p>Tulis ide command bot WhatsApp kamu. AI akan menghasilkan kode JavaScript siap pakai sesuai API <code>bot.*</code> v1.8.0.</p>
+      <div class="as-chips">
+        <button type="button" data-q="Buat command cek cuaca via bot.http.get dan simpan counter ke bot.store">Cek cuaca + counter</button>
+        <button type="button" data-q="Buat game tebak angka 1-50 pakai bot.session per chat">Game tebak angka</button>
+        <button type="button" data-q="Buat command warn member grup dengan bot.group.warn.add dan kick otomatis jika reached">Auto warn &amp; kick</button>
+        <button type="button" data-q="Buat command ubah gambar reply jadi stiker pakai bot.msg.quotedDownload dan bot.createSticker">Gambar ke stiker</button>
       </div>
     </div>
-    <pre id="aiCodeOut" class="ais-code"></pre>
-  </section>
-</main>
+  </main>
+
+  <div class="as-dock-wrap">
+    <form class="as-dock" id="composerForm">
+      <textarea id="promptIn" class="as-input" rows="2" placeholder="Tulis instruksi script bot... (mis. buat command .saldo)"></textarea>
+      <div class="as-bar">
+        <div class="as-bar-l">
+          <select id="modelSel" class="as-select" aria-label="Pilih Model AI">
+            <option value="qwen/qwen3.8-27b">Qwen 3.8 27B (Coding)</option>
+            <option value="openai/gpt-oss-120b">GPT-OSS 120B (Smart)</option>
+            <option value="openai/gpt-oss-20b">GPT-OSS 20B (Cepat)</option>
+          </select>
+          <span class="as-limit-note" id="limitNote">Kuota harian: 5/5</span>
+        </div>
+        <button type="submit" id="sendBtn" class="as-send" aria-label="Kirim">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
 (function () {
-  var inp = document.getElementById("aiPrompt");
-  var btn = document.getElementById("aiGenBtn");
-  var st = document.getElementById("aiStatus");
-  var card = document.getElementById("aiResultCard");
-  var out = document.getElementById("aiCodeOut");
-  var copyBtn = document.getElementById("aiCopyBtn");
-  var lastCode = "";
+  var DAILY_LIMIT = 5;
+  var today = new Date().toISOString().slice(0, 10);
+  var QKEY = "aya_ai_script_quota_" + today;
+
+  var main = document.getElementById("chatMain");
+  var empty = document.getElementById("emptyState");
+  var form = document.getElementById("composerForm");
+  var inp = document.getElementById("promptIn");
+  var sel = document.getElementById("modelSel");
+  var sendBtn = document.getElementById("sendBtn");
+  var quotaBadge = document.getElementById("quotaBadge");
+  var limitNote = document.getElementById("limitNote");
+
+  function getUsed() {
+    try { return parseInt(localStorage.getItem(QKEY) || "0", 10) || 0; } catch (_) { return 0; }
+  }
+  function incUsed() {
+    var n = getUsed() + 1;
+    try { localStorage.setItem(QKEY, String(n)); } catch (_) {}
+    renderQuota();
+  }
+  function renderQuota() {
+    var rem = Math.max(0, DAILY_LIMIT - getUsed());
+    quotaBadge.textContent = "Starter · " + rem + "/" + DAILY_LIMIT;
+    limitNote.textContent = "Kuota harian: " + rem + "/" + DAILY_LIMIT;
+    if (rem <= 0) {
+      quotaBadge.style.borderColor = "rgba(248,113,113,.5)";
+      quotaBadge.style.color = "#fecaca";
+      limitNote.textContent = "Kuota harian habis (reset besok).";
+    }
+  }
+  renderQuota();
 
   function stripFence(s) {
     s = String(s || "").trim();
@@ -109,45 +346,90 @@
     return m ? m[1].trim() : s;
   }
 
-  document.querySelectorAll(".ais-chips button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      inp.value = b.getAttribute("data-q") || "";
-      inp.focus();
-    });
-  });
+  function addUser(text) {
+    if (empty) empty.style.display = "none";
+    var d = document.createElement("div");
+    d.className = "as-msg user";
+    d.textContent = text;
+    main.appendChild(d);
+    main.scrollTop = main.scrollHeight;
+  }
 
-  btn.addEventListener("click", function () {
-    var q = inp.value.trim();
-    if (!q) { st.textContent = "Tulis dulu instruksi script yang ingin dibuat."; return; }
-    btn.disabled = true;
-    st.textContent = "AI sedang menulis kode...";
+  function addBotLoading() {
+    var d = document.createElement("div");
+    d.className = "as-msg bot";
+    d.textContent = "AI sedang menulis kode...";
+    main.appendChild(d);
+    main.scrollTop = main.scrollHeight;
+    return d;
+  }
+
+  function fillBotCode(el, raw, isErr) {
+    if (isErr) {
+      el.textContent = raw;
+      return;
+    }
+    var code = stripFence(raw);
+    el.innerHTML = "";
+    var pre = document.createElement("pre");
+    pre.className = "as-code";
+    pre.textContent = code;
+    var acts = document.createElement("div");
+    acts.className = "as-code-actions";
+    var copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "as-act";
+    copyBtn.textContent = "Salin Kode";
+    copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { copyBtn.textContent = "✓ Disalin"; setTimeout(function () { copyBtn.textContent = "Salin Kode"; }, 1800); }).catch(function () {});
+    });
+    var useLink = document.createElement("a");
+    useLink.className = "as-act pri";
+    useLink.href = "/script";
+    useLink.textContent = "Buka Halaman Script";
+    acts.appendChild(copyBtn);
+    acts.appendChild(useLink);
+    el.appendChild(pre);
+    el.appendChild(acts);
+    main.scrollTop = main.scrollHeight;
+  }
+
+  function submitPrompt(q) {
+    q = String(q || "").trim();
+    if (!q || sendBtn.disabled) return;
+    if (getUsed() >= DAILY_LIMIT) {
+      addUser(q);
+      var b = addBotLoading();
+      fillBotCode(b, "Kuota Starter harian kamu (5/5) sudah habis. Coba lagi besok.", true);
+      return;
+    }
+    addUser(q);
+    inp.value = "";
+    sendBtn.disabled = true;
+    var wait = addBotLoading();
     fetch("/api/public/ai-chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mode: "code", message: q }),
+      body: JSON.stringify({ mode: "code", model: sel.value, message: q }),
     })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (!res.ok || !res.d || !res.d.reply) {
-          st.textContent = (res.d && res.d.error) || "Gagal membuat kode. Coba lagi.";
+          fillBotCode(wait, (res.d && res.d.error) || "Gagal membuat kode. Coba lagi.", true);
           return;
         }
-        lastCode = stripFence(res.d.reply);
-        out.textContent = lastCode;
-        card.hidden = false;
-        st.textContent = "✓ Kode berhasil dibuat!";
+        incUsed();
+        fillBotCode(wait, res.d.reply, false);
       })
-      .catch(function () { st.textContent = "Koneksi gagal. Coba lagi sebentar."; })
-      .finally(function () { btn.disabled = false; });
-  });
+      .catch(function () { fillBotCode(wait, "Koneksi gagal. Coba lagi sebentar.", true); })
+      .finally(function () { sendBtn.disabled = false; });
+  }
 
-  copyBtn.addEventListener("click", function () {
-    if (!lastCode || !navigator.clipboard) return;
-    navigator.clipboard.writeText(lastCode).then(function () { st.textContent = "✓ Kode disalin ke clipboard!"; }).catch(function () {});
+  document.querySelectorAll(".as-chips button").forEach(function (b) {
+    b.addEventListener("click", function () { submitPrompt(b.getAttribute("data-q")); });
   });
+  form.addEventListener("submit", function (e) { e.preventDefault(); submitPrompt(inp.value); });
 })();
 </script>
-<script src="profile.js?v=9"></script>
-<script src="notif.js?v=3" defer></script>
 </body>
 </html>

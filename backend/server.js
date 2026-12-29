@@ -506,7 +506,9 @@ app.post("/api/public/ai-chat", async (req, res) => {
       body: JSON.stringify({ model, messages: [sys, ...clean], temperature: body.mode === "code" ? 0.3 : 0.5, max_tokens: body.mode === "code" ? 1500 : 450 }),
     });
 
-    let r = body.mode === "code" ? await callGroq("qwen/qwen3.8-27b") : await callGroq("openai/gpt-oss-120b");
+    const allowedModels = new Set(["qwen/qwen3.8-27b", "openai/gpt-oss-120b", "openai/gpt-oss-20b"]);
+    const preferred = allowedModels.has(body.model) ? body.model : (body.mode === "code" ? "qwen/qwen3.8-27b" : "openai/gpt-oss-120b");
+    let r = await callGroq(preferred);
     if (!r.ok) r = await callGroq("openai/gpt-oss-20b");
     const d = await r.json().catch(() => ({}));
     if (!r.ok) return res.status(502).json({ ok: false, error: d?.error?.message || "AI sedang sibuk, coba lagi sebentar." });
