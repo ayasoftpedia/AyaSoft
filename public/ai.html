@@ -462,6 +462,10 @@
     box-shadow: 0 0 0 4px rgba(239,68,68,0.18);
   }
   .as-mic-btn svg { width: 16px; height: 16px; }
+  .as-mic-btn .as-wave { display: none; align-items: center; justify-content: center; gap: 2.5px; height: 16px; }
+  .as-mic-btn .as-wave i { display: block; width: 3px; height: 6px; border-radius: 999px; background: currentColor; transition: height .06s linear; }
+  .as-mic-btn.is-listening svg { display: none; }
+  .as-mic-btn.is-listening .as-wave { display: inline-flex; }
   .as-icon-btn {
     width: 32px;
     height: 32px;
@@ -751,8 +755,9 @@
           <button type="button" id="modelBtn" class="as-model-btn" aria-label="Pilih Model AI">✨ <span id="modelBtnTxt">Qwen 3.8 27B · Low</span> ▾</button>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex:none">
-          <button type="button" id="voiceBtn" class="as-mic-btn" title="Ngobrol suara dengan AI" aria-label="Voice chat">
+          <button type="button" id="voiceBtn" class="as-mic-btn" title="Voice input" aria-label="Voice input">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            <span class="as-wave" aria-hidden="true"><i></i><i></i><i></i></span>
           </button>
           <button type="submit" id="sendBtn" class="as-send" aria-label="Kirim">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
@@ -845,6 +850,39 @@
   var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   var recognition = null;
   var isListening = false;
+  var waveStream = null, waveCtx = null, waveRaf = 0;
+  function stopWave() {
+    if (waveRaf) { cancelAnimationFrame(waveRaf); waveRaf = 0; }
+    if (waveStream) { try { waveStream.getTracks().forEach(function (t) { t.stop(); }); } catch (_) {} waveStream = null; }
+    if (waveCtx) { try { waveCtx.close(); } catch (_) {} waveCtx = null; }
+  }
+  function startWave() {
+    var bars = voiceBtn ? voiceBtn.querySelectorAll(".as-wave i") : [];
+    if (!bars.length || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      if (!isListening) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+      waveStream = stream;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      waveCtx = new AC();
+      var src = waveCtx.createMediaStreamSource(stream);
+      var analyser = waveCtx.createAnalyser();
+      analyser.fftSize = 64;
+      src.connect(analyser);
+      var data = new Uint8Array(analyser.frequencyBinCount);
+      function tick() {
+        if (!isListening) return;
+        analyser.getByteFrequencyData(data);
+        var vals = [data[2] || 0, data[5] || 0, data[9] || 0];
+        bars.forEach(function (b, idx) {
+          var h = Math.max(4, Math.min(16, Math.round((vals[idx] / 255) * 16) + 3));
+          b.style.height = h + "px";
+        });
+        waveRaf = requestAnimationFrame(tick);
+      }
+      tick();
+    }).catch(function () {});
+  }
   if (voiceBtn) {
     voiceBtn.addEventListener("click", function () {
       if (!SpeechRec) {
@@ -863,17 +901,19 @@
           if ("speechSynthesis" in window) try { window.speechSynthesis.cancel(); } catch (_) {}
           voiceBtn.classList.add("is-listening");
           inp.placeholder = "Mendengarkan suara...";
+          startWave();
         };
         recognition.onend = function () {
           isListening = false;
+          stopWave();
           voiceBtn.classList.remove("is-listening");
           inp.placeholder = "Ketik pesan atau minta sesuatu...";
-          var spoken = String(lastVoiceTranscript || inp.value || "").trim();
           lastVoiceTranscript = "";
-          if (spoken) submitPrompt(spoken);
+          inp.focus();
         };
         recognition.onerror = function (ev) {
           isListening = false;
+          stopWave();
           lastVoiceTranscript = "";
           voiceBtn.classList.remove("is-listening");
           inp.placeholder = (ev && ev.error === "not-allowed")
@@ -1255,17 +1295,6 @@
       if (hasCode) tail.style.marginTop = "8px";
       tail.textContent = after || txt;
       el.appendChild(tail);
-    }
-    if ("speechSynthesis" in window) {
-      var spBar = document.createElement("div");
-      spBar.className = "as-code-actions";
-      var spBtn = document.createElement("button");
-      spBtn.type = "button";
-      spBtn.className = "as-act";
-      spBtn.textContent = "🔊 Dengar";
-      spBtn.addEventListener("click", function () { speakText(txt); });
-      spBar.appendChild(spBtn);
-      el.appendChild(spBar);
     }
     if (autoSpeak) speakText(txt);
     main.scrollTop = main.scrollHeight;
