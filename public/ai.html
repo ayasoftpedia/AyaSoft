@@ -760,9 +760,12 @@
           <button type="button" id="modelBtn" class="as-model-btn" aria-label="Pilih Model AI"><span id="modelBtnLogo" style="display:inline-flex;align-items:center"></span> <span id="modelBtnTxt">GPT-OSS 20B · Low</span> ▾</button>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex:none">
-          <button type="button" id="voiceBtn" class="as-mic-btn" title="Voice input" aria-label="Voice input">
+          <button type="button" id="voiceBtn" class="as-mic-btn" title="Dikte suara (teks saja)" aria-label="Voice input">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
             <span class="as-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <button type="button" id="liveVoiceBtn" class="as-mic-btn" title="Obrolan suara langsung dengan AI" aria-label="Live Voice Chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>
           </button>
           <button type="submit" id="sendBtn" class="as-send" aria-label="Kirim">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
@@ -816,8 +819,8 @@
   var QKEY = "aya_ai_script_weekly_quota_v1";
   var QKEY_5H = "aya_ai_script_5h_quota_v1";
   var MODEL_LOGOS = {
-    openai: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7M12 8.5v7"/></svg>',
-    qwen: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><circle cx="12" cy="12" r="3"/></svg>'
+    openai: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:#10a37f"><path d="M22.28 9.82a5.98 5.98 0 0 0-.52-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.52 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.79.79 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zM3.6 18.3a4.47 4.47 0 0 1-.53-3.01l.14.09 4.78 2.75a.78.78 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.85-5.84-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.4-.68zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08L8.7 5.46a.79.79 0 0 0-.39.68zm1.1-2.36 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"/></svg>',
+    qwen: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:#615ced"><path d="M12 2L3.5 6.9v10.2L12 22l8.5-4.9V6.9L12 2zm0 2.3l6.1 3.5-2.6 1.5L12 7.3 8.5 9.3 5.9 7.8 12 4.3zm-6.5 5.2L8.2 11v4.2l-2.7-1.6V9.5zm6.5 10.2l-6.1-3.5 2.6-1.5 3.5 2 3.5-2 2.6 1.5-6.1 3.5zm6.5-6.1l-2.7 1.6V11l2.7-1.5v4.1zM12 9.4l2.2 1.3v2.6L12 14.6l-2.2-1.3v-2.6L12 9.4z"/></svg>'
   };
   var MODELS = [
     { id: "openai/gpt-oss-20b", name: "GPT-OSS 20B", tag: "Fast", pro: false, logo: "openai" },
@@ -847,69 +850,96 @@
   var attachList = document.getElementById("attachList");
   var attachedFiles = [];
   var voiceBtn = document.getElementById("voiceBtn");
+  var liveVoiceBtn = document.getElementById("liveVoiceBtn");
+  var liveMode = false;
   var autoSpeak = false;
   var lastVoiceTranscript = "";
-  function speakText(txt) {
-    if (!("speechSynthesis" in window)) return;
+  function speakText(txt, onDone) {
+    if (!("speechSynthesis" in window)) { if (onDone) onDone(); return; }
     try {
       window.speechSynthesis.cancel();
       var clean = String(txt || "").replace(/```[\s\S]*?```/g, " Kode telah dibuat. ").replace(/[*_`#]/g, "").trim();
-      if (!clean) return;
+      if (!clean) { if (onDone) onDone(); return; }
       var u = new SpeechSynthesisUtterance(clean.slice(0, 600));
       u.lang = "id-ID";
       u.rate = 1.03;
+      u.onend = function () { if (onDone) onDone(); };
+      u.onerror = function () { if (onDone) onDone(); };
       window.speechSynthesis.speak(u);
-    } catch (_) {}
+    } catch (_) { if (onDone) onDone(); }
   }
   var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   var recognition = null;
   var isListening = false;
+  function ensureRec() {
+    if (recognition || !SpeechRec) return recognition;
+    recognition = new SpeechRec();
+    recognition.lang = "id-ID";
+    recognition.interimResults = true;
+    recognition.continuous = false;
+    recognition.onstart = function () {
+      isListening = true;
+      lastVoiceTranscript = "";
+      if ("speechSynthesis" in window) try { window.speechSynthesis.cancel(); } catch (_) {}
+      voiceBtn.classList.add("is-listening");
+      inp.placeholder = liveMode ? "Obrolan suara aktif — silakan bicara..." : "Mendengarkan dikte suara...";
+    };
+    recognition.onend = function () {
+      isListening = false;
+      voiceBtn.classList.remove("is-listening");
+      inp.placeholder = liveMode ? "Obrolan suara aktif..." : "Ketik pesan atau minta sesuatu...";
+      var spoken = String(lastVoiceTranscript || "").trim();
+      lastVoiceTranscript = "";
+      if (liveMode && spoken) {
+        submitPrompt(spoken);
+      } else {
+        inp.focus();
+      }
+    };
+    recognition.onerror = function (ev) {
+      isListening = false;
+      lastVoiceTranscript = "";
+      voiceBtn.classList.remove("is-listening");
+      inp.placeholder = (ev && ev.error === "not-allowed")
+        ? "Izin mikrofon ditolak — aktifkan di pengaturan browser."
+        : "Voice gagal (" + ((ev && ev.error) || "error") + "). Coba lagi.";
+      if (liveMode && ev && ev.error === "not-allowed") {
+        liveMode = false; autoSpeak = false;
+        if (liveVoiceBtn) liveVoiceBtn.classList.remove("is-listening");
+      }
+    };
+    recognition.onresult = function (e) {
+      var txt = "";
+      for (var i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript;
+      lastVoiceTranscript = txt;
+      inp.value = txt;
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    return recognition;
+  }
   if (voiceBtn) {
     voiceBtn.addEventListener("click", function () {
-      if (!SpeechRec) {
-        inp.placeholder = "Browser ini belum mendukung voice (gunakan Chrome/Edge).";
-        return;
+      if (!SpeechRec) { inp.placeholder = "Browser ini belum mendukung voice (gunakan Chrome/Edge)."; return; }
+      liveMode = false; autoSpeak = false;
+      if (liveVoiceBtn) liveVoiceBtn.classList.remove("is-listening");
+      ensureRec();
+      try { if (isListening) recognition.stop(); else recognition.start(); } catch (_) {}
+    });
+  }
+  if (liveVoiceBtn) {
+    liveVoiceBtn.addEventListener("click", function () {
+      if (!SpeechRec) { inp.placeholder = "Browser ini belum mendukung obrolan suara (gunakan Chrome/Edge)."; return; }
+      liveMode = !liveMode;
+      autoSpeak = liveMode;
+      liveVoiceBtn.classList.toggle("is-listening", liveMode);
+      ensureRec();
+      if (liveMode) {
+        try { if (!isListening) recognition.start(); } catch (_) {}
+      } else {
+        inp.placeholder = "Ketik pesan atau minta sesuatu...";
+        if ("speechSynthesis" in window) try { window.speechSynthesis.cancel(); } catch (_) {}
+        try { if (isListening) recognition.stop(); } catch (_) {}
       }
-      if (!recognition) {
-        recognition = new SpeechRec();
-        recognition.lang = "id-ID";
-        recognition.interimResults = true;
-        recognition.continuous = false;
-        recognition.onstart = function () {
-          isListening = true;
-          autoSpeak = true;
-          lastVoiceTranscript = "";
-          if ("speechSynthesis" in window) try { window.speechSynthesis.cancel(); } catch (_) {}
-          voiceBtn.classList.add("is-listening");
-          inp.placeholder = "Mendengarkan suara...";
-        };
-        recognition.onend = function () {
-          isListening = false;
-          voiceBtn.classList.remove("is-listening");
-          inp.placeholder = "Ketik pesan atau minta sesuatu...";
-          lastVoiceTranscript = "";
-          inp.focus();
-        };
-        recognition.onerror = function (ev) {
-          isListening = false;
-          lastVoiceTranscript = "";
-          voiceBtn.classList.remove("is-listening");
-          inp.placeholder = (ev && ev.error === "not-allowed")
-            ? "Izin mikrofon ditolak — aktifkan di pengaturan browser."
-            : "Voice gagal (" + ((ev && ev.error) || "error") + "). Coba lagi.";
-        };
-        recognition.onresult = function (e) {
-          var txt = "";
-          for (var i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript;
-          lastVoiceTranscript = txt;
-          inp.value = txt;
-          inp.dispatchEvent(new Event("input", { bubbles: true }));
-        };
-      }
-      try {
-        if (isListening) recognition.stop();
-        else recognition.start();
-      } catch (_) {}
     });
   }
 
@@ -1294,7 +1324,14 @@
       tail.textContent = after || txt;
       el.appendChild(tail);
     }
-    if (autoSpeak) speakText(txt);
+    if (autoSpeak) {
+      speakText(txt, function () {
+        if (liveMode && !isListening) {
+          ensureRec();
+          try { if (recognition) recognition.start(); } catch (_) {}
+        }
+      });
+    }
     main.scrollTop = main.scrollHeight;
   }
 
