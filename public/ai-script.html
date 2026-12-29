@@ -380,6 +380,7 @@
 
 <script>
 (function () {
+  var isPro = false;
   var WEEKLY_LIMIT = 20;
   var WEEK_MS = 7 * 24 * 60 * 60 * 1000;
   var QKEY = "aya_ai_script_weekly_quota_v1";
@@ -487,19 +488,36 @@
     var q = readQuota();
     var rem = Math.max(0, WEEKLY_LIMIT - (Number(q.used) || 0));
     var pct = Math.round((rem / WEEKLY_LIMIT) * 100);
-    quotaBadge.textContent = "Starter · " + pct + "%";
+    quotaBadge.textContent = (isPro ? "AI Pro · " : "Starter · ") + pct + "%";
     if (shUsagePct) shUsagePct.textContent = pct + "% left";
-    if (shUsageSub) shUsageSub.textContent = "Weekly limit, resets in " + fmtReset(q.resetAt);
+    if (shUsageSub) shUsageSub.textContent = (isPro ? "AI Pro weekly limit" : "Weekly limit") + ", resets in " + fmtReset(q.resetAt);
     if (shUsageRing) shUsageRing.style.background = "conic-gradient(#7c3aed " + pct + "%, rgba(148,163,184,0.22) 0)";
     if (rem <= 0) {
       quotaBadge.style.borderColor = "rgba(248,113,113,.5)";
       quotaBadge.style.color = "#fecaca";
     } else {
-      quotaBadge.style.borderColor = "rgba(167,139,250,0.35)";
-      quotaBadge.style.color = "#ddd6fe";
+      quotaBadge.style.borderColor = isPro ? "rgba(56,189,248,0.45)" : "rgba(167,139,250,0.35)";
+      quotaBadge.style.color = isPro ? "#bae6fd" : "#ddd6fe";
     }
   }
   renderQuota();
+  fetch("/api/account/me").then(function (r) { return r.ok ? r.json() : null; }).then(function (me) {
+    if (!me) return;
+    var a = me.access || {};
+    var paid = me.role === "admin" || a.status === "paid" ||
+      (me.platforms && Object.values(me.platforms).some(function (p) { return p && p.status === "paid"; }));
+    if (paid) {
+      isPro = true;
+      WEEKLY_LIMIT = 100;
+      var footB = document.querySelector(".as-sh-foot b");
+      var footS = document.querySelector(".as-sh-foot small");
+      var upg = document.querySelector(".as-upg");
+      if (footB) footB.textContent = "AI Pro Quota";
+      if (footS) footS.textContent = "Higher weekly limit active";
+      if (upg) { upg.textContent = "Active"; upg.style.opacity = "0.75"; }
+      renderQuota();
+    }
+  }).catch(function () {});
 
   function stripFence(s) {
     s = String(s || "").trim();
