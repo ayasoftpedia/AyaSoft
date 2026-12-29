@@ -370,8 +370,12 @@
     </div>
     <div id="shViewUsage" hidden>
       <div class="as-sh-hd"><button type="button" id="shBackUsage">&lsaquo; Usage</button></div>
+      <div class="as-sh-row" id="shUsage5hRow" style="cursor:default" hidden>
+        <div><div>5-hour limit</div><small style="color:#94a3b8;font-weight:500" id="shUsage5hSub">Resets in 5h 0m</small></div>
+        <div style="display:flex;align-items:center;gap:8px"><span id="shUsage5hPct">100% left</span><span class="as-ring" id="shUsage5hRing"></span></div>
+      </div>
       <div class="as-sh-row" style="cursor:default">
-        <div><div>Groq Coding Models</div><small style="color:#94a3b8;font-weight:500" id="shUsageSub">Daily limit, resets tomorrow</small></div>
+        <div><div id="shUsageTitle">Groq Coding Models</div><small style="color:#94a3b8;font-weight:500" id="shUsageSub">Weekly limit, resets in 7d 0h</small></div>
         <div style="display:flex;align-items:center;gap:8px"><span id="shUsagePct">100% left</span><span class="as-ring" id="shUsageRing"></span></div>
       </div>
     </div>
@@ -382,8 +386,11 @@
 (function () {
   var isPro = false;
   var WEEKLY_LIMIT = 20;
+  var FIVE_H_LIMIT = 25;
   var WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+  var FIVE_H_MS = 5 * 60 * 60 * 1000;
   var QKEY = "aya_ai_script_weekly_quota_v1";
+  var QKEY_5H = "aya_ai_script_5h_quota_v1";
   var MODELS = [
     { id: "qwen/qwen3.8-27b", name: "Qwen 3.8 27B", tag: "New" },
     { id: "openai/gpt-oss-120b", name: "GPT-OSS 120B", tag: "" },
@@ -401,7 +408,12 @@
   var modelBtnTxt = document.getElementById("modelBtnTxt");
   var sendBtn = document.getElementById("sendBtn");
   var quotaBadge = document.getElementById("quotaBadge");
+  var shUsageTitle = document.getElementById("shUsageTitle");
   var shUsageSub = document.getElementById("shUsageSub");
+  var shUsage5hRow = document.getElementById("shUsage5hRow");
+  var shUsage5hSub = document.getElementById("shUsage5hSub");
+  var shUsage5hPct = document.getElementById("shUsage5hPct");
+  var shUsage5hRing = document.getElementById("shUsage5hRing");
 
   var sheetBg = document.getElementById("sheetBg");
   var shModels = document.getElementById("shViewModels");
@@ -461,38 +473,64 @@
   sheetBg.addEventListener("click", function (e) { if (e.target === sheetBg) sheetBg.classList.remove("open"); });
   renderModelBtn();
 
-  function readQuota() {
+  function readWindow(key, windowMs) {
     var now = Date.now();
     try {
-      var obj = JSON.parse(localStorage.getItem(QKEY) || "null");
+      var obj = JSON.parse(localStorage.getItem(key) || "null");
       if (obj && obj.resetAt && now < obj.resetAt) return obj;
     } catch (_) {}
-    var fresh = { used: 0, resetAt: now + WEEK_MS };
-    try { localStorage.setItem(QKEY, JSON.stringify(fresh)); } catch (_) {}
+    var fresh = { used: 0, resetAt: now + windowMs };
+    try { localStorage.setItem(key, JSON.stringify(fresh)); } catch (_) {}
     return fresh;
   }
+  function readQuota() { return readWindow(QKEY, WEEK_MS); }
+  function readQuota5h() { return readWindow(QKEY_5H, FIVE_H_MS); }
   function getUsed() { return Number(readQuota().used) || 0; }
+  function getUsed5h() { return Number(readQuota5h().used) || 0; }
   function incUsed() {
     var q = readQuota();
     q.used = (Number(q.used) || 0) + 1;
     try { localStorage.setItem(QKEY, JSON.stringify(q)); } catch (_) {}
+    if (isPro) {
+      var q5 = readQuota5h();
+      q5.used = (Number(q5.used) || 0) + 1;
+      try { localStorage.setItem(QKEY_5H, JSON.stringify(q5)); } catch (_) {}
+    }
     renderQuota();
   }
   function fmtReset(ms) {
     var diff = Math.max(0, ms - Date.now());
     var d = Math.floor(diff / 86400000);
     var h = Math.floor((diff % 86400000) / 3600000);
-    return (d > 0 ? d + "d " : "") + h + "h";
+    var m = Math.floor((diff % 3600000) / 60000);
+    if (d > 0) return d + "d " + h + "h";
+    return h + "h " + m + "m";
   }
   function renderQuota() {
     var q = readQuota();
     var rem = Math.max(0, WEEKLY_LIMIT - (Number(q.used) || 0));
     var pct = Math.round((rem / WEEKLY_LIMIT) * 100);
-    quotaBadge.textContent = (isPro ? "AI Pro · " : "Starter · ") + pct + "%";
+    if (shUsageTitle) shUsageTitle.textContent = isPro ? "Weekly limit" : "Groq Coding Models";
     if (shUsagePct) shUsagePct.textContent = pct + "% left";
-    if (shUsageSub) shUsageSub.textContent = (isPro ? "AI Pro weekly limit" : "Weekly limit") + ", resets in " + fmtReset(q.resetAt);
+    if (shUsageSub) shUsageSub.textContent = (isPro ? "Resets in " : "Weekly limit, resets in ") + fmtReset(q.resetAt);
     if (shUsageRing) shUsageRing.style.background = "conic-gradient(#7c3aed " + pct + "%, rgba(148,163,184,0.22) 0)";
-    if (rem <= 0) {
+
+    var displayPct = pct;
+    var exhausted = rem <= 0;
+    if (shUsage5hRow) shUsage5hRow.hidden = !isPro;
+    if (isPro) {
+      var q5 = readQuota5h();
+      var rem5 = Math.max(0, FIVE_H_LIMIT - (Number(q5.used) || 0));
+      var pct5 = Math.round((rem5 / FIVE_H_LIMIT) * 100);
+      if (shUsage5hPct) shUsage5hPct.textContent = pct5 + "% left";
+      if (shUsage5hSub) shUsage5hSub.textContent = "Resets in " + fmtReset(q5.resetAt);
+      if (shUsage5hRing) shUsage5hRing.style.background = "conic-gradient(#38bdf8 " + pct5 + "%, rgba(148,163,184,0.22) 0)";
+      displayPct = Math.min(pct, pct5);
+      exhausted = exhausted || rem5 <= 0;
+    }
+
+    quotaBadge.textContent = (isPro ? "AI Pro · " : "Starter · ") + displayPct + "%";
+    if (exhausted) {
       quotaBadge.style.borderColor = "rgba(248,113,113,.5)";
       quotaBadge.style.color = "#fecaca";
     } else {
@@ -576,10 +614,16 @@
   function submitPrompt(q) {
     q = String(q || "").trim();
     if (!q || sendBtn.disabled) return;
+    if (isPro && getUsed5h() >= FIVE_H_LIMIT) {
+      addUser(q);
+      var b5 = addBotLoading();
+      fillBotCode(b5, "Kuota 5 jam AI Pro kamu sudah habis. Reset otomatis dalam " + fmtReset(readQuota5h().resetAt) + ".", true);
+      return;
+    }
     if (getUsed() >= WEEKLY_LIMIT) {
       addUser(q);
       var b = addBotLoading();
-      fillBotCode(b, "Kuota mingguan Starter kamu sudah habis. Reset otomatis dalam " + fmtReset(readQuota().resetAt) + ".", true);
+      fillBotCode(b, "Kuota mingguan " + (isPro ? "AI Pro" : "Starter") + " kamu sudah habis. Reset otomatis dalam " + fmtReset(readQuota().resetAt) + ".", true);
       return;
     }
     addUser(q);
