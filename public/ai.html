@@ -143,33 +143,42 @@
     50% { opacity: 1; transform: scale(1.06); }
   }
   .as-mascot-intro {
-    margin: 0 auto 12px;
-    max-width: 480px;
+    position: relative;
+    z-index: 2;
+    margin: -30px auto 14px;
+    max-width: 500px;
+    padding: 14px 20px;
+    border-radius: 18px;
+    background: rgba(15, 20, 35, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(129, 140, 248, 0.28);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
   }
   .as-mascot-name {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #e2e8f0;
-    letter-spacing: -0.01em;
-    margin-bottom: 4px;
+    gap: 8px;
+    font-size: clamp(18px, 4vw, 22px);
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: -0.02em;
+    margin-bottom: 5px;
   }
   .as-mascot-name .as-brand-tag {
-    font-size: 10.5px;
-    font-weight: 600;
-    color: #a5b4fc;
-    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #c7d2fe;
+    padding: 3px 9px;
     border-radius: 999px;
-    background: rgba(99,102,241,0.14);
-    border: 1px solid rgba(129,140,248,0.28);
+    background: rgba(99,102,241,0.2);
+    border: 1px solid rgba(129,140,248,0.38);
   }
   .as-mascot-bio {
     margin: 0;
-    font-size: 12.5px;
+    font-size: 13px;
     line-height: 1.55;
-    color: #94a3b8;
+    color: #cbd5e1;
   }
   .as-empty h1 {
     margin: 0 0 6px;
@@ -583,12 +592,6 @@
       </div>
       <h1 id="welcomeHeading">Ada yang bisa aku bantu hari ini?</h1>
       <p class="as-welcome-sub" id="welcomeSub">Mulai dari ide sederhana sampai script bot WhatsApp siap pakai.</p>
-      <div class="as-chips">
-        <button type="button" data-q="Buat command cek cuaca via bot.http.get dan simpan counter ke bot.store">Cek cuaca + counter</button>
-        <button type="button" data-q="Buat game tebak angka 1-50 pakai bot.session per chat">Game tebak angka</button>
-        <button type="button" data-q="Buat command warn member grup dengan bot.group.warn.add dan kick otomatis jika reached">Auto warn &amp; kick</button>
-        <button type="button" data-q="Buat command ubah gambar reply jadi stiker pakai bot.msg.quotedDownload dan bot.createSticker">Gambar ke stiker</button>
-      </div>
     </div>
   </main>
 
@@ -793,20 +796,17 @@
       s: "Unggah referensi atau ketik instruksi kapan saja."
     }
   ];
-  var slideIdx = 0;
-  function rotateWelcome() {
-    if (!empty || empty.style.display === "none") return;
-    slideIdx = (slideIdx + 1) % WELCOME_SLIDES.length;
-    welcomeHeading.classList.add("is-fade");
-    welcomeSub.classList.add("is-fade");
-    setTimeout(function () {
-      welcomeHeading.textContent = WELCOME_SLIDES[slideIdx].h;
-      welcomeSub.textContent = WELCOME_SLIDES[slideIdx].s;
-      welcomeHeading.classList.remove("is-fade");
-      welcomeSub.classList.remove("is-fade");
-    }, 360);
+  var slideIdx = Math.floor(Math.random() * WELCOME_SLIDES.length);
+  function applyWelcomeSlide() {
+    if (!welcomeHeading || !welcomeSub) return;
+    welcomeHeading.textContent = WELCOME_SLIDES[slideIdx].h;
+    welcomeSub.textContent = WELCOME_SLIDES[slideIdx].s;
   }
-  var welcomeTimer = setInterval(rotateWelcome, 4500);
+  applyWelcomeSlide();
+  function nextWelcomeSlide() {
+    slideIdx = (slideIdx + 1) % WELCOME_SLIDES.length;
+    applyWelcomeSlide();
+  }
 
   function renderAttachments() {
     if (!attachedFiles.length) {
@@ -874,11 +874,7 @@
         empty.classList.remove("is-hiding");
         empty.style.display = "";
       }
-      slideIdx = 0;
-      if (welcomeHeading) welcomeHeading.textContent = WELCOME_SLIDES[0].h;
-      if (welcomeSub) welcomeSub.textContent = WELCOME_SLIDES[0].s;
-      clearInterval(welcomeTimer);
-      welcomeTimer = setInterval(rotateWelcome, 4500);
+      nextWelcomeSlide();
       attachedFiles = [];
       renderAttachments();
       inp.value = "";
