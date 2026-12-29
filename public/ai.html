@@ -826,16 +826,16 @@
     openrouter: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 8l4 4-4 4"/></svg>'
   };
   var MODELS = [
-    { id: "openai/gpt-oss-20b", name: "GPT-OSS 20B", tag: "Fast", pro: false, logo: "openai" },
-    { id: "openrouter/free", name: "OpenRouter Auto", tag: "Free", pro: false, logo: "openrouter" },
-    { id: "google/gemma-4-31b-it:free", name: "Google Gemma 4 31B", tag: "Free", pro: false, logo: "google" },
-    { id: "google/gemma-4-26b-a4b-it:free", name: "Google Gemma 4 26B A4B", tag: "Free", pro: false, logo: "google" },
-    { id: "nvidia/nemotron-3-ultra-550b-a55b:free", name: "Nemotron 3 Ultra", tag: "Pro", pro: true, logo: "nvidia" },
-    { id: "nvidia/nemotron-3.5-super-vl:free", name: "Nemotron 3.5 Super VL", tag: "Pro", pro: true, logo: "nvidia" },
-    { id: "nvidia/nemotron-3.5-lightning:free", name: "Nemotron 3.5 Lightning", tag: "Fast", pro: false, logo: "nvidia" },
-    { id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", name: "Nemotron 3 Nano Omni", tag: "Pro", pro: true, logo: "nvidia" },
-    { id: "qwen/qwen3.8-27b", name: "Qwen 3.8 27B", tag: "Pro", pro: true, logo: "qwen" },
-    { id: "openai/gpt-oss-120b", name: "GPT-OSS 120B", tag: "Pro", pro: true, logo: "openai" }
+    { id: "openai/gpt-oss-20b", name: "GPT-OSS 20B", tag: "Fast", pro: false, logo: "openai", cost: 1 },
+    { id: "openrouter/free", name: "OpenRouter Auto", tag: "Free", pro: false, logo: "openrouter", cost: 1 },
+    { id: "nvidia/nemotron-3.5-lightning:free", name: "Nemotron 3.5 Lightning", tag: "Fast", pro: false, logo: "nvidia", cost: 1 },
+    { id: "google/gemma-4-26b-a4b-it:free", name: "Google Gemma 4 26B A4B", tag: "Free", pro: false, logo: "google", cost: 1 },
+    { id: "google/gemma-4-31b-it:free", name: "Google Gemma 4 31B", tag: "Free", pro: false, logo: "google", cost: 2 },
+    { id: "qwen/qwen3.8-27b", name: "Qwen 3.8 27B", tag: "Pro", pro: true, logo: "qwen", cost: 2 },
+    { id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", name: "Nemotron 3 Nano Omni", tag: "Pro", pro: true, logo: "nvidia", cost: 2 },
+    { id: "nvidia/nemotron-3.5-super-vl:free", name: "Nemotron 3.5 Super VL", tag: "Pro", pro: true, logo: "nvidia", cost: 3 },
+    { id: "openai/gpt-oss-120b", name: "GPT-OSS 120B", tag: "Pro", pro: true, logo: "openai", cost: 3 },
+    { id: "nvidia/nemotron-3-ultra-550b-a55b:free", name: "Nemotron 3 Ultra", tag: "Pro", pro: true, logo: "nvidia", cost: 4 }
   ];
   var EFFORTS = ["Low", "Medium", "High", "Extra High"];
   var EFFORT_COST = { Low: 1, Medium: 2, High: 3, "Extra High": 4 };
@@ -1124,15 +1124,17 @@
     var lockedModels = MODELS.filter(function (m) { return m.pro && !isPro; });
     shModelList.innerHTML = freeModels.map(function (m) {
       var on = m.id === activeModel;
+      var logo = MODEL_LOGOS[m.logo] || "";
       return '<button type="button" class="as-sh-row" data-mid="' + m.id + '">' +
-        '<span>' + m.name + (on ? ' <span class="sub">' + activeEffort + '</span>' : '') + (m.tag ? '<span class="tag">' + m.tag + '</span>' : '') + '</span>' +
+        '<span style="display:inline-flex;align-items:center;gap:9px">' + logo + '<span>' + m.name + (on ? ' <span class="sub">' + activeEffort + '</span>' : '') + (m.tag ? '<span class="tag">' + m.tag + '</span>' : '') + '<span class="sub">' + (m.cost || 1) + 'x</span></span></span>' +
         '<span>' + (on ? '&#10003; ' : '') + '&rsaquo;</span></button>';
     }).join("");
     if (shProSep) shProSep.hidden = !lockedModels.length;
     if (shProList) {
       shProList.hidden = !lockedModels.length;
       shProList.innerHTML = lockedModels.map(function (m) {
-        return '<a class="as-sh-row" href="/pricing"><span>' + m.name + '</span><span class="paid">AI Pro &#8599;</span></a>';
+        var logo = MODEL_LOGOS[m.logo] || "";
+        return '<a class="as-sh-row" href="/pricing"><span style="display:inline-flex;align-items:center;gap:9px">' + logo + '<span>' + m.name + ' <span class="sub">' + (m.cost || 1) + 'x</span></span></span><span class="paid">AI Pro &#8599;</span></a>';
       }).join("");
     }
     shModelList.querySelectorAll("[data-mid]").forEach(function (b) {
@@ -1185,7 +1187,9 @@
   function getUsed() { return Number(readQuota().used) || 0; }
   function getUsed5h() { return Number(readQuota5h().used) || 0; }
   function incUsed() {
-    var cost = EFFORT_COST[activeEffort] || 1;
+    var modelCost = (modelObj() && modelObj().cost) || 1;
+    var effortCost = EFFORT_COST[activeEffort] || 1;
+    var cost = modelCost * effortCost;
     var q = readQuota();
     q.used = (Number(q.used) || 0) + cost;
     try { localStorage.setItem(QKEY, JSON.stringify(q)); } catch (_) {}
