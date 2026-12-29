@@ -518,9 +518,12 @@ app.post("/api/public/ai-chat", async (req, res) => {
 
     const openrouterModels = new Set([
       "openrouter/free",
-      "google/gemma-3-27b-it:free",
-      "meta-llama/llama-3.3-70b-instruct:free",
-      "deepseek/deepseek-r1:free",
+      "google/gemma-4-31b-it:free",
+      "google/gemma-4-26b-a4b-it:free",
+      "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "nvidia/nemotron-3.5-super-vl:free",
+      "nvidia/nemotron-3.5-lightning:free",
+      "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
     ]);
     let orKey = process.env.OPENROUTER_API_KEY || "";
     if (!orKey) {
