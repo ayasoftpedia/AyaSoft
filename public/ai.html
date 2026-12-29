@@ -647,8 +647,6 @@
     <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
   </button>
   <div class="top-right">
-    <button type="button" class="as-new-btn" id="newChatBtn">+ Chat Baru</button>
-    <span class="as-quota" id="quotaBadge">Starter · 100%</span>
     <button class="icon-btn" id="bellBtn" aria-label="Notifikasi" aria-haspopup="true" aria-expanded="false">
       <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
     </button>
@@ -746,17 +744,20 @@
     <form class="as-dock" id="composerForm">
       <div class="as-attach-list" id="attachList" hidden></div>
       <input type="file" id="fileInput" hidden multiple />
-      <input type="file" id="imageInput" accept="image/*" hidden multiple />
+      <input type="file" id="folderInput" hidden webkitdirectory directory multiple />
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden />
       <textarea id="promptIn" class="as-input" rows="2" placeholder="Ketik pesan atau minta sesuatu..."></textarea>
       <div class="as-bar">
-        <div class="as-bar-l">
-          <button type="button" id="uploadFileBtn" class="as-icon-btn" title="Upload file" aria-label="Upload file">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        <div class="as-bar-l" style="position:relative">
+          <button type="button" id="plusBtn" class="as-icon-btn" title="Tambah lampiran" aria-label="Tambah lampiran" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
           </button>
-          <button type="button" id="uploadImgBtn" class="as-icon-btn" title="Upload gambar" aria-label="Upload gambar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          </button>
-          <button type="button" id="modelBtn" class="as-model-btn" aria-label="Pilih Model AI">✨ <span id="modelBtnTxt">Qwen 3.8 27B · Low</span> ▾</button>
+          <div id="plusMenu" style="display:none;position:absolute;bottom:42px;left:0;z-index:85;min-width:168px;background:#151926;border:1px solid rgba(148,163,184,0.24);border-radius:14px;padding:6px;box-shadow:0 16px 36px rgba(0,0,0,0.48)">
+            <button type="button" class="pm-item" id="optFiles"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Files</button>
+            <button type="button" class="pm-item" id="optFolder"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Folder</button>
+            <button type="button" class="pm-item" id="optCamera"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Kamera</button>
+          </div>
+          <button type="button" id="modelBtn" class="as-model-btn" aria-label="Pilih Model AI"><span id="modelBtnLogo" style="display:inline-flex;align-items:center"></span> <span id="modelBtnTxt">GPT-OSS 20B · Low</span> ▾</button>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex:none">
           <button type="button" id="voiceBtn" class="as-mic-btn" title="Voice input" aria-label="Voice input">
@@ -814,12 +815,17 @@
   var FIVE_H_MS = 5 * 60 * 60 * 1000;
   var QKEY = "aya_ai_script_weekly_quota_v1";
   var QKEY_5H = "aya_ai_script_5h_quota_v1";
+  var MODEL_LOGOS = {
+    openai: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7M12 8.5v7"/></svg>',
+    qwen: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><circle cx="12" cy="12" r="3"/></svg>'
+  };
   var MODELS = [
-    { id: "openai/gpt-oss-20b", name: "GPT-OSS 20B", tag: "Fast", pro: false },
-    { id: "qwen/qwen3.8-27b", name: "Qwen 3.8 27B", tag: "Pro", pro: true },
-    { id: "openai/gpt-oss-120b", name: "GPT-OSS 120B", tag: "Pro", pro: true }
+    { id: "openai/gpt-oss-20b", name: "GPT-OSS 20B", tag: "Fast", pro: false, logo: "openai" },
+    { id: "qwen/qwen3.8-27b", name: "Qwen 3.8 27B", tag: "Pro", pro: true, logo: "qwen" },
+    { id: "openai/gpt-oss-120b", name: "GPT-OSS 120B", tag: "Pro", pro: true, logo: "openai" }
   ];
   var EFFORTS = ["Low", "Medium", "High", "Extra High"];
+  var EFFORT_COST = { Low: 1, Medium: 2, High: 3, "Extra High": 4 };
   var activeModel = MODELS[0].id;
   var activeEffort = "Low";
 
@@ -831,9 +837,13 @@
   var form = document.getElementById("composerForm");
   var inp = document.getElementById("promptIn");
   var fileInput = document.getElementById("fileInput");
-  var imageInput = document.getElementById("imageInput");
-  var uploadFileBtn = document.getElementById("uploadFileBtn");
-  var uploadImgBtn = document.getElementById("uploadImgBtn");
+  var folderInput = document.getElementById("folderInput");
+  var cameraInput = document.getElementById("cameraInput");
+  var plusBtn = document.getElementById("plusBtn");
+  var plusMenu = document.getElementById("plusMenu");
+  var optFiles = document.getElementById("optFiles");
+  var optFolder = document.getElementById("optFolder");
+  var optCamera = document.getElementById("optCamera");
   var attachList = document.getElementById("attachList");
   var attachedFiles = [];
   var voiceBtn = document.getElementById("voiceBtn");
@@ -1003,10 +1013,22 @@
     });
     renderAttachments();
   }
-  uploadFileBtn.addEventListener("click", function () { fileInput.click(); });
-  uploadImgBtn.addEventListener("click", function () { imageInput.click(); });
-  fileInput.addEventListener("change", function () { pushFiles(fileInput.files); fileInput.value = ""; });
-  imageInput.addEventListener("change", function () { pushFiles(imageInput.files); imageInput.value = ""; });
+  if (plusBtn && plusMenu) {
+    plusBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = plusMenu.style.display !== "block";
+      plusMenu.style.display = open ? "block" : "none";
+      plusBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", function () { plusMenu.style.display = "none"; plusBtn.setAttribute("aria-expanded", "false"); });
+    plusMenu.addEventListener("click", function (e) { e.stopPropagation(); });
+  }
+  if (optFiles) optFiles.addEventListener("click", function () { plusMenu.style.display = "none"; fileInput.click(); });
+  if (optFolder) optFolder.addEventListener("click", function () { plusMenu.style.display = "none"; folderInput.click(); });
+  if (optCamera) optCamera.addEventListener("click", function () { plusMenu.style.display = "none"; cameraInput.click(); });
+  if (fileInput) fileInput.addEventListener("change", function () { pushFiles(fileInput.files); fileInput.value = ""; });
+  if (folderInput) folderInput.addEventListener("change", function () { pushFiles(folderInput.files); folderInput.value = ""; });
+  if (cameraInput) cameraInput.addEventListener("change", function () { pushFiles(cameraInput.files); cameraInput.value = ""; });
 
   if (newChatBtn) {
     newChatBtn.addEventListener("click", function () {
@@ -1046,7 +1068,12 @@
   var shUsageRing = document.getElementById("shUsageRing");
 
   function modelObj() { return MODELS.find(function (m) { return m.id === activeModel; }) || MODELS[0]; }
-  function renderModelBtn() { modelBtnTxt.textContent = modelObj().name + " · " + activeEffort; }
+  function renderModelBtn() {
+    var m = modelObj();
+    var logoEl = document.getElementById("modelBtnLogo");
+    if (logoEl) logoEl.innerHTML = MODEL_LOGOS[m.logo] || "";
+    modelBtnTxt.textContent = m.name + " · " + activeEffort;
+  }
   function showView(v) {
     shModels.hidden = v !== "models";
     shEffort.hidden = v !== "effort";
@@ -1082,7 +1109,8 @@
   function renderSheetEffort() {
     shEffortList.innerHTML = EFFORTS.map(function (ef) {
       var on = ef === activeEffort;
-      return '<button type="button" class="as-sh-row" data-ef="' + ef + '"><span>' + ef + '</span><span>' + (on ? '&#10003;' : '') + '</span></button>';
+      var cost = EFFORT_COST[ef] || 1;
+      return '<button type="button" class="as-sh-row" data-ef="' + ef + '"><span>' + ef + ' <span class="sub">' + cost + 'x quota</span></span><span>' + (on ? '&#10003;' : '') + '</span></button>';
     }).join("");
     shEffortList.querySelectorAll("[data-ef]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -1117,12 +1145,13 @@
   function getUsed() { return Number(readQuota().used) || 0; }
   function getUsed5h() { return Number(readQuota5h().used) || 0; }
   function incUsed() {
+    var cost = EFFORT_COST[activeEffort] || 1;
     var q = readQuota();
-    q.used = (Number(q.used) || 0) + 1;
+    q.used = (Number(q.used) || 0) + cost;
     try { localStorage.setItem(QKEY, JSON.stringify(q)); } catch (_) {}
     if (isPro) {
       var q5 = readQuota5h();
-      q5.used = (Number(q5.used) || 0) + 1;
+      q5.used = (Number(q5.used) || 0) + cost;
       try { localStorage.setItem(QKEY_5H, JSON.stringify(q5)); } catch (_) {}
     }
     renderQuota();
@@ -1158,11 +1187,11 @@
       exhausted = exhausted || rem5 <= 0;
     }
 
-    quotaBadge.textContent = (isPro ? "AI Pro · " : "Starter · ") + displayPct + "%";
-    if (exhausted) {
+    if (quotaBadge) quotaBadge.textContent = (isPro ? "AI Pro · " : "Starter · ") + displayPct + "%";
+    if (exhausted && quotaBadge) {
       quotaBadge.style.borderColor = "rgba(248,113,113,.5)";
       quotaBadge.style.color = "#fecaca";
-    } else {
+    } else if (quotaBadge) {
       quotaBadge.style.borderColor = isPro ? "rgba(56,189,248,0.45)" : "rgba(167,139,250,0.35)";
       quotaBadge.style.color = isPro ? "#bae6fd" : "#ddd6fe";
     }
@@ -1291,7 +1320,7 @@
     fetch("/api/public/ai-chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mode: "code", model: activeModel, message: q }),
+      body: JSON.stringify({ mode: "code", model: activeModel, effort: activeEffort, message: q }),
     })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {

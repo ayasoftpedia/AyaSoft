@@ -497,6 +497,15 @@ app.post("/api/public/ai-chat", async (req, res) => {
           content: "Kamu adalah Asisten Bantuan resmi AyaSoft (platform hosting bot WhatsApp, Telegram, dan Discord tanpa coding). Jawab singkat, jelas, ramah, dan langsung ke inti dalam Bahasa Indonesia. Info penting AyaSoft: tersedia Trial gratis 10 hari di tiap platform; paket berbayar Nitro 15 hari & 30 hari terpisah per platform (harga terbaru tampil di halaman /pricing, bayar via QRIS); koneksi WhatsApp pakai Scan QR/Pairing Code di dashboard; Telegram pakai token @BotFather; Discord pakai token dari Discord Developer Portal; tersedia 800+ fitur/command (AI, downloader, game, proteksi grup, stiker, store, analitik) yang online 24 jam tanpa menyalakan HP/PC. Jika pertanyaan di luar AyaSoft atau butuh tindakan admin langsung, arahkan pengguna ke halaman /faq, /dokumentasi, atau /pricing."
         };
 
+    const effortCfg = {
+      Low: { maxTokens: 1024, temp: 0.4, note: "" },
+      Medium: { maxTokens: 1536, temp: 0.5, note: " Berikan jawaban yang terstruktur dan jelas." },
+      High: { maxTokens: 2048, temp: 0.55, note: " Berpikir lebih mendalam, sertakan penjelasan langkah demi langkah dan edge case penting." },
+      "Extra High": { maxTokens: 3072, temp: 0.6, note: " Berpikir sangat mendalam dan menyeluruh, berikan solusi paling optimal beserta alasan teknisnya." },
+    };
+    const ef = effortCfg[body.effort] || effortCfg.Low;
+    if (body.mode === "code" && ef.note) sys.content += ef.note;
+
     const callGroq = (model) => fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: {
@@ -504,7 +513,7 @@ app.post("/api/public/ai-chat", async (req, res) => {
         Authorization: `Bearer ${apiKey}`,
       },
       signal: AbortSignal.timeout(30000),
-      body: JSON.stringify({ model, messages: [sys, ...clean], temperature: body.mode === "code" ? 0.5 : 0.5, max_tokens: body.mode === "code" ? 2048 : 450 }),
+      body: JSON.stringify({ model, messages: [sys, ...clean], temperature: body.mode === "code" ? ef.temp : 0.5, max_tokens: body.mode === "code" ? ef.maxTokens : 450 }),
     });
 
     const allowedModels = new Set(["qwen/qwen3.8-27b", "openai/gpt-oss-120b", "openai/gpt-oss-20b"]);
