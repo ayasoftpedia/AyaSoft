@@ -434,7 +434,25 @@
     border-radius: 999px; padding: 5px 11px; font: 600 12px Inter, system-ui, sans-serif;
     cursor: pointer; display: inline-flex; align-items: center; gap: 6px; max-width: 230px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  @media (max-width: 430px) {
+  .as-nav-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 8px;
+  }
+  .as-nav-links a {
+    padding: 5px 10px;
+    border-radius: 8px;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .15s, background .15s;
+  }
+  .as-nav-links a:hover { color: #f8fafc; background: rgba(148,163,184,0.12); }
+  .as-nav-links a.active { color: #e0e7ff; background: rgba(99,102,241,0.2); }
+  @media (max-width: 640px) { .as-nav-links { display: none; } }
     .as-quota { font-size: 10.5px; padding: 4px 8px; }
     .as-select { max-width: 170px; font-size: 11.5px; }
   }
@@ -443,10 +461,18 @@
 <body>
 <div class="as-app">
   <header class="as-top">
-    <a class="as-brand" href="/script">
-      <img src="/assets/logo-ayasoft.png" alt="AyaSoft" />
-      <span>AI</span>
-    </a>
+    <div style="display:flex;align-items:center;min-width:0">
+      <a class="as-brand" href="/dashboard">
+        <img src="/assets/logo-ayasoft.png" alt="AyaSoft" />
+        <span>AI</span>
+      </a>
+      <nav class="as-nav-links" aria-label="Navigasi AYASOFT">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/script">Script</a>
+        <a href="/referensi-api">Referensi API</a>
+        <a href="/ai-script" class="active">AI</a>
+      </nav>
+    </div>
     <div class="as-top-r">
       <button type="button" class="as-new-btn" id="newChatBtn">+ Chat Baru</button>
       <span class="as-quota" id="quotaBadge">Starter · 100%</span>
