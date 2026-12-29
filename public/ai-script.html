@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Script Builder · AyaSoft</title>
+<link rel="icon" type="image/png" href="/assets/logo-ayasoft.png" />
+<link rel="stylesheet" href="soft-ui.css?v=7" />
+<script src="soft-theme.js?v=17" defer></script>
+<style>
+  .ais-wrap { max-width: 900px; margin: 0 auto; padding: 20px 16px 64px; width: 100%; box-sizing: border-box; }
+  .ais-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .ais-head h1 { margin: 0; font-size: clamp(22px, 4.5vw, 28px); font-weight: 800; letter-spacing: -0.02em; }
+  .ais-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted, #94a3b8); }
+  .ais-card {
+    background: var(--surface, #15192e);
+    border: 1px solid var(--border, rgba(148,163,184,.18));
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--su-raise-sm, 0 12px 30px rgba(0,0,0,.32));
+    margin-bottom: 16px;
+  }
+  .ais-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .ais-chips button {
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid rgba(129,140,248,.35);
+    background: rgba(79,70,229,.14); color: #c7d2fe;
+    font: 600 12px Inter, system-ui, sans-serif; cursor: pointer;
+  }
+  .ais-input {
+    width: 100%; min-height: 110px; padding: 12px 14px; border-radius: 14px;
+    border: 1px solid var(--border, rgba(148,163,184,.25));
+    background: var(--field, #0f1324); color: var(--text, #f8fafc);
+    font: 14px/1.55 Inter, system-ui, sans-serif; resize: vertical; outline: none; box-sizing: border-box;
+  }
+  .ais-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .ais-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 10px 18px; border-radius: 12px; border: 1px solid var(--border, rgba(148,163,184,.22));
+    background: var(--surface-2, #1f2544); color: var(--text, #f8fafc);
+    font: 700 13.5px Inter, system-ui, sans-serif; cursor: pointer; text-decoration: none;
+  }
+  .ais-btn.primary {
+    background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 55%, #2563eb 100%);
+    color: #fff; border-color: transparent; box-shadow: 0 8px 22px rgba(79,70,229,.35);
+  }
+  .ais-btn:disabled { opacity: .6; cursor: wait; }
+  .ais-status { font-size: 12.5px; color: var(--muted, #94a3b8); }
+  .ais-code {
+    margin: 0; padding: 14px; border-radius: 14px;
+    background: #0b0e1a; border: 1px solid rgba(148,163,184,.2);
+    color: #e2e8f0; font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow-x: auto; white-space: pre-wrap; word-break: break-word; min-height: 160px;
+  }
+</style>
+</head>
+<body>
+<main class="ais-wrap" id="main">
+  <div class="ais-head">
+    <div>
+      <h1>✨ AI Script Builder</h1>
+      <p>Buat custom script bot WhatsApp otomatis dengan Groq AI &amp; API <code>bot.*</code> v1.8.0.</p>
+    </div>
+    <div class="ais-row" style="margin-top:0">
+      <a class="ais-btn" href="referensi-api">Referensi API</a>
+      <a class="ais-btn" href="script">‹ Kembali ke Script</a>
+    </div>
+  </div>
+
+  <section class="ais-card">
+    <label for="aiPrompt" style="font-size:13.5px;font-weight:700;display:block">Jelaskan script yang ingin kamu buat</label>
+    <div class="ais-chips">
+      <button type="button" data-q="Buat command cek cuaca menggunakan API publik via bot.http.get dan simpan jumlah pemakaian ke bot.store">Cek cuaca + counter</button>
+      <button type="button" data-q="Buat game tebak angka 1-50 pakai bot.session per chat">Game tebak angka</button>
+      <button type="button" data-q="Buat command warn member grup dengan bot.group.warn.add dan otomatis kick jika reached">Auto warn &amp; kick</button>
+      <button type="button" data-q="Buat command jadikan gambar reply sebagai stiker dengan bot.msg.quotedDownload dan bot.createSticker">Gambar ke stiker</button>
+    </div>
+    <textarea id="aiPrompt" class="ais-input" placeholder="Contoh: Buat command .saldo yang menampilkan saldo, level, dan status premium user memakai bot.user."></textarea>
+    <div class="ais-row">
+      <button type="button" id="aiGenBtn" class="ais-btn primary">Buat Kode</button>
+      <span id="aiStatus" class="ais-status"></span>
+    </div>
+  </section>
+
+  <section class="ais-card" id="aiResultCard" hidden>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <strong style="font-size:14px">Hasil Kode JavaScript</strong>
+      <div class="ais-row" style="margin-top:0">
+        <button type="button" id="aiCopyBtn" class="ais-btn">Salin Kode</button>
+        <a class="ais-btn primary" href="script">Tempel di Script</a>
+      </div>
+    </div>
+    <pre id="aiCodeOut" class="ais-code"></pre>
+  </section>
+</main>
+<script>
+(function () {
+  var inp = document.getElementById("aiPrompt");
+  var btn = document.getElementById("aiGenBtn");
+  var st = document.getElementById("aiStatus");
+  var card = document.getElementById("aiResultCard");
+  var out = document.getElementById("aiCodeOut");
+  var copyBtn = document.getElementById("aiCopyBtn");
+  var lastCode = "";
+
+  function stripFence(s) {
+    s = String(s || "").trim();
+    var m = s.match(/```(?:javascript|js)?\s*([\s\S]*?)```/i);
+    return m ? m[1].trim() : s;
+  }
+
+  document.querySelectorAll(".ais-chips button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      inp.value = b.getAttribute("data-q") || "";
+      inp.focus();
+    });
+  });
+
+  btn.addEventListener("click", function () {
+    var q = inp.value.trim();
+    if (!q) { st.textContent = "Tulis dulu instruksi script yang ingin dibuat."; return; }
+    btn.disabled = true;
+    st.textContent = "AI sedang menulis kode...";
+    fetch("/api/public/ai-chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode: "code", message: q }),
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok || !res.d || !res.d.reply) {
+          st.textContent = (res.d && res.d.error) || "Gagal membuat kode. Coba lagi.";
+          return;
+        }
+        lastCode = stripFence(res.d.reply);
+        out.textContent = lastCode;
+        card.hidden = false;
+        st.textContent = "✓ Kode berhasil dibuat!";
+      })
+      .catch(function () { st.textContent = "Koneksi gagal. Coba lagi sebentar."; })
+      .finally(function () { btn.disabled = false; });
+  });
+
+  copyBtn.addEventListener("click", function () {
+    if (!lastCode || !navigator.clipboard) return;
+    navigator.clipboard.writeText(lastCode).then(function () { st.textContent = "✓ Kode disalin ke clipboard!"; }).catch(function () {});
+  });
+})();
+</script>
+<script src="profile.js?v=9"></script>
+<script src="notif.js?v=3" defer></script>
+</body>
+</html>
