@@ -95,7 +95,8 @@
     document.head.appendChild(i18n);
     var ai = document.createElement("script");
     ai.id = "ayaAiChatScript";
-    ai.src = "/ai-chat.js?v=2";
+    if (/^\/(404|403|splash|admin-login|ai|ai-script)(\.html)?$/i.test(location.pathname || "")) return;
+    ai.src = "/ai-chat.js?v=3";
     ai.defer = true;
     document.head.appendChild(ai);
     var logs = document.createElement("script");
