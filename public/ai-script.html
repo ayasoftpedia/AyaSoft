@@ -253,6 +253,50 @@
   .as-send:disabled { opacity: .5; cursor: wait; }
   .as-send svg { width: 17px; height: 17px; }
   .as-limit-note { font-size: 11.5px; color: #94a3b8; }
+  /* Bottom Sheet Modal */
+  .as-sheet-bg {
+    position: fixed; inset: 0; z-index: 90;
+    background: rgba(0,0,0,0.58);
+    backdrop-filter: blur(4px);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .as-sheet-bg.open { display: flex; }
+  .as-sheet {
+    width: 100%; max-width: 560px; max-height: 82dvh; overflow-y: auto;
+    background: #14161e; border: 1px solid rgba(148,163,184,0.18);
+    border-bottom: 0; border-radius: 22px 22px 0 0;
+    padding: 10px 14px 18px; color: #f3f4f6;
+    box-shadow: 0 -16px 40px rgba(0,0,0,0.55);
+  }
+  .as-handle { width: 38px; height: 4px; border-radius: 999px; background: rgba(148,163,184,0.35); margin: 0 auto 12px; }
+  .as-sh-hd { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 12px; border-bottom: 1px solid rgba(148,163,184,0.12); margin-bottom: 8px; }
+  .as-sh-hd button { background: none; border: 0; color: #e2e8f0; font: 700 14.5px Inter, system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 0; }
+  .as-sh-row {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 10px; border-radius: 12px; border: 0; background: transparent;
+    color: #f3f4f6; font: 600 13.5px Inter, system-ui, sans-serif; text-align: left; cursor: pointer; text-decoration: none;
+  }
+  .as-sh-row:hover { background: rgba(148,163,184,0.09); }
+  .as-sh-row .sub { font-size: 12px; color: #94a3b8; font-weight: 500; margin-left: 4px; }
+  .as-sh-row .tag { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: rgba(124,58,237,0.2); color: #ddd6fe; border: 1px solid rgba(167,139,250,0.35); margin-left: 6px; }
+  .as-sh-row .paid { font-size: 12px; color: #94a3b8; display: inline-flex; align-items: center; gap: 4px; }
+  .as-sh-sep { font-size: 11.5px; color: #94a3b8; padding: 12px 10px 6px; border-top: 1px solid rgba(148,163,184,0.12); margin-top: 8px; }
+  .as-sh-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 10px 4px; border-top: 1px solid rgba(148,163,184,0.14); margin-top: 10px;
+  }
+  .as-sh-foot b { display: block; font-size: 13.5px; }
+  .as-sh-foot small { display: block; font-size: 11.5px; color: #94a3b8; }
+  .as-upg {
+    padding: 7px 14px; border-radius: 999px; background: #1f2436; border: 1px solid rgba(148,163,184,0.28);
+    color: #f8fafc; font: 700 12.5px Inter, system-ui, sans-serif; text-decoration: none; white-space: nowrap;
+  }
+  .as-ring { width: 22px; height: 22px; border-radius: 50%; display: inline-block; flex: none; }
+  .as-model-btn {
+    background: rgba(30,41,59,0.75); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.22);
+    border-radius: 999px; padding: 5px 11px; font: 600 12px Inter, system-ui, sans-serif;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; max-width: 230px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
   @media (max-width: 430px) {
     .as-quota { font-size: 10.5px; padding: 4px 8px; }
     .as-select { max-width: 170px; font-size: 11.5px; }
@@ -290,11 +334,7 @@
       <textarea id="promptIn" class="as-input" rows="2" placeholder="Tulis instruksi script bot... (mis. buat command .saldo)"></textarea>
       <div class="as-bar">
         <div class="as-bar-l">
-          <select id="modelSel" class="as-select" aria-label="Pilih Model AI">
-            <option value="qwen/qwen3.8-27b">Qwen 3.8 27B (Coding)</option>
-            <option value="openai/gpt-oss-120b">GPT-OSS 120B (Smart)</option>
-            <option value="openai/gpt-oss-20b">GPT-OSS 20B (Cepat)</option>
-          </select>
+          <button type="button" id="modelBtn" class="as-model-btn" aria-label="Pilih Model AI">✨ <span id="modelBtnTxt">Qwen 3.8 27B · Low</span> ▾</button>
           <span class="as-limit-note" id="limitNote">Kuota harian: 5/5</span>
         </div>
         <button type="submit" id="sendBtn" class="as-send" aria-label="Kirim">
@@ -305,20 +345,118 @@
   </div>
 </div>
 
+<div class="as-sheet-bg" id="sheetBg">
+  <div class="as-sheet" role="dialog" aria-modal="true" aria-label="Pengaturan Model & Kuota">
+    <div class="as-handle"></div>
+    <div id="shViewModels">
+      <div class="as-sh-hd"><button type="button" disabled>Model</button><button type="button" id="shClose" aria-label="Tutup">&times;</button></div>
+      <div id="shModelList"></div>
+      <div class="as-sh-sep">Available on paid plans. Not included with your current plan.</div>
+      <a class="as-sh-row" href="/pricing"><span>Claude Sonnet 5.5</span><span class="paid">Paid plan &#8599;</span></a>
+      <a class="as-sh-row" href="/pricing"><span>Claude Opus 5.5</span><span class="paid">Paid plan &#8599;</span></a>
+      <a class="as-sh-row" href="/pricing"><span>Gemini Carbon</span><span class="paid">Paid plan &#8599;</span></a>
+      <div class="as-sh-sep" style="padding-bottom:0;margin-top:6px"></div>
+      <button type="button" class="as-sh-row" id="shOpenUsage"><span>View Usage</span><span>&rsaquo;</span></button>
+      <div class="as-sh-foot">
+        <div><b>Starter Quota</b><small>Higher limits on AI Pro / Nitro</small></div>
+        <a class="as-upg" href="/pricing">Upgrade</a>
+      </div>
+    </div>
+    <div id="shViewEffort" hidden>
+      <div class="as-sh-hd"><button type="button" id="shBackEffort">&lsaquo; <span id="shEffortTitle">Thinking effort</span></button></div>
+      <div id="shEffortList"></div>
+    </div>
+    <div id="shViewUsage" hidden>
+      <div class="as-sh-hd"><button type="button" id="shBackUsage">&lsaquo; Usage</button></div>
+      <div class="as-sh-row" style="cursor:default">
+        <div><div>Groq Coding Models</div><small style="color:#94a3b8;font-weight:500" id="shUsageSub">Daily limit, resets tomorrow</small></div>
+        <div style="display:flex;align-items:center;gap:8px"><span id="shUsagePct">100% left</span><span class="as-ring" id="shUsageRing"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   var DAILY_LIMIT = 5;
   var today = new Date().toISOString().slice(0, 10);
   var QKEY = "aya_ai_script_quota_" + today;
+  var MODELS = [
+    { id: "qwen/qwen3.8-27b", name: "Qwen 3.8 27B", tag: "New" },
+    { id: "openai/gpt-oss-120b", name: "GPT-OSS 120B", tag: "" },
+    { id: "openai/gpt-oss-20b", name: "GPT-OSS 20B", tag: "Fast" }
+  ];
+  var EFFORTS = ["Low", "Medium", "High", "Extra High"];
+  var activeModel = MODELS[0].id;
+  var activeEffort = "Low";
 
   var main = document.getElementById("chatMain");
   var empty = document.getElementById("emptyState");
   var form = document.getElementById("composerForm");
   var inp = document.getElementById("promptIn");
-  var sel = document.getElementById("modelSel");
+  var modelBtn = document.getElementById("modelBtn");
+  var modelBtnTxt = document.getElementById("modelBtnTxt");
   var sendBtn = document.getElementById("sendBtn");
   var quotaBadge = document.getElementById("quotaBadge");
   var limitNote = document.getElementById("limitNote");
+
+  var sheetBg = document.getElementById("sheetBg");
+  var shModels = document.getElementById("shViewModels");
+  var shEffort = document.getElementById("shViewEffort");
+  var shUsage = document.getElementById("shViewUsage");
+  var shModelList = document.getElementById("shModelList");
+  var shEffortList = document.getElementById("shEffortList");
+  var shEffortTitle = document.getElementById("shEffortTitle");
+  var shUsagePct = document.getElementById("shUsagePct");
+  var shUsageRing = document.getElementById("shUsageRing");
+
+  function modelObj() { return MODELS.find(function (m) { return m.id === activeModel; }) || MODELS[0]; }
+  function renderModelBtn() { modelBtnTxt.textContent = modelObj().name + " · " + activeEffort; }
+  function showView(v) {
+    shModels.hidden = v !== "models";
+    shEffort.hidden = v !== "effort";
+    shUsage.hidden = v !== "usage";
+  }
+  function renderSheetModels() {
+    shModelList.innerHTML = MODELS.map(function (m) {
+      var on = m.id === activeModel;
+      return '<button type="button" class="as-sh-row" data-mid="' + m.id + '">' +
+        '<span>' + m.name + (on ? ' <span class="sub">' + activeEffort + '</span>' : '') + (m.tag ? '<span class="tag">' + m.tag + '</span>' : '') + '</span>' +
+        '<span>' + (on ? '&#10003; ' : '') + '&rsaquo;</span></button>';
+    }).join("");
+    shModelList.querySelectorAll("[data-mid]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        activeModel = b.getAttribute("data-mid");
+        renderModelBtn();
+        renderSheetModels();
+        shEffortTitle.textContent = modelObj().name;
+        renderSheetEffort();
+        showView("effort");
+      });
+    });
+  }
+  function renderSheetEffort() {
+    shEffortList.innerHTML = EFFORTS.map(function (ef) {
+      var on = ef === activeEffort;
+      return '<button type="button" class="as-sh-row" data-ef="' + ef + '"><span>' + ef + '</span><span>' + (on ? '&#10003;' : '') + '</span></button>';
+    }).join("");
+    shEffortList.querySelectorAll("[data-ef]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        activeEffort = b.getAttribute("data-ef");
+        renderModelBtn();
+        renderSheetEffort();
+        showView("models");
+        renderSheetModels();
+      });
+    });
+  }
+  modelBtn.addEventListener("click", function () { renderSheetModels(); showView("models"); sheetBg.classList.add("open"); });
+  document.getElementById("shClose").addEventListener("click", function () { sheetBg.classList.remove("open"); });
+  document.getElementById("shOpenUsage").addEventListener("click", function () { renderQuota(); showView("usage"); });
+  document.getElementById("shBackEffort").addEventListener("click", function () { showView("models"); });
+  document.getElementById("shBackUsage").addEventListener("click", function () { showView("models"); });
+  sheetBg.addEventListener("click", function (e) { if (e.target === sheetBg) sheetBg.classList.remove("open"); });
+  renderModelBtn();
 
   function getUsed() {
     try { return parseInt(localStorage.getItem(QKEY) || "0", 10) || 0; } catch (_) { return 0; }
@@ -330,8 +468,11 @@
   }
   function renderQuota() {
     var rem = Math.max(0, DAILY_LIMIT - getUsed());
+    var pct = Math.round((rem / DAILY_LIMIT) * 100);
     quotaBadge.textContent = "Starter · " + rem + "/" + DAILY_LIMIT;
     limitNote.textContent = "Kuota harian: " + rem + "/" + DAILY_LIMIT;
+    if (shUsagePct) shUsagePct.textContent = pct + "% left";
+    if (shUsageRing) shUsageRing.style.background = "conic-gradient(#7c3aed " + pct + "%, rgba(148,163,184,0.22) 0)";
     if (rem <= 0) {
       quotaBadge.style.borderColor = "rgba(248,113,113,.5)";
       quotaBadge.style.color = "#fecaca";
@@ -410,7 +551,7 @@
     fetch("/api/public/ai-chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mode: "code", model: sel.value, message: q }),
+      body: JSON.stringify({ mode: "code", model: activeModel, message: q }),
     })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
