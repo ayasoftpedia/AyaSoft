@@ -516,6 +516,41 @@ app.post("/api/public/ai-chat", async (req, res) => {
       body: JSON.stringify({ model, messages: [sys, ...clean], temperature: body.mode === "code" ? ef.temp : 0.5, max_tokens: body.mode === "code" ? ef.maxTokens : 450 }),
     });
 
+    const openrouterModels = new Set([
+      "openrouter/free",
+      "google/gemma-3-27b-it:free",
+      "meta-llama/llama-3.3-70b-instruct:free",
+      "deepseek/deepseek-r1:free",
+    ]);
+    let orKey = process.env.OPENROUTER_API_KEY || "";
+    if (!orKey) {
+      try {
+        const ocfg = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "openrouter-config.json"), "utf8"));
+        if (ocfg && ocfg.apiKey) orKey = String(ocfg.apiKey).trim();
+      } catch {}
+    }
+    const callOpenRouter = (model) => fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${orKey}`,
+        "HTTP-Referer": "https://ayasoft.my.id",
+        "X-Title": "AYASOFT AI",
+      },
+      signal: AbortSignal.timeout(35000),
+      body: JSON.stringify({ model, messages: [sys, ...clean], temperature: body.mode === "code" ? ef.temp : 0.5, max_tokens: body.mode === "code" ? ef.maxTokens : 450 }),
+    });
+
+    if (openrouterModels.has(body.model) && orKey) {
+      let r = await callOpenRouter(body.model);
+      if (!r.ok && body.model !== "openrouter/free") r = await callOpenRouter("openrouter/free");
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) return res.status(502).json({ ok: false, error: d?.error?.message || "OpenRouter sedang sibuk, coba lagi sebentar." });
+      const reply = d?.choices?.[0]?.message?.content?.trim();
+      if (!reply) return res.status(502).json({ ok: false, error: "Tidak ada balasan dari AI." });
+      return res.json({ ok: true, reply });
+    }
+
     const allowedModels = new Set(["qwen/qwen3.8-27b", "openai/gpt-oss-120b", "openai/gpt-oss-20b"]);
     const preferred = allowedModels.has(body.model) ? body.model : (body.mode === "code" ? "qwen/qwen3.8-27b" : "openai/gpt-oss-120b");
     let r = await callGroq(preferred);
