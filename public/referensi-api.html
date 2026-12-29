@@ -737,7 +737,7 @@ document.addEventListener("click", function (e) {
     </details>
     <article class="ref-body" id="refBody">
 <section class="ref-sec" id="dasar" aria-labelledby="dasar-h"><h2 id="dasar-h">Dasar</h2>
-<div class="ref-note info">Versi API <b>v1.5.0</b> · diperbarui 13 Desember 2026 (AyaSoft <b id="refBotVer">v2.5.0</b>). Riwayat perubahan ada di Riwayat versi.</div>
+<div class="ref-note info">Versi API <b>v1.8.0</b> · diperbarui 20 Desember 2026 (AyaSoft <b id="refBotVer">v2.7.0</b>). Riwayat perubahan ada di Riwayat versi.</div>
 <ul><li><b>Bahasa:</b> JavaScript. <code>async / await</code>, <code>Promise</code>, <code>JSON</code>, <code>Math</code>, <code>Date</code>, <code>String</code> / <code>Array</code> / <code>Object</code>, dll tersedia.</li><li><code>Math.random()</code> berfungsi acak (di-seed entropy host tiap eksekusi), aman dipakai untuk command acak.</li><li><b><code>Date</code> memakai jam asli.</b> <code>Date.now()</code> / <code>new Date()</code> mengembalikan waktu sekarang (zona waktu server: Asia/Jakarta). Untuk waktu pesan tetap pakai <code>bot.msg.timestamp</code> (unix detik dari host).</li><li><code>atob</code> / <code>btoa</code>, <code>TextEncoder</code> / <code>TextDecoder</code>, <code>Uint8Array</code> tersedia.</li><li><b>Rekursi dibatasi.</b> Rekursi yang terlalu dalam menghentikan script dengan error "rekursi terlalu dalam" (tidak bisa di-<code>catch</code>).</li><li><b>Tidak ada timer.</b> <code>setTimeout</code> / <code>setInterval</code> tidak tersedia. Hanya <code>Promise</code> / <code>await</code> (microtask) yang jalan. Untuk jeda nyata pakai <code>await bot.sleep(ms)</code> (lihat bawah). Tidak ada penjadwalan lintas-pesan; eksekusi sekali-jalan dengan budget 100 detik.</li><li><b>Cara dipicu:</b> script jalan saat user mengetik <code>prefix</code> + nama script (atau alias). Mis. script <code>cuaca</code> dipicu <code>#cuaca jakarta</code>.</li><li><b>Command bawaan diutamakan.</b> Kalau nama/alias sama dengan command bawaan yang aktif, yang jalan command bawaan. Tapi kalau command bawaan itu nonaktif/maintenance, bot fallback menjalankan script dengan trigger yang sama.</li><li><b>Harus di-approve.</b> Saat mode approval aktif, script jalan setelah di-approve admin. Mengedit kode setelah approve bikin perlu di-approve ulang.</li><li><b>Membalas user:</b> panggil <code>bot.reply(...)</code>. Selain itu, kalau script me-<code>return</code> sebuah string, string itu juga otomatis dibalas.</li></ul>
 <div class="ref-code"><button type="button" class="ref-copy" aria-label="Salin kode">Salin</button><pre><code>// contoh paling sederhana
 bot.reply("Halo " + bot.msg.pushName + "!")</code></pre></div>
@@ -1337,8 +1337,47 @@ try {
   bot.reply("Gagal mengambil gambar anjing: " + e.message)
 }</code></pre></div>
 </section>
+<section class="ref-sec" id="fitur-baru-v18" aria-labelledby="fitur-baru-v18-h"><h2 id="fitur-baru-v18-h">Fitur Baru v1.6.0 – v1.8.0</h2>
+<h3>bot.users.get(jid) – data user lain + update terbatas (v1.6.0)</h3>
+<p>Ambil dan ubah data user mana pun di bot ini berdasarkan JID. Mengembalikan objek dengan properti yang sama seperti <code>bot.user</code>, atau <code>null</code> jika user belum tercatat. Gunakan <code>.update({ level, limit, balance, xp })</code> dengan whitelist yang sama.</p>
+<div class="ref-code"><button type="button" class="ref-copy" aria-label="Salin kode">Salin</button><pre><code>const target = bot.msg.mentions[0] || bot.msg.quotedSender
+if (!target) return "Tag atau reply user yang mau dicek"
+const u = bot.users.get(target)
+if (!u) return "User belum terdaftar"
+return "Level " + u.level + " · XP " + u.xp + " · " + (u.isPremium ? "premium" : "standar")</code></pre></div>
+
+<h3>bot.groups.fromLink(link) – info grup dari link undangan (v1.6.0)</h3>
+<p>Ambil ID dan info dasar grup dari link undangan tanpa join. Mengembalikan <code>{ id, subject, owner, desc, creation, size }</code> atau <code>null</code> bila link tidak valid.</p>
+<div class="ref-code"><button type="button" class="ref-copy" aria-label="Salin kode">Salin</button><pre><code>const g = bot.groups.fromLink(bot.msg.arg)
+if (!g) return bot.mess.invLink
+return "ID: " + g.id + "\nNama: " + g.subject + "\nAnggota: " + g.size</code></pre></div>
+
+<h3>bot.groups.join(link) – masukkan bot ke grup lewat link (v1.7.0)</h3>
+<p>Bot bergabung ke grup dari link undangan. Berhasil: <code>{ ok: true, id, already }</code>. Gagal wajar: <code>{ ok: false, reason }</code> (<code>"invalid"</code>, <code>"revoked"</code>, <code>"restricted"</code>). Batasi akses sendiri (misalnya cek <code>bot.msg.isOwner</code>).</p>
+<div class="ref-code"><button type="button" class="ref-copy" aria-label="Salin kode">Salin</button><pre><code>if (!bot.msg.isOwner) return bot.mess.OnlyOwner
+const r = bot.groups.join(bot.msg.arg)
+if (r.ok) return r.already ? "Bot sudah ada di grup itu" : "Berhasil join " + r.id
+return r.reason === "restricted" ? "Akun bot dibatasi WhatsApp." : bot.mess.invLink</code></pre></div>
+
+<h3>bot.group.warn – warn member grup (v1.8.0)</h3>
+<p>Hitungan warn sama dengan <code>#warn</code>, <code>#cekwarn</code>, dan <code>#listwarn</code>. Ketiga fungsi (<code>add(jid)</code>, <code>get(jid)</code>, <code>reset(jid)</code>) mengembalikan <code>{ count, max, reached }</code>.</p>
+<div class="ref-code"><button type="button" class="ref-copy" aria-label="Salin kode">Salin</button><pre><code>if (!bot.msg.isGroup) return "Khusus grup"
+if (!bot.msg.isGroupAdmin) return "Khusus admin"
+const target = bot.msg.mentions[0] || bot.msg.quotedSender
+if (!target) return "Tag atau reply member yang mau diberi warn"
+const w = bot.group.warn.add(target)
+if (!w.reached) return bot.reply({ text: "@" + target.split("@")[0] + " diperingati (" + w.count + "/" + w.max + ")", mentions: [target] })
+bot.group.kick(target)
+bot.group.warn.reset(target)</code></pre></div>
+</section>
 <section class="ref-sec" id="riwayat" aria-labelledby="riwayat-h"><h2 id="riwayat-h">Riwayat versi</h2>
 <p>Versi API custom script memakai semver sendiri (independen dari versi rilis bot, tetapi tiap entri mencatat di rilis bot mana fitur itu tersedia).</p>
+<h3>v1.8.0 – AyaSoft v2.7.0 (20 Desember 2026)</h3>
+<ul><li><code>bot.group.warn.add(jid)</code> / <code>.get(jid)</code> / <code>.reset(jid)</code> – beri, cek, dan hapus warn member; hitungannya sama dengan <code>#warn</code>.</li></ul>
+<h3>v1.7.0 – AyaSoft v2.6.0 (10 Desember 2026)</h3>
+<ul><li><code>bot.groups.join(link)</code> – masukkan bot ke grup lewat link undangan; hasil <code>{ ok, id, already }</code> atau <code>{ ok: false, reason }</code>.</li></ul>
+<h3>v1.6.0 – AyaSoft v2.5.5 (5 Desember 2026)</h3>
+<ul><li><code>bot.users.get(jid)</code> – baca &amp; ubah data user lain di bot ini (snapshot sama seperti <code>bot.user</code>, plus <code>.update()</code> dengan whitelist yang sama).</li><li><code>bot.groups.fromLink(link)</code> – ambil ID &amp; info dasar grup dari link undangan tanpa join; <code>null</code> kalau link tidak valid/di-reset.</li></ul>
 <h3>v1.5.0 – AyaSoft v2.5.0 (13 Desember 2026)</h3>
 <ul><li><code>bot.MessageBuilder</code> (alias <code>bot.MB</code>) – builder pesan lengkap: <code>Button</code>, <code>ButtonV2</code>, <code>Carousel</code>, <code>AIRich</code>, kartu A2UI/Bloks, mini app HTML, file artifact, section Meta AI, dan pembaca pesan rich.</li><li><code>bot.msg.chat</code> – JID chat pesan pemicu.</li><li><code>bot.sendHtml(html, fallbackText?, opts?)</code> – kartu HTML sekarang langsung tampil tanpa tombol unduh (<code>opts.bypassDownload</code>, bawaan <code>true</code>; beri <code>false</code> untuk mini app beranimasi).</li></ul>
 <h3>v1.4.1 – AyaSoft v2.4.0 (12 Desember 2026)</h3>
