@@ -656,6 +656,7 @@ app.post("/api/ai/chat", auth.requireAuth, async (req, res) => {
     }
 
     let r;
+    const startedAt = Date.now();
     const attachments = Array.isArray(body.attachments) ? body.attachments.slice(0, 5) : [];
     const apiMessages = clean.map((m) => ({ role: m.role, content: m.content }));
     if (attachments.length && apiMessages.length) {
@@ -706,12 +707,14 @@ app.post("/api/ai/chat", auth.requireAuth, async (req, res) => {
       ? Number(rawUsage.completion_tokens)
       : Math.ceil(reply.length / 4);
 
+    const durationMs = Date.now() - startedAt;
     const settled = await aiUsage.settleCredits(user.id, isPro, txId, {
       ok: true,
       requestedModelId: model.id,
       actualModelId: d.model || model.id,
       inputTokens,
       outputTokens,
+      durationMs,
       estimated: !hasActualUsage,
       requestId,
       responsePayload: null,

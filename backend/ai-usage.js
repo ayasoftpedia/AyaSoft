@@ -133,13 +133,15 @@ function ensureUserState(userId, isPro, cfg, now = Date.now()) {
   return u;
 }
 
-function computeCredits(inputTokens, outputTokens, multiplier, cfg) {
+function computeCredits(inputTokens, outputTokens, multiplier, cfg, durationMs = 0) {
   const inT = Math.max(0, Number(inputTokens) || 0);
   const outT = Math.max(0, Number(outputTokens) || 0);
   const mult = Math.max(0.1, Number(multiplier) || 1);
   const inW = Number(cfg.inputWeight) || 1;
   const outW = Number(cfg.outputWeight) || 2;
-  return Math.max(1, Math.ceil(((inT * inW) + (outT * outW)) * mult / 1000));
+  const tokenCredits = Math.ceil(((inT * inW) + (outT * outW)) * mult / 1000);
+  const timeBonus = Math.floor(Math.max(0, Number(durationMs) || 0) / 4000);
+  return Math.max(1, tokenCredits + timeBonus);
 }
 
 function resolveActualMultiplier(requestedModelId, actualModelId, cfg) {
@@ -236,7 +238,7 @@ async function reserveCredits(userId, isPro, modelId, requestId) {
   });
 }
 
-async function settleCredits(userId, isPro, txId, { ok, requestedModelId, actualModelId, inputTokens, outputTokens, estimated, requestId, responsePayload }) {
+async function settleCredits(userId, isPro, txId, { ok, requestedModelId, actualModelId, inputTokens, outputTokens, durationMs, estimated, requestId, responsePayload }) {
   return withUserLock(userId, async () => {
     const cfg = getConfig();
     const all = getAllUsersState();
@@ -257,7 +259,7 @@ async function settleCredits(userId, isPro, txId, { ok, requestedModelId, actual
       tx.credits = 0;
     } else {
       const { multiplier, matchedModel } = resolveActualMultiplier(requestedModelId, actualModelId, cfg);
-      const actualCredits = computeCredits(inputTokens, outputTokens, multiplier, cfg);
+      const actualCredits = computeCredits(inputTokens, outputTokens, multiplier, cfg, durationMs);
       const diff = actualCredits - reserved;
       // Adjust weekly
       u.weekly.remaining = Math.max(0, u.weekly.remaining - diff);
