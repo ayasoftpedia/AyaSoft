@@ -16,6 +16,8 @@ const {
 const multer = require("multer");
 const auth = require("./auth");
 const aiUsage = require("./ai-usage");
+const aiCollab = require("./ai-collab");
+setInterval(() => { try { aiCollab.runCleanupWorker(); } catch {} }, 6 * 60 * 60 * 1000);
 const U = require("./userdata");
 const E = require("./economy");
 const { onMessages, onParticipants } = require("./handler");
@@ -607,9 +609,14 @@ app.post("/api/ai/chat", auth.requireAuth, async (req, res) => {
     };
     const ef = effortMap[body.effort] || effortMap.High;
 
+    const mem = aiCollab.getProjectMemory(user.id);
+    const memNote = (mem && (mem.projectName || mem.goal || mem.techStack || mem.notes))
+      ? `\n[Project Memory Pengguna: Project=${mem.projectName || "-"}; Tujuan=${mem.goal || "-"}; Stack=${mem.techStack || "-"}; Catatan=${mem.notes || "-"}]`
+      : "";
+
     const sys = {
       role: "system",
-      content: "Kamu adalah Velza, asisten AI profesional dari AYASOFT (setara Claude, ChatGPT, dan Google Antigravity). Jawab dalam bahasa yang digunakan pengguna secara natural, mendalam, akurat, dan terstruktur tanpa batasan panjang buatan. Untuk pertanyaan sederhana, jawab langsung dan jelas; untuk analisis teknis atau coding, jelaskan akar masalah, pertimbangkan edge case, dan berikan kode lengkap siap pakai. Jika pengguna meminta script bot WhatsApp dengan referensi API Custom Script AyaSoft, gunakan API bot.* v1.8.0 tanpa require/import/fs/process/setTimeout/setInterval. Jangan mengarang informasi yang tidak pasti."
+      content: "Kamu adalah Velza, asisten AI profesional dari AYASOFT (setara Claude, ChatGPT, dan Google Antigravity). Jawab dalam bahasa yang digunakan pengguna secara natural, mendalam, akurat, dan terstruktur tanpa batasan panjang buatan. Untuk pertanyaan sederhana, jawab langsung dan jelas; untuk analisis teknis atau coding, jelaskan akar masalah, pertimbangkan edge case, dan berikan kode lengkap siap pakai. Jika pengguna meminta script bot WhatsApp dengan referensi API Custom Script AyaSoft, gunakan API bot.* v1.8.0 tanpa require/import/fs/process/setTimeout/setInterval. Jangan mengarang informasi yang tidak pasti." + memNote
     };
 
     let apiKey = "";
@@ -694,8 +701,21 @@ app.post("/api/ai/chat", auth.requireAuth, async (req, res) => {
       responsePayload: null,
     });
 
+    const lastUserMsg = clean[clean.length - 1] ? clean[clean.length - 1].content : "";
+    const savedChat = aiCollab.saveChatTurn(user.id, body.chatId || null, {
+      userMessage: lastUserMsg,
+      assistantMessage: reply,
+      modelId: d.model || model.id,
+      creditsUsed: settled.tx ? settled.tx.credits : 1,
+      inputTokens,
+      outputTokens,
+      requestId,
+    });
+
     const responsePayload = {
       ok: true,
+      chatId: savedChat ? savedChat.id : (body.chatId || null),
+      chatTitle: savedChat ? savedChat.title : null,
       reply,
       finishReason: choice.finish_reason || "stop",
       actualModel: d.model || model.id,
@@ -776,6 +796,62 @@ app.post("/api/admin/ai/users/:userId/adjust", auth.requireAuth, requireAiAdmin,
   aiUsage.saveAllUsersState(all);
   aiUsage.addAudit({ adminId: req.adminUser.id, action: "adjust_user", targetUserId: userId, detail: body });
   res.json({ ok: true, user: u });
+});
+
+// ===== AI PERSISTENT CHATS, MEMORY & STRICT APPROVAL GATE =====
+app.get("/api/ai/chats", auth.requireAuth, (req, res) => {
+  res.json({ ok: true, chats: aiCollab.listUserChats(req.userId, req.query.q || "") });
+});
+
+app.get("/api/ai/chats/:id", auth.requireAuth, (req, res) => {
+  const c = aiCollab.getUserChat(req.userId, req.params.id, true);
+  if (!c) return res.status(404).json({ ok: false, error: "Percakapan tidak ditemukan." });
+  res.json({ ok: true, chat: c });
+});
+
+app.patch("/api/ai/chats/:id", auth.requireAuth, (req, res) => {
+  const c = aiCollab.renameUserChat(req.userId, req.params.id, (req.body && req.body.title) || "");
+  if (!c) return res.status(404).json({ ok: false, error: "Percakapan tidak ditemukan." });
+  res.json({ ok: true, chat: c });
+});
+
+app.delete("/api/ai/chats/:id", auth.requireAuth, (req, res) => {
+  const ok = aiCollab.deleteUserChat(req.userId, req.params.id);
+  if (!ok) return res.status(404).json({ ok: false, error: "Percakapan tidak ditemukan." });
+  res.json({ ok: true });
+});
+
+app.delete("/api/ai/chats", auth.requireAuth, (req, res) => {
+  const removed = aiCollab.clearUserChats(req.userId);
+  res.json({ ok: true, removed });
+});
+
+app.get("/api/ai/memory", auth.requireAuth, (req, res) => {
+  res.json({ ok: true, memory: aiCollab.getProjectMemory(req.userId) });
+});
+
+app.put("/api/ai/memory", auth.requireAuth, (req, res) => {
+  const memory = aiCollab.saveProjectMemory(req.userId, req.body || {});
+  res.json({ ok: true, memory });
+});
+
+app.post("/api/ai/approvals", auth.requireAuth, (req, res) => {
+  const b = req.body || {};
+  const r = aiCollab.createApprovalRequest(req.userId, b.chatId || null, b.toolName, b.args || {}, b.description || "");
+  if (!r.ok) return res.status(400).json(r);
+  res.json(r);
+});
+
+app.post("/api/ai/approvals/:id/approve", auth.requireAuth, (req, res) => {
+  const r = aiCollab.executeApprovedAction(req.userId, req.params.id, req.body && req.body.args !== undefined ? req.body.args : null);
+  if (!r.ok) return res.status(r.status || 400).json(r);
+  res.json(r);
+});
+
+app.post("/api/ai/approvals/:id/reject", auth.requireAuth, (req, res) => {
+  const r = aiCollab.rejectApprovalRequest(req.userId, req.params.id);
+  if (!r.ok) return res.status(r.status || 400).json(r);
+  res.json(r);
 });
 
 app.get("/api/public/stats", (_req, res) => {

@@ -655,6 +655,9 @@
     <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
   </button>
   <div class="top-right">
+    <button type="button" class="icon-btn" id="historyBtn" title="Riwayat Percakapan" aria-label="Riwayat Percakapan">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+    </button>
     <button class="icon-btn" id="bellBtn" aria-label="Notifikasi" aria-haspopup="true" aria-expanded="false">
       <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
     </button>
@@ -781,6 +784,23 @@
         </div>
       </div>
     </form>
+  </div>
+</div>
+
+<div class="as-sheet-bg" id="historySheetBg">
+  <div class="as-sheet" role="dialog" aria-modal="true" aria-label="Riwayat Percakapan">
+    <div class="as-handle"></div>
+    <div class="as-sh-hd">
+      <button type="button" disabled>Riwayat Chat</button>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button type="button" id="histNewBtn" class="as-new-btn" style="padding:4px 10px;font-size:11.5px">+ Chat Baru</button>
+        <button type="button" id="histClose" aria-label="Tutup">&times;</button>
+      </div>
+    </div>
+    <div style="padding:0 4px 10px">
+      <input type="search" id="histSearch" placeholder="Cari percakapan..." style="width:100%;padding:8px 12px;border-radius:10px;border:1px solid rgba(148,163,184,0.22);background:rgba(30,41,59,0.55);color:inherit;font:13px Inter,system-ui,sans-serif;outline:none" />
+    </div>
+    <div class="as-sh-scroll" id="histList" style="min-height:140px"></div>
   </div>
 </div>
 
@@ -1119,6 +1139,102 @@
   var shUsageUsed = document.getElementById("shUsageUsed");
   var serverUsage = null;
   var chatHistory = [];
+  var activeChatId = null;
+
+  var histBg = document.getElementById("historySheetBg");
+  var histBtn = document.getElementById("historyBtn");
+  var histClose = document.getElementById("histClose");
+  var histNewBtn = document.getElementById("histNewBtn");
+  var histSearch = document.getElementById("histSearch");
+  var histList = document.getElementById("histList");
+
+  function groupLabel(ts) {
+    var diff = Date.now() - (ts || 0);
+    if (diff < 86400000) return "Hari ini";
+    if (diff < 2 * 86400000) return "Kemarin";
+    if (diff < 7 * 86400000) return "7 hari terakhir";
+    return "30 hari terakhir";
+  }
+  function loadHistList(q) {
+    if (!histList) return;
+    histList.innerHTML = '<div style="padding:16px;text-align:center;color:#94a3b8;font-size:13px">Memuat riwayat...</div>';
+    fetch("/api/ai/chats" + (q ? "?q=" + encodeURIComponent(q) : ""), { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var chats = (d && d.chats) || [];
+        if (!chats.length) {
+          histList.innerHTML = '<div style="padding:18px;text-align:center;color:#94a3b8;font-size:13px">Belum ada riwayat percakapan.</div>';
+          return;
+        }
+        var groups = {};
+        chats.forEach(function (c) {
+          var g = groupLabel(c.last_activity_at);
+          if (!groups[g]) groups[g] = [];
+          groups[g].push(c);
+        });
+        histList.innerHTML = Object.keys(groups).map(function (g) {
+          return '<div class="as-sh-sep" style="margin-top:4px">' + g + '</div>' +
+            groups[g].map(function (c) {
+              return '<div class="as-sh-row" style="justify-content:space-between;gap:8px">' +
+                '<button type="button" data-open-chat="' + c.id + '" style="flex:1;min-width:0;text-align:left;background:none;border:0;color:inherit;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' +
+                  c.title +
+                  '<div style="font-size:11.5px;color:#94a3b8;font-weight:400;overflow:hidden;text-overflow:ellipsis">' + (c.preview || "Percakapan") + '</div>' +
+                '</button>' +
+                '<button type="button" data-del-chat="' + c.id + '" title="Hapus" style="background:none;border:0;color:#f87171;cursor:pointer;font-size:15px;padding:4px 6px">&times;</button>' +
+              '</div>';
+            }).join("");
+        }).join("");
+        histList.querySelectorAll("[data-open-chat]").forEach(function (b) {
+          b.addEventListener("click", function () { openSavedChat(b.getAttribute("data-open-chat")); });
+        });
+        histList.querySelectorAll("[data-del-chat]").forEach(function (b) {
+          b.addEventListener("click", function (e) {
+            e.stopPropagation();
+            var id = b.getAttribute("data-del-chat");
+            fetch("/api/ai/chats/" + encodeURIComponent(id), { method: "DELETE", credentials: "same-origin" })
+              .then(function () {
+                if (activeChatId === id) startNewChat();
+                loadHistList(histSearch ? histSearch.value : "");
+              });
+          });
+        });
+      }).catch(function () {});
+  }
+  function startNewChat() {
+    activeChatId = null;
+    chatHistory = [];
+    main.querySelectorAll(".as-msg").forEach(function (m) { m.remove(); });
+    if (empty) { empty.classList.remove("is-hiding"); empty.style.display = ""; }
+    nextWelcomeSlide();
+    attachedFiles = [];
+    renderAttachments();
+    inp.value = "";
+    if (histBg) histBg.classList.remove("open");
+  }
+  function openSavedChat(id) {
+    fetch("/api/ai/chats/" + encodeURIComponent(id), { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.chat) return;
+        activeChatId = d.chat.id;
+        chatHistory = (d.chat.messages || []).map(function (m) { return { role: m.role, content: m.content }; });
+        main.querySelectorAll(".as-msg").forEach(function (m) { m.remove(); });
+        if (empty) empty.style.display = "none";
+        (d.chat.messages || []).forEach(function (m) {
+          if (m.role === "user") addUser(m.content);
+          else {
+            var b = addBotLoading();
+            fillBotCode(b, m.content, false);
+          }
+        });
+        if (histBg) histBg.classList.remove("open");
+      }).catch(function () {});
+  }
+  if (histBtn && histBg) histBtn.addEventListener("click", function () { histBg.classList.add("open"); loadHistList(""); });
+  if (histClose && histBg) histClose.addEventListener("click", function () { histBg.classList.remove("open"); });
+  if (histBg) histBg.addEventListener("click", function (e) { if (e.target === histBg) histBg.classList.remove("open"); });
+  if (histNewBtn) histNewBtn.addEventListener("click", startNewChat);
+  if (histSearch) histSearch.addEventListener("input", function () { loadHistList(histSearch.value); });
 
   var sheetBg = document.getElementById("sheetBg");
   var shModels = document.getElementById("shViewModels");
@@ -1365,6 +1481,7 @@
       credentials: "same-origin",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        chatId: activeChatId,
         model: activeModel,
         effort: activeEffort,
         requestId: reqId,
@@ -1379,6 +1496,7 @@
           refreshUsage();
           return;
         }
+        if (res.d.chatId) activeChatId = res.d.chatId;
         chatHistory.push({ role: "assistant", content: res.d.reply });
         if (res.d.usage) applyServerUsage(res.d.usage);
         fillBotCode(wait, res.d.reply, false);
