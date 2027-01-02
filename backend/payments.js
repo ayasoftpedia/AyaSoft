@@ -8,42 +8,6 @@ const DAY = 24 * 60 * 60 * 1000;
 const ORDER_TTL = 30 * 60 * 1000; // pesanan berlaku 30 menit untuk auto-approve
 // Terimanta API (QRIS charge). Aktif jika TERIMANTA_API_KEY (paysk_...) diisi.
 // Kunci paysk_test_... = sandbox (tanpa uang sungguhan), paysk_... = live.
-function crc16ccitt(str) {
-  let crc = 0xFFFF;
-  for (let i = 0; i < str.length; i++) {
-    crc ^= str.charCodeAt(i) << 8;
-    for (let j = 0; j < 8; j++) {
-      crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
-      crc &= 0xFFFF;
-    }
-  }
-  return crc.toString(16).toUpperCase().padStart(4, "0");
-}
-
-function toDynamicQris(staticQris, amount) {
-  let qris = String(staticQris || "").trim();
-  if (!qris || qris.length < 20) return "";
-  qris = qris.slice(0, -4).replace("010211", "010212");
-  const amtStr = String(Math.max(1, Math.round(Number(amount) || 0)));
-  const tag54 = "54" + String(amtStr.length).padStart(2, "0") + amtStr;
-  const idx = qris.indexOf("5802ID");
-  if (idx === -1) return "";
-  const body = qris.slice(0, idx) + tag54 + qris.slice(idx);
-  return body + crc16ccitt(body);
-}
-
-function getStaticQris(dataDir) {
-  try {
-    const dir = dataDir || process.env.DATA_DIR || path.join(__dirname, "..", "ayasoft-data");
-    const f = path.join(dir, "qris-dinamis.json");
-    if (fs.existsSync(f)) {
-      const d = JSON.parse(fs.readFileSync(f, "utf8"));
-      if (d && d.staticQris) return String(d.staticQris).trim();
-    }
-  } catch {}
-  return "";
-}
-
 const TM = { base: "https://terimanta.ashari.tech", key: process.env.TERIMANTA_API_KEY || "", whsec: process.env.TERIMANTA_WEBHOOK_SECRET || "" };
 const terimantaOn = () => !!TM.key;
 const terimantaSandbox = () => TM.key.startsWith("paysk_test_");
@@ -278,17 +242,11 @@ module.exports = function mountPayments(app, admin, { auth, DATA_DIR, audit, adm
     const pr = calcPricing(plan, String(req.body?.voucherCode || "").trim(), req.body?.qty || 1, now);
     if (pr.error) return res.status(400).json({ error: pr.error });
     const basePrice = pr.finalPrice;
-    const staticQris = getStaticQris(DATA_DIR) || db.settings.staticQris || "";
+    const used = new Set(db.orders.filter((o) => o.status === "pending" && o.expiresAt > now).map((o) => o.amount));
     const prefCode = Number(req.body?.adminFee);
-    let code = 0;
-    if (staticQris) {
-      code = (Number.isInteger(prefCode) && prefCode >= 0 && prefCode <= 999) ? prefCode : 0;
-    } else {
-      const used = new Set(db.orders.filter((o) => o.status === "pending" && o.expiresAt > now).map((o) => o.amount));
-      code = (Number.isInteger(prefCode) && prefCode >= 1 && prefCode <= 999 && !used.has(basePrice + prefCode)) ? prefCode : 0;
-      for (let i = 0; i < 60 && !code; i++) { const c = 1 + Math.floor(Math.random() * 999); if (!used.has(basePrice + c)) code = c; }
-      if (!code) return res.status(503).json({ error: "Sedang ramai, coba lagi sebentar." });
-    }
+    let code = (Number.isInteger(prefCode) && prefCode >= 1 && prefCode <= 999 && !used.has(basePrice + prefCode)) ? prefCode : 0;
+    for (let i = 0; i < 60 && !code; i++) { const c = 1 + Math.floor(Math.random() * 999); if (!used.has(basePrice + c)) code = c; }
+    if (!code) return res.status(503).json({ error: "Sedang ramai, coba lagi sebentar." });
     if (pr.voucher) pr.voucher.used = Number(pr.voucher.used || 0) + 1;
     const u = auth.findUserById(req.userId);
     const totalDays = Number(plan.days || 30) * pr.qty;
@@ -298,20 +256,6 @@ module.exports = function mountPayments(app, admin, { auth, DATA_DIR, audit, adm
       price: basePrice, uniqueCode: code, amount: basePrice + code, days: totalDays, note: String(req.body?.note || "").slice(0, 300),
       status: "pending", createdAt: now, expiresAt: now + ORDER_TTL, decidedAt: 0, decidedBy: "",
     };
-    if (staticQris) {
-      const dyn = toDynamicQris(staticQris, order.amount);
-      if (dyn) {
-        order.gateway = "qris-dinamis";
-        order.qrString = dyn;
-        order.paymentUrl = "";
-        order.totalPayment = order.amount;
-        let qrImage = "";
-        try { qrImage = await require("qrcode").toDataURL(dyn, { margin: 1, width: 280 }); } catch (_) {}
-        db.orders.push(order);
-        save();
-        return res.json({ order, qrImage, paymentUrl: "", wa: db.settings.wa, payInfo: db.settings.payInfo, qrisUrl: db.settings.qrisUrl, sandbox: false });
-      }
-    }
     if (terimantaOn()) {
       try {
         // Idempotency-Key = ID pesanan kita: kirim ulang tidak membuat charge ganda.
@@ -603,7 +547,6 @@ module.exports = function mountPayments(app, admin, { auth, DATA_DIR, audit, adm
       discount: db.discount,
       vouchers: db.vouchers,
       webhookUrl: "/api/pay/webhook",
-      qrisDinamis: { configured: Boolean(getStaticQris(DATA_DIR) || db.settings.staticQris), hint: (getStaticQris(DATA_DIR) || "").slice(-12) },
       terimantaWebhookUrl: "/api/pay/terimanta-webhook",
       terimanta: {
         configured: terimantaOn(),
@@ -654,20 +597,6 @@ module.exports = function mountPayments(app, admin, { auth, DATA_DIR, audit, adm
   });
 
   // Ubah API Key / Webhook Secret Terimanta (sandbox paysk_test_... atau live paysk_...) langsung dari panel admin.
-  admin.put("/qris-dinamis", (req, res) => {
-    const staticQris = String(req.body?.staticQris || "").trim();
-    if (!staticQris || !staticQris.includes("5802ID")) {
-      return res.status(400).json({ error: "String QRIS statis tidak valid (harus memuat 5802ID)." });
-    }
-    try {
-      fs.writeFileSync(path.join(DATA_DIR, "qris-dinamis.json"), JSON.stringify({ staticQris }, null, 2));
-    } catch {
-      return res.status(500).json({ error: "Gagal menyimpan QRIS Dinamis." });
-    }
-    audit(req, "ubah-qris-dinamis", "Static QRIS diperbarui");
-    res.json({ ok: true, configured: true });
-  });
-
   admin.put("/terimanta", (req, res) => {
     const file = path.join(DATA_DIR, "terimanta.json");
     let prev = {};
