@@ -1907,20 +1907,22 @@
     .lnd-ttx{display:flex;flex-direction:column;min-width:0;overflow:hidden}
     .lnd-tt{font-size:12.2px;font-weight:700;color:var(--text,#eef2ff);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .lnd-ts{font-size:10.8px;color:var(--muted,#94a3b8);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .lnd-rev-card{flex:0 0 auto;width:270px;background:var(--surface,rgba(15,23,42,.58));border:1px solid var(--border,rgba(148,163,184,.16));border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
-    .lnd-rev-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .lnd-rev-card{position:relative;flex:0 0 auto;width:290px;background:var(--surface,rgba(15,23,42,.58));border:1px solid var(--border,rgba(148,163,184,.16));border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+    .lnd-rev-card::before{content:"“";position:absolute;top:8px;left:12px;font-family:Georgia,serif;font-size:34px;line-height:1;color:rgba(129,140,248,.32);pointer-events:none}
+    .lnd-rev-card::after{content:"”";position:absolute;bottom:4px;right:14px;font-family:Georgia,serif;font-size:34px;line-height:1;color:rgba(129,140,248,.32);pointer-events:none}
+    .lnd-rev-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-left:16px}
     .lnd-rev-name{font-size:13px;font-weight:700;color:var(--text,#eef2ff)}
-    .lnd-rev-role{font-size:11px;color:var(--muted,#94a3b8)}
+    .lnd-rev-role{font-size:11px;color:var(--muted,#94a3b8);margin-top:2px}
     .lnd-rev-stars{font-size:12px;color:#fbbf24;letter-spacing:1px;flex:none}
-    .lnd-rev-txt{margin:0;font-size:12.5px;line-height:1.5;color:var(--text-2,#cbd5e1);white-space:normal}
+    .lnd-rev-txt{margin:0;padding:0 6px 8px;font-size:12.5px;line-height:1.58;color:var(--text-2,#cbd5e1);white-space:normal}
   </style>
-  <div class="lnd-sec-h"><h2>Ulasan Pengguna (17)</h2><span>Pengalaman nyata menggunakan bot, respons, fitur &amp; dashboard web AyaSoft</span></div>
-  <div class="lnd-marquee" aria-label="Ulasan Pengguna AyaSoft">
-    <div class="lnd-track" id="lndRevTrack" style="animation-duration:55s"></div>
+  <div class="lnd-sec-h" style="margin-bottom:14px"><h2>Ulasan Pengguna</h2><span>Pengalaman nyata menggunakan bot, respons, fitur &amp; dashboard web AyaSoft</span></div>
+  <div class="lnd-marquee" aria-label="Ulasan Pengguna AyaSoft" style="margin-bottom:28px">
+    <div class="lnd-track" id="lndRevTrack" style="gap:16px;animation-duration:55s"></div>
   </div>
   <script>
     (function(){
-      var revs = [
+      var fallbackRevs = [
         ["Raka Pratama","Owner Grup Komunitas","★★★★★","Respon botnya ngebut banget di grup rame, anti-link dan welcome jalan otomatis tanpa delay."],
         ["Nadia Putri","Admin Store WA","★★★★★","Dashboard webnya gampang dipahami, tinggal scan QR langsung aktif 24 jam tanpa nyalain HP."],
         ["Dimas Saputra","Penyewa Bot","★★★★★","Fitur .addsewa ngebantu banget buat nyewain bot ke grup lain, masa aktif tercatat otomatis."],
@@ -1939,12 +1941,22 @@
         ["Ilham Ramadhan","Member Aktif","★★★★★","Fitur AI, search, dan utilitasnya lengkap banget, satu bot cukup buat semua kebutuhan grup."],
         ["Dina Kartika","Admin Grup Belajar","★★★★★","Dokumentasi dan FAQ-nya jelas, kalau ada kendala tinggal buka halaman status atau tiket."]
       ];
-      var el = document.getElementById("lndRevTrack");
-      if (!el) return;
-      var html = revs.map(function(r){
-        return '<div class="lnd-rev-card"><div class="lnd-rev-top"><div><div class="lnd-rev-name">'+r[0]+'</div><div class="lnd-rev-role">'+r[1]+'</div></div><span class="lnd-rev-stars">'+r[2]+'</span></div><p class="lnd-rev-txt">"'+r[3]+'"</p></div>';
-      }).join("");
-      el.innerHTML = html + html;
+      function renderRevs(list){
+        var el = document.getElementById("lndRevTrack");
+        if (!el || !list || !list.length) return;
+        var html = list.map(function(r){
+          var name = Array.isArray(r) ? r[0] : (r.name || "Pengguna");
+          var role = Array.isArray(r) ? r[1] : (r.role || "Member");
+          var stars = Array.isArray(r) ? r[2] : ("★".repeat(Math.max(1, Math.min(5, Number(r.rating || 5)))));
+          var text = Array.isArray(r) ? r[3] : (r.text || "");
+          return '<div class="lnd-rev-card"><div class="lnd-rev-top"><div><div class="lnd-rev-name">'+name+'</div><div class="lnd-rev-role">'+role+'</div></div><span class="lnd-rev-stars">'+stars+'</span></div><p class="lnd-rev-txt">'+text+'</p></div>';
+        }).join("");
+        el.innerHTML = html + html;
+      }
+      renderRevs(fallbackRevs);
+      fetch("/api/public/reviews").then(function(r){return r.ok?r.json():null;}).then(function(d){
+        if (d && Array.isArray(d.reviews) && d.reviews.length) renderRevs(d.reviews);
+      }).catch(function(){});
     })();
   </script>
   <div class="lnd-sec-h"><h2>Engineer &amp; Teknologi</h2><span>Teknologi inti di balik arsitektur AyaSoft</span></div>

@@ -468,6 +468,54 @@ setInterval(() => {
 
 
 
+const REVIEWS_FILE = path.join(DATA_DIR, "reviews.json");
+function readReviews() {
+  try {
+    if (fs.existsSync(REVIEWS_FILE)) {
+      const d = JSON.parse(fs.readFileSync(REVIEWS_FILE, "utf8"));
+      if (Array.isArray(d)) return d;
+    }
+  } catch {}
+  return [];
+}
+function writeReviews(list) {
+  try { fs.writeFileSync(REVIEWS_FILE, JSON.stringify(list, null, 2)); } catch {}
+}
+
+app.get("/api/public/reviews", (_req, res) => {
+  res.json({ ok: true, reviews: readReviews() });
+});
+
+app.get("/api/admin/reviews", auth.requireAuth, (req, res) => {
+  const u = auth.findUserById ? auth.findUserById(req.userId) : req.user;
+  if (!u || u.role !== "admin") return res.status(403).json({ error: "Akses admin diperlukan." });
+  res.json({ ok: true, reviews: readReviews() });
+});
+
+app.post("/api/admin/reviews", auth.requireAuth, (req, res) => {
+  const u = auth.findUserById ? auth.findUserById(req.userId) : req.user;
+  if (!u || u.role !== "admin") return res.status(403).json({ error: "Akses admin diperlukan." });
+  const b = req.body || {};
+  const name = String(b.name || "").trim().slice(0, 60);
+  const role = String(b.role || "Pengguna AyaSoft").trim().slice(0, 60);
+  const text = String(b.text || "").trim().slice(0, 280);
+  const rating = Math.max(1, Math.min(5, Number(b.rating || 5)));
+  if (!name || !text) return res.status(400).json({ error: "Nama dan isi ulasan wajib diisi." });
+  const list = readReviews();
+  const item = { id: "rev_" + Date.now(), name, role, rating, text, createdAt: Date.now() };
+  list.unshift(item);
+  writeReviews(list);
+  res.json({ ok: true, review: item, reviews: list });
+});
+
+app.delete("/api/admin/reviews/:id", auth.requireAuth, (req, res) => {
+  const u = auth.findUserById ? auth.findUserById(req.userId) : req.user;
+  if (!u || u.role !== "admin") return res.status(403).json({ error: "Akses admin diperlukan." });
+  const list = readReviews().filter((r) => r.id !== req.params.id);
+  writeReviews(list);
+  res.json({ ok: true, reviews: list });
+});
+
 app.get("/api/public/stats", (_req, res) => {
   try {
     const users = auth.listUsers ? auth.listUsers() : [];
