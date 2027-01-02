@@ -1320,7 +1320,7 @@ document.addEventListener("click", function (e) {
     }
     const disc = activeDisc();
     const unitAfterPromo = discountedPrice(plan.price);
-    const adminFee = 1 + Math.floor(Math.random() * 333);
+    const adminFee = 1 + Math.floor(Math.random() * 999);
     let qty = 1, appliedVoucher = "", appliedVoucherObj = null, voucherCut = 0, voucherEndsAt = 0, vTick = null;
     const discTitle = disc ? (String(disc.label || "Diskon").replace(/^promo\s+/i, "") || "Diskon") : "";
 
@@ -1372,7 +1372,7 @@ document.addEventListener("click", function (e) {
         <div class="od-stotal"><span>Total Bayar</span><strong id="ckFinal">Rp ${rupiah(unitAfterPromo + adminFee)}</strong></div>
       </div>
 
-      <p class="od-foot-note">Total di atas sudah termasuk biaya admin &amp; kode unik (1–333) dan sama persis dengan nominal pada QRIS.</p>
+      <p class="od-foot-note">Total di atas sudah termasuk biaya admin &amp; kode unik (1–999) dan sama persis dengan nominal pada QRIS.</p>
 
       <div class="od-actions">
         <button class="od-btn-cancel" id="ckCancel" type="button">Batal</button>
