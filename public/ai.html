@@ -1467,26 +1467,58 @@
     main.scrollTop = main.scrollHeight;
   }
 
+  function readAttachmentsForSend() {
+    var tasks = attachedFiles.map(function (item) {
+      var f = item.file || item;
+      if (!f) return Promise.resolve(null);
+      if (f.type && f.type.indexOf("image/") === 0) {
+        return new Promise(function (resolve) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            resolve({ name: f.name || "image.jpg", type: f.type, dataUrl: String(reader.result || "") });
+          };
+          reader.onerror = function () { resolve(null); };
+          reader.readAsDataURL(f);
+        });
+      }
+      return new Promise(function (resolve) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          resolve({ name: f.name || "file.txt", type: f.type || "text/plain", text: String(reader.result || "").slice(0, 8000) });
+        };
+        reader.onerror = function () { resolve({ name: f.name || "file", type: f.type || "application/octet-stream" }); };
+        reader.readAsText(f);
+      });
+    });
+    return Promise.all(tasks).then(function (arr) { return arr.filter(Boolean); });
+  }
+
   function submitPrompt(q) {
     q = String(q || "").trim();
-    if (!q || sendBtn.disabled) return;
+    if ((!q && !attachedFiles.length) || sendBtn.disabled) return;
+    if (!q) q = "Tolong analisis lampiran ini.";
     addUser(q);
     chatHistory.push({ role: "user", content: q });
     inp.value = "";
     sendBtn.disabled = true;
     var wait = addBotLoading();
     var reqId = Date.now() + "_" + Math.random().toString(36).slice(2, 8);
-    fetch("/api/ai/chat", {
-      method: "POST",
-      credentials: "same-origin",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chatId: activeChatId,
-        model: activeModel,
-        effort: activeEffort,
-        requestId: reqId,
-        messages: chatHistory.slice(-24),
-      }),
+    readAttachmentsForSend().then(function (atts) {
+      attachedFiles = [];
+      renderAttachments();
+      return fetch("/api/ai/chat", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chatId: activeChatId,
+          model: activeModel,
+          effort: activeEffort,
+          requestId: reqId,
+          messages: chatHistory.slice(-24),
+          attachments: atts,
+        }),
+      });
     })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {

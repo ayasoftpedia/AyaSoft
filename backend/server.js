@@ -656,6 +656,22 @@ app.post("/api/ai/chat", auth.requireAuth, async (req, res) => {
     }
 
     let r;
+    const attachments = Array.isArray(body.attachments) ? body.attachments.slice(0, 5) : [];
+    const apiMessages = clean.map((m) => ({ role: m.role, content: m.content }));
+    if (attachments.length && apiMessages.length) {
+      const last = apiMessages[apiMessages.length - 1];
+      const textFiles = attachments.filter((a) => a && a.text).map((a) => `\n[File: ${a.name}]\n${String(a.text).slice(0, 6000)}`).join("\n");
+      const imgs = attachments.filter((a) => a && a.dataUrl && String(a.dataUrl).startsWith("data:image/"));
+      if (textFiles) last.content += textFiles;
+      if (imgs.length && model.provider === "openrouter") {
+        last.content = [
+          { type: "text", text: last.content },
+          ...imgs.map((img) => ({ type: "image_url", image_url: { url: img.dataUrl } })),
+        ];
+      } else if (imgs.length) {
+        last.content += `\n[Pengguna melampirkan ${imgs.length} gambar: ${imgs.map((i) => i.name).join(", ")}. Catatan: model ini hanya mendukung teks; sarankan pindah ke Google Gemma 4 atau Nemotron VL jika perlu analisis visual.]`;
+      }
+    }
     try {
       r = await fetch(endpoint, {
         method: "POST",
@@ -663,7 +679,7 @@ app.post("/api/ai/chat", auth.requireAuth, async (req, res) => {
         signal: AbortSignal.timeout(45000),
         body: JSON.stringify({
           model: model.id,
-          messages: [sys, ...clean],
+          messages: [sys, ...apiMessages],
           temperature: ef.temp,
           max_tokens: ef.maxTokens,
         }),
