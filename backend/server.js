@@ -663,6 +663,36 @@ app.post("/api/ai/chat", auth.requireAuth, async (req, res) => {
       const last = apiMessages[apiMessages.length - 1];
       const textFiles = attachments.filter((a) => a && a.text).map((a) => `\n[File: ${a.name}]\n${String(a.text).slice(0, 6000)}`).join("\n");
       const imgs = attachments.filter((a) => a && a.dataUrl && String(a.dataUrl).startsWith("data:image/"));
+      const zips = attachments.filter((a) => a && a.base64 && /\.zip$/i.test(a.name || ""));
+      if (zips.length) {
+        const zlib = require("zlib");
+        for (const z of zips) {
+          try {
+            const buf = Buffer.from(z.base64, "base64");
+            const entries = [];
+            let off = 0;
+            while (off + 30 < buf.length && buf.readUInt32LE(off) === 0x04034b50 && entries.length < 30) {
+              const comp = buf.readUInt16LE(off + 8);
+              const cSize = buf.readUInt32LE(off + 18);
+              const nLen = buf.readUInt16LE(off + 26);
+              const eLen = buf.readUInt16LE(off + 28);
+              const fname = buf.toString("utf8", off + 30, off + 30 + nLen);
+              const dataStart = off + 30 + nLen + eLen;
+              const rawSlice = buf.subarray(dataStart, dataStart + cSize);
+              let preview = "";
+              if (!fname.endsWith("/") && cSize > 0 && cSize < 50000 && /\.(js|ts|json|html|css|md|txt|py|env|yml|yaml)$/i.test(fname)) {
+                try {
+                  const dec = comp === 0 ? rawSlice : (comp === 8 ? zlib.inflateRawSync(rawSlice) : null);
+                  if (dec) preview = dec.toString("utf8").slice(0, 1200);
+                } catch {}
+              }
+              entries.push(preview ? `- ${fname}:\n${preview}` : `- ${fname}`);
+              off = dataStart + cSize;
+            }
+            if (entries.length) last.content += `\n[Isi ZIP ${z.name}]:\n${entries.join("\n")}`;
+          } catch {}
+        }
+      }
       if (textFiles) last.content += textFiles;
       if (imgs.length && model.provider === "openrouter") {
         last.content = [
@@ -670,7 +700,30 @@ app.post("/api/ai/chat", auth.requireAuth, async (req, res) => {
           ...imgs.map((img) => ({ type: "image_url", image_url: { url: img.dataUrl } })),
         ];
       } else if (imgs.length) {
-        last.content += `\n[Pengguna melampirkan ${imgs.length} gambar: ${imgs.map((i) => i.name).join(", ")}. Catatan: model ini hanya mendukung teks; sarankan pindah ke Google Gemma 4 atau Nemotron VL jika perlu analisis visual.]`;
+        let orVisKey = process.env.OPENROUTER_API_KEY || "";
+        if (!orVisKey) {
+          try {
+            const ocfg = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "openrouter-config.json"), "utf8"));
+            if (ocfg && ocfg.apiKey) orVisKey = String(ocfg.apiKey).trim();
+          } catch {}
+        }
+        if (orVisKey) {
+          try {
+            const vr = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Authorization: `Bearer ${orVisKey}`, "HTTP-Referer": "https://ayasoft.my.id", "X-Title": "AYASOFT AI" },
+              signal: AbortSignal.timeout(25000),
+              body: JSON.stringify({
+                model: "google/gemma-4-31b-it:free",
+                messages: [{ role: "user", content: [{ type: "text", text: "Deskripsikan isi gambar ini secara detail dan akurat dalam Bahasa Indonesia." }, ...imgs.map((img) => ({ type: "image_url", image_url: { url: img.dataUrl } }))] }],
+                max_tokens: 800,
+              }),
+            });
+            const vd = await vr.json().catch(() => ({}));
+            const vdesc = vd && vd.choices && vd.choices[0] && vd.choices[0].message && vd.choices[0].message.content;
+            if (vdesc) last.content += `\n[Hasil Analisis Gambar]:\n${vdesc}`;
+          } catch {}
+        }
       }
     }
     try {

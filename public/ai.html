@@ -1513,7 +1513,18 @@
       var f = item.file || item;
       if (!f) return Promise.resolve(null);
       if (f.type && f.type.indexOf("image/") === 0) {
+        if (f.name && /\.zip$/i.test(f.name)) {
         return new Promise(function (resolve) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            var b64 = String(reader.result || "").split(",")[1] || "";
+            resolve({ name: f.name, type: "application/zip", base64: b64.slice(0, 2000000) });
+          };
+          reader.onerror = function () { resolve({ name: f.name, type: "application/zip" }); };
+          reader.readAsDataURL(f);
+        });
+      }
+      return new Promise(function (resolve) {
           var reader = new FileReader();
           reader.onload = function () {
             var raw = String(reader.result || "");
@@ -1536,6 +1547,17 @@
             img.src = raw;
           };
           reader.onerror = function () { resolve(null); };
+          reader.readAsDataURL(f);
+        });
+      }
+      if (f.name && /\.zip$/i.test(f.name)) {
+        return new Promise(function (resolve) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            var b64 = String(reader.result || "").split(",")[1] || "";
+            resolve({ name: f.name, type: "application/zip", base64: b64.slice(0, 2000000) });
+          };
+          reader.onerror = function () { resolve({ name: f.name, type: "application/zip" }); };
           reader.readAsDataURL(f);
         });
       }
