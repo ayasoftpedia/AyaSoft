@@ -239,9 +239,10 @@
 <script src="theme-wipe.js" defer></script>
 <style>
   footer { background: transparent; border-top: 0; padding: 12px 0 32px; margin-top: 32px; }
-  .footer-frame-wrap { position: relative; max-width: 920px; margin: 0 auto 28px; display: flex; align-items: center; justify-content: center; padding: 0 12px; }
-  .footer-frame-wrap img { width: 100%; max-width: 820px; height: auto; display: block; object-fit: contain; pointer-events: none; user-select: none; }
-  .footer-frame-label { position: absolute; left: 50%; top: 53%; transform: translate(-50%, -50%); font-size: clamp(11px, 2.2vw, 15px); font-weight: 800; letter-spacing: .24em; color: #e0e7ff; text-shadow: 0 0 12px rgba(99,102,241,.85); pointer-events: none; white-space: nowrap; }
+  .footer-frame-wrap { max-width: 920px; margin: 0 auto 28px; display: flex; align-items: center; gap: 14px; padding: 0 18px; }
+  .footer-frame-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(129,140,248,.45), transparent); }
+  .footer-frame-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 18px; border-radius: 999px; background: var(--surface, rgba(15,23,42,.72)); border: 1px solid rgba(129,140,248,.28); box-shadow: 0 6px 20px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.06); font-size: 12px; font-weight: 800; letter-spacing: .2em; color: var(--text, #eef2ff); white-space: nowrap; }
+  .footer-frame-pill i { width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, #60a5fa, #8b5cf6); box-shadow: 0 0 8px rgba(129,140,248,.8); }
   footer .wrap { background: transparent; border: none; border-radius: 0; box-shadow: none; padding: 0 24px; }
   .footer-grid { display: grid; grid-template-columns: 1.65fr repeat(3, minmax(120px, 1fr)); gap: 36px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
   @media (max-width: 820px) { .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 26px; } .footer-brand { grid-column: 1 / -1; } }
@@ -2005,9 +2006,10 @@
   </script>
 </section>
 <footer>
-  <div class="footer-frame-wrap">
-    <img src="/assets/footer-frame.png" alt="AYASOFT" loading="lazy" decoding="async" />
-    <span class="footer-frame-label">AYASOFT</span>
+  <div class="footer-frame-wrap" aria-hidden="true">
+    <span class="footer-frame-line"></span>
+    <span class="footer-frame-pill"><i></i>AYASOFT</span>
+    <span class="footer-frame-line"></span>
   </div>
   <div class="wrap">
     <div class="footer-grid">
