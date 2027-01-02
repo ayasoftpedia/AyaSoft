@@ -277,11 +277,17 @@ module.exports = function mountPayments(app, admin, { auth, DATA_DIR, audit, adm
     const pr = calcPricing(plan, String(req.body?.voucherCode || "").trim(), req.body?.qty || 1, now);
     if (pr.error) return res.status(400).json({ error: pr.error });
     const basePrice = pr.finalPrice;
-    const used = new Set(db.orders.filter((o) => o.status === "pending" && o.expiresAt > now).map((o) => o.amount));
+    const staticQris = getStaticQris() || db.settings.staticQris || "";
     const prefCode = Number(req.body?.adminFee);
-    let code = (Number.isInteger(prefCode) && prefCode >= 1 && prefCode <= 999 && !used.has(basePrice + prefCode)) ? prefCode : 0;
-    for (let i = 0; i < 60 && !code; i++) { const c = 1 + Math.floor(Math.random() * 999); if (!used.has(basePrice + c)) code = c; }
-    if (!code) return res.status(503).json({ error: "Sedang ramai, coba lagi sebentar." });
+    let code = 0;
+    if (staticQris) {
+      code = (Number.isInteger(prefCode) && prefCode >= 0 && prefCode <= 999) ? prefCode : 0;
+    } else {
+      const used = new Set(db.orders.filter((o) => o.status === "pending" && o.expiresAt > now).map((o) => o.amount));
+      code = (Number.isInteger(prefCode) && prefCode >= 1 && prefCode <= 999 && !used.has(basePrice + prefCode)) ? prefCode : 0;
+      for (let i = 0; i < 60 && !code; i++) { const c = 1 + Math.floor(Math.random() * 999); if (!used.has(basePrice + c)) code = c; }
+      if (!code) return res.status(503).json({ error: "Sedang ramai, coba lagi sebentar." });
+    }
     if (pr.voucher) pr.voucher.used = Number(pr.voucher.used || 0) + 1;
     const u = auth.findUserById(req.userId);
     const totalDays = Number(plan.days || 30) * pr.qty;
@@ -291,7 +297,6 @@ module.exports = function mountPayments(app, admin, { auth, DATA_DIR, audit, adm
       price: basePrice, uniqueCode: code, amount: basePrice + code, days: totalDays, note: String(req.body?.note || "").slice(0, 300),
       status: "pending", createdAt: now, expiresAt: now + ORDER_TTL, decidedAt: 0, decidedBy: "",
     };
-    const staticQris = getStaticQris() || db.settings.staticQris || "";
     if (staticQris) {
       const dyn = toDynamicQris(staticQris, order.amount);
       if (dyn) {
