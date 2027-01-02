@@ -1368,12 +1368,12 @@ document.addEventListener("click", function (e) {
         <div class="od-srow"><span>Subtotal</span><b id="ckSubtotal">Rp ${rupiah(plan.price)}</b></div>
         ${disc ? `<div class="od-srow disc"><span>Diskon ${esc(discTitle)} (${disc.percent}%)</span><b id="ckPromoCut">-Rp ${rupiah(plan.price - unitAfterPromo)}</b></div>` : ""}
         <div class="od-srow disc" id="ckVRow" style="display:none"><span id="ckVLabel">Voucher</span><b id="ckVCut">-Rp 0</b></div>
-        <div class="od-srow"><span>Biaya admin</span><b>Rp ${rupiah(adminFee)}</b></div>
+        <div class="od-srow"><span>Kode unik (pencocokan otomatis)</span><b>Rp ${rupiah(adminFee)}</b></div>
         <div class="od-sdiv"></div>
-        <div class="od-stotal"><span>Total</span><strong id="ckFinal">Rp ${rupiah(unitAfterPromo + adminFee)}</strong></div>
+        <div class="od-stotal"><span>Total Bayar</span><strong id="ckFinal">Rp ${rupiah(unitAfterPromo + adminFee)}</strong></div>
       </div>
 
-      <p class="od-foot-note">Setelah pesanan dibuat, QRIS akan muncul. Kode unik 1-999 ditambahkan saat pembayaran agar pesanan bisa dicocokkan otomatis.</p>
+      <p class="od-foot-note">Total di atas sudah termasuk kode unik untuk pencocokan otomatis dan sama persis dengan nominal pada QRIS.</p>
 
       <div class="od-actions">
         <button class="od-btn-cancel" id="ckCancel" type="button">Batal</button>
