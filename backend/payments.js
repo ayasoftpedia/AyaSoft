@@ -32,9 +32,10 @@ function toDynamicQris(staticQris, amount) {
   return body + crc16ccitt(body);
 }
 
-function getStaticQris() {
+function getStaticQris(dataDir) {
   try {
-    const f = path.join(DATA_DIR, "qris-dinamis.json");
+    const dir = dataDir || process.env.DATA_DIR || path.join(__dirname, "..", "ayasoft-data");
+    const f = path.join(dir, "qris-dinamis.json");
     if (fs.existsSync(f)) {
       const d = JSON.parse(fs.readFileSync(f, "utf8"));
       if (d && d.staticQris) return String(d.staticQris).trim();
@@ -277,7 +278,7 @@ module.exports = function mountPayments(app, admin, { auth, DATA_DIR, audit, adm
     const pr = calcPricing(plan, String(req.body?.voucherCode || "").trim(), req.body?.qty || 1, now);
     if (pr.error) return res.status(400).json({ error: pr.error });
     const basePrice = pr.finalPrice;
-    const staticQris = getStaticQris() || db.settings.staticQris || "";
+    const staticQris = getStaticQris(DATA_DIR) || db.settings.staticQris || "";
     const prefCode = Number(req.body?.adminFee);
     let code = 0;
     if (staticQris) {
@@ -602,7 +603,7 @@ module.exports = function mountPayments(app, admin, { auth, DATA_DIR, audit, adm
       discount: db.discount,
       vouchers: db.vouchers,
       webhookUrl: "/api/pay/webhook",
-      qrisDinamis: { configured: Boolean(getStaticQris() || db.settings.staticQris), hint: (getStaticQris() || "").slice(-12) },
+      qrisDinamis: { configured: Boolean(getStaticQris(DATA_DIR) || db.settings.staticQris), hint: (getStaticQris(DATA_DIR) || "").slice(-12) },
       terimantaWebhookUrl: "/api/pay/terimanta-webhook",
       terimanta: {
         configured: terimantaOn(),
