@@ -335,6 +335,26 @@
     color: #e2e8f0;
     border-bottom-left-radius: 4px;
   }
+  .as-typing {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 2px;
+  }
+  .as-typing i {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #94a3b8;
+    animation: asBounce 1.2s ease-in-out infinite;
+  }
+  .as-typing i:nth-child(2) { animation-delay: .18s; }
+  .as-typing i:nth-child(3) { animation-delay: .36s; }
+  @keyframes asBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+    30% { transform: translateY(-6px); opacity: 1; }
+  }
   .as-code {
     margin: 8px 0 0;
     padding: 12px;
@@ -1419,7 +1439,7 @@
   function addBotLoading() {
     var d = document.createElement("div");
     d.className = "as-msg bot";
-    d.textContent = "AI sedang menulis kode...";
+    d.innerHTML = '<span class="as-typing" aria-label="AI sedang mengetik"><i></i><i></i><i></i></span>';
     main.appendChild(d);
     main.scrollTop = main.scrollHeight;
     return d;
@@ -1496,7 +1516,24 @@
         return new Promise(function (resolve) {
           var reader = new FileReader();
           reader.onload = function () {
-            resolve({ name: f.name || "image.jpg", type: f.type, dataUrl: String(reader.result || "") });
+            var raw = String(reader.result || "");
+            var img = new Image();
+            img.onload = function () {
+              var max = 1024;
+              var w = img.width, h = img.height;
+              if (w > max || h > max) {
+                var r = Math.min(max / w, max / h);
+                w = Math.round(w * r);
+                h = Math.round(h * r);
+              }
+              var c = document.createElement("canvas");
+              c.width = w; c.height = h;
+              c.getContext("2d").drawImage(img, 0, 0, w, h);
+              var compressed = c.toDataURL("image/jpeg", 0.82);
+              resolve({ name: f.name || "image.jpg", type: "image/jpeg", dataUrl: compressed });
+            };
+            img.onerror = function () { resolve({ name: f.name || "image.jpg", type: f.type, dataUrl: raw }); };
+            img.src = raw;
           };
           reader.onerror = function () { resolve(null); };
           reader.readAsDataURL(f);
