@@ -602,6 +602,7 @@ module.exports = function mountPayments(app, admin, { auth, DATA_DIR, audit, adm
       discount: db.discount,
       vouchers: db.vouchers,
       webhookUrl: "/api/pay/webhook",
+      qrisDinamis: { configured: Boolean(getStaticQris() || db.settings.staticQris), hint: (getStaticQris() || "").slice(-12) },
       terimantaWebhookUrl: "/api/pay/terimanta-webhook",
       terimanta: {
         configured: terimantaOn(),
@@ -652,6 +653,20 @@ module.exports = function mountPayments(app, admin, { auth, DATA_DIR, audit, adm
   });
 
   // Ubah API Key / Webhook Secret Terimanta (sandbox paysk_test_... atau live paysk_...) langsung dari panel admin.
+  admin.put("/qris-dinamis", (req, res) => {
+    const staticQris = String(req.body?.staticQris || "").trim();
+    if (!staticQris || !staticQris.includes("5802ID")) {
+      return res.status(400).json({ error: "String QRIS statis tidak valid (harus memuat 5802ID)." });
+    }
+    try {
+      fs.writeFileSync(path.join(DATA_DIR, "qris-dinamis.json"), JSON.stringify({ staticQris }, null, 2));
+    } catch {
+      return res.status(500).json({ error: "Gagal menyimpan QRIS Dinamis." });
+    }
+    audit(req, "ubah-qris-dinamis", "Static QRIS diperbarui");
+    res.json({ ok: true, configured: true });
+  });
+
   admin.put("/terimanta", (req, res) => {
     const file = path.join(DATA_DIR, "terimanta.json");
     let prev = {};
