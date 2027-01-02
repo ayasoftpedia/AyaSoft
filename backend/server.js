@@ -15,6 +15,7 @@ const {
 } = require("@whiskeysockets/baileys");
 const multer = require("multer");
 const auth = require("./auth");
+const aiUsage = require("./ai-usage");
 const U = require("./userdata");
 const E = require("./economy");
 const { onMessages, onParticipants } = require("./handler");
@@ -566,6 +567,215 @@ app.post("/api/public/ai-chat", async (req, res) => {
   } catch (err) {
     res.status(502).json({ ok: false, error: "Gagal menghubungi AI. Coba lagi sebentar." });
   }
+});
+
+app.get("/api/ai/usage", auth.requireAuth, (req, res) => {
+  const user = auth.findUserById ? auth.findUserById(req.userId) : req.user;
+  if (!user) return res.status(401).json({ ok: false, error: "Sesi tidak valid." });
+  res.json(aiUsage.getUsageSummary(user));
+});
+
+app.post("/api/ai/chat", auth.requireAuth, async (req, res) => {
+  try {
+    const user = auth.findUserById ? auth.findUserById(req.userId) : req.user;
+    if (!user) return res.status(401).json({ ok: false, error: "Sesi tidak valid." });
+    const body = req.body || {};
+    const requestId = body.requestId ? String(body.requestId).slice(0, 80) : "";
+    const incoming = Array.isArray(body.messages)
+      ? body.messages
+      : (body.message ? [{ role: "user", content: String(body.message) }] : []);
+    const clean = incoming
+      .filter((m) => m && (m.role === "user" || m.role === "assistant") && String(m.content || "").trim())
+      .slice(-24)
+      .map((m) => ({ role: m.role, content: String(m.content).slice(0, 12000) }));
+    if (!clean.length) return res.status(400).json({ ok: false, error: "Pesan tidak boleh kosong." });
+
+    const isPro = aiUsage.isUserPro(user);
+    const modelId = String(body.model || "openai/gpt-oss-20b");
+    const resv = await aiUsage.reserveCredits(user.id, isPro, modelId, requestId);
+    if (!resv.ok) return res.status(resv.status || 403).json({ ok: false, error: resv.error });
+    if (resv.idempotent && resv.cached && resv.cached.responsePayload) {
+      return res.json(resv.cached.responsePayload);
+    }
+
+    const { txId, model } = resv;
+    const effortMap = {
+      Low: { maxTokens: Math.min(2048, model.maxOutputTokens || 4096), temp: 0.45 },
+      Medium: { maxTokens: Math.min(3072, model.maxOutputTokens || 4096), temp: 0.5 },
+      High: { maxTokens: Math.min(4096, model.maxOutputTokens || 4096), temp: 0.55 },
+      "Extra High": { maxTokens: Math.min(4096, model.maxOutputTokens || 4096), temp: 0.6 },
+    };
+    const ef = effortMap[body.effort] || effortMap.High;
+
+    const sys = {
+      role: "system",
+      content: "Kamu adalah Velza, asisten AI profesional dari AYASOFT (setara Claude, ChatGPT, dan Google Antigravity). Jawab dalam bahasa yang digunakan pengguna secara natural, mendalam, akurat, dan terstruktur tanpa batasan panjang buatan. Untuk pertanyaan sederhana, jawab langsung dan jelas; untuk analisis teknis atau coding, jelaskan akar masalah, pertimbangkan edge case, dan berikan kode lengkap siap pakai. Jika pengguna meminta script bot WhatsApp dengan referensi API Custom Script AyaSoft, gunakan API bot.* v1.8.0 tanpa require/import/fs/process/setTimeout/setInterval. Jangan mengarang informasi yang tidak pasti."
+    };
+
+    let apiKey = "";
+    if (model.provider === "openrouter") {
+      apiKey = process.env.OPENROUTER_API_KEY || "";
+      if (!apiKey) {
+        try {
+          const ocfg = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "openrouter-config.json"), "utf8"));
+          if (ocfg && ocfg.apiKey) apiKey = String(ocfg.apiKey).trim();
+        } catch {}
+      }
+    } else {
+      apiKey = process.env.GROQ_API_KEY || "";
+      if (!apiKey) {
+        try {
+          const gcfg = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "groq-config.json"), "utf8"));
+          if (gcfg && gcfg.apiKey) apiKey = String(gcfg.apiKey).trim();
+        } catch {}
+      }
+    }
+
+    if (!apiKey) {
+      await aiUsage.settleCredits(user.id, isPro, txId, { ok: false });
+      return res.status(503).json({ ok: false, error: "API Key AI belum dikonfigurasi." });
+    }
+
+    const endpoint = model.provider === "openrouter"
+      ? "https://openrouter.ai/api/v1/chat/completions"
+      : "https://api.groq.com/openai/v1/chat/completions";
+    const headers = {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`,
+    };
+    if (model.provider === "openrouter") {
+      headers["HTTP-Referer"] = "https://ayasoft.my.id";
+      headers["X-Title"] = "AYASOFT AI";
+    }
+
+    let r;
+    try {
+      r = await fetch(endpoint, {
+        method: "POST",
+        headers,
+        signal: AbortSignal.timeout(45000),
+        body: JSON.stringify({
+          model: model.id,
+          messages: [sys, ...clean],
+          temperature: ef.temp,
+          max_tokens: ef.maxTokens,
+        }),
+      });
+    } catch (fetchErr) {
+      await aiUsage.settleCredits(user.id, isPro, txId, { ok: false });
+      return res.status(502).json({ ok: false, error: "Koneksi ke provider AI timeout. Kredit dikembalikan." });
+    }
+
+    const d = await r.json().catch(() => ({}));
+    const choice = d && d.choices && d.choices[0];
+    const reply = choice && choice.message && choice.message.content ? choice.message.content.trim() : "";
+    if (!r.ok || !reply) {
+      await aiUsage.settleCredits(user.id, isPro, txId, { ok: false });
+      return res.status(502).json({ ok: false, error: (d && d.error && d.error.message) || "Provider AI sedang sibuk. Kredit dikembalikan." });
+    }
+
+    const rawUsage = d.usage || {};
+    const hasActualUsage = Number.isFinite(Number(rawUsage.prompt_tokens)) && Number.isFinite(Number(rawUsage.completion_tokens));
+    const inputTokens = hasActualUsage
+      ? Number(rawUsage.prompt_tokens)
+      : Math.ceil(clean.reduce((a, m) => a + m.content.length, sys.content.length) / 4);
+    const outputTokens = hasActualUsage
+      ? Number(rawUsage.completion_tokens)
+      : Math.ceil(reply.length / 4);
+
+    const settled = await aiUsage.settleCredits(user.id, isPro, txId, {
+      ok: true,
+      requestedModelId: model.id,
+      actualModelId: d.model || model.id,
+      inputTokens,
+      outputTokens,
+      estimated: !hasActualUsage,
+      requestId,
+      responsePayload: null,
+    });
+
+    const responsePayload = {
+      ok: true,
+      reply,
+      finishReason: choice.finish_reason || "stop",
+      actualModel: d.model || model.id,
+      estimated: !hasActualUsage,
+      creditsUsed: settled.tx ? settled.tx.credits : 1,
+      inputTokens,
+      outputTokens,
+      usage: aiUsage.getUsageSummary(user),
+    };
+    if (requestId) {
+      // Update idempotency cache with final response
+      await aiUsage.settleCredits(user.id, isPro, txId, { ok: true, requestId, responsePayload });
+    }
+    res.json(responsePayload);
+  } catch (err) {
+    res.status(500).json({ ok: false, error: "Terjadi kesalahan internal saat memproses AI." });
+  }
+});
+
+function requireAiAdmin(req, res, next) {
+  const user = auth.findUserById ? auth.findUserById(req.userId) : req.user;
+  if (!user || user.role !== "admin") return res.status(403).json({ ok: false, error: "Akses admin diperlukan." });
+  req.adminUser = user;
+  next();
+}
+
+app.get("/api/admin/ai/config", auth.requireAuth, requireAiAdmin, (_req, res) => {
+  res.json({ ok: true, config: aiUsage.getConfig(), audit: aiUsage.getAuditLogs().slice(0, 50) });
+});
+
+app.put("/api/admin/ai/config", auth.requireAuth, requireAiAdmin, (req, res) => {
+  const body = req.body || {};
+  const next = aiUsage.saveConfig(body);
+  aiUsage.addAudit({ adminId: req.adminUser.id, action: "update_config", detail: Object.keys(body) });
+  res.json({ ok: true, config: next });
+});
+
+app.get("/api/admin/ai/users", auth.requireAuth, requireAiAdmin, (_req, res) => {
+  const state = aiUsage.getAllUsersState();
+  const list = (auth.listUsers ? auth.listUsers() : []).map((u) => {
+    const st = state[u.id] || null;
+    return {
+      id: u.id,
+      name: u.name || u.email || u.id,
+      email: u.email || "",
+      plan: aiUsage.isUserPro(u) ? "PRO" : "FREE",
+      weekly: st ? st.weekly : null,
+      fiveHour: st ? st.fiveHour : null,
+      totalInputTokens: st ? st.totalInputTokens || 0 : 0,
+      totalOutputTokens: st ? st.totalOutputTokens || 0 : 0,
+      transactions: st && Array.isArray(st.transactions) ? st.transactions.slice(0, 15) : [],
+    };
+  });
+  res.json({ ok: true, users: list });
+});
+
+app.post("/api/admin/ai/users/:userId/adjust", auth.requireAuth, requireAiAdmin, (req, res) => {
+  const { userId } = req.params;
+  const body = req.body || {};
+  const target = auth.findUserById ? auth.findUserById(userId) : null;
+  if (!target) return res.status(404).json({ ok: false, error: "User tidak ditemukan." });
+  const cfg = aiUsage.getConfig();
+  const isPro = aiUsage.isUserPro(target);
+  const all = aiUsage.getAllUsersState();
+  const u = aiUsage.ensureUserState(userId, isPro, cfg);
+  if (body.resetWeekly) {
+    u.weekly = { remaining: isPro ? cfg.proWeeklyQuota : cfg.freeWeeklyQuota, used: 0, resetAt: Date.now() + cfg.weeklyResetMs };
+  }
+  if (body.reset5h && isPro) {
+    u.fiveHour = { remaining: cfg.pro5hQuota, used: 0, resetAt: Date.now() + cfg.fiveHourMs };
+  }
+  const delta = Number(body.deltaCredits || 0);
+  if (Number.isFinite(delta) && delta !== 0) {
+    u.weekly.remaining = Math.max(0, u.weekly.remaining + delta);
+    if (isPro) u.fiveHour.remaining = Math.max(0, u.fiveHour.remaining + delta);
+  }
+  all[userId] = u;
+  aiUsage.saveAllUsersState(all);
+  aiUsage.addAudit({ adminId: req.adminUser.id, action: "adjust_user", targetUserId: userId, detail: body });
+  res.json({ ok: true, user: u });
 });
 
 app.get("/api/public/stats", (_req, res) => {

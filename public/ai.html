@@ -807,13 +807,21 @@
     </div>
     <div id="shViewUsage" hidden>
       <div class="as-sh-hd"><button type="button" id="shBackUsage">&lsaquo; Usage</button></div>
-      <div class="as-sh-row" id="shUsage5hRow" style="cursor:default" hidden>
-        <div><div>5-hour limit</div><small style="color:#94a3b8;font-weight:500" id="shUsage5hSub">Resets in 5h 0m</small></div>
-        <div style="display:flex;align-items:center;gap:8px"><span id="shUsage5hPct">100% left</span><span class="as-ring" id="shUsage5hRing"></span></div>
+      <div id="shUsage5hWrap" style="padding:10px;border-radius:12px;background:rgba(148,163,184,0.06);margin-bottom:10px" hidden>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+          <div><div style="font-weight:700;font-size:13.5px">5-Hour Usage</div><small style="color:#94a3b8" id="shUsage5hSub">Reset dalam 5h 0m</small></div>
+          <div style="display:flex;align-items:center;gap:8px"><span id="shUsage5hPct" style="font-weight:700;font-size:12.5px">250 / 250</span><span class="as-ring" id="shUsage5hRing"></span></div>
+        </div>
+        <div style="height:6px;border-radius:999px;background:rgba(148,163,184,0.2);overflow:hidden"><div id="shUsage5hBar" style="height:100%;width:100%;background:#38bdf8;border-radius:999px;transition:width .25s"></div></div>
+        <small id="shUsage5hUsed" style="display:block;margin-top:6px;color:#94a3b8">Terpakai: 0 credits</small>
       </div>
-      <div class="as-sh-row" style="cursor:default">
-        <div><div id="shUsageTitle">Groq Coding Models</div><small style="color:#94a3b8;font-weight:500" id="shUsageSub">Weekly limit, resets in 7d 0h</small></div>
-        <div style="display:flex;align-items:center;gap:8px"><span id="shUsagePct">100% left</span><span class="as-ring" id="shUsageRing"></span></div>
+      <div style="padding:10px;border-radius:12px;background:rgba(148,163,184,0.06)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+          <div><div id="shUsageTitle" style="font-weight:700;font-size:13.5px">Weekly Credits</div><small style="color:#94a3b8" id="shUsageSub">Reset dalam 7d 0h</small></div>
+          <div style="display:flex;align-items:center;gap:8px"><span id="shUsagePct" style="font-weight:700;font-size:12.5px">150 / 150</span><span class="as-ring" id="shUsageRing"></span></div>
+        </div>
+        <div style="height:6px;border-radius:999px;background:rgba(148,163,184,0.2);overflow:hidden"><div id="shUsageBar" style="height:100%;width:100%;background:#7c3aed;border-radius:999px;transition:width .25s"></div></div>
+        <small id="shUsageUsed" style="display:block;margin-top:6px;color:#94a3b8">Terpakai: 0 credits</small>
       </div>
     </div>
   </div>
@@ -1083,6 +1091,7 @@
   if (newChatBtn) {
     newChatBtn.addEventListener("click", function () {
       main.querySelectorAll(".as-msg").forEach(function (m) { m.remove(); });
+      chatHistory = [];
       if (empty) {
         empty.classList.remove("is-hiding");
         empty.style.display = "";
@@ -1100,10 +1109,16 @@
   var quotaBadge = document.getElementById("quotaBadge");
   var shUsageTitle = document.getElementById("shUsageTitle");
   var shUsageSub = document.getElementById("shUsageSub");
-  var shUsage5hRow = document.getElementById("shUsage5hRow");
+  var shUsage5hWrap = document.getElementById("shUsage5hWrap");
   var shUsage5hSub = document.getElementById("shUsage5hSub");
   var shUsage5hPct = document.getElementById("shUsage5hPct");
   var shUsage5hRing = document.getElementById("shUsage5hRing");
+  var shUsage5hBar = document.getElementById("shUsage5hBar");
+  var shUsage5hUsed = document.getElementById("shUsage5hUsed");
+  var shUsageBar = document.getElementById("shUsageBar");
+  var shUsageUsed = document.getElementById("shUsageUsed");
+  var serverUsage = null;
+  var chatHistory = [];
 
   var sheetBg = document.getElementById("sheetBg");
   var shModels = document.getElementById("shViewModels");
@@ -1181,34 +1196,6 @@
   sheetBg.addEventListener("click", function (e) { if (e.target === sheetBg) sheetBg.classList.remove("open"); });
   renderModelBtn();
 
-  function readWindow(key, windowMs) {
-    var now = Date.now();
-    try {
-      var obj = JSON.parse(localStorage.getItem(key) || "null");
-      if (obj && obj.resetAt && now < obj.resetAt) return obj;
-    } catch (_) {}
-    var fresh = { used: 0, resetAt: now + windowMs };
-    try { localStorage.setItem(key, JSON.stringify(fresh)); } catch (_) {}
-    return fresh;
-  }
-  function readQuota() { return readWindow(QKEY, WEEK_MS); }
-  function readQuota5h() { return readWindow(QKEY_5H, FIVE_H_MS); }
-  function getUsed() { return Number(readQuota().used) || 0; }
-  function getUsed5h() { return Number(readQuota5h().used) || 0; }
-  function incUsed() {
-    var modelCost = (modelObj() && modelObj().cost) || 1;
-    var effortCost = EFFORT_COST[activeEffort] || 1;
-    var cost = modelCost * effortCost;
-    var q = readQuota();
-    q.used = (Number(q.used) || 0) + cost;
-    try { localStorage.setItem(QKEY, JSON.stringify(q)); } catch (_) {}
-    if (isPro) {
-      var q5 = readQuota5h();
-      q5.used = (Number(q5.used) || 0) + cost;
-      try { localStorage.setItem(QKEY_5H, JSON.stringify(q5)); } catch (_) {}
-    }
-    renderQuota();
-  }
   function fmtReset(ms) {
     var diff = Math.max(0, ms - Date.now());
     var d = Math.floor(diff / 86400000);
@@ -1217,56 +1204,62 @@
     if (d > 0) return d + "d " + h + "h";
     return h + "h " + m + "m";
   }
-  function renderQuota() {
-    var q = readQuota();
-    var rem = Math.max(0, WEEKLY_LIMIT - (Number(q.used) || 0));
-    var pct = Math.round((rem / WEEKLY_LIMIT) * 100);
-    if (shUsageTitle) shUsageTitle.textContent = isPro ? "Weekly limit" : "Groq Coding Models";
-    if (shUsagePct) shUsagePct.textContent = pct + "% left";
-    if (shUsageSub) shUsageSub.textContent = (isPro ? "Resets in " : "Weekly limit, resets in ") + fmtReset(q.resetAt);
-    if (shUsageRing) shUsageRing.style.background = "conic-gradient(#7c3aed " + pct + "%, rgba(148,163,184,0.22) 0)";
-
-    var displayPct = pct;
-    var exhausted = rem <= 0;
-    if (shUsage5hRow) shUsage5hRow.hidden = !isPro;
-    if (isPro) {
-      var q5 = readQuota5h();
-      var rem5 = Math.max(0, FIVE_H_LIMIT - (Number(q5.used) || 0));
-      var pct5 = Math.round((rem5 / FIVE_H_LIMIT) * 100);
-      if (shUsage5hPct) shUsage5hPct.textContent = pct5 + "% left";
-      if (shUsage5hSub) shUsage5hSub.textContent = "Resets in " + fmtReset(q5.resetAt);
-      if (shUsage5hRing) shUsage5hRing.style.background = "conic-gradient(#38bdf8 " + pct5 + "%, rgba(148,163,184,0.22) 0)";
-      displayPct = Math.min(pct, pct5);
-      exhausted = exhausted || rem5 <= 0;
+  function applyServerUsage(u) {
+    if (!u || !u.weekly) return;
+    serverUsage = u;
+    isPro = u.plan === "PRO";
+    if (Array.isArray(u.models) && u.models.length) {
+      MODELS = u.models.filter(function (m) { return m.active; }).map(function (m) {
+        return { id: m.id, name: m.name, tag: m.tag || (m.allowed ? "" : "Pro"), pro: !m.allowed, logo: m.logo || "openrouter" };
+      });
+      if (!MODELS.some(function (m) { return m.id === activeModel && !m.pro; })) {
+        var firstOk = MODELS.find(function (m) { return !m.pro; }) || MODELS[0];
+        if (firstOk) activeModel = firstOk.id;
+      }
+      renderModelBtn();
     }
+    var footB = document.querySelector(".as-sh-foot b");
+    var footS = document.querySelector(".as-sh-foot small");
+    var upg = document.querySelector(".as-upg");
+    if (isPro) {
+      if (footB) footB.textContent = "AI Pro Quota";
+      if (footS) footS.textContent = "5-hour & weekly credits active";
+      if (upg) { upg.textContent = "Active"; upg.style.opacity = "0.75"; }
+    } else {
+      if (footB) footB.textContent = "Starter Quota";
+      if (footS) footS.textContent = "150 weekly credits · Upgrade for Pro";
+      if (upg) { upg.textContent = "Upgrade"; upg.style.opacity = "1"; }
+    }
+    renderQuota();
+  }
+  function renderQuota() {
+    var w = (serverUsage && serverUsage.weekly) || { quota: isPro ? 1500 : 150, remaining: isPro ? 1500 : 150, used: 0, resetAt: Date.now() + WEEK_MS };
+    var wPct = w.quota > 0 ? Math.max(0, Math.min(100, Math.round((w.remaining / w.quota) * 100))) : 0;
+    if (shUsageTitle) shUsageTitle.textContent = isPro ? "Weekly Usage" : "Weekly Credits";
+    if (shUsagePct) shUsagePct.textContent = w.remaining + " / " + w.quota;
+    if (shUsageSub) shUsageSub.textContent = "Reset dalam " + fmtReset(w.resetAt);
+    if (shUsageRing) shUsageRing.style.background = "conic-gradient(#7c3aed " + wPct + "%, rgba(148,163,184,0.22) 0)";
+    if (shUsageBar) shUsageBar.style.width = wPct + "%";
+    if (shUsageUsed) shUsageUsed.textContent = "Terpakai: " + w.used + " credits";
 
-    if (quotaBadge) quotaBadge.textContent = (isPro ? "AI Pro · " : "Starter · ") + displayPct + "%";
-    if (exhausted && quotaBadge) {
-      quotaBadge.style.borderColor = "rgba(248,113,113,.5)";
-      quotaBadge.style.color = "#fecaca";
-    } else if (quotaBadge) {
-      quotaBadge.style.borderColor = isPro ? "rgba(56,189,248,0.45)" : "rgba(167,139,250,0.35)";
-      quotaBadge.style.color = isPro ? "#bae6fd" : "#ddd6fe";
+    if (shUsage5hWrap) shUsage5hWrap.hidden = !isPro;
+    if (isPro && serverUsage && serverUsage.fiveHour) {
+      var h5 = serverUsage.fiveHour;
+      var pct5 = h5.quota > 0 ? Math.max(0, Math.min(100, Math.round((h5.remaining / h5.quota) * 100))) : 0;
+      if (shUsage5hPct) shUsage5hPct.textContent = h5.remaining + " / " + h5.quota;
+      if (shUsage5hSub) shUsage5hSub.textContent = "Reset dalam " + fmtReset(h5.resetAt);
+      if (shUsage5hRing) shUsage5hRing.style.background = "conic-gradient(#38bdf8 " + pct5 + "%, rgba(148,163,184,0.22) 0)";
+      if (shUsage5hBar) shUsage5hBar.style.width = pct5 + "%";
+      if (shUsage5hUsed) shUsage5hUsed.textContent = "Terpakai: " + h5.used + " credits";
     }
   }
-  renderQuota();
-  fetch("/api/account/me").then(function (r) { return r.ok ? r.json() : null; }).then(function (me) {
-    if (!me) return;
-    var a = me.access || {};
-    var paid = me.role === "admin" || a.status === "paid" ||
-      (me.platforms && Object.values(me.platforms).some(function (p) { return p && p.status === "paid"; }));
-    if (paid) {
-      isPro = true;
-      WEEKLY_LIMIT = 100;
-      var footB = document.querySelector(".as-sh-foot b");
-      var footS = document.querySelector(".as-sh-foot small");
-      var upg = document.querySelector(".as-upg");
-      if (footB) footB.textContent = "AI Pro Quota";
-      if (footS) footS.textContent = "Higher weekly limit active";
-      if (upg) { upg.textContent = "Active"; upg.style.opacity = "0.75"; }
-      renderQuota();
-    }
-  }).catch(function () {});
+  function refreshUsage() {
+    return fetch("/api/ai/usage", { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (u) { if (u && u.ok) applyServerUsage(u); })
+      .catch(function () {});
+  }
+  refreshUsage();
 
   function stripFence(s) {
     s = String(s || "").trim();
@@ -1361,37 +1354,53 @@
   function submitPrompt(q) {
     q = String(q || "").trim();
     if (!q || sendBtn.disabled) return;
-    if (isPro && getUsed5h() >= FIVE_H_LIMIT) {
-      addUser(q);
-      var b5 = addBotLoading();
-      fillBotCode(b5, "Kuota 5 jam AI Pro kamu sudah habis. Reset otomatis dalam " + fmtReset(readQuota5h().resetAt) + ".", true);
-      return;
-    }
-    if (getUsed() >= WEEKLY_LIMIT) {
-      addUser(q);
-      var b = addBotLoading();
-      fillBotCode(b, "Kuota mingguan " + (isPro ? "AI Pro" : "Starter") + " kamu sudah habis. Reset otomatis dalam " + fmtReset(readQuota().resetAt) + ".", true);
-      return;
-    }
     addUser(q);
+    chatHistory.push({ role: "user", content: q });
     inp.value = "";
     sendBtn.disabled = true;
     var wait = addBotLoading();
-    fetch("/api/public/ai-chat", {
+    var reqId = Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+    fetch("/api/ai/chat", {
       method: "POST",
+      credentials: "same-origin",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mode: "code", model: activeModel, effort: activeEffort, message: q }),
+      body: JSON.stringify({
+        model: activeModel,
+        effort: activeEffort,
+        requestId: reqId,
+        messages: chatHistory.slice(-24),
+      }),
     })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (!res.ok || !res.d || !res.d.reply) {
-          fillBotCode(wait, (res.d && res.d.error) || "Gagal membuat kode. Coba lagi.", true);
+          chatHistory.pop();
+          fillBotCode(wait, (res.d && res.d.error) || "Gagal memproses permintaan. Coba lagi.", true);
+          refreshUsage();
           return;
         }
-        incUsed();
+        chatHistory.push({ role: "assistant", content: res.d.reply });
+        if (res.d.usage) applyServerUsage(res.d.usage);
         fillBotCode(wait, res.d.reply, false);
+        if (res.d.finishReason === "length") {
+          var contBar = document.createElement("div");
+          contBar.className = "as-code-actions";
+          var contBtn = document.createElement("button");
+          contBtn.type = "button";
+          contBtn.className = "as-act pri";
+          contBtn.textContent = "Lanjutkan Jawaban";
+          contBtn.addEventListener("click", function () {
+            contBar.remove();
+            submitPrompt("Lanjutkan jawaban sebelumnya tanpa mengulang.");
+          });
+          contBar.appendChild(contBtn);
+          wait.appendChild(contBar);
+        }
       })
-      .catch(function () { fillBotCode(wait, "Koneksi gagal. Coba lagi sebentar.", true); })
+      .catch(function () {
+        chatHistory.pop();
+        fillBotCode(wait, "Koneksi gagal. Coba lagi sebentar.", true);
+      })
       .finally(function () { sendBtn.disabled = false; });
   }
 
