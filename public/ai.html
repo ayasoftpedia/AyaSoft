@@ -1383,14 +1383,35 @@
     return m ? m[1].trim() : s;
   }
 
-  function addUser(text) {
+  function addUser(text, atts) {
     if (empty && empty.style.display !== "none") {
       empty.classList.add("is-hiding");
       setTimeout(function () { empty.style.display = "none"; }, 320);
     }
     var d = document.createElement("div");
     d.className = "as-msg user";
-    d.textContent = text;
+    if (Array.isArray(atts) && atts.length) {
+      var mediaWrap = document.createElement("div");
+      mediaWrap.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px";
+      atts.forEach(function (a) {
+        if (a && a.dataUrl && String(a.dataUrl).indexOf("data:image/") === 0) {
+          var img = document.createElement("img");
+          img.src = a.dataUrl;
+          img.alt = a.name || "gambar";
+          img.style.cssText = "max-width:180px;max-height:180px;border-radius:10px;object-fit:cover;display:block;border:1px solid rgba(255,255,255,0.2)";
+          mediaWrap.appendChild(img);
+        } else if (a && a.name) {
+          var chip = document.createElement("span");
+          chip.textContent = "📎 " + a.name;
+          chip.style.cssText = "font-size:11.5px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,0.16);color:#fff";
+          mediaWrap.appendChild(chip);
+        }
+      });
+      d.appendChild(mediaWrap);
+    }
+    var txtEl = document.createElement("div");
+    txtEl.textContent = text;
+    d.appendChild(txtEl);
     main.appendChild(d);
     main.scrollTop = main.scrollHeight;
   }
@@ -1497,13 +1518,13 @@
     q = String(q || "").trim();
     if ((!q && !attachedFiles.length) || sendBtn.disabled) return;
     if (!q) q = "Tolong analisis lampiran ini.";
-    addUser(q);
     chatHistory.push({ role: "user", content: q });
     inp.value = "";
     sendBtn.disabled = true;
-    var wait = addBotLoading();
     var reqId = Date.now() + "_" + Math.random().toString(36).slice(2, 8);
     readAttachmentsForSend().then(function (atts) {
+      addUser(q, atts);
+      var wait = addBotLoading();
       attachedFiles = [];
       renderAttachments();
       return fetch("/api/ai/chat", {
@@ -1518,10 +1539,10 @@
           messages: chatHistory.slice(-24),
           attachments: atts,
         }),
-      });
+      }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d, wait: wait }; }); });
     })
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
+        var wait = res.wait;
         if (!res.ok || !res.d || !res.d.reply) {
           chatHistory.pop();
           fillBotCode(wait, (res.d && res.d.error) || "Gagal memproses permintaan. Coba lagi.", true);
@@ -1549,7 +1570,6 @@
       })
       .catch(function () {
         chatHistory.pop();
-        fillBotCode(wait, "Koneksi gagal. Coba lagi sebentar.", true);
       })
       .finally(function () { sendBtn.disabled = false; });
   }
