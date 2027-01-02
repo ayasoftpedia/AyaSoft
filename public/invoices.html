@@ -748,7 +748,7 @@ function draw() {
         <td class="mono">${esc(o.id)}</td>
         <td><div class="prod">${esc(o.planName || o.planId)}<small>×1 · ${esc(o.days || "-")} hari</small></div></td>
         <td>${esc(fmtDate(o.createdAt))}</td>
-        <td><span class="st ${cls}">${esc(label)}</span>${o.status === "pending" && o.qrImage ? ` <button type="button" class="inv-btn" data-qr="${esc(o.id)}" style="padding:4px 10px;font-size:11.5px;margin-left:6px">Lihat QR</button>` : ""}</td>
+        <td><span class="st ${cls}">${esc(label)}</span>${o.status === "pending" ? ` <button type="button" class="inv-btn" data-qr="${esc(o.id)}" style="padding:4px 10px;font-size:11.5px;margin-left:6px">Lihat QR</button>` : ""}</td>
         <td class="num">${rupiah(total)}</td>
       </tr>`;
     }).join("");
@@ -763,7 +763,8 @@ function openRow(e) {
   if (qrBtn) {
     e.stopPropagation();
     const o = ALL.find((x) => x.id === qrBtn.dataset.qr);
-    if (!o || !o.qrImage) return;
+    if (!o) return;
+    const qrSrc = o.qrImage || "/assets/qris.png";
     let m = $("invQrModal");
     if (!m) {
       m = document.createElement("div");
@@ -781,7 +782,7 @@ function openRow(e) {
       $("invQrClose").addEventListener("click", () => { m.style.display = "none"; });
     }
     $("invQrMeta").textContent = (o.planName || o.planId) + " · " + o.id;
-    $("invQrImg").src = o.qrImage;
+    $("invQrImg").src = qrSrc;
     $("invQrAmt").textContent = rupiah(o.totalPayment || o.amount || o.price || 0);
     m.style.display = "flex";
     return;
