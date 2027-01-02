@@ -602,9 +602,9 @@ app.post("/api/ai/chat", auth.requireAuth, async (req, res) => {
 
     const { txId, model } = resv;
     const effortMap = {
-      Low: { maxTokens: Math.min(2048, model.maxOutputTokens || 4096), temp: 0.45 },
-      Medium: { maxTokens: Math.min(3072, model.maxOutputTokens || 4096), temp: 0.5 },
-      High: { maxTokens: Math.min(4096, model.maxOutputTokens || 4096), temp: 0.55 },
+      Low: { maxTokens: Math.min(768, model.maxOutputTokens || 4096), temp: 0.4 },
+      Medium: { maxTokens: Math.min(1536, model.maxOutputTokens || 4096), temp: 0.5 },
+      High: { maxTokens: Math.min(2560, model.maxOutputTokens || 4096), temp: 0.55 },
       "Extra High": { maxTokens: Math.min(4096, model.maxOutputTokens || 4096), temp: 0.6 },
     };
     const ef = effortMap[body.effort] || effortMap.High;
@@ -643,7 +643,7 @@ app.post("/api/ai/chat", auth.requireAuth, async (req, res) => {
       return res.status(503).json({ ok: false, error: "API Key AI belum dikonfigurasi." });
     }
 
-    const endpoint = model.provider === "openrouter"
+    let endpoint = model.provider === "openrouter"
       ? "https://openrouter.ai/api/v1/chat/completions"
       : "https://api.groq.com/openai/v1/chat/completions";
     const headers = {
@@ -694,36 +694,28 @@ app.post("/api/ai/chat", auth.requireAuth, async (req, res) => {
         }
       }
       if (textFiles) last.content += textFiles;
-      if (imgs.length && model.provider === "openrouter") {
+      if (imgs.length) {
+        if (model.provider !== "openrouter") {
+          let orVisKey = process.env.OPENROUTER_API_KEY || "";
+          if (!orVisKey) {
+            try {
+              const ocfg = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "openrouter-config.json"), "utf8"));
+              if (ocfg && ocfg.apiKey) orVisKey = String(ocfg.apiKey).trim();
+            } catch {}
+          }
+          if (orVisKey) {
+            apiKey = orVisKey;
+            endpoint = "https://openrouter.ai/api/v1/chat/completions";
+            headers.Authorization = `Bearer ${apiKey}`;
+            headers["HTTP-Referer"] = "https://ayasoft.my.id";
+            headers["X-Title"] = "AYASOFT AI";
+            model.id = "google/gemma-4-26b-a4b-it:free";
+          }
+        }
         last.content = [
           { type: "text", text: last.content },
           ...imgs.map((img) => ({ type: "image_url", image_url: { url: img.dataUrl } })),
         ];
-      } else if (imgs.length) {
-        let orVisKey = process.env.OPENROUTER_API_KEY || "";
-        if (!orVisKey) {
-          try {
-            const ocfg = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "openrouter-config.json"), "utf8"));
-            if (ocfg && ocfg.apiKey) orVisKey = String(ocfg.apiKey).trim();
-          } catch {}
-        }
-        if (orVisKey) {
-          try {
-            const vr = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-              method: "POST",
-              headers: { "Content-Type": "application/json", Authorization: `Bearer ${orVisKey}`, "HTTP-Referer": "https://ayasoft.my.id", "X-Title": "AYASOFT AI" },
-              signal: AbortSignal.timeout(25000),
-              body: JSON.stringify({
-                model: "google/gemma-4-31b-it:free",
-                messages: [{ role: "user", content: [{ type: "text", text: "Deskripsikan isi gambar ini secara detail dan akurat dalam Bahasa Indonesia." }, ...imgs.map((img) => ({ type: "image_url", image_url: { url: img.dataUrl } }))] }],
-                max_tokens: 800,
-              }),
-            });
-            const vd = await vr.json().catch(() => ({}));
-            const vdesc = vd && vd.choices && vd.choices[0] && vd.choices[0].message && vd.choices[0].message.content;
-            if (vdesc) last.content += `\n[Hasil Analisis Gambar]:\n${vdesc}`;
-          } catch {}
-        }
       }
     }
     try {
