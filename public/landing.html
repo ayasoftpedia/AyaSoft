@@ -323,25 +323,37 @@
   }
 </style>
 <style>
-  /* Responsive typography & layout polish across mobile, tablet, and desktop */
+  /* Responsive typography & layout polish across ALL landing sections (mobile, tablet, desktop) */
   .wrap { padding-left: clamp(14px, 3.5vw, 24px); padding-right: clamp(14px, 3.5vw, 24px); }
-  .hero { padding: clamp(34px, 6vw, 68px) 0 clamp(24px, 4vw, 44px); }
+  section { padding-top: clamp(28px, 5vw, 56px); padding-bottom: clamp(28px, 5vw, 56px); }
+  .hero { padding: clamp(30px, 6vw, 68px) 0 clamp(24px, 4vw, 44px); }
   .hero h1 { font-size: clamp(26px, 5vw, 52px); line-height: 1.14; letter-spacing: -0.025em; }
   .hero .lead { font-size: clamp(14px, 1.8vw, 17.5px); line-height: 1.62; }
   .lnd-sec-h h2, section h2 { font-size: clamp(20px, 3.6vw, 30px); line-height: 1.22; letter-spacing: -0.02em; }
-  .lnd-sec-h span { font-size: clamp(12.5px, 1.6vw, 14.5px); line-height: 1.5; }
+  .lnd-sec-h span, section .sub { font-size: clamp(12.5px, 1.6vw, 14.5px); line-height: 1.5; }
+  .pr-title, .qs-title { font-size: clamp(16px, 2.4vw, 20px); }
+  .pr-price { font-size: clamp(24px, 4vw, 32px); }
+  .pr-list li { font-size: clamp(12.5px, 1.5vw, 14px); line-height: 1.5; }
+  .faq-q { font-size: clamp(13.5px, 1.7vw, 15.5px); line-height: 1.45; }
+  .faq-a { font-size: clamp(12.5px, 1.5vw, 14px); line-height: 1.6; }
+  .rent-calc-card h2 { font-size: clamp(22px, 4.2vw, 32px); line-height: 1.15; }
+  .rent-calc-lead { font-size: clamp(13px, 1.6vw, 15px); line-height: 1.55; }
+  footer h4 { font-size: clamp(11.5px, 1.4vw, 13px); }
+  footer a, footer p { font-size: clamp(12.5px, 1.5vw, 13.5px); }
   @media (max-width: 480px) {
-    .hero { padding-top: 26px; }
-    .hero-grid { gap: 28px; }
+    .hero { padding-top: 24px; }
+    .hero-grid { gap: 26px; }
     .cta { margin-top: 22px; gap: 10px; }
     .cta .btn { width: 100%; justify-content: center; }
-    .lnd-rev-card { width: 256px; min-height: 160px; padding: 16px; }
+    .lnd-rev-card { width: 256px; min-height: 158px; padding: 16px; }
     .rent-calc-card { padding: 20px 16px; }
+    .lnd-trust-grid { grid-template-columns: 1fr; gap: 10px; }
     .footer-grid { gap: 20px; }
   }
   @media (min-width: 481px) and (max-width: 900px) {
     .hero-grid { gap: 36px; }
     .lnd-rev-card { width: 278px; }
+    .lnd-trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
 </head>
