@@ -1817,7 +1817,7 @@
           var out = document.getElementById("rentProfit");
           var sub = document.getElementById("rentSub");
           if (!gEl || !pEl || !out) return;
-          var COST = 85000;
+          var COST = 50000;
           function fmt(n) { return "Rp" + Math.abs(Math.round(n)).toLocaleString("id-ID"); }
           function calc() {
             var g = Number(gEl.value) || 0;
@@ -1828,9 +1828,13 @@
             out.textContent = (net < 0 ? "-" : "") + fmt(net);
             out.classList.toggle("neg", net < 0);
             sub.textContent = net < 0
-              ? "belum balik modal, setelah dikurangi Nitro Rp85.000. Harga sewa kamu yang tentukan."
-              : "sisa per bulan, setelah dikurangi Nitro Rp85.000. Harga sewa kamu yang tentukan.";
+              ? "belum balik modal, setelah dikurangi Nitro " + fmt(COST) + ". Harga sewa kamu yang tentukan."
+              : "sisa per bulan, setelah dikurangi Nitro " + fmt(COST) + ". Harga sewa kamu yang tentukan.";
           }
+          window.__ayaSetNitroCost = function (price) {
+            var n = Number(price);
+            if (isFinite(n) && n > 0) { COST = n; calc(); }
+          };
           gEl.addEventListener("input", calc);
           pEl.addEventListener("input", calc);
           calc();
@@ -2067,6 +2071,11 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
       if (!d || !d.plans) return;
+      var nitro30 = d.plans.find(function (p) { return p.platform === "whatsapp" && Number(p.days) === 30; })
+        || d.plans.find(function (p) { return Number(p.days) === 30; });
+      if (nitro30 && typeof window.__ayaSetNitroCost === "function") {
+        window.__ayaSetNitroCost(nitro30.price);
+      }
       d.plans.forEach(function (p) {
         var el = document.querySelector('[data-plan="' + p.platform + '"][data-days="' + p.days + '"]');
         if (el) el.textContent = "Rp" + Number(p.price).toLocaleString("id-ID");
